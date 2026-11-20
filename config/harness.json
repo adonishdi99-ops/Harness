@@ -1,0 +1,42 @@
+{
+  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed.",
+  "providers": {
+    "openrouter": {
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "models": ["openrouter/free"]
+    },
+    "groq": {
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "keyEnv": "GROQ_API_KEY",
+      "models": ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
+    },
+    "gemini": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "keyEnv": "GEMINI_API_KEY",
+      "models": ["gemini-3.6-flash", "gemini-3.5-flash"]
+    }
+  },
+  "roles": {
+    "worker": ["openrouter", "groq", "gemini"],
+    "judge": ["gemini", "groq", "openrouter"]
+  },
+  "limits": {
+    "workerAttempts": 4,
+    "judgeRewrites": 1,
+    "maxLlmCallsPerRun": 12,
+    "requestTimeoutMs": 90000
+  },
+  "judge": {
+    "minAverage": 3.8,
+    "minEach": 3
+  },
+  "render": {
+    "minSeconds": 15,
+    "maxSeconds": 60
+  },
+  "music": {
+    "default": "assets/music/track-01.mp3",
+    "gainDb": -22
+  }
+}

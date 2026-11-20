@@ -1,0 +1,139 @@
+{
+  "worker": [
+    "Sure! Here is the draft:\n```json\n{\"hook\": {\"archetype\": \"result-first\", \"variants\": [\"My AI WhatsApp agent takes orders\", \"This AI WhatsApp agent never sleeps\", \"Your shop needs an AI WhatsApp agent\"], \"chosen\": 0, \"spoken\": \"This AI WhatsApp agent takes orders for you\"}, \"beats\": [{\"template\": \"HookCard\", \"seconds\": 2.5, \"emphasis\": true}, {\"template\": \"HookCard\", \"seconds\": 2.5, \"text\": \"Built for small Nigerian shops\"}, {\"template\": \"ScreenDemo\", \"seconds\": 3, \"text\": \"Customer orders on WhatsApp\", \"asset\": \"order-flow\"}, {\"template\": \"ScreenDemo\", \"seconds\": 3, \"text\": \"Stock updates itself\", \"asset\": \"stock-update\"}, {\"template\": \"ARollCaptioned\", \"seconds\": 4, \"asset\": \"adonis-why\"}, {\"template\": \"CTAEnd\", \"seconds\": 3, \"text\": \"DM me AGENT\", \"emphasis\": true}], \"cta\": \"Need an AI agent for your business? DM me 'AGENT'.\", \"posts\": {\"tiktok\": \"AI WhatsApp agent that takes shop orders for you\\nOrders and stock in one chat. DM me AGENT.\", \"instagram\": \"AI WhatsApp agent for small shops: orders + stock, handled\\nDM me AGENT if you want one.\", \"x\": \"Built a bot for small shops.\\nCheck adonisbuilds.vercel.app\"}}\n```",
+    {
+      "hook": {
+        "archetype": "result-first",
+        "variants": [
+          "My AI WhatsApp agent takes orders",
+          "This AI WhatsApp agent never sleeps",
+          "Your shop needs an AI WhatsApp agent"
+        ],
+        "chosen": 0,
+        "spoken": "This AI WhatsApp agent takes orders for you"
+      },
+      "beats": [
+        {
+          "template": "HookCard",
+          "seconds": 2.5,
+          "emphasis": true
+        },
+        {
+          "template": "HookCard",
+          "seconds": 2.5,
+          "text": "Built for small Nigerian shops"
+        },
+        {
+          "template": "ScreenDemo",
+          "seconds": 3,
+          "text": "Customer orders on WhatsApp",
+          "asset": "order-flow"
+        },
+        {
+          "template": "ScreenDemo",
+          "seconds": 3,
+          "text": "Stock updates itself",
+          "asset": "stock-update"
+        },
+        {
+          "template": "ARollCaptioned",
+          "seconds": 4,
+          "asset": "adonis-why"
+        },
+        {
+          "template": "CTAEnd",
+          "seconds": 3,
+          "text": "DM me AGENT",
+          "emphasis": true
+        }
+      ],
+      "cta": "Need an AI agent for your business? DM me 'AGENT'.",
+      "posts": {
+        "tiktok": "AI WhatsApp agent that takes shop orders for you\nOrders and stock in one chat. DM me AGENT.",
+        "instagram": "AI WhatsApp agent for small shops: orders + stock, handled\nDM me AGENT if you want one.",
+        "x": "AI WhatsApp agent I built for small shops. Orders in, stock updates itself.\nDM me if you want one."
+      }
+    },
+    {
+      "hook": {
+        "archetype": "result-first",
+        "variants": [
+          "My AI WhatsApp agent takes orders",
+          "This AI WhatsApp agent never sleeps",
+          "Your shop needs an AI WhatsApp agent"
+        ],
+        "chosen": 0,
+        "spoken": "This AI WhatsApp agent takes orders for you"
+      },
+      "beats": [
+        {
+          "template": "HookCard",
+          "seconds": 2.5,
+          "emphasis": true
+        },
+        {
+          "template": "HookCard",
+          "seconds": 2.5,
+          "text": "Built for small Nigerian shops"
+        },
+        {
+          "template": "ScreenDemo",
+          "seconds": 3,
+          "text": "Customer orders on WhatsApp",
+          "asset": "order-flow"
+        },
+        {
+          "template": "ScreenDemo",
+          "seconds": 3,
+          "text": "Stock updates itself",
+          "asset": "stock-update"
+        },
+        {
+          "template": "ARollCaptioned",
+          "seconds": 4,
+          "asset": "adonis-why"
+        },
+        {
+          "template": "CTAEnd",
+          "seconds": 3,
+          "text": "DM me AGENT",
+          "emphasis": true
+        }
+      ],
+      "cta": "Need an AI agent for your business? DM me 'AGENT'.",
+      "posts": {
+        "tiktok": "AI WhatsApp agent that takes shop orders for you\nOrders and stock in one chat. DM me AGENT.",
+        "instagram": "AI WhatsApp agent for small shops: orders + stock, handled\nDM me AGENT if you want one.",
+        "x": "AI WhatsApp agent I built for small shops. Orders in, stock updates itself.\nDM me if you want one."
+      }
+    }
+  ],
+  "judge": [
+    {
+      "scores": {
+        "hook": 3,
+        "clarity": 4,
+        "clientRelevance": 3,
+        "pacing": 4,
+        "style": 4,
+        "cta": 4
+      },
+      "issues": [
+        "Hook is generic; lead with the order arriving"
+      ],
+      "bestHookVariant": 0
+    },
+    {
+      "scores": {
+        "hook": 4,
+        "clarity": 5,
+        "clientRelevance": 4,
+        "pacing": 4,
+        "style": 4,
+        "cta": 5
+      },
+      "issues": [],
+      "bestHookVariant": 0
+    }
+  ]
+}

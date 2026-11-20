@@ -1,0 +1,91 @@
+# adonisbuilds promo harness
+
+Free LLMs write short promo videos about Adonis's real projects, code checks them, Remotion renders them
+on GitHub Actions, and Adonis approves or rejects each one from his phone. Rejection reasons become lessons
+the workers read next time. **Nothing posts without approval.**
+
+```
+content/briefs.json ──► worker LLM writes a DRAFT ──► compile → SCENE ──► validate (H0, H4–H12)
+  (you write these)      (OpenRouter → Groq → Gemini)        ▲                │ fail: errors go back,
+                                                             └────────────────┘ up to 4 tries
+        ──► judge LLM (different provider) scores it ──► weak: one rewrite with its notes
+        ──► Remotion render ──► master to -14 LUFS ──► check (H1–H3) ──► artifact + run report
+        ──► YOU: review workflow → post | redo: reason | kill: reason ──► memory/lessons-learned.md
+```
+
+## Setup (all doable from a phone browser)
+1. **Secrets:** repo → Settings → Secrets and variables → Actions → *New repository secret*:
+   `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`. Any subset works; missing providers are skipped.
+   (In Chrome on Android: ⋮ → tick *Desktop site* first. The GitHub app can't edit secrets.)
+2. **Your brand:** edit `src/brand.ts` (colours, fonts) and the matching imports in `src/remotion/fonts.ts`.
+3. **Facts:** edit `knowledge/facts.md`: only verified numbers and clients.
+4. **Music (optional):** put a licensed track at `public/assets/music/track-01.mp3` and add its row to
+   `assets/music/LICENSES.md` (commercial = yes). No file → videos render without music.
+5. **Recordings:** upload screen recordings to `public/recordings/` and to-camera clips to `public/aroll/`
+   (vertical, ideally 1080×1920; keep each file small, GitHub's web upload limit is 25 MB).
+6. **A brief:** add one to `content/briefs.json` (template below).
+7. **Run:** Actions → *produce* → Run workflow. When it's green, open the run: the summary shows the hook,
+   scores and captions; download the `videos-N` artifact to watch.
+8. **Review:** Actions → *review* → Run workflow → `run_id` (e.g. `vid_0001`), decision, reason.
+9. **Automate:** Settings → Secrets and variables → Actions → *Variables* → `SCHEDULE_ENABLED` = `true`
+   (runs 08:41, 14:41, 20:41 Lagos time; with no queued brief it exits without using any LLM requests).
+
+### Brief template
+```json
+{
+  "id": "stockvize-orders-demo",
+  "status": "queued",
+  "project": "Stockvize",
+  "pillar": "demo",
+  "keyword": "AI WhatsApp agent",
+  "angle": "Show a customer ordering on WhatsApp and the stock updating, then me saying why I built it.",
+  "assets": [
+    { "id": "order-flow", "path": "recordings/order-flow.mp4", "kind": "screen", "origin": "own-screen-capture",
+      "description": "Customer sends an order in WhatsApp and the agent confirms it", "seconds": 4 },
+    { "id": "adonis-why", "path": "aroll/why.mp4", "kind": "aroll", "origin": "own-recording",
+      "description": "Me to camera explaining why I built it", "seconds": 5,
+      "transcript": "I built it so small shops stop losing orders in chats" }
+  ]
+}
+```
+`pillar`: demo · breakdown · before-after · build-in-public · opinion. `kind`: screen · aroll · image.
+A-roll needs the exact `transcript` (it becomes the captions). Paths are relative to `public/`.
+
+## Files
+| Path | What |
+|---|---|
+| `config/harness.json` | providers, model order, retry/budget limits, judge threshold (edit freely) |
+| `prompts/worker.md`, `prompts/judge.md` | what the free models are told |
+| `src/harness/` | llm client + fallback, draft/brief schemas, compiler, worker loop, judge, render, pipeline, CLI |
+| `src/scene.schema.ts`, `src/validate_scene.ts` | scene contract + checks H0, H4–H12 |
+| `src/remotion/` | the 6 templates + `Promo` composition |
+| `scripts/master_audio.py`, `scripts/check_render.py` | loudness mastering, checks H1–H3 |
+| `runs/vid_NNNN/` | draft, scene, report per run (videos are artifacts, not committed) |
+| `memory/lessons-learned.md` | your redo/kill reasons, fed to workers |
+| `memory/mistakes.json` | automatic tally of the checks workers fail most, fed to workers |
+
+## Budget
+Each video: ~2–6 LLM requests (hard cap `maxLlmCallsPerRun` = 12) and ~5–8 Actions minutes.
+GitHub Free gives private repos 2,000 minutes a month. OpenRouter free: 50 requests a day, or 1,000 after a one-time $10 top-up.
+
+## Local
+```bash
+npm ci
+npm test            # 31 tests (LLM calls are scripted fakes; see below)
+npm run typecheck
+npm run e2e         # whole pipeline with fake LLM replies + a REAL render on synthetic media
+npm run studio      # preview templates in the browser
+```
+
+## What's verified, and what isn't
+- ✅ Unit and integration tests with **scripted fake LLM replies**: fallback on 429, retry with errors,
+  compile, judge rewrite, files, review decisions.
+- ✅ Offline end-to-end: fake LLM → real Remotion render → master → H1–H3 all pass.
+- ❌ **Not yet:** real model calls (no keys in the build environment), the GitHub Actions run itself,
+  Google Fonts loading, real recordings, and visual quality (known template problems are being collected).
+
+## Next phases
+1. WhatsApp: a separate number, "video ready" template message with the preview, replies via a small
+   Vercel relay that triggers `review`.
+2. Posting after `post`: IG Graph API + X API, TikTok manual or via an audited service.
+3. Voice-over (Kokoro TTS) and template fixes.

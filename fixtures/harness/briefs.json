@@ -1,0 +1,39 @@
+{
+  "briefs": [
+    {
+      "id": "stockvize-orders-demo",
+      "status": "queued",
+      "project": "Stockvize",
+      "pillar": "demo",
+      "keyword": "AI WhatsApp agent",
+      "angle": "Show a customer ordering on WhatsApp and the stock updating, then Adonis saying why he built it.",
+      "assets": [
+        {
+          "id": "order-flow",
+          "path": "_e2e/order-flow.mp4",
+          "kind": "screen",
+          "origin": "own-screen-capture",
+          "description": "Customer sends an order in WhatsApp and the agent confirms it",
+          "seconds": 4
+        },
+        {
+          "id": "stock-update",
+          "path": "_e2e/stock-update.mp4",
+          "kind": "screen",
+          "origin": "own-screen-capture",
+          "description": "Stock count on the dashboard drops after the order",
+          "seconds": 4
+        },
+        {
+          "id": "adonis-why",
+          "path": "_e2e/adonis-why.mp4",
+          "kind": "aroll",
+          "origin": "own-recording",
+          "description": "Adonis to camera explaining why he built it",
+          "seconds": 5,
+          "transcript": "I built it so small shops stop losing orders in chats"
+        }
+      ]
+    }
+  ]
+}

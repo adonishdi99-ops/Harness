@@ -1,0 +1,29 @@
+{
+  "name": "adonisbuilds-harness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "tsx src/validate_scene.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/remotion/index.ts",
+    "render": "remotion render src/remotion/index.ts Promo --codec=h264 --crf=18 --x264-preset=veryfast --audio-codec=aac",
+    "e2e": "bash scripts/e2e.sh",
+    "produce": "tsx src/harness/cli.ts produce",
+    "review": "tsx src/harness/cli.ts review"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.545",
+    "@remotion/google-fonts": "^4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.545",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

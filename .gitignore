@@ -1,0 +1,7 @@
+node_modules/
+.env
+out/
+runs/*/*.mp4
+runs/*/*.jpg
+runs/*/*.png
+public/_e2e/

@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "id": "vid_0002",
+  "source": "remotion",
+  "pillar": "demo",
+  "keyword": "AI WhatsApp agent",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 630,
+  "hook": {
+    "archetype": "result-first",
+    "variants": [
+      "My AI WhatsApp agent takes orders",
+      "This AI WhatsApp agent never sleeps",
+      "Your shop needs an AI WhatsApp agent"
+    ],
+    "chosen": 0,
+    "spoken": "This AI WhatsApp agent takes orders for you"
+  },
+  "segments": [
+    {
+      "template": "HookCard",
+      "from": 0,
+      "durationInFrames": 75,
+      "texts": [
+        {
+          "content": "My AI WhatsApp agent takes orders",
+          "role": "key",
+          "font": "display",
+          "color": "ink",
+          "fontSize": 104,
+          "box": {
+            "x": 80,
+            "y": 640,
+            "w": 860,
+            "h": 360
+          },
+          "from": 0,
+          "durationInFrames": 75
+        }
+      ]
+    },
+    {
+      "template": "HookCard",
+      "from": 75,
+      "durationInFrames": 75,
+      "texts": [
+        {
+          "content": "Built for small Nigerian shops",
+          "role": "body",
+          "font": "display",
+          "color": "accent",
+          "fontSize": 72,
+          "box": {
+            "x": 80,
+            "y": 700,
+            "w": 860,
+            "h": 220
+          },
+          "from": 75,
+          "durationInFrames": 75
+        }
+      ]
+    },
+    {
+      "template": "ScreenDemo",
+      "from": 150,
+      "durationInFrames": 90,
+      "asset": {
+        "path": "recordings/stockvize-order.mp4",
+        "origin": "own-screen-capture"
+      },
+      "texts": [
+        {
+          "content": "Customer orders on WhatsApp",
+          "role": "body",
+          "font": "mono",
+          "color": "ink",
+          "fontSize": 64,
+          "box": {
+            "x": 80,
+            "y": 260,
+            "w": 860,
+            "h": 120
+          },
+          "from": 150,
+          "durationInFrames": 90
+        }
+      ]
+    },
+    {
+      "template": "ScreenDemo",
+      "from": 240,
+      "durationInFrames": 90,
+      "asset": {
+        "path": "recordings/stockvize-stock.mp4",
+        "origin": "own-screen-capture"
+      },
+      "texts": [
+        {
+          "content": "Stock updates itself",
+          "role": "body",
+          "font": "mono",
+          "color": "ink",
+          "fontSize": 64,
+          "box": {
+            "x": 80,
+            "y": 260,
+            "w": 860,
+            "h": 120
+          },
+          "from": 240,
+          "durationInFrames": 90
+        }
+      ]
+    },
+    {
+      "template": "ARollCaptioned",
+      "from": 330,
+      "durationInFrames": 120,
+      "asset": {
+        "path": "inbox/aroll/adonis-01.mp4",
+        "origin": "own-recording"
+      },
+      "texts": []
+    },
+    {
+      "template": "StatCard",
+      "from": 450,
+      "durationInFrames": 90,
+      "texts": [
+        {
+          "content": "Orders logged in seconds",
+          "role": "key",
+          "font": "display",
+          "color": "accent",
+          "fontSize": 96,
+          "box": {
+            "x": 80,
+            "y": 700,
+            "w": 860,
+            "h": 300
+          },
+          "from": 450,
+          "durationInFrames": 90
+        }
+      ]
+    },
+    {
+      "template": "CTAEnd",
+      "from": 540,
+      "durationInFrames": 90,
+      "texts": [
+        {
+          "content": "DM me AGENT",
+          "role": "key",
+          "font": "display",
+          "color": "ink",
+          "fontSize": 120,
+          "box": {
+            "x": 80,
+            "y": 760,
+            "w": 860,
+            "h": 200
+          },
+          "from": 540,
+          "durationInFrames": 90
+        }
+      ]
+    }
+  ],
+  "voice": [
+    {
+      "id": "v1",
+      "text": "This AI WhatsApp agent takes orders for you",
+      "from": 0,
+      "to": 60,
+      "audio": "vo/v1.wav"
+    },
+    {
+      "id": "v2",
+      "text": "I built it so small shops stop losing orders in chats",
+      "from": 335,
+      "to": 440
+    }
+  ],
+  "captions": [
+    {
+      "voiceId": "v1",
+      "text": "This AI WhatsApp agent takes orders for you",
+      "from": 0,
+      "to": 62,
+      "box": {
+        "x": 60,
+        "y": 1280,
+        "w": 880,
+        "h": 200
+      }
+    },
+    {
+      "voiceId": "v2",
+      "text": "I built it so small shops",
+      "from": 335,
+      "to": 385,
+      "box": {
+        "x": 60,
+        "y": 1280,
+        "w": 880,
+        "h": 200
+      }
+    },
+    {
+      "voiceId": "v2",
+      "text": "stop losing orders in chats.",
+      "from": 385,
+      "to": 442,
+      "box": {
+        "x": 60,
+        "y": 1280,
+        "w": 880,
+        "h": 200
+      }
+    }
+  ],
+  "music": {
+    "file": "assets/music/track-01.mp3",
+    "gainDb": -22
+  },
+  "aiVoice": false,
+  "cta": "Need an AI agent for your business? DM me 'AGENT'.",
+  "posts": {
+    "tiktok": "AI WhatsApp agent that takes shop orders for you\nOrders and stock in one chat. DM me AGENT.\n#aiagent #whatsappbusiness #smallbusiness",
+    "instagram": "AI WhatsApp agent for small shops: orders + stock, handled\nDM me AGENT if you want one for your business.",
+    "x": "AI WhatsApp agent, production-ready. See adonisbuilds.vercel.app"
+  }
+}

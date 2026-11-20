@@ -1,0 +1,52 @@
+# Your decision on a video. Phone: GitHub app → repo → Actions → review → Run workflow.
+name: review
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id from the produce summary, e.g. vid_0003"
+        required: true
+        type: string
+      decision:
+        description: "post = approve · redo = make it again · kill = drop it"
+        required: true
+        type: choice
+        options: [post, redo, kill]
+      reason:
+        description: "Why? Required for redo/kill. It becomes a lesson the workers read."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: harness
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Record decision
+        env: # inputs go through env, never pasted into the script (prevents injection)
+          RUN_ID: ${{ inputs.run_id }}
+          DECISION: ${{ inputs.decision }}
+          REASON: ${{ inputs.reason }}
+        run: npx tsx src/harness/cli.ts review --run "$RUN_ID" --decision "$DECISION" --reason "$REASON"
+      - name: Save
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs content memory
+          git diff --cached --quiet || (git commit -m "review: $RUN_ID → $DECISION [skip ci]" && git push)
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          DECISION: ${{ inputs.decision }}

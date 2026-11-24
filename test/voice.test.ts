@@ -136,3 +136,14 @@ test("no Gemini key: Kokoro, no crash; no Groq key: clear error", async () => {
   assert.equal(v.provider, "kokoro");
   await assert.rejects(makeVoice({ root, text: SCRIPT, outDir: "out2", cfg: CFG, env: { GEMINI_API_KEY: "k" }, fetchImpl: fakeApis({ gemini: "ok", heard: SCRIPT }), tools }), /GROQ_API_KEY/);
 });
+
+test("real Whisper spellings from the first live run don't count as errors (vibe-coded, front end)", () => {
+  // transcript Groq Whisper returned for Gemini/Mako on 2026-11-24 (word times simplified)
+  const script = readFileSync(join(repo, "fixtures/voice/script.txt"), "utf8").trim();
+  const heard = "So you've vibe-coded your app? Nice. But before you ship it, check one thing. Is your API key sitting in the front end? Because if it is, anyone can copy it.";
+  const a = alignWords(script, heardFor(heard, 10), 10);
+  assert.equal(a.words.length, script.split(/\s+/).length);
+  assert.ok(a.match >= 0.95, `match ${a.match}`); // only "you" vs "you've" differs
+  const fe = a.words.find((w) => w.w.startsWith("frontend"))!;
+  assert.ok(fe.end > fe.start);
+});

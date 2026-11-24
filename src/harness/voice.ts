@@ -191,8 +191,10 @@ export async function whisperWords(wav: Buffer, model: string, key: string, fetc
  * Script words Whisper didn't hear get times shared out between their matched neighbours.
  * match = matched script words / all script words.
  */
-export function alignWords(script: string, heard: Word[], duration: number): { words: Word[]; match: number } {
-  const S = script.split(/\s+/).filter(Boolean), A = S.map(norm), B = heard.map((h) => norm(h.w));
+export function alignWords(script: string, heardRaw: Word[], duration: number): { words: Word[]; match: number } {
+  const S = script.split(/\s+/).filter(Boolean), A = S.map(norm);
+  const heard = resegment(heardRaw, new Set(A));
+  const B = heard.map((h) => norm(h.w));
   const n = S.length, m = B.length;
   const L: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
@@ -216,6 +218,29 @@ export function alignWords(script: string, heard: Word[], duration: number): { w
     i = k;
   }
   return { words: out.map((w) => ({ w: w.w, start: +w.start.toFixed(3), end: +w.end.toFixed(3) })), match: n ? matched / n : 0 };
+}
+
+/**
+ * Whisper spells things its own way: "vibe-coded" for "vibe coded", "front end" for "frontend".
+ * Those are spelling differences, not speech errors, so before matching we split hyphenated words
+ * (times shared out by length) and join a pair of heard words when together they make a script word.
+ */
+export function resegment(heard: Word[], scriptWords: Set<string>): Word[] {
+  const split: Word[] = [];
+  for (const h of heard) {
+    const parts = h.w.split(/[-–—]/).filter((p) => norm(p));
+    if (parts.length < 2) { split.push(h); continue; }
+    const total = parts.reduce((a, p) => a + p.length, 0);
+    let t = h.start;
+    for (const p of parts) { const d = ((h.end - h.start) * p.length) / total; split.push({ w: p, start: t, end: t + d }); t += d; }
+  }
+  const out: Word[] = [];
+  for (let i = 0; i < split.length; i++) {
+    const a = norm(split[i].w), b = i + 1 < split.length ? norm(split[i + 1].w) : "";
+    if (b && !scriptWords.has(a) && scriptWords.has(a + b)) { out.push({ w: split[i].w + split[i + 1].w, start: split[i].start, end: split[i + 1].end }); i++; }
+    else out.push(split[i]);
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------------ local tools */

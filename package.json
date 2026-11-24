@@ -13,8 +13,10 @@
     "review": "tsx src/harness/cli.ts review"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@remotion/cli": "^4.0.545",
-    "@remotion/google-fonts": "^4.0.545",
+    "@remotion/fonts": "^4.0.545",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.545",

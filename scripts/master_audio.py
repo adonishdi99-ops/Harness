@@ -43,10 +43,13 @@ def measure(ff: str, path: str, af: str = "") -> dict:
     return {"i": float(j["input_i"]), "tp": float(j["input_tp"])}
 
 
-def chain_for(gain_db: float, tp: float) -> str:
-    # Exact linear gain, then a true-peak-safe limiter (only acts on peaks above the ceiling).
-    limit = 10 ** (tp / 20)
-    return f"volume={gain_db:.2f}dB,alimiter=limit={limit:.4f}:attack=5:release=50:level=disabled"
+def chain_for(gain_db: float, ceiling: float) -> str:
+    # Exact linear gain, then a peak limiter (only acts on peaks above the ceiling).
+    # The limiter runs at 4x the sample rate (192 kHz) so it also catches "true peaks" that
+    # fall between samples; a plain 48 kHz limiter misses those and the file can clip on phones.
+    limit = 10 ** (ceiling / 20)
+    return (f"aresample=192000,volume={gain_db:.2f}dB,"
+            f"alimiter=limit={limit:.4f}:attack=5:release=50:level=disabled,aresample=48000")
 
 
 def main() -> None:
@@ -67,12 +70,19 @@ def main() -> None:
     m1 = measure(ff, a.src, chain_for(gain, a.tp))
     if m1 and abs(m1["i"] - a.target) > 0.3:
         gain += a.target - m1["i"]
-    af = chain_for(gain, a.tp)
-    res = run([ff, "-hide_banner", "-y", "-i", a.src, "-c:v", "copy", "-af", af,
-               "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.dst])
-    if res.returncode != 0:
-        print(res.stderr[-2000:], file=sys.stderr)
-        sys.exit(2)
+    # AAC encoding can still push peaks a little above the limiter ceiling, so measure the real
+    # encoded file and lower the ceiling by the overshoot (at most 3 tries).
+    ceiling = a.tp
+    for _ in range(3):
+        res = run([ff, "-hide_banner", "-y", "-i", a.src, "-c:v", "copy", "-af", chain_for(gain, ceiling),
+                   "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", a.dst])
+        if res.returncode != 0:
+            print(res.stderr[-2000:], file=sys.stderr)
+            sys.exit(2)
+        got = measure(ff, a.dst)
+        if not got or got["tp"] <= a.tp:
+            break
+        ceiling -= (got["tp"] - a.tp) + 0.2
     out = measure(ff, a.dst)
     print(f"mastered {a.src} ({m0['i']:.2f} LUFS) -> {a.dst} ({out.get('i', float('nan')):.2f} LUFS, "
           f"TP {out.get('tp', float('nan')):.2f} dBTP, gain {gain:+.2f} dB)")

@@ -1,0 +1,109 @@
+/**
+ * Mascot.tsx — the rigged mascot, animated. Everything is driven by data:
+ *   poses   [time, poseName, aimAt?]  → arms/brows/tilt spring between them (with overshoot)
+ *   looks   [time, canvasPoint]       → eyes + head turn toward what's being explained
+ *   mouth   Rhubarb cues              → lip-sync; the pose's expression shows when silent
+ *   env     loudness per frame        → head nods + brow lifts on stressed words
+ * Plus "life": blinks, eye saccades, breathing, idle bob, anticipation squash, wrist follow-through.
+ */
+import React from "react";
+import { spring } from "remotion";
+import { mascotSvg, EYE_CENTER, VIEW, type ArmPose, type Hand, type Pt } from "./rig.ts";
+
+export type PoseName = "wave" | "neutral" | "pointAt" | "thinking" | "shocked";
+export type PoseKey = [number, PoseName, Pt?];
+export type LookKey = [number, Pt];
+export type Placement = { left: number; top: number; width: number };
+
+type Pose = { L: ArmPose; R: ArmPose; brow: [number, number]; tilt: number; lean?: number; expr?: string; wide?: boolean; wave?: boolean };
+const DOWN_L: ArmPose = { e: [108, 448], w: [104, 530] };
+const DOWN_R: ArmPose = { e: [292, 448], w: [296, 530] };
+const POSES: Record<PoseName, Pose> = {
+  wave: { L: DOWN_L, R: { e: [318, 446], w: [326, 364], hand: { type: "palm", twist: 2 } }, brow: [3, 3], tilt: -3, expr: "grin", wave: true },
+  neutral: { L: DOWN_L, R: DOWN_R, brow: [0, 0], tilt: 0 },
+  pointAt: { L: DOWN_L, R: { e: [322, 444], w: [326, 362], hand: { type: "point" } }, brow: [0, 6], tilt: -2, lean: 2.5 },
+  thinking: { L: DOWN_L, R: { e: [282, 448], w: [236, 352], hand: { type: "fist", twist: -25 } }, brow: [7, 0], tilt: 3, lean: 1.5, expr: "flat" },
+  shocked: {
+    L: { e: [98, 444], w: [136, 356], hand: { type: "palm", twist: -16 } },
+    R: { e: [302, 444], w: [264, 356], hand: { type: "palm", flip: -1, twist: 16 } }, brow: [9, 9], tilt: 0, lean: -2, expr: "shock", wide: true,
+  },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const lerpPt = (a: Pt, b: Pt, t: number): Pt => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const foreAng = (p: ArmPose) => (Math.atan2(p.w[1] - p.e[1], p.w[0] - p.e[0]) * 180) / Math.PI;
+
+export function useMascotSvg(p: {
+  frame: number; fps: number; poses: PoseKey[]; looks: LookKey[];
+  mouthCues: { start: number; end: number; value: string }[]; env: number[]; place: Placement;
+}): { svg: string; bob: number } {
+  const { frame, fps, place } = p, t = frame / fps, S = place.width / VIEW.w;
+  const toSvg = ([X, Y]: Pt): Pt => [VIEW.x + (X - place.left) / S, VIEW.y + (Y - place.top) / S];
+  const resolve = (name: PoseName, aim?: Pt): Pose => {
+    const base = POSES[name];
+    if (!aim) return base;
+    const tgt = toSvg(aim), e = base.R.e, a = Math.atan2(tgt[1] - e[1], tgt[0] - e[0]);
+    return { ...base, R: { ...base.R, w: [e[0] + Math.cos(a) * 86, e[1] + Math.sin(a) * 86] } };
+  };
+  const poseAt = (f: number) => {
+    let cur = resolve(p.poses[0][1], p.poses[0][2]);
+    let hands = { L: cur.L.hand, R: cur.R.hand }, expr = cur.expr, wide = cur.wide, wave = cur.wave, lean = cur.lean ?? 0;
+    for (const [at, name, aim] of p.poses.slice(1)) {
+      const nx = resolve(name, aim);
+      const k = spring({ frame: f - at * fps, fps, config: { damping: 11, stiffness: 140, mass: 0.9 } });
+      if (k <= 0) continue;
+      cur = { ...cur, L: { e: lerpPt(cur.L.e, nx.L.e, k), w: lerpPt(cur.L.w, nx.L.w, k) }, R: { e: lerpPt(cur.R.e, nx.R.e, k), w: lerpPt(cur.R.w, nx.R.w, k) },
+        brow: [lerp(cur.brow[0], nx.brow[0], k), lerp(cur.brow[1], nx.brow[1], k)], tilt: lerp(cur.tilt, nx.tilt, k) };
+      lean = lerp(lean, nx.lean ?? 0, k);
+      if (k > 0.4) { hands = { L: nx.L.hand, R: nx.R.hand }; expr = nx.expr; wide = nx.wide; wave = nx.wave; }
+    }
+    return { cur, hands, expr, wide, wave, lean };
+  };
+  const now = poseAt(frame), prev = poseAt(frame - 2), { cur } = now;
+  // follow-through: hands trail the forearm's swing, so wrists flex
+  const lag = (side: "L" | "R") => clamp(-(foreAng(cur[side]) - foreAng(prev.cur[side])) * 0.9, -22, 22);
+  const handL: Hand | undefined = now.hands.L && { ...now.hands.L, twist: (now.hands.L.twist ?? 0) + lag("L") };
+  let handR: Hand | undefined = now.hands.R && { ...now.hands.R, twist: (now.hands.R.twist ?? 0) + lag("R") };
+  if (now.wave && handR) handR = { ...handR, twist: (handR.twist ?? 0) + Math.sin(t * 10) * 18 };
+
+  let look: Pt = p.looks[0][1];
+  for (const [at, pt] of p.looks.slice(1)) look = lerpPt(look, pt, spring({ frame: frame - at * fps, fps, config: { damping: 18, stiffness: 200 } }));
+  const sac = Math.floor(t / 0.6), eye = toSvg(look);
+  const dx = eye[0] - EYE_CENTER[0], dy = eye[1] - EYE_CENTER[1], dist = Math.hypot(dx, dy) || 1;
+  const lookVec: Pt = [(dx / dist) * 4.4 + (hash(sac) - 0.5) * 1.4, (dy / dist) * 4.0 + (hash(sac + 9) - 0.5) * 1.2];
+
+  const env = p.env[frame] ?? 0, envPrev = p.env[frame - 3] ?? 0;
+  const nod = Math.max(0, env - envPrev) * 7;
+  const tilt = cur.tilt + clamp(dx * 0.012, -4, 4) + Math.sin(t * 1.3) * 1.3 + Math.sin(t * 2.3 + 1) * 0.7 + env * 1.5;
+  const brow: [number, number] = [cur.brow[0] + env * 3, cur.brow[1] + env * 3];
+
+  const cue = p.mouthCues.find((c) => t >= c.start && t < c.end)?.value ?? "X";
+  const mouth = cue === "X" && now.expr ? now.expr : cue;
+
+  // blinks every ~2.6–3.4s (half, closed, closed, half), timing varied by a hash so it never looks mechanical
+  let lid = 0;
+  for (let b = 1.1, i = 0; b < t + 1; b += 2.6 + hash(i++) * 0.8) {
+    const k = Math.floor((t - b) * fps);
+    if (k >= 0 && k < 4) lid = [0.5, 1, 1, 0.5][k];
+  }
+  let squash = 1;
+  for (const [at] of p.poses.slice(1)) {
+    const d = t - at;
+    squash += -0.03 * Math.exp(-(((d + 0.04) / 0.05) ** 2)) + 0.018 * Math.exp(-(((d - 0.14) / 0.07) ** 2));
+  }
+  const svg = mascotSvg({ ...cur.L, hand: handL }, { ...cur.R, hand: handR },
+    { mouth, brow, look: lookVec, tilt, lid, wide: now.wide, dy: nod },
+    { lean: now.lean + Math.sin(t * 0.9) * 0.6, squash, breathe: Math.sin((t * Math.PI * 2) / 3.2) * 0.008 });
+  return { svg, bob: Math.sin((t * Math.PI * 2) / 2.6) * 5 };
+}
+
+export const Mascot: React.FC<Parameters<typeof useMascotSvg>[0]> = (props) => {
+  const { svg, bob } = useMascotSvg(props);
+  const { place } = props;
+  return (
+    <div style={{ position: "absolute", left: place.left, top: place.top + bob, width: place.width, height: (VIEW.h * place.width) / VIEW.w, overflow: "visible" }}
+      dangerouslySetInnerHTML={{ __html: svg }} />
+  );
+};

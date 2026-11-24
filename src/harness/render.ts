@@ -22,6 +22,8 @@ export async function renderScene(opts: {
   minSeconds: number;
   maxSeconds: number;
   chrome?: string;
+  /** Remotion composition id; scenePath is passed to it as props. Default "Promo". */
+  composition?: string;
 }): Promise<RenderResult> {
   const raw = `${opts.outDir}/raw.mp4`;
   const video = `${opts.outDir}/video.mp4`;
@@ -32,7 +34,7 @@ export async function renderScene(opts: {
   const browser = opts.chrome ? [`--browser-executable=${opts.chrome}`] : [];
   await run(
     "npx",
-    ["remotion", "render", "src/remotion/index.ts", "Promo", raw, `--props=${opts.scenePath}`, "--codec=h264", "--crf=18",
+    ["remotion", "render", "src/remotion/index.ts", opts.composition ?? "Promo", raw, `--props=${opts.scenePath}`, "--codec=h264", "--crf=18",
       "--x264-preset=veryfast", "--audio-codec=aac", "--log=error", ...browser],
     big,
   );

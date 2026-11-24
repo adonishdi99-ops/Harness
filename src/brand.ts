@@ -5,7 +5,7 @@
  * so a scene that says "purple" or "Inter" fails validation before rendering.
  *
  * EXAMPLE VALUES. Replace them with the adonisbuilds brand (match the portfolio),
- * and load the same fonts in Remotion (e.g. via @remotion/google-fonts).
+ * and load the same fonts in Remotion (src/remotion/fonts.ts, bundled from @fontsource).
  * House style: solid background + ONE accent, no gradients, no glow, no Inter/Roboto.
  */
 

@@ -2,7 +2,7 @@
 
 H1  1080x1920, 30 fps, H.264 video, AAC audio, file size <= --max-mb (default 250 MB)
 H2  duration within [--min, --max] seconds (max never above 140)
-H3  integrated loudness between -16 and -12 LUFS
+H3  integrated loudness between -16 and -12 LUFS, and true peak at or below -1.0 dBTP
 
 Usage:
   python check_render.py out/video.mp4 [--min 15] [--max 45] [--max-mb 250] [--json]
@@ -22,6 +22,7 @@ import sys
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 HARD_MAX = 140.0
 LUFS_LOW, LUFS_HIGH = -16.0, -12.0
+TP_MAX = -1.0  # dBTP; above this, peaks can clip after platform re-encoding
 DEFAULT_MAX_MB = 250.0  # conservative TikTok ceiling; IG/X allow more
 
 
@@ -70,7 +71,8 @@ def loudness(ffmpeg: str, path: str):
     if not m:
         return None
     try:
-        return float(json.loads(m.group(0))["input_i"])
+        j = json.loads(m.group(0))
+        return float(j["input_i"]), float(j["input_tp"])
     except (ValueError, KeyError):
         return None
 
@@ -89,7 +91,8 @@ def main() -> None:
     if info["duration"] is None:
         print(f"Could not read {a.video} (missing or not a video).", file=sys.stderr)
         sys.exit(2)
-    lufs = loudness(ffmpeg, a.video) if info["acodec"] else None
+    loud = loudness(ffmpeg, a.video) if info["acodec"] else None
+    lufs, tp = loud if loud else (None, None)
     max_s = min(a.max, HARD_MAX)
 
     checks = []
@@ -102,9 +105,10 @@ def main() -> None:
                                 f"(need {WIDTH}x{HEIGHT} @ {FPS}, h264, aac, <= {a.max_mb:g} MB)"))
     h2_ok = a.min <= info["duration"] <= max_s
     checks.append(("H2", h2_ok, f"duration {info['duration']:.2f}s (need {a.min:g}-{max_s:g}s)"))
-    h3_ok = lufs is not None and LUFS_LOW <= lufs <= LUFS_HIGH
-    checks.append(("H3", h3_ok, f"loudness {lufs if lufs is not None else 'n/a'} LUFS "
-                                f"(need {LUFS_LOW:g} to {LUFS_HIGH:g})"))
+    h3_ok = lufs is not None and LUFS_LOW <= lufs <= LUFS_HIGH and tp is not None and tp <= TP_MAX
+    checks.append(("H3", h3_ok, f"loudness {lufs if lufs is not None else 'n/a'} LUFS, true peak "
+                                f"{tp if tp is not None else 'n/a'} dBTP "
+                                f"(need {LUFS_LOW:g} to {LUFS_HIGH:g} LUFS, peak <= {TP_MAX:g} dBTP)"))
 
     passed = all(ok for _, ok, _ in checks)
     if a.json:

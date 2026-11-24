@@ -17,4 +17,4 @@ renders, Adonis approves. He learns from this code, so explain what you change a
 
 ## Commands
 `npm test` · `npm run typecheck` · `npm run e2e` (fake LLM + real render) · `npm run studio`
-Offline sandboxes: `CHROME=/path/to/chrome REMOTION_SKIP_GOOGLE_FONTS=1 npm run e2e`.
+Offline sandboxes: `CHROME=/path/to/chrome npm run e2e` (fonts are bundled from npm, no Google Fonts needed).

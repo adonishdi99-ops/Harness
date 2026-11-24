@@ -5,3 +5,5 @@ runs/*/*.mp4
 runs/*/*.jpg
 runs/*/*.png
 public/_e2e/
+.cache/
+public/_voice/run.wav

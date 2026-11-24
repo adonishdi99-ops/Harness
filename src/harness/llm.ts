@@ -17,6 +17,7 @@ export type HarnessConfig = {
   judge: { minAverage: number; minEach: number };
   render: { minSeconds: number; maxSeconds: number };
   music: { default: string | null; gainDb: number };
+  voice: import("./voice.ts").VoiceConfig;
 };
 
 export type Completion = { text: string; provider: string; model: string };

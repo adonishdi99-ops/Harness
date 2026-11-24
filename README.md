@@ -63,6 +63,9 @@ A-roll needs the exact `transcript` (it becomes the captions). Paths are relativ
 | `runs/vid_NNNN/` | draft, scene, report per run (videos are artifacts, not committed) |
 | `memory/lessons-learned.md` | your redo/kill reasons, fed to workers |
 | `memory/mistakes.json` | automatic tally of the checks workers fail most, fed to workers |
+| `src/harness/voice.ts`, `scripts/kokoro_tts.py` | voiceover: Gemini TTS (voice Mako) → Groq Whisper word times → Rhubarb lip-sync; Kokoro fallback; checks V1–V2 |
+| `src/remotion/mascot/`, `src/remotion/MascotTest.tsx` | the rigged mascot and its test scene (timings come from `voice.json`) |
+| `memory/voice-usage.json` | today's Gemini TTS request count (resets midnight Pacific) |
 
 ## Budget
 Each video: ~2–6 LLM requests (hard cap `maxLlmCallsPerRun` = 12) and ~5–8 Actions minutes.
@@ -71,7 +74,7 @@ GitHub Free gives private repos 2,000 minutes a month. OpenRouter free: 50 reque
 ## Local
 ```bash
 npm ci
-npm test            # 31 tests (LLM calls are scripted fakes; see below)
+npm test            # 41 tests (LLM, TTS and Whisper calls are scripted fakes; see below)
 npm run typecheck
 npm run e2e         # whole pipeline with fake LLM replies + a REAL render on synthetic media
 npm run studio      # preview templates in the browser
@@ -84,8 +87,15 @@ npm run studio      # preview templates in the browser
 - ❌ **Not yet:** real model calls (no keys in the build environment), the GitHub Actions run itself,
   Google Fonts loading, real recordings, and visual quality (known template problems are being collected).
 
+## Voice (Gemini TTS, voice "Mako")
+- Test it: **Actions → voice-test → Run workflow** (optionally type a line). Real Gemini + Groq calls; the
+  video, audio and `voice.json` are in the run's **Artifacts**.
+- Gemini's free TTS quota is small and undocumented, so `config/harness.json → voice.maxRequestsPerDay`
+  (default 8) caps it. Over the cap, rate-limited, or no key → Kokoro takes over and `voice.json` says why.
+- **V1** transcript (Whisper) matches ≥ 90% of the script words · **V2** audio and word timings exist.
+
 ## Next phases
 1. WhatsApp: a separate number, "video ready" template message with the preview, replies via a small
    Vercel relay that triggers `review`.
 2. Posting after `post`: IG Graph API + X API, TikTok manual or via an audited service.
-3. Voice-over (Kokoro TTS) and template fixes.
+3. Explainer templates built on the mascot + voice timings, then template fixes.

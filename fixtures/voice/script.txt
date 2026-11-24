@@ -1,0 +1,1 @@
+So you vibe coded your app? Nice. But before you ship it, check one thing. Is your API key sitting in the frontend? Because if it is... anyone can copy it.

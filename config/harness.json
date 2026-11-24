@@ -4,22 +4,38 @@
     "openrouter": {
       "baseUrl": "https://openrouter.ai/api/v1",
       "keyEnv": "OPENROUTER_API_KEY",
-      "models": ["openrouter/free"]
+      "models": [
+        "openrouter/free"
+      ]
     },
     "groq": {
       "baseUrl": "https://api.groq.com/openai/v1",
       "keyEnv": "GROQ_API_KEY",
-      "models": ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
+      "models": [
+        "openai/gpt-oss-120b",
+        "llama-3.3-70b-versatile"
+      ]
     },
     "gemini": {
       "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
       "keyEnv": "GEMINI_API_KEY",
-      "models": ["gemini-3.6-flash", "gemini-3.5-flash"]
+      "models": [
+        "gemini-3.6-flash",
+        "gemini-3.5-flash"
+      ]
     }
   },
   "roles": {
-    "worker": ["openrouter", "groq", "gemini"],
-    "judge": ["gemini", "groq", "openrouter"]
+    "worker": [
+      "openrouter",
+      "groq",
+      "gemini"
+    ],
+    "judge": [
+      "gemini",
+      "groq",
+      "openrouter"
+    ]
   },
   "limits": {
     "workerAttempts": 4,
@@ -38,5 +54,16 @@
   "music": {
     "default": "assets/music/track-01.mp3",
     "gainDb": -22
+  },
+  "voice": {
+    "_comment": "Voiceover. Gemini voice first; Kokoro (free, local) if Gemini is rate-limited or down. maxRequestsPerDay stays under Gemini's free daily limit (resets midnight Pacific).",
+    "model": "gemini-3.8-flash-tts",
+    "voiceName": "Mako",
+    "kokoroVoice": "am_michael",
+    "maxRequestsPerDay": 8,
+    "maxCharsPerRequest": 4000,
+    "minTranscriptMatch": 0.9,
+    "whisperModel": "whisper-large-v3-turbo",
+    "requestTimeoutMs": 120000
   }
 }

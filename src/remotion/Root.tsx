@@ -9,7 +9,7 @@ import example from "../../fixtures/good.scene.json";
 import { FPS, HEIGHT, SceneSchema, WIDTH, type Scene } from "../scene.schema.ts";
 import "./fonts.ts";
 import { Promo } from "./Promo.tsx";
-import { MascotTest, type MascotTestProps } from "./MascotTest.tsx";
+import { MascotTest, END_CARD_SECONDS, type MascotTestProps } from "./MascotTest.tsx";
 import voiceFixture from "../../fixtures/voice/voice.json";
 
 export const Root: React.FC = () => (
@@ -33,9 +33,9 @@ export const Root: React.FC = () => (
     fps={FPS}
     width={WIDTH}
     height={HEIGHT}
-    durationInFrames={Math.ceil(voiceFixture.duration * FPS) + 15}
+    durationInFrames={Math.ceil((voiceFixture.duration + END_CARD_SECONDS) * FPS)}
     defaultProps={{ voice: voiceFixture, audio: "_voice/fixture.wav" } as unknown as Record<string, unknown>}
-    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props as unknown as MascotTestProps).voice.duration * FPS) + 15 })}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(((props as unknown as MascotTestProps).voice.duration + END_CARD_SECONDS) * FPS) })}
   />
   </>
 );

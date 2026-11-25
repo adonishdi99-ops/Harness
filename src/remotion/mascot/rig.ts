@@ -21,7 +21,7 @@ export const EYE_CENTER: Pt = [200, 253];
 
 const C = {
   ink: "#17130F", skin: "#8E5533", skinSh: "#6F3E22", hood: "#2C2B2D", hoodSh: "#1E1D1F", hoodIn: "#3B393B",
-  hair: "#15100C", hairHi: "#2E241C", fade: "#3D281A", accent: "#FF5A1F", tip: "#C9C4BC", white: "#FBF7F0",
+  hair: "#15100C", hairHi: "#2E241C", fade: "#3D281A", accent: "#2E7D5B", tip: "#C9C4BC", white: "#FBF7F0",
   iris: "#5A3519", mouth: "#3A140C", tongue: "#C24B3A",
 };
 const INK = `stroke="${C.ink}" stroke-linecap="round" stroke-linejoin="round"`;
@@ -138,8 +138,12 @@ export type BodyFx = { lean: number; squash: number; breathe: number };
 /** Colour overrides, e.g. { hood: "#EFEDE6", accent: "#2FD28A" }. Keys are the palette names in C. */
 export type Theme = Partial<Record<keyof typeof C, string>>;
 export function applyTheme(svg: string, theme: Theme = {}) {
+  // Two passes through placeholder tokens, so one swap can't be caught by the next
+  // (e.g. hoodie -> green, then green drawstrings -> white would also whiten the hoodie).
+  const entries = Object.entries(theme).filter(([, v]) => v) as [keyof typeof C, string][];
   let out = svg;
-  for (const [k, v] of Object.entries(theme)) if (v) out = out.split(C[k as keyof typeof C]).join(v);
+  entries.forEach(([k], i) => { out = out.split(C[k]).join(`@@T${i}@@`); });
+  entries.forEach(([, v], i) => { out = out.split(`@@T${i}@@`).join(v); });
   return out;
 }
 export function mascotSvg(L: ArmPose, R: ArmPose, face: Face, fx: BodyFx = { lean: 0, squash: 1, breathe: 0 }) {

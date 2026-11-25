@@ -8,11 +8,15 @@ import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, 
 import type { VoiceData } from "../harness/voice.ts";
 import { fontFamily } from "./fonts.ts";
 import { Mascot, type LookKey, type PoseKey, type Placement } from "./mascot/Mascot.tsx";
+import { LOOKS, WARDROBE, pickLook, type Look } from "../brand.ts";
+import { EndCard } from "./parts/EndCard.tsx";
 
-export type MascotTestProps = { voice: VoiceData; audio: string };
+/** look: a LOOKS name ("paper", "slate", …); omitted → picked from the script so each video differs. */
+export type MascotTestProps = { voice: VoiceData; audio: string; look?: string };
+/** Seconds of end card after the voice finishes. */
+export const END_CARD_SECONDS = 2.2;
 
-// Light "explainer" palette for this test only; the brand palette is still to be chosen in brand.ts.
-const P = { paper: "#F1EDE4", card: "#FBF8F2", ink: "#17130F", muted: "#8A867D", accent: "#FF5A1F", line: "#E4DED2" };
+const lookFor = (p: MascotTestProps): Look => LOOKS.find((l) => l.name === p.look) ?? pickLook(p.voice.text);
 const DISPLAY = fontFamily("display"), MONO = fontFamily("mono");
 const PLACE: Placement = { left: -20, width: 620, top: 1920 - 356 * (620 / 320) };
 const KEY_WORDS = new Set(["vibe", "coded", "one", "thing", "api", "key", "frontend", "anyone"]);
@@ -32,12 +36,13 @@ function enter(frame: number, fps: number, t0: number, t1?: number) {
   const o = t1 === undefined ? 1 : interpolate(frame, [t1 * fps, t1 * fps + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return { opacity: Math.min(s * 1.4, 1) * o, transform: `translateY(${lerp(60, 0, s) - (1 - o) * 40}px) scale(${lerp(0.92, 1, s)})` };
 }
-const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ position: "absolute", left: 90, width: 900, background: P.card, border: `5px solid ${P.ink}`, borderRadius: 30, boxShadow: `12px 12px 0 ${P.ink}`, overflow: "hidden", ...style }}>{children}</div>
+type Pal = { paper: string; card: string; ink: string; muted: string; accent: string; line: string; onAccent: string };
+const Card: React.FC<{ P: Pal; children: React.ReactNode; style?: React.CSSProperties }> = ({ P, children, style }) => (
+  <div style={{ position: "absolute", left: 90, width: 900, background: P.card, color: P.ink, border: `5px solid ${P.ink}`, borderRadius: 30, boxShadow: `12px 12px 0 ${P.ink}`, overflow: "hidden", ...style }}>{children}</div>
 );
 
 /** Shows the sentence being spoken; words fade in as they're said; key words get an accent box. */
-const Captions: React.FC<{ voice: VoiceData; t: number }> = ({ voice, t }) => {
+const Captions: React.FC<{ voice: VoiceData; t: number; P: Pal }> = ({ voice, t, P }) => {
   const sentences: { i0: number; i1: number }[] = [];
   voice.words.forEach((w, i) => {
     if (!sentences.length || /[.?!]$/.test(voice.words[i - 1]?.w ?? "")) sentences.push({ i0: i, i1: i });
@@ -53,7 +58,7 @@ const Captions: React.FC<{ voice: VoiceData; t: number }> = ({ voice, t }) => {
         return (
           <span key={i} style={{ opacity: on ? 1 : 0.18, display: "inline-block", margin: "0 10px", position: "relative", transform: `translateY(${on ? 0 : 8}px)` }}>
             {key && on && <span style={{ position: "absolute", inset: "4px -10px 0 -10px", background: P.accent, borderRadius: 10, transform: `scaleX(${active ? 1 : 0})`, transformOrigin: "left", zIndex: -1 }} />}
-            <span style={{ color: active ? P.card : P.ink }}>{w.w}</span>
+            <span style={{ color: active ? P.onAccent : P.ink }}>{w.w}</span>
           </span>
         );
       })}
@@ -61,7 +66,9 @@ const Captions: React.FC<{ voice: VoiceData; t: number }> = ({ voice, t }) => {
   );
 };
 
-export const MascotTest: React.FC<MascotTestProps> = ({ voice, audio }) => {
+export const MascotTest: React.FC<MascotTestProps> = (props) => {
+  const { voice, audio } = props, look = lookFor(props);
+  const P: Pal = { paper: look.bg, card: look.card, ink: look.ink, muted: look.muted, accent: look.accent, line: look.line, onAccent: look.onAccent };
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
   const D = voice.duration;
   // beats, keyed to spoken words
@@ -84,17 +91,17 @@ export const MascotTest: React.FC<MascotTestProps> = ({ voice, audio }) => {
     <AbsoluteFill style={{ background: P.paper }}>
       <Audio src={staticFile(audio)} />
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${P.line} 2.5px, transparent 2.5px)`, backgroundSize: "44px 44px" }} />
-      <Captions voice={voice} t={t} />
+      <Captions voice={voice} t={t} P={P} />
 
       {t < tBut && (
-        <Card style={{ top: 640, padding: "44px 48px", ...enter(frame, fps, 0.25, tBut - 0.3) }}>
+        <Card P={P} style={{ top: 640, padding: "44px 48px", ...enter(frame, fps, 0.25, tBut - 0.3) }}>
           <div style={{ fontFamily: MONO, fontSize: 30, color: P.muted, marginBottom: 20 }}>AI coding agent</div>
           <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 52 }}><span style={{ color: P.accent }}>{">"} </span>{prompt.slice(0, typed)}<span style={{ opacity: Math.floor(frame / 8) % 2 }}>▍</span></div>
           <div style={{ fontFamily: MONO, fontSize: 40, marginTop: 26, opacity: t > Math.max(firstEnd, tNice - 0.2) ? 1 : 0 }}>✓ Done. Deployed.</div>
         </Card>
       )}
       {t >= tBut && t < tIs && (
-        <Card style={{ top: 600, padding: "44px 48px", ...enter(frame, fps, tBut, tIs - 0.3) }}>
+        <Card P={P} style={{ top: 600, padding: "44px 48px", ...enter(frame, fps, tBut, tIs - 0.3) }}>
           <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 56 }}>Before you ship</div>
           {[0, 1, 2].map((i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 34, opacity: i === 0 ? 1 : 0.35 }}>
@@ -102,16 +109,16 @@ export const MascotTest: React.FC<MascotTestProps> = ({ voice, audio }) => {
               <div style={{ height: 30, width: i === 0 ? 560 : 420 - i * 60, background: i === 0 ? P.ink : P.line, borderRadius: 8 }} />
             </div>
           ))}
-          <div style={{ position: "absolute", right: 46, top: 36, width: 150, height: 150, borderRadius: 75, background: P.accent, border: `5px solid ${P.ink}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 96, color: P.card, transform: `scale(${pop}) rotate(${lerp(-30, 0, pop)}deg)` }}>1</div>
+          <div style={{ position: "absolute", right: 46, top: 36, width: 150, height: 150, borderRadius: 75, background: P.accent, border: `5px solid ${P.ink}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 96, color: P.onAccent, transform: `scale(${pop}) rotate(${lerp(-30, 0, pop)}deg)` }}>1</div>
         </Card>
       )}
       {t >= tIs && (
         <>
-          <Card style={{ top: 600, ...enter(frame, fps, tIs) }}>
+          <Card P={P} style={{ top: 600, ...enter(frame, fps, tIs) }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "22px 32px", borderBottom: `5px solid ${P.ink}`, background: P.paper }}>
               {[0, 1, 2].map((i) => <div key={i} style={{ width: 22, height: 22, borderRadius: 11, border: `4px solid ${P.ink}` }} />)}
               <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 32, marginLeft: 14 }}>src/App.jsx</div>
-              <div style={{ marginLeft: "auto", fontFamily: MONO, fontWeight: 700, fontSize: 26, background: P.ink, color: P.card, padding: "8px 16px", borderRadius: 999, transform: `scale(${badge})`, transformOrigin: "right center" }}>runs in the browser</div>
+              <div style={{ marginLeft: "auto", fontFamily: MONO, fontWeight: 700, fontSize: 26, background: P.ink, color: P.paper, padding: "8px 16px", borderRadius: 999, transform: `scale(${badge})`, transformOrigin: "right center" }}>runs in the browser</div>
             </div>
             <div style={{ padding: "28px 0", fontFamily: MONO, fontSize: 36, lineHeight: 1.75, color: P.ink }}>
               {[
@@ -131,14 +138,15 @@ export const MascotTest: React.FC<MascotTestProps> = ({ voice, audio }) => {
               ))}
             </div>
           </Card>
-          <div style={{ position: "absolute", right: 90, top: 1180, whiteSpace: "nowrap", fontFamily: MONO, fontWeight: 700, fontSize: 34, background: P.ink, color: P.card, padding: "20px 30px", borderRadius: 18, opacity: Math.min(toast * 1.4, 1), transform: `translateY(${lerp(40, 0, toast)}px)` }}>✓ Copied to clipboard</div>
+          <div style={{ position: "absolute", right: 90, top: 1180, whiteSpace: "nowrap", fontFamily: MONO, fontWeight: 700, fontSize: 34, background: P.ink, color: P.paper, padding: "20px 30px", borderRadius: 18, opacity: Math.min(toast * 1.4, 1), transform: `translateY(${lerp(40, 0, toast)}px)` }}>✓ Copied to clipboard</div>
         </>
       )}
-      <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={voice.mouthCues} env={voice.env} place={PLACE} />
-      <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.07, mixBlendMode: "multiply", pointerEvents: "none" }}>
+      <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={voice.mouthCues} env={voice.env} place={PLACE} theme={WARDROBE[look.outfit]} />
+      <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: look.dark ? 0.1 : 0.07, mixBlendMode: look.dark ? "screen" : "multiply", pointerEvents: "none" }}>
         <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={Math.floor(frame / 2) % 50} stitchTiles="stitch" /></filter>
         <rect width="100%" height="100%" filter="url(#g)" />
       </svg>
+      <EndCard frame={frame} fps={fps} from={D + 0.15} look={look} />
     </AbsoluteFill>
   );
 };

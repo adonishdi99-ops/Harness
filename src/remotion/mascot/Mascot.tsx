@@ -8,7 +8,7 @@
  */
 import React from "react";
 import { spring } from "remotion";
-import { mascotSvg, EYE_CENTER, VIEW, type ArmPose, type Hand, type Pt } from "./rig.ts";
+import { applyTheme, mascotSvg, EYE_CENTER, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
 export type PoseName = "wave" | "neutral" | "pointAt" | "thinking" | "shocked";
 export type PoseKey = [number, PoseName, Pt?];
@@ -38,6 +38,8 @@ const foreAng = (p: ArmPose) => (Math.atan2(p.w[1] - p.e[1], p.w[0] - p.e[0]) * 
 export function useMascotSvg(p: {
   frame: number; fps: number; poses: PoseKey[]; looks: LookKey[];
   mouthCues: { start: number; end: number; value: string }[]; env: number[]; place: Placement;
+  /** Hoodie colours for this video (brand.ts WARDROBE). */
+  theme?: Theme;
 }): { svg: string; bob: number } {
   const { frame, fps, place } = p, t = frame / fps, S = place.width / VIEW.w;
   const toSvg = ([X, Y]: Pt): Pt => [VIEW.x + (X - place.left) / S, VIEW.y + (Y - place.top) / S];
@@ -96,7 +98,7 @@ export function useMascotSvg(p: {
   const svg = mascotSvg({ ...cur.L, hand: handL }, { ...cur.R, hand: handR },
     { mouth, brow, look: lookVec, tilt, lid, wide: now.wide, dy: nod },
     { lean: now.lean + Math.sin(t * 0.9) * 0.6, squash, breathe: Math.sin((t * Math.PI * 2) / 3.2) * 0.008 });
-  return { svg, bob: Math.sin((t * Math.PI * 2) / 2.6) * 5 };
+  return { svg: applyTheme(svg, p.theme), bob: Math.sin((t * Math.PI * 2) / 2.6) * 5 };
 }
 
 export const Mascot: React.FC<Parameters<typeof useMascotSvg>[0]> = (props) => {

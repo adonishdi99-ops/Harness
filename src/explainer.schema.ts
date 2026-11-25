@@ -88,9 +88,17 @@ export const ScreenshotCard = z.object({
   caption: S(36).optional(),
 }).strict();
 
-export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard]);
+/** Engagement ask, always the last beat: a question to answer in the comments, save, or share. */
+export const CtaCard = z.object({
+  kind: z.literal("cta"),
+  action: z.enum(["comment", "save", "share"]),
+  /** Big line on the card, e.g. "Ever leaked a key?" (for "comment" it must be a question). */
+  text: S(40),
+}).strict();
+
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard]);
 export type Card = z.infer<typeof CardSchema>;
-export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot"] as const;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta"] as const;
 
 /** What Kobi does during a beat. "auto" = picked from the card kind. */
 export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;

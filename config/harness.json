@@ -56,7 +56,7 @@
     "gainDb": -22
   },
   "voice": {
-    "_comment": "Voiceover. Gemini voice first; Kokoro (free, local) if Gemini is rate-limited or down. maxRequestsPerDay stays under Gemini's free daily limit (resets midnight Pacific).",
+    "_comment": "Voiceover. Gemini voice first; Kokoro (free, local) if Gemini is rate-limited or down. maxRequestsPerDay stays under Gemini's free limits for gemini-3.8-flash-tts on this project: 10 per day (resets midnight Pacific), 3 per minute.",
     "model": "gemini-3.8-flash-tts",
     "voiceName": "Mako",
     "kokoroVoice": "am_michael",

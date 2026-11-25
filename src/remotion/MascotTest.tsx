@@ -9,12 +9,14 @@ import type { VoiceData } from "../harness/voice.ts";
 import { fontFamily } from "./fonts.ts";
 import { Mascot, type LookKey, type PoseKey, type Placement } from "./mascot/Mascot.tsx";
 import { LOOKS, WARDROBE, pickLook, type Look } from "../brand.ts";
-import { EndCard } from "./parts/EndCard.tsx";
+import { Outro, outroSeconds, type OutroData } from "./parts/Outro.tsx";
 
-/** look: a LOOKS name ("paper", "slate", …); omitted → picked from the script so each video differs. */
-export type MascotTestProps = { voice: VoiceData; audio: string; look?: string };
-/** Seconds of end card after the voice finishes. */
-export const END_CARD_SECONDS = 2.2;
+/** look: a LOOKS name ("paper", "slate", …); omitted → picked from the script so each video differs.
+ *  outro: the signature "Kobi here." line (assets/voice/outro.json). */
+export type MascotTestProps = { voice: VoiceData; audio: string; look?: string; outro: OutroData };
+/** Gap between the last word and the hard cut to the outro. */
+const CUT_AFTER = 0.25;
+export const totalSeconds = (p: MascotTestProps) => p.voice.duration + CUT_AFTER + outroSeconds(p.outro);
 
 const lookFor = (p: MascotTestProps): Look => LOOKS.find((l) => l.name === p.look) ?? pickLook(p.voice.text);
 const DISPLAY = fontFamily("display"), MONO = fontFamily("mono");
@@ -146,7 +148,7 @@ export const MascotTest: React.FC<MascotTestProps> = (props) => {
         <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={Math.floor(frame / 2) % 50} stitchTiles="stitch" /></filter>
         <rect width="100%" height="100%" filter="url(#g)" />
       </svg>
-      <EndCard frame={frame} fps={fps} from={D + 0.15} look={look} />
+      <Outro frame={frame} fps={fps} from={D + CUT_AFTER} look={look} outro={props.outro} />
     </AbsoluteFill>
   );
 };

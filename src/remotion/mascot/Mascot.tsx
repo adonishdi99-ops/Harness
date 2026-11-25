@@ -8,7 +8,7 @@
  */
 import React from "react";
 import { spring } from "remotion";
-import { applyTheme, mascotSvg, EYE_CENTER, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
+import { applyTheme, mascotSvg, EYE_CENTER, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
 export type PoseName = "wave" | "neutral" | "pointAt" | "thinking" | "shocked";
 export type PoseKey = [number, PoseName, Pt?];
@@ -46,8 +46,12 @@ export function useMascotSvg(p: {
   const resolve = (name: PoseName, aim?: Pt): Pose => {
     const base = POSES[name];
     if (!aim) return base;
-    const tgt = toSvg(aim), e = base.R.e, a = Math.atan2(tgt[1] - e[1], tgt[0] - e[0]);
-    return { ...base, R: { ...base.R, w: [e[0] + Math.cos(a) * 86, e[1] + Math.sin(a) * 86] } };
+    // Reach toward the target with the whole arm (shoulder → elbow → finger nearly in line, slight
+    // natural bend), so the point reads as "that thing" instead of a raised finger.
+    const tgt = toSvg(aim), a = Math.atan2(tgt[1] - SR[1], tgt[0] - SR[0]), bend = (14 * Math.PI) / 180;
+    const e: Pt = [SR[0] + Math.cos(a + bend) * 82, SR[1] + Math.sin(a + bend) * 82];
+    const b = Math.atan2(tgt[1] - e[1], tgt[0] - e[0]);
+    return { ...base, R: { ...base.R, e, w: [e[0] + Math.cos(b) * 86, e[1] + Math.sin(b) * 86] } };
   };
   const poseAt = (f: number) => {
     let cur = resolve(p.poses[0][1], p.poses[0][2]);

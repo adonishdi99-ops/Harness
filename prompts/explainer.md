@@ -30,8 +30,14 @@ STRUCTURE:
   first sentence. The KEYWORD must be in beat 1 (say or title) and in the first line of every post.
 - Middle = explain: show the problem (code / terminal / chat / screenshot), why it matters
   (checklist / compare), then the fix (code / steps / compare).
-- Last beat = a short closing line on a "hook" card (the sign-off and "Follow for more" are added
-  automatically after it; don't write them).
+- Last beat = the call to action, on a "cta" card (the only one): wrap up in one short line, then ask
+  viewers to do ONE thing. Pick the action that fits the topic:
+  - "comment": ask a real question they can answer from their own experience ("Ever leaked a key?").
+    Not "like and subscribe", not a yes/no about the video itself.
+  - "save": for checklists and how-tos they'll need later ("Save this for your next deploy").
+  - "share": when it helps someone they know ("Send this to a friend who vibe codes").
+  The sign-off ("Kobi here.") and "Follow for more" come automatically after it; don't write them.
+- End the TikTok and Instagram captions with the same ask.
 - Don't use the same card kind more than twice in a row.
 
 CARDS (hard limits; longer text is rejected):
@@ -42,6 +48,7 @@ CARDS (hard limits; longer text is rejected):
 - checklist / steps: title ≤ 30 chars, 2–5 items of ≤ 30 chars.
 - compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do").
 - screenshot: only an asset path you were given in the brief.
+- cta: action "comment" | "save" | "share", text ≤ 40 chars (a question when action is "comment").
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
 - kobi: leave "auto" unless a beat needs "shocked" (a bad surprise), "think" (a question) or "neutral".
 

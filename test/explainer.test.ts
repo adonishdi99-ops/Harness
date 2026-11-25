@@ -64,3 +64,12 @@ test("timeBeats refuses a voice that doesn't match the script", () => {
   const { voice } = previewVoice(explainerScript(d) + " extra words");
   assert.throws(() => timeBeats(d, voice), /words but the voice has/);
 });
+
+test("E2: exactly one CTA, last; a comment CTA must ask a question", () => {
+  const d = sample(); d.beats.pop();
+  assert.match(failing(d).find((c) => c.id === "E2")!.details.join(), /last beat must be the only "cta"/);
+  const q = sample(); q.beats.at(-1).card.text = "Tell me below";
+  assert.match(failing(q).find((c) => c.id === "E2")!.details.join(), /must be a question/);
+  const two = sample(); two.beats[3].card = { kind: "cta", action: "save", text: "Save this" };
+  assert.match(failing(two).find((c) => c.id === "E2")!.details.join(), /found 2/);
+});

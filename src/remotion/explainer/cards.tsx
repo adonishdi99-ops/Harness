@@ -32,6 +32,7 @@ export function cardAnchor(c: Card): Pt {
     case "terminal": return [AREA.left + 420, AREA.top + 90 + c.lines.length * 54];
     case "chat": return [AREA.left + 560, AREA.top + 300];
     case "compare": return [AREA.left + 520, AREA.top + 430];
+    case "cta": return [AREA.left + 450, AREA.top + 330];
     case "checklist": case "steps": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
     default: return [AREA.left + 450, AREA.top + 240];
   }
@@ -60,6 +61,7 @@ export const CardView: React.FC<Props> = (p) => {
     case "compare": return <Compare {...p} c={card} />;
     case "stat": return <Stat {...p} c={card} />;
     case "screenshot": return <Shot {...p} c={card} />;
+    case "cta": return <Cta {...p} c={card} />;
   }
 };
 
@@ -237,6 +239,28 @@ const Shot: React.FC<C<"screenshot">> = ({ c, P, t, fps }) => {
     <Frame P={P} style={{ padding: 18, transform: `rotate(${(1 - s) * -2}deg) scale(${0.94 + 0.06 * s})` }}>
       <Img src={staticFile(c.asset)} style={{ display: "block", width: "100%", maxHeight: 560, objectFit: "contain", borderRadius: 16 }} />
       {c.caption && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, padding: "16px 10px 6px" }}>{c.caption}</div>}
+    </Frame>
+  );
+};
+
+/** Simple line icons in house style (not any platform's own icons). */
+const CTA_ICON: Record<"comment" | "save" | "share", string> = {
+  comment: "M14 16 h52 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-30 l-14 12 v-12 h-8 a8 8 0 0 1 -8 -8 v-28 a8 8 0 0 1 8 -8 z",
+  save: "M22 12 h36 a6 6 0 0 1 6 6 v54 l-24 -16 l-24 16 v-54 a6 6 0 0 1 6 -6 z",
+  share: "M12 40 L70 14 L52 70 L40 46 Z M40 46 L70 14",
+};
+const CTA_LABEL = { comment: "Tell me in the comments", save: "Save this", share: "Send this to a friend" } as const;
+
+const Cta: React.FC<C<"cta">> = ({ c, P, t, fps }) => {
+  const s = springAt(t, 0.1, fps, 160), bounce = Math.max(0, Math.sin((t - 0.6) * 7)) * Math.exp(-Math.max(0, t - 0.6) * 1.6) * 14;
+  return (
+    <Frame P={P} style={{ padding: "48px 46px 52px", textAlign: "center" }}>
+      <div style={{ width: 150, height: 150, borderRadius: 75, background: P.accent, border: `6px solid ${P.ink}`, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center",
+        transform: `translateY(${-bounce}px) scale(${0.6 + 0.4 * s})` }}>
+        <svg width="84" height="84" viewBox="0 0 84 84"><path d={CTA_ICON[c.action]} fill="none" stroke={P.onAccent} strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" /></svg>
+      </div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, lineHeight: 1.05, letterSpacing: -2, marginTop: 34, opacity: clamp(s * 1.5) }}>{c.text}</div>
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: P.muted, marginTop: 24, textTransform: "uppercase", letterSpacing: 2, opacity: clamp((t - 0.5) / 0.3) }}>{CTA_LABEL[c.action]}</div>
     </Frame>
   );
 };

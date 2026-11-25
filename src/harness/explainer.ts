@@ -48,6 +48,7 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     if (c.kind === "compare") { add(`${w} bad`, c.bad); add(`${w} good`, c.good); }
     if (c.kind === "stat") { add(`${w} label`, c.label); add(`${w} source`, c.source); }
     if (c.kind === "screenshot") add(`${w} caption`, c.caption);
+    if (c.kind === "cta") add(`${w} cta`, c.text);
   });
   Object.entries(d.posts).forEach(([k, v]) => add(`posts.${k}`, v));
   return out;
@@ -64,6 +65,10 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string })
   // E2 structure: hook first; highlights and caption keys point at things that exist.
   const e2: string[] = [];
   if (d.beats[0].card.kind !== "hook") e2.push(`beat 1 must be a hook card (got ${d.beats[0].card.kind})`);
+  // engagement: exactly one call to action, as the last beat (the outro adds "Follow for more" after it)
+  const last = d.beats[d.beats.length - 1].card, ctas = d.beats.filter((b) => b.card.kind === "cta").length;
+  if (last.kind !== "cta" || ctas !== 1) e2.push(`the last beat must be the only "cta" card (found ${ctas}, last is ${last.kind})`);
+  if (last.kind === "cta" && last.action === "comment" && !last.text.trim().endsWith("?")) e2.push(`cta "comment" text must be a question viewers can answer`);
   d.beats.forEach((b, i) => {
     const c = b.card, sayWords = new Set(wordsOf(b.say).map(norm));
     if (c.kind === "code" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the card has ${c.lines.length} lines`);

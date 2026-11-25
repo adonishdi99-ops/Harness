@@ -1,0 +1,63 @@
+{
+  "topic": "Why an API key in your frontend is public, and how to fix it",
+  "keyword": "API key",
+  "beats": [
+    {
+      "say": "So you vibe coded your app, and it actually works. Nice! But before you ship it, check where your API key lives.",
+      "card": { "kind": "hook", "kicker": "Vibe coders, check this", "title": "Is your API key public?" },
+      "keys": ["API", "key"]
+    },
+    {
+      "say": "If it's sitting in your frontend code, like this, it gets sent to every person who opens your site.",
+      "card": { "kind": "code", "file": "src/App.jsx", "badge": "runs in the browser", "highlight": 4,
+        "lines": ["import OpenAI from \"openai\";", "", "const client = new OpenAI({", "  apiKey: \"sk-proj-8fK2…x91Q\",", "  dangerouslyAllowBrowser: true,", "});"] },
+      "keys": ["frontend", "every"]
+    },
+    {
+      "say": "And finding it is easy. Open your site, right click, inspect, search the code for your key, and copy it.",
+      "card": { "kind": "steps", "title": "How anyone finds it", "items": ["Open your site", "Right click, Inspect", "Search for the key", "Copy it"] },
+      "keys": ["easy"]
+    },
+    {
+      "say": "Now they're using your account. Every request they make goes on your bill, not theirs.",
+      "card": { "kind": "checklist", "title": "With your key, they can", "items": ["Use your account", "Run up your bill", "Burn your credits"] },
+      "kobi": "shocked",
+      "keys": ["your", "bill"]
+    },
+    {
+      "say": "So here's the fix. Your frontend should never hold a secret key. Keep it on a server, in an environment variable.",
+      "card": { "kind": "compare", "bad": "Secret key in frontend code", "good": "Key on the server, in an env variable" },
+      "keys": ["never", "server"]
+    },
+    {
+      "say": "Your app asks your own server, your server calls the AI, and the key never leaves the server.",
+      "card": { "kind": "code", "file": "api/chat.js", "badge": "runs on the server", "highlight": 2,
+        "lines": ["export async function POST(req) {", "  const key = process.env.API_KEY;", "  // call the AI from here", "  // send back only the answer", "}"] },
+      "keys": ["never"]
+    },
+    {
+      "say": "If an AI is writing your code, just ask it to move the key for you.",
+      "card": { "kind": "chat", "app": "Claude", "messages": [
+        { "from": "you", "text": "Move my API key out of the frontend and into a server route." },
+        { "from": "ai", "text": "Sure. I'll add a server route, read the key from an environment variable, and update your fetch calls." } ] },
+      "keys": ["ask"]
+    },
+    {
+      "say": "And if your key was already public, don't just move it. Delete it and make a new one, because the old one is already out there.",
+      "card": { "kind": "checklist", "title": "Already shipped it?", "items": ["Delete the old key", "Make a new one", "Store it on the server"] },
+      "kobi": "think",
+      "keys": ["Delete", "new"]
+    },
+    {
+      "say": "So go check your frontend today. Your wallet will thank you.",
+      "card": { "kind": "hook", "kicker": "Before you ship", "title": "Check your frontend today." },
+      "kobi": "neutral",
+      "keys": ["today"]
+    }
+  ],
+  "posts": {
+    "tiktok": "Is your API key sitting in your frontend? Anyone can copy it.\nHere's how to check and fix it before you ship.\n#vibecoding #webdev #coding",
+    "instagram": "Is your API key in your frontend? Then it's public.\nHow to check it, fix it, and what to do if it already leaked.",
+    "x": "Your API key in frontend code = your API key on every visitor's browser.\nHow to check it and fix it:"
+  }
+}

@@ -108,11 +108,11 @@ const norm = (s: string) =>
     .replace(/[^\p{L}\p{N}'\s]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
-function normNumber(n: string): string {
+export function normNumber(n: string): string {
   return n.toLowerCase().replace(/,/g, "").replace(/\s+/g, "");
 }
 /** Numbers as claims: 500, 1,200, 3.5, 99%, 10x, 2k. */
-const NUMBER_RE = /(?<![\p{L}\d])(\d[\d,]*(?:\.\d+)?)(\s?(?:%|x|k|m))?(?![\p{L}\d])/giu;
+export const NUMBER_RE = /(?<![\p{L}\d])(\d[\d,]*(?:\.\d+)?)(\s?(?:%|x|k|m))?(?![\p{L}\d])/giu;
 const URL_RE = /\b(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|io|dev|app|ai|co|net|org|ng|xyz|me|vercel\.app)\b/i;
 const TESTIMONIAL_RE = /["“][^"”]{8,}["”]\s*[—–-]\s*\p{Lu}/u;
 const CLIENT_CLAIM_RE = /\b(?:my|our)\s+clients?\b|\bclients?\s+(?:like|such as|include)\b|\btrusted by\b|\bused by\b|\bcustomers?\s+(?:love|say)\b/i;

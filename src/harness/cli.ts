@@ -5,6 +5,8 @@
  *   npx tsx src/harness/cli.ts review --run vid_0003 --decision redo --reason "hook overpromises"
  *   npx tsx src/harness/cli.ts voice --text-file fixtures/voice/script.txt --out runs/voice-test [--render]
  *   npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
+ *   npx tsx src/harness/cli.ts explainer --draft fixtures/explainer/api-key.draft.json --out runs/explainer [--render] [--preview]
+ *     (Kobi explainer: checks E1–E5 → one voice request → beat timing → E6 → render; --preview = silent fake voice, layout only)
  *   npx tsx src/harness/cli.ts outro --wav <chosen take.wav> --text "Kobi here." [--provider gemini]
  *     (installs the signature outro line used at the end of every video)
  *     (several ways of saying a line with the real voice, in one labelled video to pick by ear)
@@ -20,6 +22,8 @@ import { makeVoice, readWav, rhubarb } from "./voice.ts";
 import { makeTakes, parseTakes } from "./takes.ts";
 import { renderScene } from "./render.ts";
 import type { HarnessConfig } from "./llm.ts";
+import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type ExplainerScene } from "./explainer.ts";
+import { parseFacts } from "../validate_scene.ts";
 
 const args = process.argv.slice(2);
 const flag = (n: string) => {
@@ -84,6 +88,46 @@ async function main(): Promise<number> {
       console.log(JSON.stringify(r, null, 2));
       return 0;
     }
+    case "explainer": {
+      const draftPath = flag("--draft"), out = flag("--out") ?? "runs/explainer", preview = args.includes("--preview");
+      if (!draftPath) { console.error("usage: explainer --draft <draft.json> [--out runs/explainer] [--render] [--preview]"); return 2; }
+      const facts = parseFacts(readFileSync(join(root, "knowledge/facts.md"), "utf8"));
+      // 1. word-only checks first, so a bad draft never spends a voice request
+      const pre = checkDraft(JSON.parse(readFileSync(join(root, draftPath), "utf8")), { facts, root });
+      console.log(JSON.stringify(pre.checks));
+      if (!pre.draft || pre.checks.some((c) => !c.pass)) return 1;
+      const draft = pre.draft, script = explainerScript(draft);
+      mkdirSync(join(root, out), { recursive: true });
+      writeFileSync(join(root, out, "script.txt"), script + "\n");
+      // 2. voice (one request for the whole script)
+      let voice;
+      if (preview) {
+        const p = previewVoice(script);
+        voice = p.voice;
+        writeFileSync(join(root, out, "voice.wav"), p.wav);
+      } else {
+        const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
+        voice = await makeVoice({ root, text: script, outDir: out, cfg: cfg.voice });
+      }
+      console.log(JSON.stringify({ provider: voice.provider, voice: voice.voice, fallbackReason: voice.fallbackReason, duration: voice.duration,
+        transcriptMatch: voice.transcriptMatch, checks: voice.checks }));
+      // 3. timing + pacing
+      const beats = timeBeats(draft, voice), timing = checkTiming(beats, voice);
+      console.log(JSON.stringify({ E6: timing.check, warnings: timing.warnings }));
+      mkdirSync(join(root, "public/_voice"), { recursive: true });
+      copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/explainer.wav"));
+      const scene: ExplainerScene = { version: 1, id: flag("--id") ?? `exp_${draftPath.replace(/\W+/g, "_")}`, topic: draft.topic, look: flag("--look"),
+        audio: "_voice/explainer.wav", voice, outro: JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8")), beats };
+      writeFileSync(join(root, out, "scene.json"), JSON.stringify(scene));
+      let ok = voice.checks.every((c) => c.pass) && timing.check.pass;
+      if (ok && args.includes("--render")) {
+        const r = await renderScene({ root, scenePath: join(out, "scene.json"), outDir: out, minSeconds: 0, maxSeconds: 600,
+          chrome: process.env.CHROME || undefined, composition: "Explainer" });
+        console.log(JSON.stringify(r.check, null, 2));
+        ok = r.check.pass;
+      }
+      return ok ? 0 : 1;
+    }
     case "outro": {
       const wav = flag("--wav"), text = flag("--text") ?? "Kobi here.";
       if (!wav) { console.error('usage: outro --wav <take.wav> [--text "Kobi here."] [--provider gemini]'); return 2; }
@@ -98,7 +142,7 @@ async function main(): Promise<number> {
       return 0;
     }
     default:
-      console.error("usage: cli.ts produce|review|voice|takes|outro ...");
+      console.error("usage: cli.ts produce|review|voice|takes|explainer|outro ...");
       return 2;
   }
 }

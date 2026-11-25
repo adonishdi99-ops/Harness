@@ -1,0 +1,118 @@
+/**
+ * explainer.schema.ts — the contract for Kobi explainer videos, shared by the worker prompt,
+ * the compiler (src/harness/explainer.ts), the checks and the Remotion template
+ * (src/remotion/explainer/). Same idea as scene.schema.ts for promos, but voice-first:
+ *
+ *   worker writes ExplainerDraft (words + which card to show)  →  one voice request for the whole
+ *   script  →  word timestamps decide exactly when each card appears  →  ExplainerScene  →  render.
+ *
+ * Workers never give times, pixels or colours. Card fields have hard length limits so text always
+ * fits the layout (the template never has to shrink text).
+ */
+import { z } from "zod";
+
+export const EXPLAINER_MAX_SECONDS = 100; // voice length cap (target 60–90 s); the outro adds ~2 s
+export const EXPLAINER_TARGET = { min: 45, max: 90 } as const;
+export const BEAT_SECONDS = { min: 1.5, max: 14 } as const;
+
+const S = (max: number) => z.string().trim().min(1).max(max);
+
+/** Code/terminal lines: monospace at 34 chars per line is the widest that fits the card. */
+const CodeLine = z.string().max(34);
+
+export const HookCard = z.object({
+  kind: z.literal("hook"),
+  /** Big title, ≤ 6 words. */
+  title: S(40),
+  /** Small line above the title, e.g. "Vibe coders, check this". */
+  kicker: S(32).optional(),
+}).strict();
+
+export const CodeCard = z.object({
+  kind: z.literal("code"),
+  file: S(28),
+  lines: z.array(CodeLine).min(1).max(8),
+  /** 1-based line to highlight (the bad or important line). */
+  highlight: z.number().int().min(1).optional(),
+  /** Small pill in the header, e.g. "runs in the browser". */
+  badge: S(22).optional(),
+}).strict();
+
+export const TerminalCard = z.object({
+  kind: z.literal("terminal"),
+  /** Lines starting with "$ " are typed commands; the rest are output. */
+  lines: z.array(CodeLine.min(1)).min(1).max(7),
+}).strict();
+
+export const ChatCard = z.object({
+  kind: z.literal("chat"),
+  /** The AI's name as plain text, e.g. "Claude", "ChatGPT". No logos. */
+  app: S(16),
+  messages: z.array(z.object({ from: z.enum(["you", "ai"]), text: S(110) }).strict()).min(1).max(3),
+}).strict();
+
+export const PostCard = z.object({
+  kind: z.literal("post"),
+  /** Generic author only: never a real person. The card always shows an "example" tag. */
+  author: z.enum(["a dev", "a founder", "a user", "you"]),
+  text: S(140),
+}).strict();
+
+export const ListCard = z.object({
+  kind: z.enum(["checklist", "steps"]),
+  title: S(30),
+  items: z.array(S(30)).min(2).max(5),
+}).strict();
+
+export const CompareCard = z.object({
+  kind: z.literal("compare"),
+  bad: S(56),
+  good: S(56),
+  badLabel: S(12).default("Don't"),
+  goodLabel: S(12).default("Do"),
+}).strict();
+
+export const StatCard = z.object({
+  kind: z.literal("stat"),
+  /** Must be listed in knowledge/facts.md "Allowed numbers" (checked). */
+  value: S(10),
+  label: S(44),
+  /** Where the number comes from, shown small under it. */
+  source: S(48),
+}).strict();
+
+export const ScreenshotCard = z.object({
+  kind: z.literal("screenshot"),
+  /** A real capture Adonis adds to public/shots/ (no downloads from platforms). */
+  asset: z.string().regex(/^shots\/[a-z0-9-]+\.(png|jpe?g|webp)$/, "asset must be shots/<name>.png|jpg|webp"),
+  caption: S(36).optional(),
+}).strict();
+
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard]);
+export type Card = z.infer<typeof CardSchema>;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot"] as const;
+
+/** What Kobi does during a beat. "auto" = picked from the card kind. */
+export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;
+
+export const BeatSchema = z.object({
+  /** What Kobi says while this card is on screen (one or two sentences). */
+  say: S(240),
+  card: CardSchema,
+  kobi: z.enum(KOBI_MOVES).default("auto"),
+  /** Up to 4 words from `say` that get an accent box in the captions. */
+  keys: z.array(z.string().trim().min(1)).max(4).default([]),
+}).strict();
+export type Beat = z.infer<typeof BeatSchema>;
+
+export const ExplainerDraftSchema = z.object({
+  topic: S(80),
+  /** Plain search phrase; must appear in the first beat's words and the first line of every post. */
+  keyword: S(40),
+  beats: z.array(BeatSchema).min(3).max(14),
+  posts: z.object({ tiktok: S(500), instagram: S(800), x: S(280) }).strict(),
+}).strict();
+export type ExplainerDraft = z.infer<typeof ExplainerDraftSchema>;
+
+/** A beat after the voice exists: t0/t1 in seconds, w0/w1 = its word range in voice.words. */
+export type TimedBeat = Beat & { t0: number; t1: number; w0: number; w1: number };

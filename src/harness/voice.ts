@@ -35,7 +35,7 @@ export type VoiceConfig = {
 export type Word = { w: string; start: number; end: number };
 export type MouthCue = { start: number; end: number; value: string };
 export type VoiceData = {
-  provider: "gemini" | "kokoro";
+  provider: "gemini" | "kokoro" | "fake"; // fake = silent layout preview (explainer --preview), never posted
   voice: string;
   fallbackReason?: string;
   text: string;

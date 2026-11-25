@@ -29,6 +29,8 @@ export type VoiceConfig = {
   minTranscriptMatch: number;
   whisperModel: string;
   requestTimeoutMs: number;
+  /** Director's notes sent with every script (how to say it, never read aloud). Optional. */
+  direction?: string;
 };
 export type Word = { w: string; start: number; end: number };
 export type MouthCue = { start: number; end: number; value: string };
@@ -141,9 +143,14 @@ export function parseGeminiAudio(body: unknown): { pcm: Buffer; rate: number } {
   return { pcm: Buffer.concat(parts), rate };
 }
 
-export async function geminiTts(text: string, cfg: VoiceConfig, key: string, fetchImpl: FetchLike = fetch): Promise<Buffer> {
+/** Gemini TTS prompt: optional director's notes (tone), then the words to speak. */
+export function ttsPrompt(text: string, direction?: string): string {
+  return (direction?.trim() ? `## Director's notes:\n${direction.trim()}\n\n` : "") + `## Transcript:\n${text}`;
+}
+
+export async function geminiTts(text: string, cfg: VoiceConfig, key: string, fetchImpl: FetchLike = fetch, direction = cfg.direction): Promise<Buffer> {
   const body = {
-    contents: [{ role: "user", parts: [{ text: `## Transcript:\n${text}` }] }],
+    contents: [{ role: "user", parts: [{ text: ttsPrompt(text, direction) }] }],
     generationConfig: {
       responseModalities: ["audio"],
       temperature: 1,

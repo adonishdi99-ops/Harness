@@ -5,7 +5,7 @@
  * each time) and "Follow for more" + the handle appear on the same shot.
  */
 import React from "react";
-import { Audio, Sequence, spring, staticFile } from "remotion";
+import { Audio, Img, Sequence, spring, staticFile } from "remotion";
 import { BRAND, PALETTE, WARDROBE, type Look } from "../../brand.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot } from "../mascot/Mascot.tsx";
@@ -15,8 +15,8 @@ export type OutroData = { audio: string; duration: number; text: string; mouthCu
 export const OUTRO_HOLD = 0.9;
 export const outroSeconds = (o: OutroData) => o.duration + OUTRO_HOLD;
 
-// Mascot scale for the close-up: his face (~120 svg units wide) ≈ 1000 px; eyes at y≈720.
-const S = 8.3, PLACE = { left: 538 - 160 * S, top: 720 - 125 * S, width: 320 * S };
+// Close-up framing: eyes centred at (540, 700); the lens bulge is centred between his eyes.
+const S = 5.6, PLACE = { left: 540 - 160 * S, top: 700 - 125 * S, width: 320 * S };
 
 export const Outro: React.FC<{ frame: number; fps: number; from: number; look: Look; outro: OutroData }> = ({ frame, fps, from, look, outro }) => {
   const f = frame - Math.round(from * fps);
@@ -31,9 +31,20 @@ export const Outro: React.FC<{ frame: number; fps: number; from: number; look: L
       <Sequence from={Math.round(from * fps)} layout="none">
         <Audio src={staticFile(outro.audio)} />
       </Sequence>
-      <div style={{ position: "absolute", inset: 0, transform: `perspective(1600px) rotateX(11deg) translate(${wobX}px, ${wobY}px) scale(${push})`, transformOrigin: "50% 40%" }}>
-        <Mascot frame={f} fps={fps} poses={[[0, "neutral"]]} looks={[[0, [538, 1000]]]} mouthCues={outro.mouthCues} env={[]}
-          place={PLACE} theme={WARDROBE[look.outfit]} />
+      {/* ultra-wide lens: a barrel bulge (scripts/make_fisheye.py) so his nose and eyes balloon toward
+          the camera and his ears and hood bend away, like a 0.5x phone camera held right at his face */}
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        <filter id="kobi-fisheye" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920" colorInterpolationFilters="sRGB">
+          <feImage href={staticFile("_fx/fisheye.png")} x="0" y="0" width="1080" height="1920" preserveAspectRatio="none" result="map" />
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="520" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <Img src={staticFile("_fx/fisheye.png")} style={{ display: "none" }} />
+      <div style={{ position: "absolute", inset: 0, filter: "url(#kobi-fisheye)" }}>
+        <div style={{ position: "absolute", inset: 0, transform: `translate(${wobX}px, ${wobY}px) scale(${push})`, transformOrigin: "50% 37%" }}>
+          <Mascot frame={f} fps={fps} poses={[[0, "neutral"]]} looks={[[0, [540, 700]]]} mouthCues={outro.mouthCues} env={[]}
+            place={PLACE} theme={WARDROBE[look.outfit]} />
+        </div>
       </div>
       {/* doorbell light: a cool wash from the device's screen, plus a dark frame like a small lens */}
       <div style={{ position: "absolute", inset: 0, background: "#BFD6EA", opacity: 0.1, mixBlendMode: "screen" }} />

@@ -12,13 +12,14 @@ import { join } from "node:path";
 import { geminiTts, readUsage, readWav, whisperWords, alignWords, stripTags, type VoiceConfig } from "./voice.ts";
 
 const run = promisify(execFile);
-export type Take = { label: string; text: string };
+export type Take = { label: string; text: string; direction?: string };
 
 export function parseTakes(src: string): Take[] {
   return src.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => {
-    const i = l.indexOf("|");
-    if (i < 0) throw new Error(`take line needs "label | text": ${l}`);
-    return { label: l.slice(0, i).trim(), text: l.slice(i + 1).trim() };
+    // "label | text" or "label | direction | text" (direction = how to say it, overrides the config one)
+    const f = l.split("|").map((x) => x.trim());
+    if (f.length < 2 || f.length > 3 || f.some((x) => !x)) throw new Error(`take line needs "label | text" or "label | direction | text": ${l}`);
+    return f.length === 2 ? { label: f[0], text: f[1] } : { label: f[0], direction: f[1], text: f[2] };
   });
 }
 
@@ -37,7 +38,7 @@ export async function makeTakes(opts: { root: string; takes: Take[]; outDir: str
     writeFileSync(usagePath, JSON.stringify(usage) + "\n");
     // Free tier allows 3 requests per minute, so takes are spaced ~21 s apart.
     if (i > 0) await sleep(opts.gapMs ?? 21000);
-    const wav = await geminiTts(t.text, opts.cfg, env.GEMINI_API_KEY);
+    const wav = await geminiTts(t.text, opts.cfg, env.GEMINI_API_KEY, fetch, t.direction ?? opts.cfg.direction);
     const file = `${String(i + 1).padStart(2, "0")}-${t.label.replace(/[^\w-]/g, "_")}.wav`;
     writeFileSync(join(out, file), wav);
     const { rate, samples } = readWav(wav);

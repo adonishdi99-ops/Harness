@@ -60,7 +60,7 @@
     "model": "gemini-3.8-flash-tts",
     "voiceName": "Mako",
     "kokoroVoice": "am_michael",
-    "maxRequestsPerDay": 8,
+    "maxRequestsPerDay": 10,
     "maxCharsPerRequest": 4000,
     "minTranscriptMatch": 0.9,
     "whisperModel": "whisper-large-v3-turbo",

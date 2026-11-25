@@ -13,8 +13,8 @@ export type Face = {
 };
 
 export const VIEW = { x: 40, y: 128, w: 320, h: 356 };
-export const SL: Pt = [122, 374];
-export const SR: Pt = [278, 374];
+export const SL: Pt = [136, 378];
+export const SR: Pt = [264, 378];
 export const EYE_CENTER: Pt = [200, 253];
 
 const C = {
@@ -54,9 +54,9 @@ function handShapes(type: HandType) {
 }
 function arm(S: Pt, p: ArmPose) {
   const { e: E, w: W, hand } = p;
-  let out = merged([capsule(S, E, 36), capsule(E, W, 33)], C.hood, 11);
+  let out = merged([capsule(S, E, 29), capsule(E, W, 27)], C.hood, 11);
   const a = ang(E, W), ux = Math.cos(a), uy = Math.sin(a);
-  out += `<rect x="-19" y="-9" width="38" height="18" rx="8" transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(deg(a) + 90)})" fill="${C.hoodIn}" ${INK} stroke-width="4.5"/>`;
+  out += `<rect x="-16" y="-8" width="32" height="16" rx="7" transform="translate(${f(W[0])} ${f(W[1])}) rotate(${f(deg(a) + 90)})" fill="${C.hoodIn}" ${INK} stroke-width="4.5"/>`;
   if (hand) {
     const h = handShapes(hand.type), k = hand.scale ?? 1;
     const cx = W[0] + ux * 20 * k, cy = W[1] + uy * 20 * k;
@@ -120,9 +120,9 @@ function head(o: Face) {
   ${MOUTH[o.mouth] ?? MOUTH.X}</g>`;
 }
 const BODY = `
-  <path d="M88 500 C86 422 94 384 120 368 C142 356 170 352 200 352 C230 352 258 356 280 368 C306 384 314 422 312 500 Z" fill="${C.hood}" ${INK} stroke-width="5.2"/>
-  <path d="M268 376 C292 396 304 430 304 500 L276 500 C278 446 276 408 268 376 Z" fill="${C.hoodSh}"/>
-  <path d="M148 362 C158 338 178 333 200 344 C222 333 242 338 252 362 C240 378 224 387 212 389 L200 368 L188 389 C176 387 160 378 148 362 Z" fill="${C.hoodIn}" ${INK} stroke-width="5"/>
+  <path d="M106 500 C104 430 110 390 134 374 C152 362 174 356 200 356 C226 356 248 362 266 374 C290 390 296 430 294 500 Z" fill="${C.hood}" ${INK} stroke-width="5.2"/>
+  <path d="M256 380 C278 398 288 432 286 500 L262 500 C264 448 262 410 256 380 Z" fill="${C.hoodSh}"/>
+  <path d="M155 362 C164 338 181 333 200 344 C219 333 236 338 245 362 C235 378 221 387 211 389 L200 368 L189 389 C179 387 165 378 155 362 Z" fill="${C.hoodIn}" ${INK} stroke-width="5"/>
   <path d="M188 389 L200 368 L212 389 Z" fill="${C.hoodSh}"/>
   <path d="M187 381 L183 446" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/><path d="M187 381 L183 446" stroke="${C.accent}" stroke-width="5.5" stroke-linecap="round"/>
   <path d="M213 381 L217 446" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/><path d="M213 381 L217 446" stroke="${C.accent}" stroke-width="5.5" stroke-linecap="round"/>

@@ -4,6 +4,8 @@
  *   npx tsx src/harness/cli.ts produce [--no-render] [--fake-llm fixtures/fake-llm.json]
  *   npx tsx src/harness/cli.ts review --run vid_0003 --decision redo --reason "hook overpromises"
  *   npx tsx src/harness/cli.ts voice --text-file fixtures/voice/script.txt --out runs/voice-test [--render]
+ *   npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
+ *     (several ways of saying a line with the real voice, in one labelled video to pick by ear)
  *     (voiceover + word timings + lip-sync; --render also renders the MascotTest scene with it)
  *
  * Exit: 0 ok (including "nothing to do"), 1 the run failed, 2 bad usage.
@@ -13,6 +15,7 @@ import { join, resolve } from "node:path";
 import { produce, review } from "./pipeline.ts";
 import { fakeFetch } from "./fake.ts";
 import { makeVoice } from "./voice.ts";
+import { makeTakes, parseTakes } from "./takes.ts";
 import { renderScene } from "./render.ts";
 import type { HarnessConfig } from "./llm.ts";
 
@@ -70,8 +73,16 @@ async function main(): Promise<number> {
       }
       return ok ? 0 : 1;
     }
+    case "takes": {
+      const file = flag("--file"), out = flag("--out") ?? "runs/takes";
+      if (!file) { console.error("usage: takes --file <takes.txt> [--out runs/takes]"); return 2; }
+      const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
+      const r = await makeTakes({ root, takes: parseTakes(readFileSync(join(root, file), "utf8")), outDir: out, cfg: cfg.voice });
+      console.log(JSON.stringify(r, null, 2));
+      return 0;
+    }
     default:
-      console.error("usage: cli.ts produce|review|voice ...");
+      console.error("usage: cli.ts produce|review|voice|takes ...");
       return 2;
   }
 }

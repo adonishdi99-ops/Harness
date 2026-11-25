@@ -1,0 +1,49 @@
+# Try several deliveries of a line with the REAL voice (Gemini Mako) and get one labelled video
+# to choose by ear. Lines live in fixtures/voice/takes.txt ("label | text"). One request per take.
+# Phone: GitHub app → repo → Actions → voice-takes → Run workflow. Result: run → Artifacts.
+name: voice-takes
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: harness
+  cancel-in-progress: false
+
+jobs:
+  takes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: npm ci
+      - name: Takes (real Gemini + Groq calls)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-takes-${{ github.run_number }}
+          path: |
+            runs/takes/takes.mp4
+            runs/takes/takes.json
+            runs/takes/*.wav
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Save today's Gemini request count
+        if: always()
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add memory/voice-usage.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "voice-takes: usage [skip ci]" && git pull --rebase -q && git push)

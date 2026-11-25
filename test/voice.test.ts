@@ -147,3 +147,9 @@ test("real Whisper spellings from the first live run don't count as errors (vibe
   const fe = a.words.find((w) => w.w.startsWith("frontend"))!;
   assert.ok(fe.end > fe.start);
 });
+
+test("takes file: 'label | text' lines, comments and blanks skipped, bad lines rejected", async () => {
+  const { parseTakes } = await import("../src/harness/takes.ts");
+  assert.deepEqual(parseTakes("# c\n\nnice | So? Nice!\nout | Kobi here."), [{ label: "nice", text: "So? Nice!" }, { label: "out", text: "Kobi here." }]);
+  assert.throws(() => parseTakes("no bar here"), /label \| text/);
+});

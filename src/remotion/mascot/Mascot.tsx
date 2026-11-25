@@ -16,16 +16,16 @@ export type LookKey = [number, Pt];
 export type Placement = { left: number; top: number; width: number };
 
 type Pose = { L: ArmPose; R: ArmPose; brow: [number, number]; tilt: number; lean?: number; expr?: string; wide?: boolean; wave?: boolean };
-const DOWN_L: ArmPose = { e: [108, 448], w: [104, 530] };
-const DOWN_R: ArmPose = { e: [292, 448], w: [296, 530] };
+const DOWN_L: ArmPose = { e: [122, 452], w: [118, 530] };
+const DOWN_R: ArmPose = { e: [278, 452], w: [282, 530] };
 const POSES: Record<PoseName, Pose> = {
-  wave: { L: DOWN_L, R: { e: [318, 446], w: [326, 364], hand: { type: "palm", twist: 2 } }, brow: [3, 3], tilt: -3, expr: "grin", wave: true },
+  wave: { L: DOWN_L, R: { e: [306, 446], w: [316, 364], hand: { type: "palm", twist: 2 } }, brow: [3, 3], tilt: -3, expr: "grin", wave: true },
   neutral: { L: DOWN_L, R: DOWN_R, brow: [0, 0], tilt: 0 },
-  pointAt: { L: DOWN_L, R: { e: [322, 444], w: [326, 362], hand: { type: "point" } }, brow: [0, 6], tilt: -2, lean: 2.5 },
+  pointAt: { L: DOWN_L, R: { e: [310, 446], w: [316, 362], hand: { type: "point" } }, brow: [0, 6], tilt: -2, lean: 2.5 },
   thinking: { L: DOWN_L, R: { e: [282, 448], w: [236, 352], hand: { type: "fist", twist: -25 } }, brow: [7, 0], tilt: 3, lean: 1.5, expr: "flat" },
   shocked: {
-    L: { e: [98, 444], w: [136, 356], hand: { type: "palm", twist: -16 } },
-    R: { e: [302, 444], w: [264, 356], hand: { type: "palm", flip: -1, twist: 16 } }, brow: [9, 9], tilt: 0, lean: -2, expr: "shock", wide: true,
+    L: { e: [112, 446], w: [140, 356], hand: { type: "palm", twist: -16 } },
+    R: { e: [288, 446], w: [260, 356], hand: { type: "palm", flip: -1, twist: 16 } }, brow: [9, 9], tilt: 0, lean: -2, expr: "shock", wide: true,
   },
 };
 

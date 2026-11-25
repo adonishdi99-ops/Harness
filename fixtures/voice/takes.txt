@@ -1,5 +1,4 @@
-# label | text   (one Gemini request each, spaced 21 s apart; free tier = 10 a day)
-nice-exclaim | So you vibe coded your app? Nice! But before you ship it, check one thing.
-okay-nice | So you vibe coded your app? Okay, nice. But before you ship it, check one thing.
-outro-plain | Kobi here.
-outro-trail | Kobi here...
+# label | text   or   label | direction | text   (one Gemini request each, 21 s apart; free tier = 10 a day)
+outro-laidback | A sudden, laid-back, conversational sign-off that drops the high energy for a smooth, casual finish. Like saying who it is at a friend's door. | Kobi here.
+outro-low | Drop the energy right down: low, relaxed and a little amused, almost under the breath, short and smooth. A casual "it's me" at a friend's door. | Kobi here.
+outro-smile | Calm and casual with a slight smile in the voice, easy and unhurried, like a friend who knows you'll open the door. Falling tone at the end. | Kobi here.

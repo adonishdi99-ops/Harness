@@ -8,8 +8,9 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseTakes } from "../src/harness/takes.ts";
 import {
-  alignWords, envelope, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, type VoiceConfig, type Word,
+  alignWords, envelope, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPrompt, type VoiceConfig, type Word,
 } from "../src/harness/voice.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -149,7 +150,17 @@ test("real Whisper spellings from the first live run don't count as errors (vibe
 });
 
 test("takes file: 'label | text' lines, comments and blanks skipped, bad lines rejected", async () => {
-  const { parseTakes } = await import("../src/harness/takes.ts");
+
   assert.deepEqual(parseTakes("# c\n\nnice | So? Nice!\nout | Kobi here."), [{ label: "nice", text: "So? Nice!" }, { label: "out", text: "Kobi here." }]);
   assert.throws(() => parseTakes("no bar here"), /label \| text/);
+});
+
+test("ttsPrompt puts director's notes before the transcript, only when given", () => {
+  assert.equal(ttsPrompt("Hi.", undefined), "## Transcript:\nHi.");
+  assert.equal(ttsPrompt("Hi.", "  calm "), "## Director's notes:\ncalm\n\n## Transcript:\nHi.");
+});
+
+test("parseTakes reads an optional per-take direction", () => {
+  assert.deepEqual(parseTakes("a | Hi.\nb | calm | Kobi here."), [{ label: "a", text: "Hi." }, { label: "b", direction: "calm", text: "Kobi here." }]);
+  assert.throws(() => parseTakes("a | b | c | d"));
 });

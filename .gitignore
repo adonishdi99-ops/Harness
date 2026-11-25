@@ -7,3 +7,5 @@ runs/*/*.png
 public/_e2e/
 .cache/
 public/_voice/run.wav
+public/_voice/explainer.wav
+runs/explainer-preview/

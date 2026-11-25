@@ -9,7 +9,8 @@ import example from "../../fixtures/good.scene.json";
 import { FPS, HEIGHT, SceneSchema, WIDTH, type Scene } from "../scene.schema.ts";
 import "./fonts.ts";
 import { Promo } from "./Promo.tsx";
-import { MascotTest, END_CARD_SECONDS, type MascotTestProps } from "./MascotTest.tsx";
+import { MascotTest, totalSeconds, type MascotTestProps } from "./MascotTest.tsx";
+import outroAsset from "../../assets/voice/outro.json";
 import voiceFixture from "../../fixtures/voice/voice.json";
 
 export const Root: React.FC = () => (
@@ -33,9 +34,9 @@ export const Root: React.FC = () => (
     fps={FPS}
     width={WIDTH}
     height={HEIGHT}
-    durationInFrames={Math.ceil((voiceFixture.duration + END_CARD_SECONDS) * FPS)}
-    defaultProps={{ voice: voiceFixture, audio: "_voice/fixture.wav" } as unknown as Record<string, unknown>}
-    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(((props as unknown as MascotTestProps).voice.duration + END_CARD_SECONDS) * FPS) })}
+    durationInFrames={Math.ceil(totalSeconds({ voice: voiceFixture, outro: outroAsset } as unknown as MascotTestProps) * FPS)}
+    defaultProps={{ voice: voiceFixture, audio: "_voice/fixture.wav", outro: outroAsset } as unknown as Record<string, unknown>}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(totalSeconds(props as unknown as MascotTestProps) * FPS) })}
   />
   </>
 );

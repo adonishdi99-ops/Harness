@@ -1,7 +1,5 @@
-# label | text   (one Gemini request each; pick by ear in takes.mp4)
+# label | text   (one Gemini request each, spaced 21 s apart; free tier = 10 a day)
 nice-exclaim | So you vibe coded your app? Nice! But before you ship it, check one thing.
-nice-pause | So you vibe coded your app? [short pause] Nice. But before you ship it, check one thing.
 okay-nice | So you vibe coded your app? Okay, nice. But before you ship it, check one thing.
 outro-plain | Kobi here.
-outro-pause | [short pause] Kobi here.
 outro-trail | Kobi here...

@@ -22,7 +22,9 @@ export function parseTakes(src: string): Take[] {
   });
 }
 
-export async function makeTakes(opts: { root: string; takes: Take[]; outDir: string; cfg: VoiceConfig; env?: Record<string, string | undefined> }) {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export async function makeTakes(opts: { root: string; takes: Take[]; outDir: string; cfg: VoiceConfig; env?: Record<string, string | undefined>; gapMs?: number }) {
   const env = opts.env ?? process.env, out = join(opts.root, opts.outDir);
   mkdirSync(out, { recursive: true });
   const usagePath = join(opts.root, "memory/voice-usage.json"), usage = readUsage(usagePath);
@@ -33,6 +35,8 @@ export async function makeTakes(opts: { root: string; takes: Take[]; outDir: str
   for (const [i, t] of opts.takes.entries()) {
     usage.requests++;
     writeFileSync(usagePath, JSON.stringify(usage) + "\n");
+    // Free tier allows 3 requests per minute, so takes are spaced ~21 s apart.
+    if (i > 0) await sleep(opts.gapMs ?? 21000);
     const wav = await geminiTts(t.text, opts.cfg, env.GEMINI_API_KEY);
     const file = `${String(i + 1).padStart(2, "0")}-${t.label.replace(/[^\w-]/g, "_")}.wav`;
     writeFileSync(join(out, file), wav);

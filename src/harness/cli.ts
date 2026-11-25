@@ -5,6 +5,8 @@
  *   npx tsx src/harness/cli.ts review --run vid_0003 --decision redo --reason "hook overpromises"
  *   npx tsx src/harness/cli.ts voice --text-file fixtures/voice/script.txt --out runs/voice-test [--render]
  *   npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
+ *   npx tsx src/harness/cli.ts outro --wav <chosen take.wav> --text "Kobi here." [--provider gemini]
+ *     (installs the signature outro line used at the end of every video)
  *     (several ways of saying a line with the real voice, in one labelled video to pick by ear)
  *     (voiceover + word timings + lip-sync; --render also renders the MascotTest scene with it)
  *
@@ -14,7 +16,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { produce, review } from "./pipeline.ts";
 import { fakeFetch } from "./fake.ts";
-import { makeVoice } from "./voice.ts";
+import { makeVoice, readWav, rhubarb } from "./voice.ts";
 import { makeTakes, parseTakes } from "./takes.ts";
 import { renderScene } from "./render.ts";
 import type { HarnessConfig } from "./llm.ts";
@@ -65,7 +67,8 @@ async function main(): Promise<number> {
         // Remotion reads audio from public/, so the voice is copied there for the render.
         mkdirSync(join(root, "public/_voice"), { recursive: true });
         copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/run.wav"));
-        writeFileSync(join(root, out, "props.json"), JSON.stringify({ voice: v, audio: "_voice/run.wav" }));
+        const outro = JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8"));
+        writeFileSync(join(root, out, "props.json"), JSON.stringify({ voice: v, audio: "_voice/run.wav", outro }));
         const r = await renderScene({ root, scenePath: join(out, "props.json"), outDir: out, minSeconds: 0, maxSeconds: 600,
           chrome: process.env.CHROME || undefined, composition: "MascotTest" });
         console.log(JSON.stringify(r.check, null, 2));
@@ -81,8 +84,21 @@ async function main(): Promise<number> {
       console.log(JSON.stringify(r, null, 2));
       return 0;
     }
+    case "outro": {
+      const wav = flag("--wav"), text = flag("--text") ?? "Kobi here.";
+      if (!wav) { console.error('usage: outro --wav <take.wav> [--text "Kobi here."] [--provider gemini]'); return 2; }
+      mkdirSync(join(root, "public/_voice"), { recursive: true });
+      mkdirSync(join(root, "assets/voice"), { recursive: true });
+      copyFileSync(resolve(wav), join(root, "public/_voice/outro.wav"));
+      const { rate, samples } = readWav(readFileSync(join(root, "public/_voice/outro.wav")));
+      const mouthCues = await rhubarb(root, join(root, "public/_voice/outro.wav"), text);
+      const data = { audio: "_voice/outro.wav", duration: +(samples.length / rate).toFixed(3), text, mouthCues, provider: flag("--provider") ?? "gemini" };
+      writeFileSync(join(root, "assets/voice/outro.json"), JSON.stringify(data, null, 1) + "\n");
+      console.log(JSON.stringify(data));
+      return 0;
+    }
     default:
-      console.error("usage: cli.ts produce|review|voice|takes ...");
+      console.error("usage: cli.ts produce|review|voice|takes|outro ...");
       return 2;
   }
 }

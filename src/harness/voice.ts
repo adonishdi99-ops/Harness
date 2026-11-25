@@ -159,7 +159,14 @@ export async function geminiTts(text: string, cfg: VoiceConfig, key: string, fet
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
-    if (!res.ok) throw new TtsUnavailable(`Gemini TTS HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const body = await res.text();
+      // Keep the useful part of a quota error: which limit was hit (per minute or per day).
+      const quota = /"quotaId":\s*"([^"]+)"/.exec(body)?.[1], retry = /"retryDelay":\s*"(\d+)s"/.exec(body)?.[1];
+      const err = new TtsUnavailable(`Gemini TTS HTTP ${res.status}${quota ? ` (${quota})` : ""}: ${body.slice(0, 160)}`);
+      (err as TtsUnavailable & { retryAfter?: number }).retryAfter = retry ? Number(retry) : undefined;
+      throw err;
+    }
     const { pcm, rate } = parseGeminiAudio(await res.json());
     return pcm16ToWav(pcm, rate);
   } catch (e) {

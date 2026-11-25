@@ -1,0 +1,50 @@
+/**
+ * Outro — the signature sign-off (replaces the old end card). Hard cut to Kobi leaning right into a
+ * "doorbell camera": his face fills the frame, cool doorbell light, a slow push-in and a little
+ * handheld wobble. He says "Kobi here." (one recording reused in every video, so it's identical
+ * each time) and "Follow for more" + the handle appear on the same shot.
+ */
+import React from "react";
+import { Audio, Sequence, spring, staticFile } from "remotion";
+import { BRAND, PALETTE, WARDROBE, type Look } from "../../brand.ts";
+import { fontFamily } from "../fonts.ts";
+import { Mascot } from "../mascot/Mascot.tsx";
+
+export type OutroData = { audio: string; duration: number; text: string; mouthCues: { start: number; end: number; value: string }[]; provider: string };
+/** Seconds the shot holds after the line ends. */
+export const OUTRO_HOLD = 0.9;
+export const outroSeconds = (o: OutroData) => o.duration + OUTRO_HOLD;
+
+// Mascot scale for the close-up: his face (~120 svg units wide) ≈ 1000 px; eyes at y≈720.
+const S = 8.3, PLACE = { left: 538 - 160 * S, top: 720 - 125 * S, width: 320 * S };
+
+export const Outro: React.FC<{ frame: number; fps: number; from: number; look: Look; outro: OutroData }> = ({ frame, fps, from, look, outro }) => {
+  const f = frame - Math.round(from * fps);
+  if (f < 0) return null;
+  const t = f / fps;
+  const push = 1 + Math.min(t, 2) * 0.03; // slow push-in; the tilt makes his forehead nearer the lens, like leaning over a doorbell
+  const wobX = Math.sin(t * 7.3) * 4 + Math.sin(t * 13.1) * 2, wobY = Math.cos(t * 6.1) * 3;
+  const txt = spring({ frame: f - Math.round(0.35 * fps), fps, config: { damping: 15, stiffness: 170 } });
+  const accent = PALETTE.terminalLight;
+  return (
+    <div style={{ position: "absolute", inset: 0, background: PALETTE.charcoal, overflow: "hidden" }}>
+      <Sequence from={Math.round(from * fps)} layout="none">
+        <Audio src={staticFile(outro.audio)} />
+      </Sequence>
+      <div style={{ position: "absolute", inset: 0, transform: `perspective(1600px) rotateX(11deg) translate(${wobX}px, ${wobY}px) scale(${push})`, transformOrigin: "50% 40%" }}>
+        <Mascot frame={f} fps={fps} poses={[[0, "neutral"]]} looks={[[0, [538, 1000]]]} mouthCues={outro.mouthCues} env={[]}
+          place={PLACE} theme={WARDROBE[look.outfit]} />
+      </div>
+      {/* doorbell light: a cool wash from the device's screen, plus a dark frame like a small lens */}
+      <div style={{ position: "absolute", inset: 0, background: "#BFD6EA", opacity: 0.1, mixBlendMode: "screen" }} />
+      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 26px #0E1012", borderRadius: 64 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 210, display: "flex", flexDirection: "column", alignItems: "center", gap: 22,
+        opacity: Math.min(1, txt * 1.4), transform: `translateY(${(1 - txt) * 50}px)` }}>
+        <div style={{ fontFamily: fontFamily("display"), fontWeight: 800, fontSize: 64, color: PALETTE.charcoal, background: accent, padding: "20px 46px", borderRadius: 999 }}>
+          Follow for more
+        </div>
+        <div style={{ fontFamily: fontFamily("mono"), fontWeight: 700, fontSize: 44, color: PALETTE.paper, background: "#0E1012", padding: "8px 20px", borderRadius: 12 }}>{BRAND.handle}</div>
+      </div>
+    </div>
+  );
+};

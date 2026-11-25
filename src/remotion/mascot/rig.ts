@@ -10,6 +10,8 @@ export type Hand = { type: HandType; flip?: number; scale?: number; twist?: numb
 export type ArmPose = { e: Pt; w: Pt; hand?: Hand };
 export type Face = {
   mouth: string; brow: [number, number]; look: Pt; tilt: number; lid: number; wide?: boolean; dy?: number;
+  /** "prompt": the eyes become a terminal prompt, > and _ (the brand mark). */
+  eyes?: "normal" | "prompt";
 };
 
 export const VIEW = { x: 40, y: 128, w: 320, h: 356 };
@@ -94,7 +96,10 @@ const FACE = "M143 228 C143 186 168 164 200 164 C232 164 257 186 257 228 C257 27
 function head(o: Face) {
   const lk = o.look, b = o.brow;
   const ry = o.wide ? 11.5 : 9.5;
-  const eye = (cx: number) =>
+  const promptEye = (cx: number) => cx < 200
+    ? `<path d="M${cx - 7} 230 L${cx + 6} 239 L${cx - 7} 248" fill="none" stroke="${C.accent}" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>`
+    : `<rect x="${cx - 9}" y="243" width="18" height="5.5" fill="${C.accent}"/>`;
+  const eye = (cx: number) => o.eyes === "prompt" ? promptEye(cx) :
     o.lid >= 0.95
       ? `<path d="M${cx - 11} 240 Q${cx} 246 ${cx + 11} 240" ${INK} stroke-width="4" fill="none"/>`
       : `<ellipse cx="${cx}" cy="${f(238 + o.lid * 4)}" rx="10.5" ry="${f(ry * (1 - o.lid * 0.7))}" fill="${C.white}" ${INK} stroke-width="3"/>
@@ -130,6 +135,13 @@ const BODY = `
   <rect x="212.5" y="444" width="9" height="15" rx="3" fill="${C.tip}" ${INK} stroke-width="2.8"/>`;
 
 export type BodyFx = { lean: number; squash: number; breathe: number };
+/** Colour overrides, e.g. { hood: "#EFEDE6", accent: "#2FD28A" }. Keys are the palette names in C. */
+export type Theme = Partial<Record<keyof typeof C, string>>;
+export function applyTheme(svg: string, theme: Theme = {}) {
+  let out = svg;
+  for (const [k, v] of Object.entries(theme)) if (v) out = out.split(C[k as keyof typeof C]).join(v);
+  return out;
+}
 export function mascotSvg(L: ArmPose, R: ArmPose, face: Face, fx: BodyFx = { lean: 0, squash: 1, breathe: 0 }) {
   // whole figure leans/squashes around the hips (200,484); breathing lifts head + shoulders slightly
   return `<svg viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="overflow:visible">

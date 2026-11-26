@@ -1,0 +1,77 @@
+/**
+ * harness-relay — the only always-on piece. Lives on Vercel at /api/whatsapp.
+ *
+ * Meta calls this URL whenever someone messages the Harness number. It does three things and nothing else:
+ *   1. GET  = Meta's one-time "is this your webhook?" check (hub.verify_token must match ours).
+ *   2. POST = check the X-Hub-Signature-256 header (HMAC of the body with the Meta app secret), so
+ *      nobody else can fake a message; drop anything not from Adonis's number.
+ *   3. Start the GitHub workflow `whatsapp-command` with the text. All the thinking happens there,
+ *      in the repo, where it's tested and every decision is saved in git.
+ *
+ * Why so dumb: a serverless function has no disk and should answer Meta within a few seconds.
+ * Keeping logic out of here means there's nothing to keep in sync and no state to lose.
+ *
+ * Env (Vercel → Project → Settings → Environment Variables):
+ *   WHATSAPP_VERIFY_TOKEN  any long random string; the same one goes into Meta's webhook settings
+ *   META_APP_SECRET        Meta app "Harness Agent Employees" → App settings → Basic → App secret
+ *   ALLOWED_FROM           your WhatsApp number, digits only with country code (e.g. 2348012345678)
+ *   GITHUB_TOKEN           fine-grained token: only repo Harness, permission Actions = Read and write
+ *   GITHUB_REPO            adonishdi99-ops/Harness
+ */
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+type Env = Record<string, string | undefined>;
+type WaMessage = {
+  id: string; from: string; type: string; context?: { id?: string };
+  text?: { body?: string }; button?: { text?: string }; interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
+};
+
+export function verifySignature(raw: string, header: string | null, secret: string): boolean {
+  if (!header?.startsWith("sha256=")) return false;
+  const want = Buffer.from(createHmac("sha256", secret).update(raw).digest("hex"));
+  const got = Buffer.from(header.slice(7));
+  return want.length === got.length && timingSafeEqual(want, got);
+}
+
+const digits = (s: string) => s.replace(/\D/g, "");
+
+/** The text to act on; unsupported kinds (voice notes, images…) become "(unsupported: audio)" so the bot can say so. */
+export function messageText(m: WaMessage): string {
+  if (m.type === "text") return m.text?.body ?? "";
+  if (m.type === "button") return m.button?.text ?? "";
+  if (m.type === "interactive") return m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? "";
+  return `(unsupported: ${m.type})`;
+}
+
+export async function handleGet(url: URL, env: Env): Promise<Response> {
+  const ok = url.searchParams.get("hub.mode") === "subscribe" && !!env.WHATSAPP_VERIFY_TOKEN && url.searchParams.get("hub.verify_token") === env.WHATSAPP_VERIFY_TOKEN;
+  return ok ? new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 }) : new Response("forbidden", { status: 403 });
+}
+
+export async function handlePost(raw: string, signature: string | null, env: Env, fetchImpl: typeof fetch = fetch): Promise<Response> {
+  if (!env.META_APP_SECRET || !env.GITHUB_TOKEN || !env.GITHUB_REPO || !env.ALLOWED_FROM) return new Response("relay not configured", { status: 500 });
+  if (!verifySignature(raw, signature, env.META_APP_SECRET)) return new Response("bad signature", { status: 401 });
+
+  let body: { entry?: { changes?: { value?: { messages?: WaMessage[] } }[] }[] };
+  try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
+  const messages = (body.entry ?? []).flatMap((e) => (e.changes ?? []).flatMap((c) => c.value?.messages ?? []));
+  const mine = messages.filter((m) => digits(m.from) === digits(env.ALLOWED_FROM!));
+  // Delivery/read receipts and strangers: nothing to do, but answer 200 so Meta doesn't retry.
+
+  for (const m of mine) {
+    const text = messageText(m).trim();
+    if (!text) continue;
+    const r = await fetchImpl(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/whatsapp-command.yml/dispatches`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "harness-relay" },
+      body: JSON.stringify({ ref: "main", inputs: { text: text.slice(0, 4000), context_id: m.context?.id ?? "", message_id: m.id } }),
+      signal: AbortSignal.timeout(8000),
+    });
+    // 500 makes Meta retry later; the workflow ignores a message id it has already handled.
+    if (!r.ok) return new Response(`github ${r.status}`, { status: 500 });
+  }
+  return new Response("ok", { status: 200 });
+}
+
+export async function GET(req: Request) { return handleGet(new URL(req.url), process.env); }
+export async function POST(req: Request) { return handlePost(await req.text(), req.headers.get("x-hub-signature-256"), process.env); }

@@ -16,7 +16,7 @@
  *
  * Exit: 0 ok (including "nothing to do"), 1 the run failed, 2 bad usage.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { produce, review } from "./pipeline.ts";
 import { fakeFetch } from "./fake.ts";
@@ -136,6 +136,24 @@ async function main(): Promise<number> {
       console.log("test message:", await notify(cfg, { token, to }, ["WhatsApp is connected", "This is a test from the Harness setup workflow.", "https://github.com/adonishdi99-ops/Harness/actions"]));
       return 0;
     }
+    case "wa-command": {
+      // one WhatsApp message from Adonis (via the Vercel relay → whatsapp-command workflow) → act → reply
+      // Text comes through env (WA_TEXT), never the command line, so quotes/newlines in his message can't break anything.
+      const { handleCommand } = await import("./wa-command.ts");
+      const { sendText } = await import("./whatsapp.ts");
+      const text = process.env.WA_TEXT ?? "";
+      if (!text.trim()) { console.error("WA_TEXT is empty"); return 2; }
+      const r = await handleCommand({ root, text, contextId: process.env.WA_CONTEXT_ID || undefined, messageId: process.env.WA_MESSAGE_ID || undefined });
+      console.log("did:", r.did);
+      const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
+      const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
+      if (r.reply && wa && token && to) {
+        const sent = await sendText(wa, { token, to }, r.reply).then(() => "sent", (e: Error) => `failed: ${e.message}`);
+        console.log("reply:", sent);
+      }
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### WhatsApp command\n**Did:** ${r.did}\n\n**Reply:**\n${r.reply ?? "(none)"}\n`);
+      return 0;
+    }
     case "outro": {
       const wav = flag("--wav"), text = flag("--text") ?? "Kobi here.";
       if (!wav) { console.error('usage: outro --wav <take.wav> [--text "Kobi here."] [--provider gemini]'); return 2; }
@@ -150,7 +168,7 @@ async function main(): Promise<number> {
       return 0;
     }
     default:
-      console.error("usage: cli.ts produce|review|voice|takes|explainer|kobi|outro ...");
+      console.error("usage: cli.ts produce|review|voice|takes|explainer|kobi|kobi-edit|wa-command|whatsapp|outro ...");
       return 2;
   }
 }

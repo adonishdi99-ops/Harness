@@ -1,0 +1,7 @@
+{
+  "name": "harness-relay",
+  "private": true,
+  "type": "module",
+  "description": "Meta WhatsApp webhook → GitHub workflow_dispatch (whatsapp-command). No dependencies.",
+  "engines": { "node": "22.x" }
+}

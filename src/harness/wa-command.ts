@@ -1,0 +1,230 @@
+/**
+ * wa-command.ts — what to do with one WhatsApp message from Adonis.
+ *
+ * Path of a message: Meta → Vercel relay (relay/api/whatsapp.ts: checks the signature and that it's
+ * Adonis's number) → GitHub workflow `whatsapp-command` → handleCommand() here → reply on WhatsApp.
+ *
+ * Understanding the message, cheapest first:
+ *   1. Rules: "post", "redo: …", "kill: …", "edit: …", "status", "make", "yes"/"no", "lesson: …", "vid_0003".
+ *      These run straight away: he typed the exact word.
+ *   2. Anything else (normal typing) → one free-model call reads it (prompts/wa-command.md).
+ *      A model can misread, so what it understood is sent back first and only runs after "yes".
+ *
+ * Which video: the message he swipe-replied to → a run id in the text → the only video waiting for
+ * review → otherwise ask him.
+ *
+ * Nothing here posts anywhere. "post" records his approval (pipeline.review), the same as the review workflow.
+ */
+import { existsSync, readdirSync } from "node:fs";
+import { extractJson, LlmClient, type HarnessConfig } from "./llm.ts";
+import { review } from "./pipeline.ts";
+import { Store } from "./store.ts";
+import type { KobiReport } from "./kobi.ts";
+
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help";
+export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
+
+/** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
+type Pending = { intent: Intent; needs: "yes" | "video"; at: string };
+
+const RUN_RE = /\bvid_(\d{4,})\b/i;
+const PENDING = "memory/wa-pending.json", SEEN = "memory/wa-seen.json";
+const PENDING_MINUTES = 60;
+const readOr = <T>(store: Store, rel: string, fallback: T): T => (existsSync(store.p(rel)) ? store.readJson<T>(rel) ?? fallback : fallback);
+
+/** Rule-based reading. null = not an exact command; let the model read it. */
+export function parseRules(raw: string): Intent | null {
+  const text = raw.trim();
+  const runId = RUN_RE.exec(text) ? `vid_${RUN_RE.exec(text)![1]}` : undefined;
+  const rest = (m: RegExpExecArray) => text.slice(m[0].length).replace(RUN_RE, "").replace(/^[\s:,.\-–—]+/, "").trim();
+  const r = (action: Action, t = "") => ({ action, runId, text: t, understoodBy: "rules" as const });
+
+  if (/^(y|yes|yeah|yep|yh|ok|okay|go|do it|confirm)[.!\s]*$/i.test(text)) return r("yes");
+  if (/^(n|no|nope|cancel|stop|nvm|never ?mind)[.!\s]*$/i.test(text)) return r("no");
+  if (/^(vid_)?\d{4,}$/i.test(text)) return { action: "pick", runId: `vid_${text.replace(/\D/g, "")}`, text: "", understoodBy: "rules" };
+  if (/^(status|what'?s waiting|list|queue)\??$/i.test(text)) return r("status");
+  if (/^(make|new video|make one|make a video)[.!\s]*$/i.test(text)) return r("make");
+  if (/^(help|commands|\?)$/i.test(text)) return r("help");
+  let m: RegExpExecArray | null;
+  if ((m = /^lesson\s*:/i.exec(text))) return r("lesson", text.slice(m[0].length).trim());
+  // "post" alone or with a run id; "post it", "post vid_0003". Not "post … but change X" (that has more words).
+  if ((m = /^(post|approve|approved|ship it)\b/i.exec(text)) && /^(it|this|that|now)?[.!\s]*$/i.test(rest(m))) return r("post");
+  if ((m = /^(redo|kill|edit)\b/i.exec(text))) return r(m[1].toLowerCase() as Action, rest(m));
+  return null;
+}
+
+/** Normal typing → one free-model call. Returns null if no model is reachable or the reply is junk. */
+export async function parseWithModel(llm: LlmClient, system: string, text: string): Promise<Intent | null> {
+  try {
+    const c = await llm.complete({ role: "worker", temperature: 0, maxTokens: 300, messages: [{ role: "system", content: system }, { role: "user", content: text }] });
+    const j = extractJson(c.text) as { action?: string; runId?: string | null; text?: string };
+    const allowed = ["post", "redo", "kill", "edit", "make", "status"];
+    if (!j || !allowed.includes(String(j.action))) return null;
+    // The model may only repeat a run id that is really in the message.
+    const runId = RUN_RE.exec(text) ? `vid_${RUN_RE.exec(text)![1]}` : undefined;
+    return { action: j.action as Action, runId, text: String(j.text ?? "").trim(), understoodBy: "model" };
+  } catch {
+    return null;
+  }
+}
+
+export type CommandDeps = {
+  root: string;
+  text: string;
+  /** context.id from the webhook: the message he swipe-replied to. */
+  contextId?: string;
+  /** This message's own id (dedupe: Meta can deliver a webhook twice). */
+  messageId?: string;
+  env?: Record<string, string | undefined>;
+  fetchImpl?: typeof fetch;
+  now?: () => Date;
+  /** Starts a GitHub workflow (kobi-edit, kobi). Default: GitHub REST API with GH_TOKEN. */
+  dispatch?: (workflow: string, inputs: Record<string, string>) => Promise<void>;
+};
+export type CommandResult = { reply: string | null; did: string };
+
+export async function githubDispatch(env: Record<string, string | undefined>, fetchImpl: typeof fetch, workflow: string, inputs: Record<string, string>) {
+  const repo = env.GITHUB_REPOSITORY, token = env.GH_TOKEN;
+  if (!repo || !token) throw new Error("GITHUB_REPOSITORY / GH_TOKEN not set (only available inside GitHub Actions)");
+  const r = await fetchImpl(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
+    method: "POST", headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs }), signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error(`GitHub dispatch ${workflow} → ${r.status}: ${(await r.text()).slice(0, 200)}`);
+}
+
+export const HELP = [
+  "Reply to a video (or just type) and I'll handle it:",
+  "• post: approve it as it is",
+  "• anything you'd change, in your own words (\"make the hook punchier\"): I edit that video, keeping the rest",
+  "• redo: why: throw the script away, write a fresh one on the same topic",
+  "• kill: why: drop the video and the topic for good",
+  "• lesson: a rule for every future video",
+  "• status: what's waiting · make: a new video now",
+].join("\n");
+
+export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
+  const store = new Store(d.root), env = d.env ?? process.env, f = d.fetchImpl ?? fetch, now = (d.now ?? (() => new Date()))();
+  const dispatch = d.dispatch ?? ((w: string, i: Record<string, string>) => githubDispatch(env, f, w, i));
+
+  // Meta retries a webhook it thinks failed: the same message must not run twice.
+  if (d.messageId) {
+    const seen = readOr<string[]>(store, SEEN, []);
+    if (seen.includes(d.messageId)) return { reply: null, did: "duplicate (ignored)" };
+    store.writeJson(SEEN, [...seen, d.messageId].slice(-200));
+  }
+
+  // The relay sends "(unsupported: audio)" etc. for things it can't pass on as text.
+  const unsupported = /^\(unsupported: ([\w-]+)\)$/.exec(d.text.trim());
+  if (unsupported) return { reply: `I can only read typed messages for now (got a ${unsupported[1]} message). Type it out and I'll handle it.`, did: `unsupported ${unsupported[1]}` };
+
+  const runs = listRuns(store);
+  const pending = readPending(store, now);
+  let intent = parseRules(d.text);
+
+  if (intent?.action === "no") {
+    clearPending(store);
+    return { reply: pending ? "Cancelled, nothing done." : "Okay. (Nothing was waiting.)", did: "cancel" };
+  }
+  if (intent?.action === "yes") {
+    if (!pending || pending.needs !== "yes") return { reply: "There's nothing waiting for a yes right now.\n\n" + HELP, did: "nothing to confirm" };
+    clearPending(store);
+    return execute(store, pending.intent, runs, dispatch, now);
+  }
+  if (intent?.action === "pick") {
+    if (pending?.needs === "video") { clearPending(store); return execute(store, { ...pending.intent, runId: intent.runId }, runs, dispatch, now); }
+    return { reply: `${statusText(runs, intent.runId)}\n\nReply "post", or tell me what to change, mentioning ${intent.runId}.`, did: "show run" };
+  }
+
+  if (!intent) {
+    const cfg = store.readJson<HarnessConfig>("config/harness.json");
+    const llm = new LlmClient(cfg, env, f);
+    intent = llm.available("worker").length ? await parseWithModel(llm, store.readText("prompts/wa-command.md"), d.text) : null;
+    if (!intent) return { reply: "I didn't get that one.\n\n" + HELP, did: "not understood" };
+  }
+
+  if (intent.action === "help") return { reply: HELP, did: "help" };
+  if (intent.action === "status") return { reply: statusText(runs), did: "status" };
+  if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
+  if (intent.action === "make") return execute(store, intent, runs, dispatch, now);
+
+  // post / redo / kill / edit need a video.
+  const byContext = d.contextId ? runs.find((r) => r.whatsappMessageIds?.includes(d.contextId!)) : undefined;
+  const waiting = runs.filter((r) => r.status === "awaiting-review");
+  const runId = byContext?.id ?? intent.runId ?? (waiting.length === 1 ? waiting[0].id : undefined);
+  if (!runId) {
+    if (!waiting.length) return { reply: "No video is waiting for review right now.", did: "no video" };
+    writePending(store, { intent, needs: "video", at: now.toISOString() });
+    return { reply: `Which video?\n${waiting.map((r) => `• ${r.id}: ${r.topic.title}`).join("\n")}\n\nReply with the id (e.g. ${waiting[0].id}).`, did: "asked which video" };
+  }
+  intent = { ...intent, runId };
+
+  if (intent.understoodBy === "model") {
+    writePending(store, { intent, needs: "yes", at: now.toISOString() });
+    return { reply: `I read that as: ${describe(intent, runs)}\n\nReply yes to go, no to cancel.`, did: "asked to confirm" };
+  }
+  return execute(store, intent, runs, dispatch, now);
+}
+
+async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatch: NonNullable<CommandDeps["dispatch"]>, now: Date): Promise<CommandResult> {
+  const { action, runId, text } = intent;
+  try {
+    if (action === "lesson") {
+      if (!text) return { reply: "lesson: needs the rule after it, e.g. lesson: never say \"unleash\"", did: "empty lesson" };
+      store.appendLesson({ date: now.toISOString().slice(0, 10), runId: runId ?? "-", pillar: "kobi", status: "lesson", reason: text });
+      return { reply: `Saved. Every future video will follow: "${text}"`, did: "lesson saved" };
+    }
+    if (action === "make") {
+      await dispatch("kobi.yml", {});
+      return { reply: "Making a new video now. I'll message you when it's ready (usually 10-15 min).", did: "dispatched kobi" };
+    }
+    const run = runs.find((r) => r.id === runId);
+    if (!run) return { reply: `I can't find ${runId}.`, did: "unknown run" };
+    if (action === "edit") {
+      if (!text) return { reply: `What should I change in ${runId}? Just describe it.`, did: "empty edit" };
+      if (run.status === "failed") return { reply: `${runId} failed, so there's no video to edit. Send "redo: why" instead.`, did: "edit refused (failed run)" };
+      await dispatch("kobi-edit.yml", { run_id: runId!, note: text });
+      return { reply: `Editing ${runId} ("${text.slice(0, 120)}"). The new version comes back here in about 10 min.`, did: `dispatched kobi-edit ${runId}` };
+    }
+    if (run.status !== "awaiting-review") return { reply: `${runId} is already "${run.status}", so I left it alone.`, did: "not awaiting review" };
+    if ((action === "redo" || action === "kill") && !text) {
+      return { reply: `${action} needs a reason: it becomes a lesson the writers read. e.g. ${action}: the hook is boring`, did: "missing reason" };
+    }
+    review({ root: store.root, runId: runId!, decision: action as "post" | "redo" | "kill", reason: text, now: () => now });
+    const replies: Record<string, string> = {
+      post: `Approved ${runId} ("${run.topic.title}"). Posting to TikTok/YouTube/Instagram isn't connected yet, so nothing went out.`,
+      redo: `Okay, ${runId} is scrapped and the topic is free again. Lesson saved: "${text}". Send "make" to write a fresh one now.`,
+      kill: `Killed ${runId} and dropped the topic. Lesson saved: "${text}".`,
+    };
+    return { reply: replies[action], did: `review ${runId} → ${action}` };
+  } catch (e) {
+    return { reply: `That didn't work: ${(e as Error).message.slice(0, 200)}`, did: `error: ${(e as Error).message}` };
+  }
+}
+
+function describe(i: Intent, runs: KobiReport[]): string {
+  const title = runs.find((r) => r.id === i.runId)?.topic.title;
+  const what = { post: "approve", edit: "edit", redo: "redo (fresh script)", kill: "kill (drop video + topic)" }[i.action as string] ?? i.action;
+  return `${what} ${i.runId}${title ? ` ("${title}")` : ""}${i.text ? `: "${i.text}"` : ""}`;
+}
+
+function statusText(runs: KobiReport[], only?: string): string {
+  const show = only ? runs.filter((r) => r.id === only) : runs.filter((r) => r.status === "awaiting-review");
+  if (!show.length) return only ? `I can't find ${only}.` : "Nothing is waiting for review.";
+  return (only ? "" : "Waiting for you:\n") + show.map((r) => `• ${r.id}: ${r.topic.title} (${r.status}${r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : ""})`).join("\n");
+}
+
+export function listRuns(store: Store): KobiReport[] {
+  const dir = store.p("runs");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => /^vid_\d+$/.test(n) && existsSync(store.p(`runs/${n}/report.json`)))
+    .sort().map((n) => store.readJson<KobiReport>(`runs/${n}/report.json`)).filter((r) => r.project === "kobi");
+}
+
+function readPending(store: Store, now: Date): Pending | null {
+  const p = readOr<Pending | null>(store, PENDING, null);
+  if (!p || now.getTime() - new Date(p.at).getTime() > PENDING_MINUTES * 60_000) return null;
+  return p;
+}
+const writePending = (store: Store, p: Pending) => store.writeJson(PENDING, p);
+const clearPending = (store: Store) => store.writeJson(PENDING, null);

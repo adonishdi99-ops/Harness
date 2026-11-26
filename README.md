@@ -106,8 +106,24 @@ npm run studio      # preview templates in the browser
   (nothing else), it's re-checked, judged and rendered as a new version. Same spoken words → the original Mako
   recording is reused (no Gemini request). Lines starting `lesson:` become rules for every future video.
 
+## WhatsApp replies (review by just texting)
+```
+you reply on WhatsApp ──► Meta ──► Vercel relay (relay/api/whatsapp.ts) ──► Actions: whatsapp-command ──► reply
+                                    checks signature + your number           post/redo/kill/lesson here,
+                                                                             edits → kobi-edit, "make" → kobi
+```
+- Each "video ready" alert is followed by the **preview video itself** (when the 24 h window is open). Swipe-reply
+  to it, or just type. Exact words run straight away: `post` · `redo: why` · `kill: why` · `edit: what` ·
+  `lesson: rule` · `status` · `make`. **Anything else** is read by one free-model call
+  (`prompts/wa-command.md`), and it tells you what it understood and waits for `yes` (or `no`).
+- Which video: the one you replied to → a `vid_NNNN` in your text → the only one waiting → it asks.
+- Same message delivered twice by Meta runs once (`memory/wa-seen.json`). Unanswered questions expire after 1 h
+  (`memory/wa-pending.json`). Voice notes/images get "type it out" for now.
+- `post` records approval only; posting to the platforms is the next phase.
+- Relay env vars are listed at the top of `relay/api/whatsapp.ts`. Test without WhatsApp: Actions →
+  **whatsapp-command** → type a message.
+
 ## Next phases
-1. WhatsApp: a separate number, "video ready" template message with the preview, replies via a small
-   Vercel relay that triggers `review`.
+1. ~~WhatsApp replies~~ (done, see above).
 2. Posting after `post`: IG Graph API + X API, TikTok manual or via an audited service.
 3. Explainer templates built on the mascot + voice timings, then template fixes.

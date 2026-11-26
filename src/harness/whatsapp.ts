@@ -34,6 +34,9 @@ async function post(url: string, token: string, body: unknown, fetchImpl: FetchL
 /** Template params can't contain newlines/tabs or 4+ spaces (Meta rule). */
 export const cleanParam = (s: string) => s.replace(/[\n\t]+/g, " · ").replace(/ {4,}/g, " ").trim().slice(0, 900);
 
+/** The id Meta gives a sent message ("wamid..."). When Adonis swipe-replies, the webhook carries it back as context.id. */
+export const messageId = (r: Record<string, unknown>) => ((r.messages as { id?: string }[] | undefined)?.[0]?.id);
+
 export async function sendTemplate(cfg: WaConfig, env: Required<WaEnv>, params: [string, string, string], fetchImpl: FetchLike = fetch) {
   return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, {
     messaging_product: "whatsapp", to: env.to, type: "template",
@@ -69,16 +72,36 @@ export async function templateStatus(cfg: WaConfig, token: string, fetchImpl: Fe
   return t ? `${t.status} (${t.category})` : "not created";
 }
 
-/** Best-effort alert: template first, then plain text (works only inside the 24 h window). */
-export async function notify(cfg: WaConfig | undefined, envIn: WaEnv, params: [string, string, string], fetchImpl: FetchLike = fetch): Promise<string> {
+/**
+ * Upload a video to Meta, then send it as a video message (≤ 16 MB; render.ts makes preview.mp4 fit).
+ * Free-form, so it only arrives inside the 24 h window, i.e. after Adonis has messaged the bot recently.
+ */
+export async function sendVideo(cfg: WaConfig, env: Required<WaEnv>, file: { bytes: Uint8Array; name: string }, caption: string, fetchImpl: FetchLike = fetch) {
+  const form = new FormData();
+  form.append("messaging_product", "whatsapp");
+  form.append("type", "video/mp4");
+  form.append("file", new Blob([new Uint8Array(file.bytes)], { type: "video/mp4" }), file.name);
+  const up = await fetchImpl(api(cfg, `${cfg.phoneNumberId}/media`), { method: "POST", headers: { authorization: `Bearer ${env.token}` }, body: form, signal: AbortSignal.timeout(120000) });
+  const upText = await up.text();
+  if (!up.ok) throw new Error(`WhatsApp media upload ${up.status}: ${upText.slice(0, 300)}`);
+  const media = JSON.parse(upText) as { id: string };
+  return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, { messaging_product: "whatsapp", to: env.to, type: "video", video: { id: media.id, caption: caption.slice(0, 1000) } }, fetchImpl);
+}
+
+/**
+ * Best-effort alert: template first, then plain text (works only inside the 24 h window).
+ * `out.messageIds` collects the ids of what was sent, so a swipe-reply can be matched to this video.
+ */
+export async function notify(cfg: WaConfig | undefined, envIn: WaEnv, params: [string, string, string], fetchImpl: FetchLike = fetch, out?: { messageIds: string[] }): Promise<string> {
   if (!cfg || !envIn.token || !envIn.to) return "skipped (WhatsApp not configured)";
   const env = envIn as Required<WaEnv>;
+  const keep = (r: Record<string, unknown>) => { const id = messageId(r); if (id && out) out.messageIds.push(id); };
   try {
-    await sendTemplate(cfg, env, params, fetchImpl);
+    keep(await sendTemplate(cfg, env, params, fetchImpl));
     return "sent (template)";
   } catch (e1) {
     try {
-      await sendText(cfg, env, `Harness update: ${params[0]}\n\n${params[1]}\n\nWatch and review: ${params[2]}`, fetchImpl);
+      keep(await sendText(cfg, env, `Harness update: ${params[0]}\n\n${params[1]}\n\nWatch and review: ${params[2]}`, fetchImpl));
       return `sent (text; template failed: ${(e1 as Error).message.slice(0, 120)})`;
     } catch (e2) {
       return `failed: ${(e2 as Error).message.slice(0, 200)}`;

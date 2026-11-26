@@ -62,10 +62,19 @@ jobs:
         run: |
           [[ "$RUN_ID" =~ ^vid_[0-9]+$ ]] || { echo "run_id must look like vid_0002"; exit 1; }
           SRC=$(jq -r '.actionsRunId // empty' "runs/$RUN_ID/report.json")
-          if [ -n "$SRC" ] && gh run download "$SRC" -R "$GITHUB_REPOSITORY" -D /tmp/orig 2>/dev/null; then
-            D=$(dirname "$(find /tmp/orig -path "*$RUN_ID/voice.json" | head -1)" 2>/dev/null)
-            [ -f "$D/voice.wav" ] && echo "VOICE_DIR=$D" >> "$GITHUB_ENV" && echo "found the original recording"
+          # Older reports (e.g. vid_0002) didn't record which Actions run made them: look through the
+          # latest kobi / kobi-edit runs for an artifact holding this video's voice.json instead.
+          CANDIDATES="$SRC"
+          if [ -z "$SRC" ]; then
+            CANDIDATES=$(for w in kobi.yml kobi-edit.yml; do gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 10 --json databaseId -q '.[].databaseId' 2>/dev/null; done)
           fi
+          for R in $CANDIDATES; do
+            rm -rf /tmp/orig && gh run download "$R" -R "$GITHUB_REPOSITORY" -D /tmp/orig 2>/dev/null || continue
+            V=$(find /tmp/orig -path "*$RUN_ID/voice.json" | head -1)
+            if [ -n "$V" ] && [ -f "$(dirname "$V")/voice.wav" ]; then
+              echo "VOICE_DIR=$(dirname "$V")" >> "$GITHUB_ENV" && echo "found the original recording in run $R" && break
+            fi
+          done
           echo "done (no recording = the voice is made fresh if needed)"
       - name: Make the edited version (real model calls)
         env:

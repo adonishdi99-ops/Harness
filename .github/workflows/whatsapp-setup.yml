@@ -8,6 +8,10 @@ on:
         description: "Also send test messages (otherwise just show the template status)"
         type: boolean
         default: false
+      subscribe:
+        description: "Link the app to the WhatsApp Business Account so replies reach the webhook"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -26,4 +30,5 @@ jobs:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
           SEND_TESTS: ${{ inputs.send_tests }}
-        run: npx tsx src/harness/cli.ts whatsapp $([ "$SEND_TESTS" = "true" ] || echo --status)
+          SUBSCRIBE: ${{ inputs.subscribe }}
+        run: npx tsx src/harness/cli.ts whatsapp $([ "$SEND_TESTS" = "true" ] || echo --status) $([ "$SUBSCRIBE" = "true" ] && echo --subscribe)

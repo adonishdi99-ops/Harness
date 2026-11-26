@@ -3,6 +3,11 @@
 name: whatsapp-setup
 on:
   workflow_dispatch:
+    inputs:
+      send_tests:
+        description: "Also send test messages (otherwise just show the template status)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -20,4 +25,5 @@ jobs:
         env:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
-        run: npx tsx src/harness/cli.ts whatsapp
+          SEND_TESTS: ${{ inputs.send_tests }}
+        run: npx tsx src/harness/cli.ts whatsapp $([ "$SEND_TESTS" = "true" ] || echo --status)

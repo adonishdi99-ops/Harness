@@ -1,4 +1,4 @@
-# Handoff — Kobi Explains harness (state on 2026-11-26)
+# Handoff — Kobi Explains harness (state on 2026-11-26, evening)
 
 Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up the work.
 
@@ -20,6 +20,13 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
   Template `video_ready` submitted; Meta re-filed it as MARKETING, **still PENDING**
   (check: Actions → `whatsapp-setup`, status only by default).
 
+- **WhatsApp replies (built 2026-11-26, unit-tested, NOT yet live):** `relay/api/whatsapp.ts` (Vercel, no deps) →
+  `.github/workflows/whatsapp-command.yml` → `src/harness/wa-command.ts`. Rules first, free model for normal typing
+  (always confirms with "yes"). Alerts now store `whatsappMessageIds` and send `preview.mp4` as a video message.
+  Live setup still needs Adonis: Meta app secret + verify token + GitHub fine-grained token in Vercel env, and the
+  webhook URL subscribed to `messages` in Meta.
+- `kobi-edit` now finds the original recording even when a report lacks `actionsRunId` (vid_0002).
+
 ## Runs so far
 - `vid_0001` failed (V1 88% on ".env" → fixed). `vid_0002` = ".env on GitHub", awaiting review: **inaccurate**
   (claims git rm --cached + force push removes history) → should be **redo** or **kobi-edit**.
@@ -27,15 +34,14 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
 
 ## Not done / next phases (each needs Adonis's go)
 1. Live test of `kobi-edit` (use vid_0002) and of a trending-topic video.
-2. WhatsApp **replies** ("post" / edit notes by message): needs an always-on webhook (small server, e.g.
-   Render/Vercel) receiving Meta webhooks and dispatching the GitHub workflows.
+2. WhatsApp replies: code done; finish live setup and test with vid_0002.
 3. Posting to TikTok / YouTube Shorts / Instagram (Creator/Business account) / X after a `post` decision
    (Buffer free = 3 channels, or SM Connector).
 4. Turn on the daily schedule after a few good worker videos; maybe 2–3 videos/day within 10 Gemini requests.
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (69 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (79 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

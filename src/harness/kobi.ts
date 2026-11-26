@@ -7,7 +7,7 @@
  *
  * Nothing is posted from here. Adonis's "post" decision comes first (review step).
  */
-import { appendFileSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { ExplainerDraft } from "../explainer.schema.ts";
@@ -18,7 +18,7 @@ import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
 import { fetchSourceText, Topics, type Topic } from "./topics.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
-import { notify, type WaConfig } from "./whatsapp.ts";
+import { notify, sendVideo, messageId, type WaConfig } from "./whatsapp.ts";
 
 export type KobiConfig = { trendingEvery: number; minAccuracy?: number };
 
@@ -173,6 +173,8 @@ export type KobiReport = {
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
   decision?: { decision: "post" | "redo" | "kill"; reason: string; at: string };
   whatsapp?: string;
+  /** Ids of the WhatsApp messages about this video: a swipe-reply to any of them means "this video". */
+  whatsappMessageIds?: string[];
   /** GitHub Actions run that produced it (its artifact holds video + voice). */
   actionsRunId?: string;
   /** Set on an edited version: the run it was made from and Adonis's note. */
@@ -198,8 +200,20 @@ async function runVideo(c: Ctx, topic: Topic, o: {
 }): Promise<KobiReport> {
   const { store, topics, cfg, env, now } = c;
   const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
+  const sent = { messageIds: [] as string[] };
   const tell = async (what: string, details: string) =>
-    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], c.fetchImpl ?? fetch);
+    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], c.fetchImpl ?? fetch, sent);
+  /** The preview itself, so Adonis can watch in WhatsApp and reply to it. Best-effort, like every alert. */
+  const sendPreview = async (caption: string): Promise<string> => {
+    if (!cfg.whatsapp || !env.WHATSAPP_TOKEN || !env.WHATSAPP_TO) return "";
+    const file = store.p(`${out}/preview.mp4`);
+    if (!existsSync(file)) return " · no preview file to send";
+    try {
+      const r = await sendVideo(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, { bytes: readFileSync(file), name: `${id}.mp4` }, caption, c.fetchImpl ?? fetch);
+      const mid = messageId(r); if (mid) sent.messageIds.push(mid);
+      return " · preview video sent";
+    } catch (e) { return ` · preview video not sent (${(e as Error).message.slice(0, 120)})`; }
+  };
   const llm = new LlmClient(cfg, env, c.fetchImpl ?? fetch);
   const factsMd = store.readText("knowledge/facts.md"), facts = factsFor(parseFacts(factsMd), topic);
   const system = store.readText("prompts/explainer.md"), judgeSystem = store.readText("prompts/explainer-judge.md");
@@ -246,7 +260,10 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       j.status === "scored" ? `Judge ${j.average}/5` : "Judge unavailable",
       `voice ${reuse ? "reused (no Gemini)" : v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
       topic.source ? `source: ${topic.source.url}` : "",
+      `reply on WhatsApp with post, redo, kill or what to change (${id})`,
     ].filter(Boolean).join(" · "));
+    report.whatsapp += await sendPreview(`${id}: ${topic.title}\n\nReply to this with "post", "redo: why", "kill: why", or just tell me what to change.`);
+    report.whatsappMessageIds = sent.messageIds;
     save();
     summary([
       `## 🎬 ${label}: ${topic.title} (${topic.kind})`,
@@ -264,6 +281,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     report.failure = (e as Error).message;
     topics.record(topic, id, "failed", now);
     report.whatsapp = await tell(`${label} FAILED: ${topic.title}`, report.failure.slice(0, 300));
+    report.whatsappMessageIds = sent.messageIds;
     save();
     summary(`### ❌ ${label} failed (${topic.title})\n${report.failure}`);
     return report;

@@ -1,0 +1,172 @@
+/** WhatsApp replies: rules, model reading (scripted fake LLM), which-video logic, the relay. No network. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fakeFetch } from "../src/harness/fake.ts";
+import { handleCommand, parseRules } from "../src/harness/wa-command.ts";
+import { messageId, notify, sendVideo } from "../src/harness/whatsapp.ts";
+import { handleGet, handlePost, verifySignature } from "../relay/api/whatsapp.ts";
+
+const repo = new URL("..", import.meta.url).pathname;
+const KEYS = { GROQ_API_KEY: "k" };
+const NOW = () => new Date("2026-11-26T18:00:00Z");
+
+function sandbox(runs: { id: string; status?: string; title?: string; wamids?: string[] }[]): string {
+  const dir = mkdtempSync(join(tmpdir(), "wa-"));
+  for (const p of ["config", "prompts"]) cpSync(join(repo, p), join(dir, p), { recursive: true });
+  for (const r of runs) {
+    mkdirSync(join(dir, "runs", r.id), { recursive: true });
+    writeFileSync(join(dir, "runs", r.id, "report.json"), JSON.stringify({
+      id: r.id, briefId: `topic-${r.id}`, project: "kobi", pillar: "evergreen", createdAt: "2026-11-26T10:00:00Z",
+      status: r.status ?? "awaiting-review", topic: { id: `topic-${r.id}`, title: r.title ?? `Title ${r.id}`, kind: "evergreen" },
+      rewrites: 0, llmCalls: 0, llmLog: [], whatsappMessageIds: r.wamids,
+    }));
+  }
+  mkdirSync(join(dir, "memory"), { recursive: true });
+  writeFileSync(join(dir, "memory/topics.json"), JSON.stringify({ done: runs.map((r) => ({ topicId: `topic-${r.id}`, runId: r.id, status: "awaiting-review" })) }));
+  return dir;
+}
+const status = (dir: string, id: string) => JSON.parse(readFileSync(join(dir, "runs", id, "report.json"), "utf8")).status;
+const noModel = (async () => { throw new Error("no network in tests"); }) as unknown as typeof fetch;
+
+test("rules: exact commands are read without a model", () => {
+  assert.deepEqual(parseRules("post")?.action, "post");
+  assert.deepEqual(parseRules("Post it!")?.action, "post");
+  assert.equal(parseRules("post vid_0003")?.runId, "vid_0003");
+  assert.equal(parseRules("post it but change the hook"), null, "approval with a change is not a plain post");
+  assert.deepEqual([parseRules("redo: hook is boring")?.action, parseRules("redo: hook is boring")?.text], ["redo", "hook is boring"]);
+  assert.deepEqual([parseRules("kill vid_0004 - off brand")?.runId, parseRules("kill vid_0004 - off brand")?.text], ["vid_0004", "off brand"]);
+  assert.equal(parseRules("edit: shorter hook")?.text, "shorter hook");
+  assert.equal(parseRules("yes")?.action, "yes");
+  assert.equal(parseRules("nope")?.action, "no");
+  assert.equal(parseRules("0005")?.runId, "vid_0005");
+  assert.equal(parseRules("lesson: never say unleash")?.text, "never say unleash");
+  assert.equal(parseRules("the hook is too slow, start with the leak"), null);
+});
+
+test("'post' approves the only waiting video; nothing is published", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const r = await handleCommand({ root: dir, text: "post", env: {}, fetchImpl: noModel, now: NOW });
+  assert.equal(status(dir, "vid_0002"), "approved");
+  assert.match(r.reply!, /Approved vid_0002.*nothing went out/s);
+});
+
+test("normal typing → model reads it → asks to confirm → 'yes' runs it", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const calls: [string, Record<string, string>][] = [];
+  const dispatch = async (w: string, i: Record<string, string>) => { calls.push([w, i]); };
+  const llm = fakeFetch({ worker: [{ action: "edit", runId: null, text: "say git rm --cached does not remove history" }], judge: [] });
+  const r1 = await handleCommand({ root: dir, text: "bro the history part is wrong, rm --cached doesn't clean history", env: KEYS, fetchImpl: llm, now: NOW, dispatch });
+  assert.match(r1.reply!, /I read that as: edit vid_0002.*Reply yes/s);
+  assert.equal(calls.length, 0, "nothing runs before yes");
+  const r2 = await handleCommand({ root: dir, text: "yes", env: KEYS, fetchImpl: noModel, now: NOW, dispatch });
+  assert.deepEqual(calls, [["kobi-edit.yml", { run_id: "vid_0002", note: "say git rm --cached does not remove history" }]]);
+  assert.match(r2.reply!, /Editing vid_0002/);
+});
+
+test("a model reading of 'post' also waits for yes; 'no' cancels", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const llm = fakeFetch({ worker: [{ action: "post", runId: null, text: "" }], judge: [] });
+  await handleCommand({ root: dir, text: "this one is fire, send it", env: KEYS, fetchImpl: llm, now: NOW });
+  assert.equal(status(dir, "vid_0002"), "awaiting-review");
+  const r = await handleCommand({ root: dir, text: "no", env: KEYS, fetchImpl: noModel, now: NOW });
+  assert.match(r.reply!, /Cancelled/);
+  assert.equal(status(dir, "vid_0002"), "awaiting-review");
+});
+
+test("the model can't invent a run id", async () => {
+  const dir = sandbox([{ id: "vid_0002" }, { id: "vid_0003" }]);
+  const llm = fakeFetch({ worker: [{ action: "post", runId: "vid_0003", text: "" }], judge: [] });
+  const r = await handleCommand({ root: dir, text: "ship the newest one", env: KEYS, fetchImpl: llm, now: NOW });
+  assert.match(r.reply!, /Which video\?/);
+});
+
+test("swipe-reply picks the video; several waiting + no reply → asks, then the id answers", async () => {
+  const dir = sandbox([{ id: "vid_0002", wamids: ["wamid.A"] }, { id: "vid_0003", wamids: ["wamid.B"] }]);
+  await handleCommand({ root: dir, text: "post", contextId: "wamid.B", env: {}, fetchImpl: noModel, now: NOW });
+  assert.equal(status(dir, "vid_0003"), "approved");
+  assert.equal(status(dir, "vid_0002"), "awaiting-review");
+
+  const dir2 = sandbox([{ id: "vid_0002" }, { id: "vid_0003" }]);
+  const ask = await handleCommand({ root: dir2, text: "kill: off topic", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(ask.reply!, /Which video\?\n• vid_0002.*\n• vid_0003/s);
+  await handleCommand({ root: dir2, text: "vid_0003", env: {}, fetchImpl: noModel, now: NOW });
+  assert.equal(status(dir2, "vid_0003"), "killed");
+  assert.match(readFileSync(join(dir2, "memory/lessons-learned.md"), "utf8"), /off topic/);
+});
+
+test("redo/kill need a reason; repeated deliveries run once; voice notes get a clear answer", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const r = await handleCommand({ root: dir, text: "redo", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(r.reply!, /needs a reason/);
+  assert.equal(status(dir, "vid_0002"), "awaiting-review");
+
+  const once = await handleCommand({ root: dir, text: "redo: weak hook", messageId: "wamid.X", env: {}, fetchImpl: noModel, now: NOW });
+  const twice = await handleCommand({ root: dir, text: "redo: weak hook", messageId: "wamid.X", env: {}, fetchImpl: noModel, now: NOW });
+  assert.equal(status(dir, "vid_0002"), "redo");
+  assert.match(once.reply!, /scrapped/);
+  assert.equal(twice.reply, null);
+
+  const v = await handleCommand({ root: dir, text: "(unsupported: audio)", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(v.reply!, /only read typed messages/);
+});
+
+test("no model key + free text → help, not a guess", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const r = await handleCommand({ root: dir, text: "hmm not sure about this one", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(r.reply!, /didn't get that/);
+  assert.equal(status(dir, "vid_0002"), "awaiting-review");
+});
+
+test("alerts record WhatsApp message ids; preview video is uploaded then sent", async () => {
+  const cfg = { phoneNumberId: "1", wabaId: "2", apiVersion: "v24.0" };
+  const out = { messageIds: [] as string[] };
+  const ok = (async () => Response.json({ messages: [{ id: "wamid.T" }] })) as unknown as typeof fetch;
+  await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], ok, out);
+  assert.deepEqual(out.messageIds, ["wamid.T"]);
+
+  const seen: string[] = [];
+  const meta = (async (url: unknown, init?: RequestInit) => {
+    seen.push(String(url));
+    if (String(url).endsWith("/media")) { assert.ok(init?.body instanceof FormData); return Response.json({ id: "media1" }); }
+    assert.equal(JSON.parse(String(init?.body)).video.id, "media1");
+    return Response.json({ messages: [{ id: "wamid.V" }] });
+  }) as unknown as typeof fetch;
+  const r = await sendVideo(cfg, { token: "t", to: "234" }, { bytes: new Uint8Array([1, 2, 3]), name: "v.mp4" }, "cap", meta);
+  assert.equal(messageId(r), "wamid.V");
+  assert.deepEqual(seen.map((u) => u.split("/").pop()), ["media", "messages"]);
+});
+
+// ---------------------------------------------------------------- relay
+const ENV = { META_APP_SECRET: "s3cret", GITHUB_TOKEN: "gh", GITHUB_REPO: "adonishdi99-ops/Harness", ALLOWED_FROM: "+234 801 234 5678", WHATSAPP_VERIFY_TOKEN: "vt" };
+const sign = (raw: string) => "sha256=" + createHmac("sha256", ENV.META_APP_SECRET).update(raw).digest("hex");
+const hook = (msgs: unknown[]) => JSON.stringify({ entry: [{ changes: [{ value: { messages: msgs } }] }] });
+
+test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command", async () => {
+  assert.equal((await handleGet(new URL("https://x/api/whatsapp?hub.mode=subscribe&hub.verify_token=vt&hub.challenge=42"), ENV)).status, 200);
+  assert.equal(await (await handleGet(new URL("https://x/api/whatsapp?hub.mode=subscribe&hub.verify_token=vt&hub.challenge=42"), ENV)).text(), "42");
+  assert.equal((await handleGet(new URL("https://x/api/whatsapp?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=42"), ENV)).status, 403);
+
+  const raw = hook([
+    { id: "wamid.1", from: "2348012345678", type: "text", text: { body: "post" }, context: { id: "wamid.A" } },
+    { id: "wamid.2", from: "15550000000", type: "text", text: { body: "post" } }, // a stranger
+    { id: "wamid.3", from: "2348012345678", type: "audio" },
+  ]);
+  assert.equal(verifySignature(raw, sign(raw), ENV.META_APP_SECRET), true);
+  assert.equal((await handlePost(raw, "sha256=" + "0".repeat(64), ENV)).status, 401);
+
+  const sent: { url: string; body: { inputs: Record<string, string> } }[] = [];
+  const gh = (async (url: unknown, init?: RequestInit) => { sent.push({ url: String(url), body: JSON.parse(String(init?.body)) }); return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
+  const r = await handlePost(raw, sign(raw), ENV, gh);
+  assert.equal(r.status, 200);
+  assert.equal(sent.length, 2, "stranger dropped");
+  assert.match(sent[0].url, /actions\/workflows\/whatsapp-command\.yml\/dispatches$/);
+  assert.deepEqual(sent[0].body.inputs, { text: "post", context_id: "wamid.A", message_id: "wamid.1" });
+  assert.equal(sent[1].body.inputs.text, "(unsupported: audio)");
+
+  const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
+  assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 500, "GitHub down → 500 so Meta retries");
+});

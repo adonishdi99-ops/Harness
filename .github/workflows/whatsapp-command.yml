@@ -1,0 +1,63 @@
+# One WhatsApp message from you → act on it → reply on WhatsApp.
+# Started by the Vercel relay (relay/api/whatsapp.ts) after it checks Meta's signature and that the
+# message came from your number. You can also run it by hand to test: Actions → whatsapp-command.
+# "post/redo/kill/lesson" are done here; edits and new videos start kobi-edit / kobi (they need the renderer).
+name: whatsapp-command
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "The message, exactly as you'd send it on WhatsApp"
+        required: true
+        type: string
+      context_id:
+        description: "(set by the relay) id of the message you swipe-replied to"
+        required: false
+        type: string
+      message_id:
+        description: "(set by the relay) this message's id, to ignore Meta's duplicate deliveries"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write # to start kobi-edit / kobi
+
+# Its own queue: a reply shouldn't wait 30 min behind a render in the "harness" queue.
+# Commands still run one at a time, so "yes" always sees the question before it.
+concurrency:
+  group: wa-command
+  cancel-in-progress: false
+
+jobs:
+  command:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Handle the message
+        env: # your text goes through env, never pasted into the script (prevents injection)
+          WA_TEXT: ${{ inputs.text }}
+          WA_CONTEXT_ID: ${{ inputs.context_id }}
+          WA_MESSAGE_ID: ${{ inputs.message_id }}
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+        run: npx tsx src/harness/cli.ts wa-command
+      - name: Save (decisions, lessons, pending question)
+        if: always()
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs memory content 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "whatsapp: command [skip ci]" && git pull --rebase -q && git push)

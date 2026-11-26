@@ -69,7 +69,8 @@
   },
   "kobi": {
     "_comment": "Kobi Explains: every Nth video is a trending topic (when a fresh story fits), the rest come from knowledge/topics/evergreen.md in order.",
-    "trendingEvery": 3
+    "trendingEvery": 3,
+    "minAccuracy": 4
   },
   "whatsapp": {
     "_comment": "Meta WhatsApp Cloud API test number (app: Harness Agent Employees). IDs aren't secret; the token (WHATSAPP_TOKEN) and your number (WHATSAPP_TO) live in GitHub Secrets.",

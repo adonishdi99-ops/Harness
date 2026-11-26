@@ -33,6 +33,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Cache voice tools
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: voice-tools-kokoro-1.0-rhubarb-1.14.0
+      - name: Rhubarb (lip-sync)
+        run: |
+          mkdir -p .cache/rhubarb
+          if [ ! -x .cache/rhubarb/rhubarb ]; then
+            curl -sSfL -o /tmp/rhubarb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+            unzip -q -o /tmp/rhubarb.zip -d /tmp/rb && cp -r /tmp/rb/Rhubarb-Lip-Sync-1.14.0-Linux/* .cache/rhubarb/
+          fi
       - name: Get the take
         env:
           GH_TOKEN: ${{ github.token }}

@@ -50,7 +50,7 @@ export async function handleGet(url: URL, env: Env): Promise<Response> {
 
 export async function handlePost(raw: string, signature: string | null, env: Env, fetchImpl: typeof fetch = fetch): Promise<Response> {
   if (!env.META_APP_SECRET || !env.GITHUB_TOKEN || !env.GITHUB_REPO || !env.ALLOWED_FROM) return new Response("relay not configured", { status: 500 });
-  if (!verifySignature(raw, signature, env.META_APP_SECRET)) { console.log("rejected: bad signature"); return new Response("bad signature", { status: 401 }); }
+  if (!verifySignature(raw, signature, env.META_APP_SECRET.trim())) { console.log("rejected: bad signature"); return new Response("bad signature", { status: 401 }); }
 
   let body: { entry?: { changes?: { value?: { messages?: WaMessage[] } }[] }[] };
   try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }

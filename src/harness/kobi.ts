@@ -154,7 +154,7 @@ export type KobiReport = {
   topic: { id: string; title: string; kind: Topic["kind"]; source?: { url: string; title: string; site: string } };
   worker?: { provider: string; model: string; attempts: WriteAttempt[] };
   judge?: ExplainerJudge; rewrites: number;
-  voice?: { provider: string; voice: string; fallbackReason?: string; duration: number; transcriptMatch: number };
+  voice?: { provider: string; voice: string; fallbackReason?: string; duration: number; transcriptMatch: number; transcript: string };
   checks?: CheckResult[]; warnings?: string[]; files?: string[];
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
   decision?: { decision: "post" | "redo" | "kill"; reason: string; at: string };
@@ -199,7 +199,7 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     store.writeJson(`${out}/draft.json`, w.draft);
     const built = await buildExplainer({ root: opts.root, draft: w.draft, out, id, preview: opts.preview, render: opts.render, env: opts.env, fetchImpl: opts.fetchImpl });
     const v = built.voice;
-    report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch };
+    report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch, transcript: v.transcript };
     report.checks = built.checks; report.warnings = built.warnings; report.files = built.files;
     if (!built.pass) throw new Error(`checks failed: ${built.checks.filter((c) => !c.pass).map((c) => `${c.id} ${c.details.join("; ")}`).join(" | ")}`);
     report.status = "awaiting-review";

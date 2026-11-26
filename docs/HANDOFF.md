@@ -25,8 +25,9 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
   (always confirms with "yes"). Alerts now store `whatsappMessageIds` and send `preview.mp4` as a video message.
   Live setup DONE 2026-11-26: Vercel project `harness` (root dir `relay`, URL harness-ten-blush.vercel.app), env vars
   set, Meta webhook verified + `messages` subscribed, Meta app PUBLISHED (unpublished apps get no real webhooks;
-  privacy page = /privacy.html). First real end-to-end message not yet confirmed: check Vercel runtime logs
-  ("webhook: N message(s)") and Actions → whatsapp-command.
+  privacy page = /privacy.html). CONFIRMED end-to-end 2026-11-27 ("status" → reply). Gotchas hit: the WABA had to be
+  subscribed to the app (whatsapp-setup → subscribe=true), and META_APP_SECRET must be this app's secret
+  (bad signature in Vercel logs = wrong secret). Vercel Hobby keeps runtime logs 1 h only.
 - `kobi-edit` now finds the original recording even when a report lacks `actionsRunId` (vid_0002).
 
 ## Runs so far

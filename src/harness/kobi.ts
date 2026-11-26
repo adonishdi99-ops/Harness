@@ -20,7 +20,7 @@ import { Topics, type Topic } from "./topics.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
 import { notify, type WaConfig } from "./whatsapp.ts";
 
-export type KobiConfig = { trendingEvery: number };
+export type KobiConfig = { trendingEvery: number; minAccuracy?: number };
 
 // ---------------------------------------------------------------- render (shared with `cli explainer`)
 
@@ -127,7 +127,7 @@ export type ExplainerJudge =
   | { status: "scored"; pass: boolean; average: number; scores: z.infer<typeof VerdictSchema>["scores"]; issues: string[]; provider: string; model: string }
   | { status: "unavailable"; reason: string };
 
-export async function judgeExplainer(opts: { llm: LlmClient; system: string; topic: Topic; draft: ExplainerDraft; avoidProvider: string; minAverage: number; minEach: number }): Promise<ExplainerJudge> {
+export async function judgeExplainer(opts: { llm: LlmClient; system: string; topic: Topic; draft: ExplainerDraft; avoidProvider: string; minAverage: number; minEach: number; minAccuracy?: number }): Promise<ExplainerJudge> {
   const user = `${topicBrief(opts.topic)}\n\nDRAFT:\n${JSON.stringify(opts.draft, null, 2)}\n\nReturn the JSON verdict.`;
   for (let i = 0; i < 2; i++) {
     let c;
@@ -141,7 +141,9 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
     try {
       const v = VerdictSchema.parse(extractJson(c.text)), vals = Object.values(v.scores);
       const average = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
-      return { status: "scored", pass: average >= opts.minAverage && Math.min(...vals) >= opts.minEach, average, scores: v.scores, issues: v.issues, provider: c.provider, model: c.model };
+      // wrong tech advice is worse than a weak hook: accuracy has its own, higher bar
+      const pass = average >= opts.minAverage && Math.min(...vals) >= opts.minEach && v.scores.accuracy >= (opts.minAccuracy ?? opts.minEach);
+      return { status: "scored", pass, average, scores: v.scores, issues: v.issues, provider: c.provider, model: c.model };
     } catch { /* one more try */ }
   }
   return { status: "unavailable", reason: "judge returned malformed verdicts twice" };
@@ -190,16 +192,18 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
   topics.record(topic, id, "in-progress", now);
   try {
     let w = await writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts });
-    let j = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w.draft, avoidProvider: w.provider, ...cfg.judge });
+    let j = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w.draft, avoidProvider: w.provider, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
     if (j.status === "scored" && !j.pass && cfg.limits.judgeRewrites > 0) {
       report.rewrites = 1;
       const feedback = j.issues.map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
       try {
         const w2 = await writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback });
-        const j2 = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w2.draft, avoidProvider: w2.provider, ...cfg.judge });
+        const j2 = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w2.draft, avoidProvider: w2.provider, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
         if (j2.status !== "scored" || j.status !== "scored" || j2.average >= j.average) { w = w2; j = j2; }
       } catch (e) { console.warn(`rewrite failed, keeping the first draft: ${(e as Error).message}`); }
     }
+    if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
+      throw new Error(`judge: accuracy ${j.scores.accuracy}/5 after rewrite: ${j.issues.join("; ")}`);
     report.worker = { provider: w.provider, model: w.model, attempts: w.attempts };
     report.judge = j;
     store.writeJson(`${out}/draft.json`, w.draft);

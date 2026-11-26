@@ -140,3 +140,15 @@ test("WhatsApp alert: template first, text fallback, never breaks a run", async 
   assert.match(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], down), /^failed/);
   assert.equal(await notify(cfg, {}, ["a", "b", "c"], ok), "skipped (WhatsApp not configured)");
 });
+
+test("accuracy below 4 forces a rewrite, and fails the run if the rewrite is still inaccurate", async () => {
+  const wrong = { scores: { hook: 5, clarity: 5, accuracy: 3, voice: 5, visuals: 5, cta: 5 }, issues: ["git rm --cached does not remove history"] };
+  const root = sandbox(0);
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [wrong, verdict(5)] })), now: () => NOW }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.rewrites, 1);
+  const root2 = sandbox(0);
+  const r2 = (await makeKobiVideo({ root: root2, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [wrong, wrong] })), now: () => NOW }))!;
+  assert.equal(r2.status, "failed");
+  assert.match(r2.failure!, /accuracy 3\/5/);
+});

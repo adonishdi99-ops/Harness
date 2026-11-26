@@ -23,8 +23,10 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
 - **WhatsApp replies (built 2026-11-26, unit-tested, NOT yet live):** `relay/api/whatsapp.ts` (Vercel, no deps) →
   `.github/workflows/whatsapp-command.yml` → `src/harness/wa-command.ts`. Rules first, free model for normal typing
   (always confirms with "yes"). Alerts now store `whatsappMessageIds` and send `preview.mp4` as a video message.
-  Live setup still needs Adonis: Meta app secret + verify token + GitHub fine-grained token in Vercel env, and the
-  webhook URL subscribed to `messages` in Meta.
+  Live setup DONE 2026-11-26: Vercel project `harness` (root dir `relay`, URL harness-ten-blush.vercel.app), env vars
+  set, Meta webhook verified + `messages` subscribed, Meta app PUBLISHED (unpublished apps get no real webhooks;
+  privacy page = /privacy.html). First real end-to-end message not yet confirmed: check Vercel runtime logs
+  ("webhook: N message(s)") and Actions → whatsapp-command.
 - `kobi-edit` now finds the original recording even when a report lacks `actionsRunId` (vid_0002).
 
 ## Runs so far

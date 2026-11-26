@@ -94,6 +94,15 @@ npm run studio      # preview templates in the browser
   (default 8) caps it. Over the cap, rate-limited, or no key → Kokoro takes over and `voice.json` says why.
 - **V1** transcript (Whisper) matches ≥ 90% of the script words · **V2** audio and word timings exist.
 
+## Kobi Explains (automatic)
+- **Topics:** `knowledge/topics/evergreen.md` (you edit; order = priority) + a trending scout (Hacker News
+  front page, dev.to top; every 3rd video, `config/harness.json → kobi.trendingEvery`). Trending videos may only
+  use facts from the saved source article; the link is in the run summary. `memory/topics.json` stops repeats.
+- **Run:** Actions → **kobi** → Run workflow (or turn on the daily 09:23 schedule with the variable
+  `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5 (retries) → judge (one rewrite) → Mako → render → H1–H3.
+- **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and
+  your reason becomes a lesson the workers read next time.
+
 ## Next phases
 1. WhatsApp: a separate number, "video ready" template message with the preview, replies via a small
    Vercel relay that triggers `review`.

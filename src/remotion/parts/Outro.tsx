@@ -12,7 +12,8 @@ import { Mascot } from "../mascot/Mascot.tsx";
 
 export type OutroData = { audio: string; duration: number; text: string; mouthCues: { start: number; end: number; value: string }[]; provider: string };
 /** Seconds the shot holds after the line ends. */
-export const OUTRO_HOLD = 0.9;
+/** Seconds Kobi keeps looking into the lens after "Kobi here." (Adonis: about a second longer). */
+export const OUTRO_HOLD = 1.9;
 export const outroSeconds = (o: OutroData) => o.duration + OUTRO_HOLD;
 
 // Close-up framing: eyes centred at (540, 700); the lens bulge is centred between his eyes.

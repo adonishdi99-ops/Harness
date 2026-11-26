@@ -23,10 +23,14 @@ type FetchLike = typeof fetch;
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
-export function parseEvergreen(md: string): Topic[] {
+/** `- id | title | angle` or `- id | title | angle | https://official-docs-url` (sourced topic). */
+export function parseEvergreen(md: string): (Topic & { sourceUrl?: string })[] {
   return md.split("\n").flatMap((l) => {
-    const m = /^\s*-\s*([a-z0-9-]+)\s*\|\s*([^|]+)\|\s*(.+)$/.exec(l);
-    return m ? [{ id: m[1], title: m[2].trim(), angle: m[3].trim(), kind: "evergreen" as const }] : [];
+    if (!/^\s*-\s*[a-z0-9-]+\s*\|/.test(l)) return [];
+    const f = l.replace(/^\s*-\s*/, "").split("|").map((x) => x.trim());
+    if (f.length < 3 || f.length > 4 || f.some((x) => !x)) return [];
+    const url = f[3] && /^https:\/\/\S+$/.test(f[3]) ? f[3] : undefined;
+    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, ...(url ? { sourceUrl: url } : {}) }];
   });
 }
 
@@ -99,7 +103,7 @@ export class Topics {
     d.status = status;
     this.save(l);
   }
-  evergreen(): Topic[] {
+  evergreen(): (Topic & { sourceUrl?: string })[] {
     return parseEvergreen(readFileSync(join(this.root, "knowledge/topics/evergreen.md"), "utf8"));
   }
 
@@ -122,6 +126,16 @@ export class Topics {
       }
       console.log("scout: no usable trending story; using an evergreen topic");
     }
-    return this.evergreen().find((t) => !used.has(t.id));
+    // Sourced evergreen topics (AI tools change fast): facts come only from the official docs page.
+    for (const t of this.evergreen().filter((x) => !used.has(x.id))) {
+      const { sourceUrl, ...topic } = t;
+      if (!sourceUrl) return topic;
+      try {
+        const text = await fetchSourceText(sourceUrl, opts.fetchImpl);
+        if (text.length >= 800) return { ...topic, source: { url: sourceUrl, title: topic.title, site: new URL(sourceUrl).hostname, points: 0, text } };
+        console.warn(`topics: ${sourceUrl} gave too little text; skipping ${topic.id} for now`);
+      } catch (e) { console.warn(`topics: couldn't read ${sourceUrl} (${(e as Error).message}); skipping ${topic.id} for now`); }
+    }
+    return undefined;
   }
 }

@@ -17,7 +17,8 @@ export const TEMPLATE = {
   language: "en",
   category: "UTILITY",
   // {{1}} what happened, {{2}} details (judge score / failure), {{3}} link to watch and review
-  body: "Harness update: {{1}}\n\n{{2}}\n\nWatch and review: {{3}}",
+  // Meta rejects templates with too many variables for their length, so the fixed text is generous.
+  body: "Hi Adonis, Harness has an update for you on the Kobi Explains channel.\n\nWhat happened: {{1}}\n\nDetails: {{2}}\n\nOpen this link to watch the video and review it: {{3}}\n\nNothing gets posted until you approve it.",
   example: ["New Kobi video ready: Your .env file is on GitHub", "Judge 4.2/5 · voice Mako · 58 s", "https://github.com/adonishdi99-ops/Harness/actions/runs/123"],
 } as const;
 

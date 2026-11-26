@@ -115,10 +115,11 @@ async function main(): Promise<number> {
     }
     case "whatsapp": {
       // whatsapp setup  → submit the "video_ready" template for Meta's review, show its status, send a test
-      const { createTemplate, notify, templateStatus } = await import("./whatsapp.ts");
+      const { createTemplate, notify, sendHelloWorld, templateStatus } = await import("./whatsapp.ts");
       const cfg = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp: import("./whatsapp.ts").WaConfig }).whatsapp;
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       if (!token || !to) { console.error("WHATSAPP_TOKEN and WHATSAPP_TO must be set (GitHub Secrets)"); return 2; }
+      console.log("hello_world:", JSON.stringify(await sendHelloWorld(cfg, { token, to }).catch((e: Error) => e.message)).slice(0, 300));
       console.log("template:", await createTemplate(cfg, token));
       console.log("template status:", await templateStatus(cfg, token));
       console.log("test message:", await notify(cfg, { token, to }, ["WhatsApp is connected", "This is a test from the Harness setup workflow.", "https://github.com/adonishdi99-ops/Harness/actions"]));

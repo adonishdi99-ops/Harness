@@ -55,6 +55,8 @@ export async function createTemplate(cfg: WaConfig, token: string, fetchImpl: Fe
     return `submitted (id ${r.id}, status ${r.status})`;
   } catch (e) {
     if (/already exists|2388024|duplicate/i.test((e as Error).message)) return "already exists";
+    // Meta may re-file the template under another category (e.g. MARKETING); it still exists.
+    if (/2388026|category .* doesn't match/i.test((e as Error).message)) return "already exists (Meta changed its category)";
     throw e;
   }
 }
@@ -82,4 +84,11 @@ export async function notify(cfg: WaConfig | undefined, envIn: WaEnv, params: [s
       return `failed: ${(e2 as Error).message.slice(0, 200)}`;
     }
   }
+}
+
+/** Meta's pre-approved sample template: proves the token, number and recipient are right. */
+export async function sendHelloWorld(cfg: WaConfig, env: Required<WaEnv>, fetchImpl: FetchLike = fetch) {
+  return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, {
+    messaging_product: "whatsapp", to: env.to, type: "template", template: { name: "hello_world", language: { code: "en_US" } },
+  }, fetchImpl);
 }

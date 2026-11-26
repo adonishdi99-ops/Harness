@@ -50,10 +50,11 @@ test("evergreen list parses in order; used topics are skipped", async () => {
   assert.equal(t[0].id, "env-files-in-git");
   assert.equal(new Set(t.map((x) => x.id)).size, t.length, "topic ids must be unique");
   const root = sandbox(0), topics = new Topics(root);
+  const docs = (async () => new Response("Official docs text. ".repeat(80))) as typeof fetch; // no network in tests
   topics.record(t[0], "vid_0001", "approved");
-  assert.equal((await topics.pick({ trendingEvery: 0 }))!.id, t[1].id);
+  assert.equal((await topics.pick({ trendingEvery: 0, fetchImpl: docs }))!.id, t[1].id);
   topics.setStatus("vid_0001", "redo"); // a redo frees the topic again
-  assert.equal((await topics.pick({ trendingEvery: 0 }))!.id, t[0].id);
+  assert.equal((await topics.pick({ trendingEvery: 0, fetchImpl: docs }))!.id, t[0].id);
 });
 
 test("scout keeps fitting tech stories, drops hiring/off-topic, saves source text", async () => {
@@ -105,4 +106,20 @@ test("a worker that never passes the checks fails the run and frees the topic", 
   assert.equal(r.status, "failed");
   assert.match(r.failure!, /worker failed/);
   assert.equal(new Topics(root).usedIds().has("env-files-in-git"), false);
+});
+
+test("sourced evergreen topics carry their docs page as the only source", async () => {
+  const t = parseEvergreen("- a | A | angle a | https://docs.example.com/a.md\n- b | B | angle b\n- bad | x | y | not-a-url | extra");
+  assert.deepEqual(t.map((x) => [x.id, x.sourceUrl]), [["a", "https://docs.example.com/a.md"], ["b", undefined]]);
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "- a | A | angle a | https://docs.example.com/a.md\n- b | B | angle b\n");
+  const docs = `# Skills\n${"Skills are folders with a SKILL.md file that Claude loads when relevant. ".repeat(20)}`;
+  const f = (async (url: unknown) => String(url) === "https://docs.example.com/a.md" ? new Response(docs) : new Response("no", { status: 404 })) as typeof fetch;
+  const picked = (await new Topics(root).pick({ trendingEvery: 0, fetchImpl: f }))!;
+  assert.equal(picked.id, "a");
+  assert.equal(picked.source!.site, "docs.example.com");
+  assert.match(picked.source!.text, /SKILL\.md/);
+  // docs unreachable → that topic waits, the next one is used
+  const down = (async () => new Response("", { status: 503 })) as typeof fetch;
+  assert.equal((await new Topics(root).pick({ trendingEvery: 0, fetchImpl: down }))!.id, "b");
 });

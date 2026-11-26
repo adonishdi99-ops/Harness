@@ -8,9 +8,9 @@
  */
 import React from "react";
 import { spring } from "remotion";
-import { applyTheme, mascotSvg, EYE_CENTER, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
+import { applyTheme, mascotSvg, EYE_CENTER, SL, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
-export type PoseName = "wave" | "neutral" | "pointAt" | "thinking" | "shocked";
+export type PoseName = "wave" | "neutral" | "pointAt" | "pointAtL" | "thinking" | "shocked";
 export type PoseKey = [number, PoseName, Pt?];
 export type LookKey = [number, Pt];
 export type Placement = { left: number; top: number; width: number };
@@ -22,6 +22,8 @@ const POSES: Record<PoseName, Pose> = {
   wave: { L: DOWN_L, R: { e: [306, 446], w: [316, 364], hand: { type: "palm", twist: 2 } }, brow: [3, 3], tilt: -3, expr: "grin", wave: true },
   neutral: { L: DOWN_L, R: DOWN_R, brow: [0, 0], tilt: 0 },
   pointAt: { L: DOWN_L, R: { e: [310, 446], w: [316, 362], hand: { type: "point" } }, brow: [0, 6], tilt: -2, lean: 2.5 },
+  /** Mirror of pointAt: points with the left arm (used when the target is on his left). */
+  pointAtL: { L: { e: [90, 446], w: [84, 362], hand: { type: "point", flip: -1 } }, R: DOWN_R, brow: [6, 0], tilt: 2, lean: -2.5 },
   thinking: { L: DOWN_L, R: { e: [282, 448], w: [236, 352], hand: { type: "fist", twist: -25 } }, brow: [7, 0], tilt: 3, lean: 1.5, expr: "flat" },
   shocked: {
     L: { e: [112, 446], w: [140, 356], hand: { type: "palm", twist: -16 } },
@@ -40,6 +42,8 @@ export function useMascotSvg(p: {
   mouthCues: { start: number; end: number; value: string }[]; env: number[]; place: Placement;
   /** Hoodie colours for this video (brand.ts WARDROBE). */
   theme?: Theme;
+  /** Extra body lean in degrees, e.g. leaning into a step when he moves sideways. */
+  moveLean?: number;
 }): { svg: string; bob: number } {
   const { frame, fps, place } = p, t = frame / fps, S = place.width / VIEW.w;
   const toSvg = ([X, Y]: Pt): Pt => [VIEW.x + (X - place.left) / S, VIEW.y + (Y - place.top) / S];
@@ -48,10 +52,12 @@ export function useMascotSvg(p: {
     if (!aim) return base;
     // Reach toward the target with the whole arm (shoulder → elbow → finger nearly in line, slight
     // natural bend), so the point reads as "that thing" instead of a raised finger.
-    const tgt = toSvg(aim), a = Math.atan2(tgt[1] - SR[1], tgt[0] - SR[0]), bend = (14 * Math.PI) / 180;
-    const e: Pt = [SR[0] + Math.cos(a + bend) * 82, SR[1] + Math.sin(a + bend) * 82];
+    const left = name === "pointAtL", sh = left ? SL : SR, arm = left ? base.L : base.R;
+    const tgt = toSvg(aim), a = Math.atan2(tgt[1] - sh[1], tgt[0] - sh[0]), bend = ((left ? -14 : 14) * Math.PI) / 180; // elbow bends outward
+    const e: Pt = [sh[0] + Math.cos(a + bend) * 82, sh[1] + Math.sin(a + bend) * 82];
     const b = Math.atan2(tgt[1] - e[1], tgt[0] - e[0]);
-    return { ...base, R: { ...base.R, e, w: [e[0] + Math.cos(b) * 86, e[1] + Math.sin(b) * 86] } };
+    const reach: ArmPose = { ...arm, e, w: [e[0] + Math.cos(b) * 86, e[1] + Math.sin(b) * 86] };
+    return left ? { ...base, L: reach } : { ...base, R: reach };
   };
   const poseAt = (f: number) => {
     let cur = resolve(p.poses[0][1], p.poses[0][2]);
@@ -101,7 +107,7 @@ export function useMascotSvg(p: {
   }
   const svg = mascotSvg({ ...cur.L, hand: handL }, { ...cur.R, hand: handR },
     { mouth, brow, look: lookVec, tilt, lid, wide: now.wide, dy: nod },
-    { lean: now.lean + Math.sin(t * 0.9) * 0.6, squash, breathe: Math.sin((t * Math.PI * 2) / 3.2) * 0.008 });
+    { lean: now.lean + (p.moveLean ?? 0) + Math.sin(t * 0.9) * 0.6, squash, breathe: Math.sin((t * Math.PI * 2) / 3.2) * 0.008 });
   return { svg: applyTheme(svg, p.theme), bob: Math.sin((t * Math.PI * 2) / 2.6) * 5 };
 }
 

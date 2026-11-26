@@ -50,13 +50,15 @@ export async function handleGet(url: URL, env: Env): Promise<Response> {
 
 export async function handlePost(raw: string, signature: string | null, env: Env, fetchImpl: typeof fetch = fetch): Promise<Response> {
   if (!env.META_APP_SECRET || !env.GITHUB_TOKEN || !env.GITHUB_REPO || !env.ALLOWED_FROM) return new Response("relay not configured", { status: 500 });
-  if (!verifySignature(raw, signature, env.META_APP_SECRET)) return new Response("bad signature", { status: 401 });
+  if (!verifySignature(raw, signature, env.META_APP_SECRET)) { console.log("rejected: bad signature"); return new Response("bad signature", { status: 401 }); }
 
   let body: { entry?: { changes?: { value?: { messages?: WaMessage[] } }[] }[] };
   try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
   const messages = (body.entry ?? []).flatMap((e) => (e.changes ?? []).flatMap((c) => c.value?.messages ?? []));
   const mine = messages.filter((m) => digits(m.from) === digits(env.ALLOWED_FROM!));
   // Delivery/read receipts and strangers: nothing to do, but answer 200 so Meta doesn't retry.
+  // One log line per webhook (no message text, no numbers) so Vercel's logs show whether Meta is calling at all.
+  console.log(`webhook: ${messages.length} message(s), ${mine.length} from Adonis`);
 
   for (const m of mine) {
     const text = messageText(m).trim();
@@ -68,7 +70,7 @@ export async function handlePost(raw: string, signature: string | null, env: Env
       signal: AbortSignal.timeout(8000),
     });
     // 500 makes Meta retry later; the workflow ignores a message id it has already handled.
-    if (!r.ok) return new Response(`github ${r.status}`, { status: 500 });
+    if (!r.ok) { console.log(`github dispatch failed: ${r.status}`); return new Response(`github ${r.status}`, { status: 500 }); }
   }
   return new Response("ok", { status: 200 });
 }

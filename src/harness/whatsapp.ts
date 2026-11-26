@@ -64,6 +64,23 @@ export async function createTemplate(cfg: WaConfig, token: string, fetchImpl: Fe
   }
 }
 
+/**
+ * Incoming messages reach the webhook only if the WhatsApp Business Account (WABA) lists our app in
+ * "subscribed_apps". Subscribing the app to the "messages" field is the other half; both are needed.
+ */
+export async function subscribedApps(cfg: WaConfig, token: string, subscribe = false, fetchImpl: FetchLike = fetch): Promise<string> {
+  const url = api(cfg, `${cfg.wabaId}/subscribed_apps`);
+  if (subscribe) {
+    const p = await fetchImpl(url, { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+    if (!p.ok) return `subscribe failed ${p.status}: ${(await p.text()).slice(0, 300)}`;
+  }
+  const r = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+  const j = (await r.json()) as { data?: { whatsapp_business_api_data?: { name?: string; id?: string } }[]; error?: { message: string } };
+  if (!r.ok) return `error ${r.status}: ${j.error?.message}`;
+  const names = (j.data ?? []).map((d) => d.whatsapp_business_api_data?.name ?? d.whatsapp_business_api_data?.id ?? "?");
+  return names.length ? names.join(", ") : "NONE (incoming messages will not be delivered)";
+}
+
 export async function templateStatus(cfg: WaConfig, token: string, fetchImpl: FetchLike = fetch): Promise<string> {
   const r = await fetchImpl(api(cfg, `${cfg.wabaId}/message_templates?name=${TEMPLATE.name}&fields=name,status,category`), { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
   const j = (await r.json()) as { data?: { name: string; status: string; category: string }[]; error?: { message: string } };

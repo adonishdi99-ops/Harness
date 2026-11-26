@@ -1,0 +1,150 @@
+{
+  "topic": "Your .env file is on GitHub",
+  "keyword": ".env",
+  "beats": [
+    {
+      "say": "You just pushed your code to GitHub and the .env file is there. Oops, that leaks your secrets.",
+      "card": {
+        "kind": "hook",
+        "title": "Is your .env public?",
+        "kicker": "Watch out"
+      },
+      "kobi": "auto",
+      "keys": [
+        ".env",
+        "leaks",
+        "secrets"
+      ]
+    },
+    {
+      "say": "Here's what a typical .env looks like, with passwords and API tokens in plain text.",
+      "card": {
+        "kind": "code",
+        "file": ".env",
+        "lines": [
+          "DB_PASSWORD=supersecret",
+          "API_KEY=replace-me",
+          "SECRET_TOKEN=replace-me"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        ".env",
+        "plain",
+        "text"
+      ]
+    },
+    {
+      "say": "Make sure .gitignore lists .env so Git never tracks it when you commit.",
+      "card": {
+        "kind": "steps",
+        "title": "Add .env to .gitignore",
+        "items": [
+          "Open .gitignore",
+          "Add a line with .env",
+          "Save the file",
+          "Commit the change"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        ".gitignore",
+        ".env",
+        "tracks"
+      ]
+    },
+    {
+      "say": "If it's already public, anyone can grab your database password, API keys, or other secrets.",
+      "card": {
+        "kind": "checklist",
+        "title": "What leaks when .env is public",
+        "items": [
+          "Database password",
+          "API keys",
+          "Other secrets"
+        ]
+      },
+      "kobi": "shocked",
+      "keys": [
+        "public",
+        "database",
+        "API"
+      ]
+    },
+    {
+      "say": "The good setup ignores .env, so it never lands in a commit. The bad one commits it and exposes everything.",
+      "card": {
+        "kind": "compare",
+        "bad": "Commits .env to repo",
+        "good": "Ignores .env with .gitignore",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "good",
+        "bad",
+        ".env"
+      ]
+    },
+    {
+      "say": "To fix it, remove the file from your history, add it to .gitignore, and push again.",
+      "card": {
+        "kind": "code",
+        "file": "remove_env.sh",
+        "lines": [
+          "git filter-repo --invert-paths",
+          "  --path .env",
+          "git push --force --all"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "history",
+        ".gitignore",
+        "push"
+      ]
+    },
+    {
+      "say": "You can ask an AI assistant to generate new secrets and update your config. It usually gets the format right.",
+      "card": {
+        "kind": "chat",
+        "app": "ChatGPT",
+        "messages": [
+          {
+            "from": "you",
+            "text": "Generate a new DB_PASSWORD and update my .env file."
+          },
+          {
+            "from": "ai",
+            "text": "Sure. Here's a fresh random password. Replace the old DB_PASSWORD line with it and keep .env out of Git."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "AI",
+        "secrets"
+      ]
+    },
+    {
+      "say": "Check your repo now. Ever pushed a .env by accident? Let me know below.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever pushed a .env by accident?"
+      },
+      "kobi": "auto",
+      "keys": [
+        ".env",
+        "accident",
+        "below"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": ".env file on GitHub? That leaks your secrets.\nMake sure .gitignore blocks it and rotate any keys you exposed.\nEver pushed a .env by accident?",
+    "instagram": ".env file on GitHub? That leaks your secrets.\nHow to stop it from being tracked and what to do if it already is.\nEver pushed a .env by accident?",
+    "x": ".env file on GitHub? That leaks your secrets.\nAdd .env to .gitignore, remove it from history, and generate new secrets.\nEver pushed a .env by accident?"
+  }
+}

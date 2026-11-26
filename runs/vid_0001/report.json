@@ -1,0 +1,118 @@
+{
+  "id": "vid_0001",
+  "briefId": "env-files-in-git",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-26T09:19:53.989Z",
+  "status": "failed",
+  "topic": {
+    "id": "env-files-in-git",
+    "title": "Your .env file is on GitHub",
+    "kind": "evergreen"
+  },
+  "rewrites": 0,
+  "llmCalls": 6,
+  "llmLog": [
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "worker": {
+    "provider": "openrouter",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "errors": [
+          "E1: beats.5.card.lines.0: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "openrouter",
+        "model": "baidu/ernie-5.5-flash-preview:free",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.17,
+    "scores": {
+      "hook": 4,
+      "clarity": 3,
+      "accuracy": 4,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5
+    },
+    "issues": [
+      "The hook could be punchier – start with a stronger alarm like \"Your .env just went public!\"",
+      "Explain the git filter-repo command a bit (it requires the tool installed) or offer an alternative like BFG or filter-branch",
+      "Clarify that .gitignore stops future commits but doesn't remove already‑pushed secrets – you need to rewrite history and rotate keys",
+      "The AI‑assistant suggestion feels like a side‑track; consider trimming or framing it as an optional tip"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 43.42,
+    "transcriptMatch": 0.878
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": false,
+      "details": [
+        "transcript matches 88% of script words (need 90%)"
+      ]
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 43 s; target is 45–90 s"
+  ],
+  "files": [],
+  "failure": "checks failed: V1 transcript matches 88% of script words (need 90%)"
+}

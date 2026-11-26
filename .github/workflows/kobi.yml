@@ -68,6 +68,8 @@ jobs:
             runs/*/thumb.jpg
             runs/*/draft.json
             runs/*/report.json
+            runs/*/voice.wav
+            runs/*/voice.json
           if-no-files-found: ignore
           retention-days: 30
       - name: Save run state (reports, topics, usage, lessons)

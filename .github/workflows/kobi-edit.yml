@@ -1,0 +1,101 @@
+# Your edit on a Kobi video, in plain words. Phone: Actions → kobi-edit → Run workflow.
+# The worker revises THAT draft as your note says (nothing else), then checks → judge → render → WhatsApp.
+# If the spoken words didn't change, the original Mako recording is reused (no Gemini request).
+# Lines in your note that start with "lesson:" become rules for every future video.
+name: kobi-edit
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Video to edit, e.g. vid_0002"
+        required: true
+        type: string
+      note:
+        description: "What to change, in your own words (add 'lesson: ...' for rules for all videos)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: harness
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # latest main when the job starts (a queued run must see the previous run's topics/ids)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install ffmpeg + Kokoro (fallback voice)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q kokoro-onnx soundfile
+      - run: npm ci
+      - name: Cache voice tools
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: voice-tools-kokoro-1.0-rhubarb-1.14.0
+      - name: Download voice tools (first run only)
+        run: |
+          mkdir -p .cache/kokoro .cache/rhubarb
+          K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f .cache/kokoro/kokoro-v1.0.int8.onnx ] || curl -sSfL -o .cache/kokoro/kokoro-v1.0.int8.onnx $K/kokoro-v1.0.int8.onnx
+          [ -f .cache/kokoro/voices-v1.0.bin ] || curl -sSfL -o .cache/kokoro/voices-v1.0.bin $K/voices-v1.0.bin
+          if [ ! -x .cache/rhubarb/rhubarb ]; then
+            curl -sSfL -o /tmp/rhubarb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+            unzip -q -o /tmp/rhubarb.zip -d /tmp/rb && cp -r /tmp/rb/Rhubarb-Lip-Sync-1.14.0-Linux/* .cache/rhubarb/
+          fi
+      - name: Get the original recording (to reuse if the words don't change)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^vid_[0-9]+$ ]] || { echo "run_id must look like vid_0002"; exit 1; }
+          SRC=$(jq -r '.actionsRunId // empty' "runs/$RUN_ID/report.json")
+          if [ -n "$SRC" ] && gh run download "$SRC" -R "$GITHUB_REPOSITORY" -D /tmp/orig 2>/dev/null; then
+            D=$(dirname "$(find /tmp/orig -path "*$RUN_ID/voice.json" | head -1)" 2>/dev/null)
+            [ -f "$D/voice.wav" ] && echo "VOICE_DIR=$D" >> "$GITHUB_ENV" && echo "found the original recording"
+          fi
+          echo "done (no recording = the voice is made fresh if needed)"
+      - name: Make the edited version (real model calls)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          RUN_ID: ${{ inputs.run_id }} # inputs through env, never pasted into the script
+          EDIT_NOTE: ${{ inputs.note }}
+        run: npx tsx src/harness/cli.ts kobi-edit --run "$RUN_ID" ${VOICE_DIR:+--voice-dir "$VOICE_DIR"}
+      - name: Upload video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kobi-edit-${{ github.run_number }}
+          path: |
+            runs/*/video.mp4
+            runs/*/preview.mp4
+            runs/*/thumb.jpg
+            runs/*/draft.json
+            runs/*/report.json
+            runs/*/voice.wav
+            runs/*/voice.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Save run state (reports, topics, usage, lessons)
+        if: always()
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/*/report.json runs/*/draft.json memory 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "kobi-edit: run $(date -u +%FT%H:%MZ) [skip ci]" && git pull --rebase -q && git push)

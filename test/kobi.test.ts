@@ -152,3 +152,46 @@ test("accuracy below 4 forces a rewrite, and fails the run if the rewrite is sti
   assert.equal(r2.status, "failed");
   assert.match(r2.failure!, /accuracy 3\/5/);
 });
+
+test("splitNote: plain-words edit vs 'lesson:' lines", async () => {
+  const { splitNote } = await import("../src/harness/kobi.ts");
+  assert.deepEqual(splitNote("hook is too slow, start with the leak\nlesson: never say force-push removes history"),
+    { edit: "hook is too slow, start with the leak", lessons: ["never say force-push removes history"] });
+});
+
+test("kobi-edit: revises the reviewed draft, reuses the voice when words don't change, re-voices when they do", async () => {
+  const { editKobiVideo } = await import("../src/harness/kobi.ts");
+  const { previewVoice } = await import("../src/harness/explainer.ts");
+  const root = sandbox(0);
+  const first = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW }))!;
+  assert.equal(first.status, "awaiting-review", first.failure);
+  // the original recording, as the edit workflow would download it
+  const vdir = join(root, "orig");
+  mkdirSync(vdir);
+  const script = good.beats.map((b: { say: string }) => b.say.trim()).join(" ");
+  const pv = previewVoice(script);
+  writeFileSync(join(vdir, "voice.json"), JSON.stringify(pv.voice)); writeFileSync(join(vdir, "voice.wav"), pv.wav);
+
+  // 1. visual-only edit (a card's code changes, words don't) → voice reused, no TTS
+  const visual = structuredClone(good); visual.beats[1].card.lines[0] = "import OpenAI from \"openai\"; // hi";
+  let sawEditPrompt = false;
+  const llm1 = fakeFetch({ worker: [visual], judge: [verdict(5)] });
+  const spy = (async (url: unknown, init?: RequestInit) => { if (String(init?.body ?? "").includes("ADONIS'S EDIT NOTE")) sawEditPrompt = true; return llm1(url as string, init); }) as typeof fetch;
+  const e1 = await editKobiVideo({ root, runId: first.id, note: "add a comment on the first code line\nlesson: keep code comments short", voiceDir: vdir, render: false, env: KEYS, fetchImpl: routed(spy), now: () => NOW });
+  assert.equal(e1.status, "awaiting-review", e1.failure);
+  assert.ok(sawEditPrompt, "the worker got the current draft + note");
+  assert.deepEqual(e1.editOf, { runId: first.id, note: "add a comment on the first code line", voiceReused: true });
+  assert.equal(e1.voice!.provider, "fake"); // the reused preview recording, not a new one
+  assert.equal(JSON.parse(readFileSync(join(root, `runs/${first.id}/report.json`), "utf8")).status, "edited");
+  assert.match(readFileSync(join(root, "memory/lessons-learned.md"), "utf8"), /keep code comments short/);
+
+  // 2. words changed → no reuse (preview voice made fresh)
+  const reworded = structuredClone(good); reworded.beats[0].say = "So you vibe coded your app and it works. Nice! Before you ship it, check where your API key lives.";
+  const e2 = await editKobiVideo({ root, runId: e1.id, note: "tighten the hook", voiceDir: vdir, render: false, preview: true, env: KEYS,
+    fetchImpl: routed(fakeFetch({ worker: [reworded], judge: [verdict(5)] })), now: () => NOW });
+  assert.equal(e2.status, "awaiting-review", e2.failure);
+  assert.equal(e2.editOf!.voiceReused, false);
+
+  // failed runs can't be edited
+  await assert.rejects(editKobiVideo({ root, runId: "vid_9999", note: "x", render: false, env: KEYS }), /ENOENT|no such file/);
+});

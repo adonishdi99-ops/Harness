@@ -1,0 +1,141 @@
+{
+  "id": "vid_0002",
+  "briefId": "env-files-in-git",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-26T14:08:04.453Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "env-files-in-git",
+    "title": "Your .env file is on GitHub",
+    "kind": "evergreen"
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "status": "ok"
+    }
+  ],
+  "worker": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "errors": [
+          "E2: beat 2: key \"password\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"ignore\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"force\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"accident\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.5,
+    "scores": {
+      "hook": 4,
+      "clarity": 5,
+      "accuracy": 3,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5
+    },
+    "issues": [
+      "Inaccurate claim that .gitignore prevents tracking an already‑tracked .env file",
+      "Hook could be tighter with a stronger, more immediate hook phrase",
+      "CTA could be phrased as a direct question to boost comments"
+    ],
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+  },
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 65.33,
+    "transcriptMatch": 0.923,
+    "transcript": "Okay, so you just pushed your code and, oops, your .env file is now public on GitHub. That means anyone can clone the repo and see your secrets right away. That file often holds API keys, tokens, and passwords that protect your services. Once it's on GitHub, anyone can grab them and misuse them. If .gitignore doesn't list .env, Git will track it and push it with every commit, exposing everything you thought was private. First, add .env to .gitignore, so future commits ignore it. Then, remove the file from the repository's history. And finally, rotate any leaked secrets to close the gap. Committing secrets is a big risk that can cost you time and money. Ignoring them keeps your credentials safe and out of attackers' hands. Run git rm cached .env commit, then force push to erase it from the remote. and after that change the keys everywhere you use them to ensure no old token remains. Tell me if this ever happened to you and what you did to fix it."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0002/video.mp4",
+    "runs/vid_0002/preview.mp4",
+    "runs/vid_0002/thumb.jpg"
+  ],
+  "whatsapp": "sent (text; template failed: WhatsApp API 404: {\"error\":{\"message\":\"(#132001) Template name does not exist in the translation\",\"code\":132001,\"type\":\")"
+}

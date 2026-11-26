@@ -1,0 +1,113 @@
+{
+  "topic": "Your .env file is on GitHub",
+  "keyword": ".env file",
+  "beats": [
+    {
+      "say": "You just pushed your code, and oops—your .env file is now public on GitHub. That means anyone can clone the repo and see your secrets right away.",
+      "card": {
+        "kind": "hook",
+        "title": "Is your .env file public?",
+        "kicker": "Watch out"
+      },
+      "kobi": "auto",
+      "keys": [
+        ".env",
+        "public"
+      ]
+    },
+    {
+      "say": "That file often holds API keys, tokens, and passwords that protect your services. Once it's on GitHub, anyone can grab them and misuse them.",
+      "card": {
+        "kind": "code",
+        "file": ".env",
+        "lines": [
+          "API_KEY=abcd1234",
+          "DB_PASSWORD=supersecret",
+          "TOKEN=xyz789"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "passwords"
+      ]
+    },
+    {
+      "say": "If .gitignore doesn't list .env, Git will track it and push it with every commit, exposing everything you thought was private.",
+      "card": {
+        "kind": "code",
+        "file": ".gitignore",
+        "lines": [
+          "# ignore environment files",
+          ".env"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        ".gitignore"
+      ]
+    },
+    {
+      "say": "First, add .env to .gitignore so future commits ignore it, then remove the file from the repository's history, and finally rotate any leaked secrets to close the gap.",
+      "card": {
+        "kind": "steps",
+        "title": "Fix the leak",
+        "items": [
+          "Add .env to .gitignore",
+          "Remove .env from history",
+          "Rotate leaked keys"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "add",
+        "rotate"
+      ]
+    },
+    {
+      "say": "Committing secrets is a big risk that can cost you time and money. Ignoring them keeps your credentials safe and out of attackers' hands.",
+      "card": {
+        "kind": "compare",
+        "bad": "Commit .env with secrets",
+        "good": "Ignore .env in .gitignore",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Ignoring"
+      ]
+    },
+    {
+      "say": "Run git rm --cached .env, commit, then force‑push to erase it from the remote, and after that change the keys everywhere you used them to ensure no old token remains.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ git rm --cached .env",
+          "$ git commit -m \"Remove env file\"",
+          "$ git push --force"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "force‑push"
+      ]
+    },
+    {
+      "say": "Tell me if this ever happened to you, and what you did to fix it.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever pushed a .env by accident?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "ever"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Your .env file is on GitHub? Your secrets are exposed.\nAdd it to .gitignore, purge the history, rotate keys.\nEver pushed a .env by accident? Let me know below 👇",
+    "instagram": "Your .env file is on GitHub? Your secrets are exposed.\nAdd it to .gitignore, remove it from history, rotate keys.\nEver pushed a .env by accident? Comment your story.",
+    "x": "Your .env file is on GitHub? Your secrets are exposed.\nAdd to .gitignore, delete from history, rotate keys. Ever pushed a .env by accident?"
+  }
+}

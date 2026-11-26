@@ -1,6 +1,6 @@
 {
   "other": {
-    "count": 1,
-    "last": "E1: beats.5.card.lines.0: Too big: expected string to have <=34 characters"
+    "count": 5,
+    "last": "E2: beat 7: key \"accident\" is not a word in its \"say\" line"
   }
 }

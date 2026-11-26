@@ -7,6 +7,14 @@
       "runId": "vid_0001",
       "at": "2026-11-26T09:19:53.989Z",
       "status": "failed"
+    },
+    {
+      "id": "env-files-in-git",
+      "title": "Your .env file is on GitHub",
+      "kind": "evergreen",
+      "runId": "vid_0002",
+      "at": "2026-11-26T14:08:04.453Z",
+      "status": "awaiting-review"
     }
   ]
 }

@@ -1,0 +1,41 @@
+# Handoff — Kobi Explains harness (state on 2026-11-26)
+
+Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up the work.
+
+## What exists and works (verified on GitHub with real calls)
+- **Explainer format** (`src/explainer.schema.ts`, `src/harness/explainer.ts`, `src/remotion/explainer/`):
+  10 cards (hook, code, terminal, chat, post, checklist, steps, compare, stat, screenshot) + required **CTA**
+  as the last beat. Checks E1–E5 before any voice request, E6 pacing after. Kobi steps between 3 spots,
+  points with either arm, ultra-wide "Kobi here." outro (take `outro-low`, holds 1.9 s).
+- **Voice:** Gemini TTS `gemini-3.8-flash-tts`, voice Mako, with director's notes (`config.voice.direction`).
+  Free tier = **10 requests/day, 3/min** (resets 09:00 Lagos). Kokoro fallback. V1 transcript ≥ 90%.
+- **Automation** (`src/harness/kobi.ts`, `topics.ts`, `.github/workflows/kobi.yml`): topic (evergreen list
+  `knowledge/topics/evergreen.md`, docs-sourced AI-tool topics, trending every 3rd video from HN/dev.to) →
+  free worker writes draft (retries on check errors) → judge (rewrite once; **accuracy must be ≥ 4/5**) →
+  voice → render → WhatsApp alert. Daily schedule exists but is **OFF** (`KOBI_SCHEDULE_ENABLED`).
+- **Review:** Actions → `review` (post / redo / kill). **Edit:** Actions → `kobi-edit` (run id + plain-words
+  note; `lesson:` lines → all videos; voice reused if words unchanged). Edit is unit-tested, **not yet run live**.
+- **WhatsApp:** Meta Cloud API **test number** (app "Harness Agent Employees", ids in `config.whatsapp`,
+  `WHATSAPP_TOKEN` + `WHATSAPP_TO` in GitHub Secrets). Alerts work as plain text inside the 24 h window.
+  Template `video_ready` submitted; Meta re-filed it as MARKETING, **still PENDING**
+  (check: Actions → `whatsapp-setup`, status only by default).
+
+## Runs so far
+- `vid_0001` failed (V1 88% on ".env" → fixed). `vid_0002` = ".env on GitHub", awaiting review: **inaccurate**
+  (claims git rm --cached + force push removes history) → should be **redo** or **kobi-edit**.
+- The .env topic repeated only because of those test runs; the next run takes the next evergreen topic.
+
+## Not done / next phases (each needs Adonis's go)
+1. Live test of `kobi-edit` (use vid_0002) and of a trending-topic video.
+2. WhatsApp **replies** ("post" / edit notes by message): needs an always-on webhook (small server, e.g.
+   Render/Vercel) receiving Meta webhooks and dispatching the GitHub workflows.
+3. Posting to TikTok / YouTube Shorts / Instagram (Creator/Business account) / X after a `post` decision
+   (Buffer free = 3 channels, or SM Connector).
+4. Turn on the daily schedule after a few good worker videos; maybe 2–3 videos/day within 10 Gemini requests.
+5. Handles `kobiexplains` not created yet.
+
+## Gotchas
+- Tests: `npm test` (69 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
+  from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
+- Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

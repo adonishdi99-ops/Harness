@@ -1,0 +1,23 @@
+# One-off: submit the "video_ready" WhatsApp template for Meta's review, show its status and send a
+# test message to WHATSAPP_TO. Safe to re-run (to check if Meta approved the template).
+name: whatsapp-setup
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Template + test message
+        env:
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+        run: npx tsx src/harness/cli.ts whatsapp

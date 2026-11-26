@@ -7,6 +7,7 @@
  *   npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
  *   npx tsx src/harness/cli.ts explainer --draft fixtures/explainer/api-key.draft.json --out runs/explainer [--render] [--preview]
  *     (Kobi explainer: checks E1–E5 → one voice request → beat timing → E6 → render; --preview = silent fake voice, layout only)
+ *   npx tsx src/harness/cli.ts kobi [--no-render] [--preview]   (one automatic Kobi Explains video, for review)
  *   npx tsx src/harness/cli.ts outro --wav <chosen take.wav> --text "Kobi here." [--provider gemini]
  *     (installs the signature outro line used at the end of every video)
  *     (several ways of saying a line with the real voice, in one labelled video to pick by ear)
@@ -22,7 +23,8 @@ import { makeVoice, readWav, rhubarb } from "./voice.ts";
 import { makeTakes, parseTakes } from "./takes.ts";
 import { renderScene } from "./render.ts";
 import type { HarnessConfig } from "./llm.ts";
-import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type ExplainerScene } from "./explainer.ts";
+import { checkDraft } from "./explainer.ts";
+import { buildExplainer, makeKobiVideo } from "./kobi.ts";
 import { parseFacts } from "../validate_scene.ts";
 
 const args = process.argv.slice(2);
@@ -96,37 +98,20 @@ async function main(): Promise<number> {
       const pre = checkDraft(JSON.parse(readFileSync(join(root, draftPath), "utf8")), { facts, root });
       console.log(JSON.stringify(pre.checks));
       if (!pre.draft || pre.checks.some((c) => !c.pass)) return 1;
-      const draft = pre.draft, script = explainerScript(draft);
-      mkdirSync(join(root, out), { recursive: true });
-      writeFileSync(join(root, out, "script.txt"), script + "\n");
-      // 2. voice (one request for the whole script)
-      let voice;
-      if (preview) {
-        const p = previewVoice(script);
-        voice = p.voice;
-        writeFileSync(join(root, out, "voice.wav"), p.wav);
-      } else {
-        const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
-        voice = await makeVoice({ root, text: script, outDir: out, cfg: cfg.voice });
-      }
-      console.log(JSON.stringify({ provider: voice.provider, voice: voice.voice, fallbackReason: voice.fallbackReason, duration: voice.duration,
-        transcriptMatch: voice.transcriptMatch, checks: voice.checks }));
-      // 3. timing + pacing
-      const beats = timeBeats(draft, voice), timing = checkTiming(beats, voice);
-      console.log(JSON.stringify({ E6: timing.check, warnings: timing.warnings }));
-      mkdirSync(join(root, "public/_voice"), { recursive: true });
-      copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/explainer.wav"));
-      const scene: ExplainerScene = { version: 1, id: flag("--id") ?? `exp_${draftPath.replace(/\W+/g, "_")}`, topic: draft.topic, look: flag("--look"),
-        audio: "_voice/explainer.wav", voice, outro: JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8")), beats };
-      writeFileSync(join(root, out, "scene.json"), JSON.stringify(scene));
-      let ok = voice.checks.every((c) => c.pass) && timing.check.pass;
-      if (ok && args.includes("--render")) {
-        const r = await renderScene({ root, scenePath: join(out, "scene.json"), outDir: out, minSeconds: 0, maxSeconds: 600,
-          chrome: process.env.CHROME || undefined, composition: "Explainer" });
-        console.log(JSON.stringify(r.check, null, 2));
-        ok = r.check.pass;
-      }
-      return ok ? 0 : 1;
+      const built = await buildExplainer({ root, draft: pre.draft, out, preview, render: args.includes("--render"), look: flag("--look"),
+        id: flag("--id") ?? `exp_${draftPath.replace(/\W+/g, "_")}` });
+      const v = built.voice;
+      console.log(JSON.stringify({ provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch }));
+      console.log(JSON.stringify({ checks: built.checks, warnings: built.warnings }, null, 2));
+      return built.pass ? 0 : 1;
+    }
+    case "kobi": {
+      // one fully automatic Kobi Explains video: topic → worker → checks → judge → voice → render → review
+      const r = await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview") });
+      if (!r) return 0;
+      console.log(JSON.stringify({ id: r.id, status: r.status, topic: r.topic, worker: r.worker && { provider: r.worker.provider, model: r.worker.model, drafts: r.worker.attempts.length },
+        judge: r.judge, voice: r.voice, failure: r.failure }, null, 2));
+      return r.status === "awaiting-review" ? 0 : 1;
     }
     case "outro": {
       const wav = flag("--wav"), text = flag("--text") ?? "Kobi here.";
@@ -142,7 +127,7 @@ async function main(): Promise<number> {
       return 0;
     }
     default:
-      console.error("usage: cli.ts produce|review|voice|takes|explainer|outro ...");
+      console.error("usage: cli.ts produce|review|voice|takes|explainer|kobi|outro ...");
       return 2;
   }
 }

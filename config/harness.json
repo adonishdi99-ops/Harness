@@ -66,5 +66,9 @@
     "whisperModel": "whisper-large-v3-turbo",
     "requestTimeoutMs": 120000,
     "direction": "Kobi is a young dev explaining tech to a friend: relaxed, casual and warm, never a news-reader or ad voice. Statements land flat or go down at the end; only real questions go up. Keep the energy steady and natural, small pauses where a person would breathe."
+  },
+  "kobi": {
+    "_comment": "Kobi Explains: every Nth video is a trending topic (when a fresh story fits), the rest come from knowledge/topics/evergreen.md in order.",
+    "trendingEvery": 3
   }
 }

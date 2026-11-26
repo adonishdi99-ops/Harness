@@ -14,6 +14,7 @@ import { judgeDraft, type JudgeResult } from "./judge.ts";
 import { AllProvidersFailedError, LlmBudgetError, LlmClient, type HarnessConfig } from "./llm.ts";
 import { renderScene, type RenderResult } from "./render.ts";
 import { Store } from "./store.ts";
+import { Topics } from "./topics.ts";
 import { WorkerFailed, writeScene, type WorkerResult } from "./worker.ts";
 
 export type RunStatus = "awaiting-review" | "failed" | "approved" | "redo" | "killed";
@@ -174,7 +175,10 @@ export function review(opts: { root: string; runId: string; decision: "post" | "
   if (opts.decision !== "post") {
     store.appendLesson({ date: at.slice(0, 10), runId: r.id, pillar: r.pillar, status: opts.decision, reason: opts.reason.trim() });
   }
-  if (opts.decision === "redo") {
+  if ((r as { project: string }).project === "kobi") {
+    // Kobi videos come from topics, not briefs: a redo frees the topic so it gets made again.
+    new Topics(opts.root).setStatus(r.id, r.status);
+  } else if (opts.decision === "redo") {
     store.updateBrief(r.briefId, (b) => {
       b.status = "queued";
       b.notes.push(`${r.id} was rejected: ${opts.reason.trim()}`);

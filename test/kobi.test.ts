@@ -1,0 +1,108 @@
+/** Kobi Explains automation: topics, trending scout, worker/judge loop → run report. Fake LLM + fake feeds, no network. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fakeFetch } from "../src/harness/fake.ts";
+import { factsFor, makeKobiVideo } from "../src/harness/kobi.ts";
+import { parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
+import { review } from "../src/harness/pipeline.ts";
+import { parseFacts } from "../src/validate_scene.ts";
+
+const repo = new URL("..", import.meta.url).pathname;
+const read = (p: string) => readFileSync(join(repo, p), "utf8");
+const KEYS = { OPENROUTER_API_KEY: "k", GROQ_API_KEY: "k", GEMINI_API_KEY: "k" };
+const good = JSON.parse(read("fixtures/explainer/api-key.draft.json"));
+const verdict = (n: number) => ({ scores: { hook: n, clarity: n, accuracy: n, voice: n, visuals: n, cta: n }, issues: n < 4 ? ["hook is weak"] : [] });
+const NOW = new Date("2026-11-26T09:00:00Z");
+
+function sandbox(trendingEvery = 3): string {
+  const dir = mkdtempSync(join(tmpdir(), "kobi-"));
+  for (const p of ["config", "prompts", "assets", "knowledge"]) cpSync(join(repo, p), join(dir, p), { recursive: true });
+  mkdirSync(join(dir, "fixtures/explainer"), { recursive: true });
+  cpSync(join(repo, "fixtures/explainer/api-key.draft.json"), join(dir, "fixtures/explainer/api-key.draft.json"));
+  const cfg = JSON.parse(readFileSync(join(dir, "config/harness.json"), "utf8"));
+  cfg.kobi.trendingEvery = trendingEvery;
+  writeFileSync(join(dir, "config/harness.json"), JSON.stringify(cfg));
+  return dir;
+}
+
+const ARTICLE = `<html><body><nav>menu</nav><article><h1>AI tool leaked keys</h1>${"<p>A popular AI coding tool shipped a bug that exposed about 4,000 API keys in public build logs. ".repeat(12)}</p></article><script>x()</script></body></html>`;
+/** Feeds + article by URL; everything else goes to the scripted LLM. */
+function routed(llm: typeof fetch): typeof fetch {
+  return (async (url: unknown, init?: RequestInit) => {
+    const u = String(url);
+    if (u.includes("hn.algolia.com")) return Response.json({ hits: [
+      { title: "Who is hiring? (November)", url: "https://example.com/jobs", points: 900, created_at: "2026-11-26T01:00:00Z", objectID: "1" },
+      { title: "Popular AI coding tool leaked API keys in build logs", url: "https://example.com/story", points: 640, created_at: "2026-11-26T03:00:00Z", objectID: "2" },
+      { title: "A history of typewriters", url: "https://example.com/type", points: 700, created_at: "2026-11-26T02:00:00Z", objectID: "3" },
+    ] });
+    if (u.includes("dev.to/api")) return Response.json([]);
+    if (u === "https://example.com/story") return new Response(ARTICLE, { status: 200 });
+    return llm(url as string, init);
+  }) as typeof fetch;
+}
+
+test("evergreen list parses in order; used topics are skipped", async () => {
+  const t = parseEvergreen(read("knowledge/topics/evergreen.md"));
+  assert.ok(t.length >= 10);
+  assert.equal(t[0].id, "env-files-in-git");
+  assert.equal(new Set(t.map((x) => x.id)).size, t.length, "topic ids must be unique");
+  const root = sandbox(0), topics = new Topics(root);
+  topics.record(t[0], "vid_0001", "approved");
+  assert.equal((await topics.pick({ trendingEvery: 0 }))!.id, t[1].id);
+  topics.setStatus("vid_0001", "redo"); // a redo frees the topic again
+  assert.equal((await topics.pick({ trendingEvery: 0 }))!.id, t[0].id);
+});
+
+test("scout keeps fitting tech stories, drops hiring/off-topic, saves source text", async () => {
+  const c = await scoutTrending(routed(fakeFetch({ worker: [], judge: [] })), NOW);
+  assert.deepEqual(c.map((x) => x.url), ["https://example.com/story"]);
+  const root = sandbox(1);
+  const t = (await new Topics(root).pick({ trendingEvery: 1, fetchImpl: routed(fakeFetch({ worker: [], judge: [] })), now: NOW }))!;
+  assert.equal(t.kind, "trending");
+  assert.match(t.source!.text, /4,000 API keys/);
+  assert.doesNotMatch(t.source!.text, /menu|x\(\)/);
+  // numbers in the source become allowed facts for that video only
+  const base = parseFacts(read("knowledge/facts.md"));
+  assert.ok(factsFor(base, t).allowedNumbers.has("4000"));
+  assert.ok(!base.allowedNumbers.has("4000"));
+});
+
+test("makeKobiVideo: rejected draft gets fixed, judged, voiced (preview) and queued for review", async () => {
+  const root = sandbox(0);
+  const bad = structuredClone(good); bad.beats.pop(); // no CTA → E2 rejects it
+  const llm = fakeFetch({ worker: [bad, good], judge: [verdict(4)] });
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.topic.id, "env-files-in-git");
+  assert.equal(r.worker!.attempts.length, 2);
+  assert.match(r.worker!.attempts[0].errors.join(), /E2/);
+  assert.equal(r.judge!.status, "scored");
+  assert.equal(r.voice!.provider, "fake");
+  assert.ok(existsSync(join(root, `runs/${r.id}/draft.json`)) && existsSync(join(root, `runs/${r.id}/scene.json`)));
+  assert.equal(new Topics(root).log().done[0].status, "awaiting-review");
+  // Adonis says redo → the topic is free again; post → approved
+  review({ root, runId: r.id, decision: "redo", reason: "hook too slow" });
+  assert.equal(new Topics(root).log().done[0].status, "redo");
+  assert.match(readFileSync(join(root, "memory/lessons-learned.md"), "utf8"), /hook too slow/);
+});
+
+test("weak judge score → one rewrite with the judge's notes", async () => {
+  const root = sandbox(0);
+  const llm = fakeFetch({ worker: [good, good], judge: [verdict(2), verdict(5)] });
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.rewrites, 1);
+  assert.equal(r.judge!.status === "scored" && r.judge!.average, 5);
+});
+
+test("a worker that never passes the checks fails the run and frees the topic", async () => {
+  const root = sandbox(0), bad = structuredClone(good); bad.beats.pop();
+  const llm = fakeFetch({ worker: [bad, bad, bad, bad, bad], judge: [] });
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
+  assert.equal(r.status, "failed");
+  assert.match(r.failure!, /worker failed/);
+  assert.equal(new Topics(root).usedIds().has("env-files-in-git"), false);
+});

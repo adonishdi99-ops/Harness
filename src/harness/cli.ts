@@ -129,6 +129,7 @@ async function main(): Promise<number> {
       const cfg = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp: import("./whatsapp.ts").WaConfig }).whatsapp;
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       if (!token || !to) { console.error("WHATSAPP_TOKEN and WHATSAPP_TO must be set (GitHub Secrets)"); return 2; }
+      if (args.includes("--status")) { console.log("template status:", await templateStatus(cfg, token)); return 0; }
       console.log("hello_world:", JSON.stringify(await sendHelloWorld(cfg, { token, to }).catch((e: Error) => e.message)).slice(0, 300));
       console.log("template:", await createTemplate(cfg, token));
       console.log("template status:", await templateStatus(cfg, token));

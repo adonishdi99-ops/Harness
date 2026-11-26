@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # latest main when the job starts (a queued run must see the previous run's topics/ids)
       - uses: actions/setup-node@v4
         with:
           node-version: 22

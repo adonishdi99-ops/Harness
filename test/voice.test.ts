@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseTakes } from "../src/harness/takes.ts";
 import {
+  resegment,
   alignWords, envelope, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPrompt, type VoiceConfig, type Word,
 } from "../src/harness/voice.ts";
 
@@ -163,4 +164,11 @@ test("ttsPrompt puts director's notes before the transcript, only when given", (
 test("parseTakes reads an optional per-take direction", () => {
   assert.deepEqual(parseTakes("a | Hi.\nb | calm | Kobi here."), [{ label: "a", text: "Hi." }, { label: "b", direction: "calm", text: "Kobi here." }]);
   assert.throws(() => parseTakes("a | b | c | d"));
+});
+
+test("resegment: Whisper's 'dot env' / 'dotenv' match a script's .env", () => {
+  const words = new Set([".env", "file"].map(norm));
+  const out = resegment([{ w: "dot", start: 0, end: 0.2 }, { w: "env", start: 0.2, end: 0.5 }, { w: "dotenv", start: 0.6, end: 1 }, { w: "file", start: 1, end: 1.3 }], words);
+  assert.deepEqual(out.map((w) => norm(w.w)), ["env", "env", "file"]);
+  assert.equal(out[0].start, 0);
 });

@@ -252,6 +252,9 @@ export function resegment(heard: Word[], scriptWords: Set<string>): Word[] {
   for (let i = 0; i < split.length; i++) {
     const a = norm(split[i].w), b = i + 1 < split.length ? norm(split[i + 1].w) : "";
     if (b && !scriptWords.has(a) && scriptWords.has(a + b)) { out.push({ w: split[i].w + split[i + 1].w, start: split[i].start, end: split[i + 1].end }); i++; }
+    // dotfiles: the script says ".env" (norm "env"), Whisper writes "dot env" or "dotenv"
+    else if (a === "dot" && b && scriptWords.has(b) && !scriptWords.has("dot")) { out.push({ w: split[i + 1].w, start: split[i].start, end: split[i + 1].end }); i++; }
+    else if (a.startsWith("dot") && !scriptWords.has(a) && scriptWords.has(a.slice(3))) out.push({ ...split[i], w: a.slice(3) });
     else out.push(split[i]);
   }
   return out;

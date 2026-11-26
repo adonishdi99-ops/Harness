@@ -16,7 +16,7 @@ import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type
 import { AllProvidersFailedError, extractJson, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
 import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
-import { Topics, type Topic } from "./topics.ts";
+import { fetchSourceText, Topics, type Topic } from "./topics.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
 import { notify, type WaConfig } from "./whatsapp.ts";
 
@@ -30,12 +30,19 @@ export type BuiltVideo = { voice: VoiceData; scene: ExplainerScene; checks: Chec
 export async function buildExplainer(opts: {
   root: string; draft: ExplainerDraft; out: string; id: string; preview?: boolean; render?: boolean; look?: string;
   env?: Record<string, string | undefined>; fetchImpl?: typeof fetch;
+  /** Reuse a recording whose words match this script exactly (no new Gemini request). */
+  reuse?: { voice: VoiceData; wavPath: string };
 }): Promise<BuiltVideo> {
   const { root, draft, out } = opts, script = explainerScript(draft);
   mkdirSync(join(root, out), { recursive: true });
   writeFileSync(join(root, out, "script.txt"), script + "\n");
   let voice: VoiceData;
-  if (opts.preview) {
+  if (opts.reuse) {
+    if (opts.reuse.voice.text.trim() !== script.trim()) throw new Error("reuse: the recording's words don't match this script");
+    voice = opts.reuse.voice;
+    copyFileSync(opts.reuse.wavPath, join(root, out, "voice.wav"));
+    writeFileSync(join(root, out, "voice.json"), JSON.stringify(voice));
+  } else if (opts.preview) {
     const p = previewVoice(script);
     voice = p.voice;
     writeFileSync(join(root, out, "voice.wav"), p.wav);
@@ -84,6 +91,8 @@ export type WriteAttempt = { n: number; provider: string; model: string; errors:
 export async function writeExplainer(opts: {
   llm: LlmClient; store: Store; system: string; topic: Topic; facts: Facts; factsMd: string; example: unknown;
   maxAttempts: number; feedback?: string;
+  /** Edit mode: revise this exact draft as Adonis's note says, keep everything else. */
+  edit?: { draft: ExplainerDraft; note: string };
 }): Promise<{ draft: ExplainerDraft; provider: string; model: string; attempts: WriteAttempt[] }> {
   const messages: ChatMessage[] = [
     { role: "system", content: opts.system },
@@ -93,8 +102,10 @@ export async function writeExplainer(opts: {
       opts.store.recentLessons() ? `LESSONS FROM ADONIS'S PAST REVIEWS (follow these):\n${opts.store.recentLessons()}` : "",
       opts.store.topMistakes() ? `MOST COMMON AUTOMATIC REJECTIONS SO FAR (avoid these):\n${opts.store.topMistakes()}` : "",
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",
-      `EXAMPLE DRAFT (a different topic; copy the shape and the quality, not the words or the topic):\n${JSON.stringify(opts.example, null, 2)}`,
-      `Return the draft JSON for this topic now.`,
+      opts.edit
+        ? `CURRENT DRAFT (Adonis reviewed this video):\n${JSON.stringify(opts.edit.draft, null, 2)}\n\nADONIS'S EDIT NOTE (in his own words; do exactly what it asks, and change NOTHING else: keep every other beat's words, cards and order identical):\n${opts.edit.note}`
+        : `EXAMPLE DRAFT (a different topic; copy the shape and the quality, not the words or the topic):\n${JSON.stringify(opts.example, null, 2)}`,
+      opts.edit ? `Return the full revised draft JSON now.` : `Return the draft JSON for this topic now.`,
     ].filter(Boolean).join("\n\n") },
   ];
   const attempts: WriteAttempt[] = [];
@@ -153,7 +164,7 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
 
 export type KobiReport = {
   id: string; briefId: string; project: "kobi"; pillar: Topic["kind"]; createdAt: string;
-  status: "awaiting-review" | "failed" | "approved" | "redo" | "killed";
+  status: "awaiting-review" | "failed" | "approved" | "redo" | "killed" | "edited";
   topic: { id: string; title: string; kind: Topic["kind"]; source?: { url: string; title: string; site: string } };
   worker?: { provider: string; model: string; attempts: WriteAttempt[] };
   judge?: ExplainerJudge; rewrites: number;
@@ -162,44 +173,58 @@ export type KobiReport = {
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
   decision?: { decision: "post" | "redo" | "kill"; reason: string; at: string };
   whatsapp?: string;
+  /** GitHub Actions run that produced it (its artifact holds video + voice). */
+  actionsRunId?: string;
+  /** Set on an edited version: the run it was made from and Adonis's note. */
+  editOf?: { runId: string; note: string; voiceReused: boolean };
 };
 
 const summary = (md: string) => { const f = process.env.GITHUB_STEP_SUMMARY; if (f) appendFileSync(f, md + "\n"); };
 
-export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport | null> {
-  const store = new Store(opts.root), topics = new Topics(opts.root), now = (opts.now ?? (() => new Date()))();
-  const cfg = store.readJson<HarnessConfig & { kobi: KobiConfig; whatsapp?: WaConfig }>("config/harness.json");
-  const env = opts.env ?? process.env;
+type Ctx = {
+  root: string; store: Store; topics: Topics; cfg: HarnessConfig & { kobi: KobiConfig; whatsapp?: WaConfig };
+  env: Record<string, string | undefined>; fetchImpl?: typeof fetch; now: Date; render: boolean; preview?: boolean;
+};
+
+function context(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Ctx {
+  const store = new Store(opts.root);
+  return { root: opts.root, store, topics: new Topics(opts.root), cfg: store.readJson("config/harness.json"), env: opts.env ?? process.env,
+    fetchImpl: opts.fetchImpl, now: (opts.now ?? (() => new Date()))(), render: opts.render, preview: opts.preview };
+}
+
+/** Draft (new or edited) → judge (one rewrite if weak) → voice (or reuse) → render → report + WhatsApp. */
+async function runVideo(c: Ctx, topic: Topic, o: {
+  edit?: { runId: string; draft: ExplainerDraft; note: string; voice?: { voice: VoiceData; wavPath: string } };
+}): Promise<KobiReport> {
+  const { store, topics, cfg, env, now } = c;
   const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
   const tell = async (what: string, details: string) =>
-    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], opts.fetchImpl ?? fetch);
-  const topic = await topics.pick({ trendingEvery: cfg.kobi.trendingEvery, fetchImpl: opts.fetchImpl, now });
-  if (!topic) {
-    summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
-    return null;
-  }
-  const llm = new LlmClient(cfg, opts.env ?? process.env, opts.fetchImpl ?? fetch);
+    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], c.fetchImpl ?? fetch);
+  const llm = new LlmClient(cfg, env, c.fetchImpl ?? fetch);
   const factsMd = store.readText("knowledge/facts.md"), facts = factsFor(parseFacts(factsMd), topic);
   const system = store.readText("prompts/explainer.md"), judgeSystem = store.readText("prompts/explainer-judge.md");
   const example = JSON.parse(store.readText("fixtures/explainer/api-key.draft.json"));
-  const id = store.nextRunId(), out = `runs/${id}`;
+  const id = store.nextRunId(), out = `runs/${id}`, label = o.edit ? `Edited Kobi video (${id}, edit of ${o.edit.runId})` : `New Kobi video (${id})`;
   const report: KobiReport = {
     id, briefId: topic.id, project: "kobi", pillar: topic.kind, createdAt: now.toISOString(), status: "failed",
     topic: { id: topic.id, title: topic.title, kind: topic.kind, source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site } },
-    rewrites: 0, llmCalls: 0, llmLog: [],
+    rewrites: 0, llmCalls: 0, llmLog: [], actionsRunId: env.GITHUB_RUN_ID,
+    editOf: o.edit && { runId: o.edit.runId, note: o.edit.note, voiceReused: false },
   };
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
+  const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
+    edit: o.edit && { draft: o.edit.draft, note: o.edit.note } });
+  const judge = (d: ExplainerDraft, avoid: string) => judgeExplainer({ llm, system: judgeSystem, topic, draft: d, avoidProvider: avoid, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
   topics.record(topic, id, "in-progress", now);
   try {
-    let w = await writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts });
-    let j = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w.draft, avoidProvider: w.provider, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
+    let w = await write();
+    let j = await judge(w.draft, w.provider);
     if (j.status === "scored" && !j.pass && cfg.limits.judgeRewrites > 0) {
       report.rewrites = 1;
       const feedback = j.issues.map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
       try {
-        const w2 = await writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback });
-        const j2 = await judgeExplainer({ llm, system: judgeSystem, topic, draft: w2.draft, avoidProvider: w2.provider, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
-        if (j2.status !== "scored" || j.status !== "scored" || j2.average >= j.average) { w = w2; j = j2; }
+        const w2 = await write(feedback), j2 = await judge(w2.draft, w2.provider);
+        if (j2.status !== "scored" || j.status !== "scored" || j2.average >= j.average || (j2.pass && !j.pass)) { w = w2; j = j2; }
       } catch (e) { console.warn(`rewrite failed, keeping the first draft: ${(e as Error).message}`); }
     }
     if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
@@ -207,37 +232,99 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     report.worker = { provider: w.provider, model: w.model, attempts: w.attempts };
     report.judge = j;
     store.writeJson(`${out}/draft.json`, w.draft);
-    const built = await buildExplainer({ root: opts.root, draft: w.draft, out, id, preview: opts.preview, render: opts.render, env: opts.env, fetchImpl: opts.fetchImpl });
+    // Same words as the reviewed version → reuse its Mako recording (no Gemini request).
+    const reuse = o.edit?.voice && o.edit.voice.voice.text.trim() === explainerScript(w.draft).trim() ? o.edit.voice : undefined;
+    if (report.editOf) report.editOf.voiceReused = !!reuse;
+    const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse });
     const v = built.voice;
     report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch, transcript: v.transcript };
     report.checks = built.checks; report.warnings = built.warnings; report.files = built.files;
-    if (!built.pass) throw new Error(`checks failed: ${built.checks.filter((c) => !c.pass).map((c) => `${c.id} ${c.details.join("; ")}`).join(" | ")}`);
+    if (!built.pass) throw new Error(`checks failed: ${built.checks.filter((x) => !x.pass).map((x) => `${x.id} ${x.details.join("; ")}`).join(" | ")}`);
     report.status = "awaiting-review";
     topics.record(topic, id, "awaiting-review", now);
-    report.whatsapp = await tell(`New Kobi video ready (${id}): ${topic.title}`, [
+    report.whatsapp = await tell(`${label} ready: ${topic.title}`, [
       j.status === "scored" ? `Judge ${j.average}/5` : "Judge unavailable",
-      `voice ${v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
+      `voice ${reuse ? "reused (no Gemini)" : v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
       topic.source ? `source: ${topic.source.url}` : "",
     ].filter(Boolean).join(" · "));
     save();
     summary([
-      `## 🎬 ${id}: ${topic.title} (${topic.kind})`,
+      `## 🎬 ${label}: ${topic.title} (${topic.kind})`,
+      o.edit ? `**Your note:** ${o.edit.note}` : "",
       topic.source ? `**Source:** [${topic.source.title}](${topic.source.url}) (${topic.source.site})` : "",
       `**Worker:** ${w.provider}/${w.model} · ${w.attempts.length} draft(s), ${report.rewrites} rewrite(s)`,
       j.status === "scored" ? `**Judge:** ${j.average}/5 via ${j.provider}${j.issues.length ? `\n${j.issues.map((x) => `- ${x}`).join("\n")}` : ""}` : `**Judge:** unavailable`,
-      `**Voice:** ${v.provider}/${v.voice}${v.fallbackReason ? ` (fallback: ${v.fallbackReason})` : ""} · ${v.duration.toFixed(0)} s`,
+      `**Voice:** ${reuse ? "reused from the reviewed version (no Gemini request)" : `${v.provider}/${v.voice}${v.fallbackReason ? ` (fallback: ${v.fallbackReason})` : ""}`} · ${v.duration.toFixed(0)} s`,
       `**Posts**\n- TikTok: ${w.draft.posts.tiktok.split("\n")[0]}\n- X: ${w.draft.posts.x.split("\n")[0]}`,
       `**WhatsApp:** ${report.whatsapp}`,
-      `**Review:** download the \`${id}\` artifact, then Actions → **review** → run_id \`${id}\`.`,
+      `**Review:** download the artifact, then Actions → **review** (or **kobi-edit**) with run_id \`${id}\`.`,
     ].filter(Boolean).join("\n\n"));
     return report;
   } catch (e) {
     report.failure = (e as Error).message;
     topics.record(topic, id, "failed", now);
-    report.whatsapp = await tell(`Kobi video FAILED (${id}): ${topic.title}`, report.failure.slice(0, 300));
+    report.whatsapp = await tell(`${label} FAILED: ${topic.title}`, report.failure.slice(0, 300));
     save();
-    summary(`### ❌ ${id} failed (${topic.title})\n${report.failure}`);
+    summary(`### ❌ ${label} failed (${topic.title})\n${report.failure}`);
     return report;
   }
 }
 
+export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport | null> {
+  const c = context(opts);
+  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now });
+  if (!topic) {
+    summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
+    return null;
+  }
+  return runVideo(c, topic, {});
+}
+
+/** Lines starting with "lesson:" become rules for every future video; the rest is this video's edit. */
+export function splitNote(note: string): { edit: string; lessons: string[] } {
+  const lessons: string[] = [], edit: string[] = [];
+  for (const line of note.split(/\n|(?<=\.)\s+(?=lesson:)/i)) {
+    const m = /^\s*lesson:\s*(.+)$/i.exec(line);
+    if (m) lessons.push(m[1].trim()); else if (line.trim()) edit.push(line.trim());
+  }
+  return { edit: edit.join("\n"), lessons };
+}
+
+/** The topic a past run was about, with its source re-read (docs/articles can change). */
+async function topicOf(c: Ctx, r: KobiReport): Promise<Topic> {
+  const base: Topic = { id: r.topic.id, title: r.topic.title, kind: r.topic.kind,
+    angle: c.topics.evergreen().find((t) => t.id === r.topic.id)?.angle ?? "Explain what happened and what it means for people building apps, using only the source." };
+  if (!r.topic.source) return base;
+  const text = await fetchSourceText(r.topic.source.url, c.fetchImpl);
+  return { ...base, source: { ...r.topic.source, points: 0, text } };
+}
+
+/**
+ * Adonis's edit, in plain words, on a video he reviewed: the worker revises that exact draft, then
+ * it goes through the same checks/judge/render as a new version. If the spoken words didn't change,
+ * the old Mako recording is reused (voiceDir = the original run's downloaded artifact, if available).
+ */
+export async function editKobiVideo(opts: { root: string; runId: string; note: string; voiceDir?: string; render: boolean; preview?: boolean;
+  env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport> {
+  const c = context(opts);
+  if (!/^vid_\d{4,}$/.test(opts.runId)) throw new Error(`run id must look like vid_0002 (got "${opts.runId}")`);
+  const old = c.store.readJson<KobiReport>(`runs/${opts.runId}/report.json`);
+  if (old.project !== "kobi") throw new Error(`${opts.runId} is not a Kobi video`);
+  if (old.status === "failed") throw new Error(`${opts.runId} failed, so there's no video to edit; use redo instead`);
+  const { edit, lessons } = splitNote(opts.note);
+  if (!edit && !lessons.length) throw new Error("the edit note is empty");
+  for (const l of lessons) c.store.appendLesson({ date: c.now.toISOString().slice(0, 10), runId: opts.runId, pillar: "kobi", status: "lesson", reason: l });
+  let voice: { voice: VoiceData; wavPath: string } | undefined;
+  if (opts.voiceDir) {
+    const vj = join(opts.voiceDir, "voice.json"), vw = join(opts.voiceDir, "voice.wav");
+    try { voice = { voice: JSON.parse(readFileSync(vj, "utf8")) as VoiceData, wavPath: vw }; readFileSync(vw); } catch { voice = undefined; }
+  }
+  const topic = await topicOf(c, old);
+  const r = await runVideo(c, topic, { edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: edit || "(no changes to this video; lessons only)", voice } });
+  if (r.status === "awaiting-review") {
+    old.status = "edited";
+    c.store.writeJson(`runs/${opts.runId}/report.json`, old);
+    c.topics.setStatus(opts.runId, "edited");
+  }
+  return r;
+}

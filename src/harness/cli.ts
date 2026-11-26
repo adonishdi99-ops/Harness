@@ -8,6 +8,7 @@
  *   npx tsx src/harness/cli.ts explainer --draft fixtures/explainer/api-key.draft.json --out runs/explainer [--render] [--preview]
  *     (Kobi explainer: checks E1–E5 → one voice request → beat timing → E6 → render; --preview = silent fake voice, layout only)
  *   npx tsx src/harness/cli.ts kobi [--no-render] [--preview]   (one automatic Kobi Explains video, for review)
+ *   npx tsx src/harness/cli.ts kobi-edit --run vid_0002 --note "..." [--voice-dir dir]   (your edit → new version)
  *   npx tsx src/harness/cli.ts outro --wav <chosen take.wav> --text "Kobi here." [--provider gemini]
  *     (installs the signature outro line used at the end of every video)
  *     (several ways of saying a line with the real voice, in one labelled video to pick by ear)
@@ -111,6 +112,15 @@ async function main(): Promise<number> {
       if (!r) return 0;
       console.log(JSON.stringify({ id: r.id, status: r.status, topic: r.topic, worker: r.worker && { provider: r.worker.provider, model: r.worker.model, drafts: r.worker.attempts.length },
         judge: r.judge, voice: r.voice, failure: r.failure }, null, 2));
+      return r.status === "awaiting-review" ? 0 : 1;
+    }
+    case "kobi-edit": {
+      // your plain-words edit on a reviewed video → revised version (voice reused if the words didn't change)
+      const runId = flag("--run"), note = flag("--note") ?? process.env.EDIT_NOTE;
+      if (!runId || !note) { console.error('usage: kobi-edit --run vid_0002 --note "what to change" [--voice-dir dir] [--no-render] [--preview]'); return 2; }
+      const { editKobiVideo } = await import("./kobi.ts");
+      const r = await editKobiVideo({ root, runId, note, voiceDir: flag("--voice-dir"), render: !args.includes("--no-render"), preview: args.includes("--preview") });
+      console.log(JSON.stringify({ id: r.id, status: r.status, editOf: r.editOf, judge: r.judge, voice: r.voice && { provider: r.voice.provider, duration: r.voice.duration }, failure: r.failure }, null, 2));
       return r.status === "awaiting-review" ? 0 : 1;
     }
     case "whatsapp": {

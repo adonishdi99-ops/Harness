@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       decision:
-        description: "post = approve · redo = make it again · kill = drop it"
+        description: "post = approve · redo = new draft from scratch · kill = drop it (to change specific things, use kobi-edit)"
         required: true
         type: choice
         options: [post, redo, kill]

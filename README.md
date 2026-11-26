@@ -102,6 +102,9 @@ npm run studio      # preview templates in the browser
   `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5 (retries) → judge (one rewrite) → Mako → render → H1–H3.
 - **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and
   your reason becomes a lesson the workers read next time.
+- **Edit:** Actions → **kobi-edit** → run id + what to change in plain words. The worker revises that exact draft
+  (nothing else), it's re-checked, judged and rendered as a new version. Same spoken words → the original Mako
+  recording is reused (no Gemini request). Lines starting `lesson:` become rules for every future video.
 
 ## Next phases
 1. WhatsApp: a separate number, "video ready" template message with the preview, replies via a small

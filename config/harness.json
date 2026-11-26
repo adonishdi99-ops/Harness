@@ -74,6 +74,7 @@
   "whatsapp": {
     "_comment": "Meta WhatsApp Cloud API test number (app: Harness Agent Employees). IDs aren't secret; the token (WHATSAPP_TOKEN) and your number (WHATSAPP_TO) live in GitHub Secrets.",
     "phoneNumberId": "1484061858122462",
-    "wabaId": "2025183668867811"
+    "wabaId": "2025183668867811",
+    "apiVersion": "v24.0"
   }
 }

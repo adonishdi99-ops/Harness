@@ -18,6 +18,7 @@ import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
 import { Topics, type Topic } from "./topics.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
+import { notify, type WaConfig } from "./whatsapp.ts";
 
 export type KobiConfig = { trendingEvery: number };
 
@@ -158,13 +159,18 @@ export type KobiReport = {
   checks?: CheckResult[]; warnings?: string[]; files?: string[];
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
   decision?: { decision: "post" | "redo" | "kill"; reason: string; at: string };
+  whatsapp?: string;
 };
 
 const summary = (md: string) => { const f = process.env.GITHUB_STEP_SUMMARY; if (f) appendFileSync(f, md + "\n"); };
 
 export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport | null> {
   const store = new Store(opts.root), topics = new Topics(opts.root), now = (opts.now ?? (() => new Date()))();
-  const cfg = store.readJson<HarnessConfig & { kobi: KobiConfig }>("config/harness.json");
+  const cfg = store.readJson<HarnessConfig & { kobi: KobiConfig; whatsapp?: WaConfig }>("config/harness.json");
+  const env = opts.env ?? process.env;
+  const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
+  const tell = async (what: string, details: string) =>
+    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], opts.fetchImpl ?? fetch);
   const topic = await topics.pick({ trendingEvery: cfg.kobi.trendingEvery, fetchImpl: opts.fetchImpl, now });
   if (!topic) {
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
@@ -204,6 +210,11 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     if (!built.pass) throw new Error(`checks failed: ${built.checks.filter((c) => !c.pass).map((c) => `${c.id} ${c.details.join("; ")}`).join(" | ")}`);
     report.status = "awaiting-review";
     topics.record(topic, id, "awaiting-review", now);
+    report.whatsapp = await tell(`New Kobi video ready (${id}): ${topic.title}`, [
+      j.status === "scored" ? `Judge ${j.average}/5` : "Judge unavailable",
+      `voice ${v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
+      topic.source ? `source: ${topic.source.url}` : "",
+    ].filter(Boolean).join(" · "));
     save();
     summary([
       `## 🎬 ${id}: ${topic.title} (${topic.kind})`,
@@ -212,12 +223,14 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
       j.status === "scored" ? `**Judge:** ${j.average}/5 via ${j.provider}${j.issues.length ? `\n${j.issues.map((x) => `- ${x}`).join("\n")}` : ""}` : `**Judge:** unavailable`,
       `**Voice:** ${v.provider}/${v.voice}${v.fallbackReason ? ` (fallback: ${v.fallbackReason})` : ""} · ${v.duration.toFixed(0)} s`,
       `**Posts**\n- TikTok: ${w.draft.posts.tiktok.split("\n")[0]}\n- X: ${w.draft.posts.x.split("\n")[0]}`,
+      `**WhatsApp:** ${report.whatsapp}`,
       `**Review:** download the \`${id}\` artifact, then Actions → **review** → run_id \`${id}\`.`,
     ].filter(Boolean).join("\n\n"));
     return report;
   } catch (e) {
     report.failure = (e as Error).message;
     topics.record(topic, id, "failed", now);
+    report.whatsapp = await tell(`Kobi video FAILED (${id}): ${topic.title}`, report.failure.slice(0, 300));
     save();
     summary(`### ❌ ${id} failed (${topic.title})\n${report.failure}`);
     return report;

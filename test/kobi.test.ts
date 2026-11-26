@@ -123,3 +123,20 @@ test("sourced evergreen topics carry their docs page as the only source", async 
   const down = (async () => new Response("", { status: 503 })) as typeof fetch;
   assert.equal((await new Topics(root).pick({ trendingEvery: 0, fetchImpl: down }))!.id, "b");
 });
+
+test("WhatsApp alert: template first, text fallback, never breaks a run", async () => {
+  const { notify, cleanParam } = await import("../src/harness/whatsapp.ts");
+  const cfg = { phoneNumberId: "1", wabaId: "2", apiVersion: "v24.0" };
+  const sent: { url: string; body: Record<string, unknown> }[] = [];
+  const ok = (async (url: unknown, init?: RequestInit) => { sent.push({ url: String(url), body: JSON.parse(String(init!.body)) }); return Response.json({ messages: [{ id: "x" }] }); }) as typeof fetch;
+  assert.equal(await notify(cfg, { token: "t", to: "234" }, ["Ready", "line1\nline2", "https://x"], ok), "sent (template)");
+  assert.equal(sent[0].url, "https://graph.facebook.com/v24.0/1/messages");
+  assert.equal((sent[0].body as { to: string }).to, "234");
+  assert.equal(cleanParam("a\nb"), "a · b"); // Meta rejects newlines in template params
+  let n = 0;
+  const templateFails = (async () => (++n === 1 ? new Response('{"error":"template not approved"}', { status: 400 }) : Response.json({}))) as typeof fetch;
+  assert.match(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], templateFails), /^sent \(text/);
+  const down = (async () => new Response("no", { status: 500 })) as typeof fetch;
+  assert.match(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], down), /^failed/);
+  assert.equal(await notify(cfg, {}, ["a", "b", "c"], ok), "skipped (WhatsApp not configured)");
+});

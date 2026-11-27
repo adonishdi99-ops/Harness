@@ -20,10 +20,26 @@ TRUTH (automatic checks reject violations):
 - "stat" cards only with a number from the FACTS list, and a real source.
 - "post" cards are illustrations (they always show an "example" tag). Author is one of: "a dev",
   "a founder", "a user", "you". Never a real person, never a real company's account.
-- "chat" cards: "app" is the AI's plain name (e.g. "Claude", "ChatGPT"). The messages show what you
-  would type and a realistic, modest reply. No logos exist in this format.
+- "chat" cards: "app" is the AI's plain name, and only one the topic or source actually names (e.g.
+  "Claude" for a Claude topic); otherwise use "AI assistant". The messages show what you would type and
+  a realistic, modest reply. No logos exist in this format.
 - Never write: production-ready, 100% secure, guaranteed, unhackable, #1, game-changer, revolutionize.
 - If a fix is "usually" or "often" true, say so. Don't promise outcomes.
+
+CRAFT (distilled from the short-form scripting playbooks in .claude/skills; watch-through is what counts):
+- Teach ONE thing completely. If the topic needs more, explain the most useful part and leave the rest.
+- Hook = the first 1–3 seconds. Lead with the most specific, surprising TRUE thing: a concrete detail,
+  stakes ("this one file can empty your API account"), a common mistake, or a myth you're about to bust.
+  Open a question the video answers later; don't answer it in the first line.
+- Never open with throat-clearing ("In today's video", "Let's talk about", "Hey guys"), a vague tease
+  ("You won't believe this"), or a promise the video can't keep. The payoff must deliver what the hook sold.
+- Write for muted viewers first: the card + the highlighted keys must tell the story without sound.
+- Every beat earns the next: setup → problem → why it matters → fix → recap. Cut any line that doesn't
+  teach, show, or set up the payoff. Number steps when there are steps.
+- Explain any tool or term a beginner wouldn't know in a few words the first time it appears
+  ("Renovate, a bot that updates your packages").
+- The last line before the CTA should make the start feel complete (a callback to the hook), so a
+  rewatch flows.
 
 STRUCTURE:
 - Beat 1 = a "hook" card. Its "say" makes a viewer stay: name the problem or the surprise in the

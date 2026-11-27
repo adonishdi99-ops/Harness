@@ -1,0 +1,181 @@
+{
+  "id": "vid_0006",
+  "briefId": "trend-ai-made-self-hosting-fun-again",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-27T16:52:03.176Z",
+  "status": "failed",
+  "topic": {
+    "id": "trend-ai-made-self-hosting-fun-again",
+    "title": "AI made self-hosting fun again",
+    "kind": "trending",
+    "source": {
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "title": "AI made self-hosting fun again",
+      "site": "Hacker News"
+    }
+  },
+  "rewrites": 1,
+  "llmCalls": 18,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "status": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invali"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "status": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invali"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46037080535",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Updating services used to involve reading docs, editing Docker Compose files, pushing code, and manually running SSH commands on the server",
+        "verdict": "supported",
+        "why": "The source describes the old workflow as bumping the version, adjusting the Docker Compose file, pushing changes, SSHing into the server, pulling the changes, and deploying them."
+      },
+      {
+        "claim": "AI coding agents can edit infrastructure repositories directly",
+        "verdict": "supported",
+        "why": "The source states that AI coding agents can work on infrastructure repositories just like any other software project."
+      },
+      {
+        "claim": "AI coding agents reduce friction when trying unfamiliar technologies",
+        "verdict": "supported",
+        "why": "The source explains that AI makes experimenting with unfamiliar technologies more approachable by removing effort and friction."
+      },
+      {
+        "claim": "Renovate creates pull requests for updates",
+        "verdict": "supported",
+        "why": "The source notes that Renovate creates PRs for most software updates."
+      },
+      {
+        "claim": "You can review Renovate pull requests on your phone",
+        "verdict": "supported",
+        "why": "The source says the author can review and merge Renovate PRs on their phone while sitting on the sofa."
+      },
+      {
+        "claim": "Merging a Renovate pull request triggers automated deployment via GitHub Actions or Forgejo Actions",
+        "verdict": "supported",
+        "why": "The source mentions that pushing changes or merging a PR triggers GitHub Actions or Forgejo Actions workflows that build and deploy everything."
+      },
+      {
+        "claim": "AI can help build small custom tools in Go, such as one to download invoices automatically",
+        "verdict": "supported",
+        "why": "The source describes building tools to automatically download invoices, e‑papers, or Linux ISOs, using Go with AI assistance."
+      },
+      {
+        "claim": "AI can write Go code and set up a container configuration for deployment",
+        "verdict": "supported",
+        "why": "The source indicates that AI helped the author build container images for custom tools, implying it can generate code and container configs."
+      },
+      {
+        "claim": "AI‑generated code can have bugs and security issues; you must understand the changes you deploy",
+        "verdict": "supported",
+        "why": "The source explicitly warns that AI‑generated software isn’t exempt from bugs, security issues, or technical debt and that the author must understand the changes."
+      },
+      {
+        "claim": "AI removes friction so you can focus on building cool things",
+        "verdict": "supported",
+        "why": "The source concludes that AI removed a lot of the friction that made the author lose enthusiasm, allowing more focus on building and tinkering."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge: 3.83/5 is under the 4 bar after rewrite: Hook could be punchier – mention AI coding agents earlier to grab attention; Explain what Renovate does for beginners (automates dependency updates); Chat card uses Claude, which isn’t in the source – replace with a generic AI coding agent; Compare card labels “Don’t/Do” are vague – use “Before/After” or similar; CTA could invite a comment (e.g., “What AI tool do you use for self‑hosting?”) instead of only sharing",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_7258249f5cf7d417799494dd"
+  ]
+}

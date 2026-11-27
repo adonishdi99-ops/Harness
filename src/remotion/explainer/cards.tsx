@@ -54,7 +54,9 @@ const Tag: React.FC<{ P: Pal; children: React.ReactNode; s?: number }> = ({ P, c
   <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, background: P.ink, color: P.card, padding: "8px 16px", borderRadius: 999, transform: `scale(${s})`, transformOrigin: "right center", whiteSpace: "nowrap" }}>{children}</div>
 );
 
-type Props = { card: Card; P: Pal; t: number; dur: number; fps: number };
+/** cues: local times (s) when each item should land, synced to the words Kobi says (see Explainer.revealCues);
+ *  hlAt: when the important line lights up. Both optional: cards fall back to even timing. */
+type Props = { card: Card; P: Pal; t: number; dur: number; fps: number; cues?: (number | undefined)[]; hlAt?: number };
 
 export const CardView: React.FC<Props> = (p) => {
   const { card } = p;
@@ -102,8 +104,8 @@ const Hook: React.FC<C<"hook">> = ({ c, P, t, fps }) => {
   );
 };
 
-const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps }) => {
-  const hlAt = Math.min(1.1, dur * 0.35), hl = ease((t - hlAt) / 0.35);
+const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps, hlAt: cueHl }) => {
+  const hlAt = cueHl ?? Math.min(1.1, dur * 0.35), hl = ease((t - hlAt) / 0.35), sweep = ease((t - hlAt) / 0.5);
   return (
     <Frame P={P}>
       <div style={{ display: "flex", alignItems: "center", gap: 18, height: CODE_HEAD, padding: "0 32px", borderBottom: `5px solid ${P.ink}`, background: P.bg, boxSizing: "border-box" }}>
@@ -118,6 +120,7 @@ const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps }) => {
             <div key={i} style={{ display: "flex", position: "relative", whiteSpace: "pre", opacity: shown }}>
               {on && <div style={{ position: "absolute", inset: 0, background: P.accent, opacity: 0.18 * hl }} />}
               {on && <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: P.accent, transform: `scaleY(${hl})` }} />}
+              {on && sweep > 0 && sweep < 1 && <div style={{ position: "absolute", top: 0, bottom: 0, left: `${sweep * 100 - 18}%`, width: "18%", background: P.accent, opacity: 0.35 }} />}
               <span style={{ width: 84, textAlign: "right", paddingRight: 26, color: P.muted, position: "relative" }}>{i + 1}</span>
               <span style={{ position: "relative", fontWeight: on ? 700 : 400 }}>{l}</span>
             </div>
@@ -195,11 +198,11 @@ const Post: React.FC<C<"post">> = ({ c, P }) => (
   </Frame>
 );
 
-const List: React.FC<C<"checklist" | "steps">> = ({ c, P, t, dur, fps }) => (
+const List: React.FC<C<"checklist" | "steps">> = ({ c, P, t, dur, fps, cues }) => (
   <Frame P={P} style={{ padding: "38px 44px 44px" }}>
     <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1 }}>{c.title}</div>
     {c.items.map((it, i) => {
-      const at = itemAt(i, c.items.length, dur), s = springAt(t, at, fps), tick = springAt(t, at + 0.35, fps, 220);
+      const at = cues?.[i] ?? itemAt(i, c.items.length, dur), s = springAt(t, at, fps), tick = springAt(t, at + 0.35, fps, 220);
       return (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 30, opacity: t < at ? 0.25 : 1 }}>
           {c.kind === "steps" ? (
@@ -217,8 +220,8 @@ const List: React.FC<C<"checklist" | "steps">> = ({ c, P, t, dur, fps }) => (
   </Frame>
 );
 
-const Compare: React.FC<C<"compare">> = ({ c, P, t, dur, fps }) => {
-  const goodAt = Math.max(0.8, dur * 0.45), sb = springAt(t, 0.1, fps), sg = springAt(t, goodAt, fps);
+const Compare: React.FC<C<"compare">> = ({ c, P, t, dur, fps, cues }) => {
+  const goodAt = cues?.[1] ?? Math.max(0.8, dur * 0.45), sb = springAt(t, 0.1, fps), sg = springAt(t, goodAt, fps);
   const Row: React.FC<{ good: boolean; s: number; label: string; text: string }> = ({ good, s, label, text }) => (
     <div style={{ background: good ? P.card : P.bg, border: `5px solid ${P.ink}`, borderRadius: 26, boxShadow: `10px 10px 0 ${P.ink}`, padding: "28px 34px",
       opacity: clamp(s * 1.5), transform: `translateY(${(1 - s) * 40}px)` }}>
@@ -296,10 +299,11 @@ function countUp(value: string, t: number): string {
 }
 
 /** Chain of icons joined by arrows; nodes and arrows draw in order; the "bad" node shakes and gets a ✗. */
-const Flow: React.FC<C<"flow">> = ({ c, P, t, dur, fps }) => {
+const Flow: React.FC<C<"flow">> = ({ c, P, t, dur, fps, cues }) => {
   const n = c.nodes.length, gap = n === 4 ? 20 : 30, size = n === 4 ? 156 : n === 3 ? 200 : 230, arrow = n === 4 ? 40 : 70;
   const total = n * size + (n - 1) * (arrow + 2 * gap), x0 = (AREA.width - total) / 2;
-  const at = (i: number) => 0.2 + (Math.max(0.8, dur * 0.7) * i) / n;
+  const even = (i: number) => 0.2 + (Math.max(0.8, dur * 0.7) * i) / n;
+  const at = (i: number): number => Math.max(i ? at(i - 1) + 0.25 : 0, cues?.[i] ?? even(i));
   return (
     <div style={{ position: "absolute", left: AREA.left, top: AREA.top + 20, width: AREA.width, color: P.ink }}>
       {c.title && <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1, textAlign: "center", marginBottom: 46, opacity: clamp(springAt(t, 0, fps) * 1.4) }}>{c.title}</div>}
@@ -341,9 +345,10 @@ const Concept: React.FC<C<"concept">> = ({ c, P, t, fps }) => {
   const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, stroke = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.card;
   return (
     <div style={{ position: "absolute", left: AREA.left, top: AREA.top, width: AREA.width, display: "flex", flexDirection: "column", alignItems: "center", color: P.ink }}>
-      <div style={{ width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`, boxShadow: `14px 14px 0 ${P.ink}`,
+      <div style={{ position: "relative", width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`, boxShadow: `14px 14px 0 ${P.ink}`,
         display: "flex", alignItems: "center", justifyContent: "center", transform: `rotate(${(1 - s) * -10}deg) scale(${0.6 + 0.4 * s})` }}>
         <Ico size={180} strokeWidth={2} color={stroke} />
+        <Burst t={t - 0.3} color={c.tone === "bad" ? P.ink : P.accent} r={250} />
       </div>
       <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 118, letterSpacing: -3, lineHeight: 1, marginTop: 50, textTransform: "uppercase",
         opacity: t < 0.35 ? 0 : 1, transform: `scale(${1.4 - 0.4 * w})` }}>{c.word}</div>
@@ -353,16 +358,17 @@ const Concept: React.FC<C<"concept">> = ({ c, P, t, fps }) => {
 };
 
 /** Items pop in one by one and get stamped ✓ (accent) or ✗ (ink, struck through). */
-const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps }) => (
+const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps, cues }) => (
   <Frame P={P} style={{ padding: "38px 44px 44px" }}>
     <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1 }}>{c.title}</div>
     {c.items.map((it, i) => {
-      const at = itemAt(i, c.items.length, dur), s = springAt(t, at, fps), stamp = springAt(t, at + 0.3, fps, 260), done = t >= at + 0.3;
+      const at = cues?.[i] ?? itemAt(i, c.items.length, dur), s = springAt(t, at, fps), stamp = springAt(t, at + 0.3, fps, 260), done = t >= at + 0.3;
       return (
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 30, opacity: t < at ? 0 : 1, transform: `translateX(${(1 - s) * 40}px)` }}>
-          <div style={{ width: 64, height: 64, borderRadius: 32, flexShrink: 0, background: done ? (it.ok ? P.accent : P.ink) : "transparent", border: `5px solid ${P.ink}`,
+          <div style={{ position: "relative", width: 64, height: 64, borderRadius: 32, flexShrink: 0, background: done ? (it.ok ? P.accent : P.ink) : "transparent", border: `5px solid ${P.ink}`,
             display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${done ? 0.6 + 0.4 * stamp : 1})` }}>
             {done && (it.ok ? <Check size={38} strokeWidth={4} color={P.onAccent} /> : <X size={38} strokeWidth={4} color={P.card} />)}
+            {it.ok && <Burst t={t - at - 0.3} color={P.accent} r={70} />}
           </div>
           <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: done && !it.ok ? P.muted : P.ink,
             textDecoration: done && !it.ok ? "line-through" : "none", textDecorationThickness: 4 }}>{it.text}</div>
@@ -371,3 +377,17 @@ const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps }) => (
     })}
   </Frame>
 );
+
+/** A quick burst of short strokes from the centre of its parent: the "it landed" moment. Flat lines, no glow. */
+const Burst: React.FC<{ t: number; color: string; r: number }> = ({ t, color, r }) => {
+  if (t < 0 || t > 0.5) return null;
+  const k = ease(t / 0.5);
+  return (
+    <svg style={{ position: "absolute", left: "50%", top: "50%", overflow: "visible", pointerEvents: "none" }} width={0} height={0}>
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2 + 0.2, r0 = r * (0.55 + 0.45 * k), r1 = r0 + r * 0.22 * (1 - k);
+        return <line key={i} x1={Math.cos(a) * r0} y1={Math.sin(a) * r0} x2={Math.cos(a) * r1} y2={Math.sin(a) * r1} stroke={color} strokeWidth={8} strokeLinecap="round" opacity={1 - k} />;
+      })}
+    </svg>
+  );
+};

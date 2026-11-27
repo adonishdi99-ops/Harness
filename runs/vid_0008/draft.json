@@ -1,0 +1,150 @@
+{
+  "topic": "How AI made self-hosting fun again",
+  "keyword": "self-hosting",
+  "beats": [
+    {
+      "say": "If you stopped self-hosting because tweaking configs felt like a chore, AI agents are making self-hosting fun again.",
+      "card": {
+        "kind": "hook",
+        "title": "Is self-hosting fun again?",
+        "kicker": "Dev trends"
+      },
+      "kobi": "auto",
+      "keys": [
+        "self-hosting",
+        "fun"
+      ]
+    },
+    {
+      "say": "Updating a service used to mean reading long documentation, editing Docker Compose files, and manually deploying over SSH.",
+      "card": {
+        "kind": "steps",
+        "title": "The old manual way",
+        "items": [
+          "Read long documentation",
+          "Edit Compose files",
+          "SSH into server",
+          "Manual deployment"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Updating",
+        "SSH"
+      ],
+      "chapter": "THE OLD WAY"
+    },
+    {
+      "say": "When your infrastructure lives in Git repositories, AI coding agents can adjust configs or create automations for you.",
+      "card": {
+        "kind": "concept",
+        "icon": "bot",
+        "word": "GIT AGENTS",
+        "sub": "AI edits configs inside your repo",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Git",
+        "agents"
+      ]
+    },
+    {
+      "say": "Tools like Renovate can create pull requests for software updates, letting you review and merge changes right from your phone.",
+      "card": {
+        "kind": "flow",
+        "title": "Automated pipeline",
+        "nodes": [
+          {
+            "icon": "bot",
+            "label": "Renovate PR"
+          },
+          {
+            "icon": "phone",
+            "label": "Merge PR"
+          },
+          {
+            "icon": "cloud",
+            "label": "Deploy job"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Renovate",
+        "phone"
+      ],
+      "chapter": "AUTO UPDATES"
+    },
+    {
+      "say": "Trying unfamiliar tech like NixOS becomes much more approachable because you can learn as you go instead of studying everything first.",
+      "card": {
+        "kind": "compare",
+        "bad": "Spend weeks reading docs first",
+        "good": "Ask AI and learn while building",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "NixOS",
+        "approachable"
+      ]
+    },
+    {
+      "say": "You can even ask AI to build small custom tools in Go for specific needs, like grabbing invoices or Linux ISOs.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "Build a small Go tool to download my invoices automatically."
+          },
+          {
+            "from": "ai",
+            "text": "I can write a minimal Go script for that and generate a container for your home server."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Go",
+        "tools"
+      ]
+    },
+    {
+      "say": "You still need to check for bugs and security issues, but the tedious maintenance friction is mostly gone.",
+      "card": {
+        "kind": "compare",
+        "bad": "AI code can have bugs or tech debt",
+        "good": "Less routine work leaves room to try ideas",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "bugs",
+        "friction"
+      ]
+    },
+    {
+      "say": "If you have a home server running, tell me what you host on it in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What do you self-host?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "server",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "AI is making self-hosting fun again. Here is why dev infrastructure feels approachable now.\nWhat do you self-host?\n#selfhosting #devops #tech",
+    "instagram": "AI is making self-hosting fun again.\nHere is how coding agents and automation remove setup friction.\nWhat do you self-host?",
+    "x": "How AI tools made self-hosting fun again:"
+  }
+}

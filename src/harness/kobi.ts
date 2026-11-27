@@ -246,16 +246,17 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   try {
     let w = await write();
     let r = await review(w.draft, w.provider);
-    if (!r.ok && cfg.limits.judgeRewrites > 0) {
-      report.rewrites = 1;
+    // Up to `judgeRewrites` rewrites, each fed the latest review's problems; keep the best draft seen.
+    const score = (x: typeof r) => (x.ok ? 100 : 0) + (x.fc.pass ? 10 : 0) + (x.j.status === "scored" ? x.j.average : 0);
+    for (let n = 1; !r.ok && n <= cfg.limits.judgeRewrites; n++) {
+      report.rewrites = n;
       // fact problems first: a wrong command matters more than a weak hook
       const feedback = [...(r.fc.status === "checked" ? r.fc.problems : []), ...(r.j.status === "scored" && !r.j.pass ? r.j.issues : [])]
         .map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
       try {
         const w2 = await write(feedback), r2 = await review(w2.draft, w2.provider);
-        const score = (x: typeof r) => (x.ok ? 100 : 0) + (x.fc.pass ? 10 : 0) + (x.j.status === "scored" ? x.j.average : 0);
         if (score(r2) >= score(r)) { w = w2; r = r2; }
-      } catch (e) { console.warn(`rewrite failed, keeping the first draft: ${(e as Error).message}`); }
+      } catch (e) { console.warn(`rewrite ${n} failed, keeping the best draft so far: ${(e as Error).message}`); break; }
     }
     const j = r.j;
     report.lab = r.lab; report.factCheck = r.fc;

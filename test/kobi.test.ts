@@ -224,3 +224,12 @@ test("stage 2: a judge score under the 4.0 bar now fails the run instead of reac
   assert.equal(r.status, "failed");
   assert.match(r.failure!, /under the 4 bar/);
 });
+
+test("a second rewrite gets its chance when the first one is still under the bar", async () => {
+  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 4, visuals: 3, cta: 4 }, issues: ["hook could be punchier"] };
+  const root = sandbox(0);
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
+    fetchImpl: routed(fakeFetch({ worker: [good, good, good], judge: [meh, meh, verdict(5)] })) }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.rewrites, 2);
+});

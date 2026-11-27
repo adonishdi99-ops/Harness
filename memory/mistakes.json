@@ -1,6 +1,10 @@
 {
   "other": {
-    "count": 6,
-    "last": "E1: beats.3.card.items.2: Too big: expected string to have <=30 characters"
+    "count": 11,
+    "last": "E2: beat 5: key \"custom tools\" is not a word in its \"say\" line"
+  },
+  "json": {
+    "count": 2,
+    "last": "json: unterminated JSON object in reply"
   }
 }

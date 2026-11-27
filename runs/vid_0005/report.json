@@ -1,0 +1,134 @@
+{
+  "id": "vid_0005",
+  "briefId": "trend-ai-made-self-hosting-fun-again",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-27T16:29:40.364Z",
+  "status": "failed",
+  "topic": {
+    "id": "trend-ai-made-self-hosting-fun-again",
+    "title": "AI made self-hosting fun again",
+    "kind": "trending",
+    "source": {
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "title": "AI made self-hosting fun again",
+      "site": "Hacker News"
+    }
+  },
+  "rewrites": 1,
+  "llmCalls": 16,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "status": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invali"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    }
+  ],
+  "actionsRunId": "46033985334",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "git push origin main",
+        "ran": true,
+        "exit": 0,
+        "output": "Everything up-to-date"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "unavailable",
+    "pass": false,
+    "reason": "all providers failed: gemini/gemini-3.6-flash=HTTP 0 timeout, gemini/gemini-3.5-flash=HTTP 0 timeout, openrouter/openrouter/free=empty completion"
+  },
+  "failure": "fact-check unavailable (all providers failed: gemini/gemini-3.6-flash=HTTP 0 timeout, gemini/gemini-3.5-flash=HTTP 0 timeout, openrouter/openrouter/free=empty completion); not shipping unchecked facts",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQ5QUU5MzQwRUY0RkIwNkE3OAA="
+  ]
+}

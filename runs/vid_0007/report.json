@@ -1,0 +1,171 @@
+{
+  "id": "vid_0007",
+  "briefId": "trend-ai-made-self-hosting-fun-again",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-27T17:15:52.175Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "trend-ai-made-self-hosting-fun-again",
+    "title": "AI made self-hosting fun again",
+    "kind": "trending",
+    "source": {
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "title": "AI made self-hosting fun again",
+      "site": "Hacker News"
+    }
+  },
+  "rewrites": 0,
+  "llmCalls": 5,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46040334833",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Updating a service used to mean reading long documentation, editing Docker Compose files, and manually deploying over SSH.",
+        "verdict": "supported",
+        "why": "The source describes the old manual process of bumping the version, editing Compose, pushing to Git, SSHing into the server, pulling changes, and deploying."
+      },
+      {
+        "claim": "When your infrastructure lives in Git repositories, AI coding agents can adjust configs or script automations for you.",
+        "verdict": "supported",
+        "why": "The source states that having infrastructure in Git makes it possible to use AI coding agents to work on it like any other software project."
+      },
+      {
+        "claim": "Tools like Renovate can create pull requests for software updates, letting you review and merge changes right from your phone.",
+        "verdict": "supported",
+        "why": "The source mentions Renovate creates PRs and that the author can review and merge them on a phone."
+      },
+      {
+        "claim": "Trying unfamiliar tech like NixOS becomes much more approachable because you can learn as you go instead of studying everything first.",
+        "verdict": "supported",
+        "why": "The source says AI makes experimenting with unfamiliar technologies more approachable and that the author is now using NixOS more extensively."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "json: unterminated JSON object in reply"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.17,
+    "scores": {
+      "hook": 5,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 3,
+      "cta": 5
+    },
+    "issues": [
+      "Jargon like Docker Compose, Renovate, NixOS, and Go isn’t explained for beginners, hurting clarity",
+      "Chat card shows Claude, which isn’t mentioned in the source; use a generic AI agent or quote the author’s wording",
+      "Code card displays a generic docker‑compose snippet not referenced in the article; consider showing a simple Git‑tracked config example or omit the code visual"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 55.68,
+    "transcriptMatch": 1,
+    "transcript": "If you stopped self-hosting because tweaking configs felt like a chore, AI agents are making self-hosting fun again. Updating a service used to mean reading long documentation, editing Docker Compose files, and manually deploying over SSH. When your infrastructure lives in Git repositories, AI coding agents can adjust configs or script automations for you. Tools like Renovate can create pull requests for software updates, letting you review and merge changes right from your phone. Trying unfamiliar tech like NixOS becomes much more approachable because you can learn as you go instead of studying everything first. You can even ask AI to build small custom tools in Go for specific needs like grabbing invoices or Linux ISOs. You still need to check for bugs and security issues, but the tedious maintenance friction is mostly gone. If you have a home server running, tell me what you host on it in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0007/video.mp4",
+    "runs/vid_0007/preview.mp4",
+    "runs/vid_0007/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_2b556840c452af2ed4fb5abe",
+    "wa_2229ee800864ffaa5fffe3f5"
+  ]
+}

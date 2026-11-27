@@ -27,9 +27,9 @@
   },
   "roles": {
     "worker": [
-      "openrouter",
+      "gemini",
       "groq",
-      "gemini"
+      "openrouter"
     ],
     "judge": [
       "gemini",
@@ -44,7 +44,7 @@
     "requestTimeoutMs": 90000
   },
   "judge": {
-    "minAverage": 3.8,
+    "minAverage": 4.0,
     "minEach": 3
   },
   "render": {

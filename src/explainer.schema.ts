@@ -11,8 +11,8 @@
  */
 import { z } from "zod";
 
-export const EXPLAINER_MAX_SECONDS = 100; // voice length cap (target 60–90 s); the outro adds ~2 s
-export const EXPLAINER_TARGET = { min: 45, max: 90 } as const;
+export const EXPLAINER_MAX_SECONDS = 100; // voice length cap (target 55–75 s); the outro adds ~2 s
+export const EXPLAINER_TARGET = { min: 55, max: 75 } as const; // Adonis: aim for ~1 minute
 export const BEAT_SECONDS = { min: 1.5, max: 14 } as const;
 
 const S = (max: number) => z.string().trim().min(1).max(max);

@@ -170,3 +170,14 @@ test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command"
   const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
   assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 500, "GitHub down → 500 so Meta retries");
 });
+
+test("a model-read 'make' waits for yes (\"I said okay\" once started a render)", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const calls: string[] = [];
+  const llm = fakeFetch({ worker: [{ action: "make", runId: null, text: "" }], judge: [] });
+  const r = await handleCommand({ root: dir, text: "I said okay", env: KEYS, fetchImpl: llm, now: NOW, dispatch: async (w) => { calls.push(w); } });
+  assert.match(r.reply!, /make a new video now.*Reply yes/s);
+  assert.equal(calls.length, 0);
+  await handleCommand({ root: dir, text: "yes", env: KEYS, fetchImpl: noModel, now: NOW, dispatch: async (w) => { calls.push(w); } });
+  assert.deepEqual(calls, ["kobi.yml"]);
+});

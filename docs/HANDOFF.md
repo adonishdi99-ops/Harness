@@ -30,6 +30,11 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
   (bad signature in Vercel logs = wrong secret). Vercel Hobby keeps runtime logs 1 h only.
 - `kobi-edit` now finds the original recording even when a report lacks `actionsRunId` (vid_0002).
 
+- **Quality stages 1+2 (2026-11-27, unit-tested, no real-model run yet):** Gemini writes (Groq judges it), bar 4.0
+  enforced, 55–75 s target; `factcheck.ts` command lab (real git in a throwaway clone) + fact-check model gate;
+  every evergreen topic has an official source (`topics-check` workflow: all 20 fetch OK). Next: Visual v2 (dark
+  first, then light with the same audio), then Buffer posting, then analytics. 16 social-media skills in `.claude/skills`.
+
 ## Runs so far
 - `vid_0001` failed (V1 88% on ".env" → fixed). `vid_0002` = ".env on GitHub", awaiting review: **inaccurate**
   (claims git rm --cached + force push removes history) → should be **redo** or **kobi-edit**.

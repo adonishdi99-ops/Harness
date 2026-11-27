@@ -40,7 +40,7 @@
   "limits": {
     "workerAttempts": 4,
     "judgeRewrites": 1,
-    "maxLlmCallsPerRun": 12,
+    "maxLlmCallsPerRun": 16,
     "requestTimeoutMs": 90000
   },
   "judge": {
@@ -70,7 +70,8 @@
   "kobi": {
     "_comment": "Kobi Explains: every Nth video is a trending topic (when a fresh story fits), the rest come from knowledge/topics/evergreen.md in order.",
     "trendingEvery": 3,
-    "minAccuracy": 4
+    "minAccuracy": 4,
+    "requireSource": true
   },
   "whatsapp": {
     "_comment": "Meta WhatsApp Cloud API test number (app: Harness Agent Employees). IDs aren't secret; the token (WHATSAPP_TOKEN) and your number (WHATSAPP_TO) live in GitHub Secrets.",

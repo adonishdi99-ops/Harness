@@ -19,8 +19,9 @@ import { Store } from "./store.ts";
 import { fetchSourceText, Topics, type Topic } from "./topics.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
 import { notify, sendVideo, messageId, type WaConfig } from "./whatsapp.ts";
+import { extractCommands, factCheck, runCommandLab, type FactCheck, type LabResult } from "./factcheck.ts";
 
-export type KobiConfig = { trendingEvery: number; minAccuracy?: number };
+export type KobiConfig = { trendingEvery: number; minAccuracy?: number; requireSource?: boolean };
 
 // ---------------------------------------------------------------- render (shared with `cli explainer`)
 
@@ -173,6 +174,9 @@ export type KobiReport = {
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
   decision?: { decision: "post" | "redo" | "kill"; reason: string; at: string };
   whatsapp?: string;
+  /** Stage 2 accuracy checks: commands really run + claims checked against the source. */
+  lab?: LabResult;
+  factCheck?: FactCheck;
   /** Ids of the WhatsApp messages about this video: a swipe-reply to any of them means "this video". */
   whatsappMessageIds?: string[];
   /** GitHub Actions run that produced it (its artifact holds video + voice). */
@@ -217,6 +221,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   const llm = new LlmClient(cfg, env, c.fetchImpl ?? fetch);
   const factsMd = store.readText("knowledge/facts.md"), facts = factsFor(parseFacts(factsMd), topic);
   const system = store.readText("prompts/explainer.md"), judgeSystem = store.readText("prompts/explainer-judge.md");
+  const factSystem = store.readText("prompts/fact-check.md");
   const example = JSON.parse(store.readText("fixtures/explainer/api-key.draft.json"));
   const id = store.nextRunId(), out = `runs/${id}`, label = o.edit ? `Edited Kobi video (${id}, edit of ${o.edit.runId})` : `New Kobi video (${id})`;
   const report: KobiReport = {
@@ -229,20 +234,37 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
     edit: o.edit && { draft: o.edit.draft, note: o.edit.note } });
   const judge = (d: ExplainerDraft, avoid: string) => judgeExplainer({ llm, system: judgeSystem, topic, draft: d, avoidProvider: avoid, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
+  // One full review of a draft: judge (craft) + command lab + fact-check (truth).
+  const review = async (d: ExplainerDraft, writer: string) => {
+    const j = await judge(d, writer);
+    const lab = runCommandLab(extractCommands(d));
+    const fc = await factCheck({ llm, system: factSystem, topic, draft: d, lab, avoidProvider: writer });
+    const judgeOk = j.status !== "scored" || j.pass; // an unavailable judge stays advisory, as before
+    return { j, lab, fc, ok: judgeOk && fc.pass };
+  };
   topics.record(topic, id, "in-progress", now);
   try {
     let w = await write();
-    let j = await judge(w.draft, w.provider);
-    if (j.status === "scored" && !j.pass && cfg.limits.judgeRewrites > 0) {
+    let r = await review(w.draft, w.provider);
+    if (!r.ok && cfg.limits.judgeRewrites > 0) {
       report.rewrites = 1;
-      const feedback = j.issues.map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
+      // fact problems first: a wrong command matters more than a weak hook
+      const feedback = [...(r.fc.status === "checked" ? r.fc.problems : []), ...(r.j.status === "scored" && !r.j.pass ? r.j.issues : [])]
+        .map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
       try {
-        const w2 = await write(feedback), j2 = await judge(w2.draft, w2.provider);
-        if (j2.status !== "scored" || j.status !== "scored" || j2.average >= j.average || (j2.pass && !j.pass)) { w = w2; j = j2; }
+        const w2 = await write(feedback), r2 = await review(w2.draft, w2.provider);
+        const score = (x: typeof r) => (x.ok ? 100 : 0) + (x.fc.pass ? 10 : 0) + (x.j.status === "scored" ? x.j.average : 0);
+        if (score(r2) >= score(r)) { w = w2; r = r2; }
       } catch (e) { console.warn(`rewrite failed, keeping the first draft: ${(e as Error).message}`); }
     }
+    const j = r.j;
+    report.lab = r.lab; report.factCheck = r.fc;
+    // Hard gates. Never weaken these to get a video out: fix the writer prompt, the source or the topic.
+    if (r.fc.status !== "checked") throw new Error(`fact-check unavailable (${r.fc.reason}); not shipping unchecked facts`);
+    if (!r.fc.pass) throw new Error(`fact-check after rewrite: ${r.fc.problems.join("; ")}`);
     if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
       throw new Error(`judge: accuracy ${j.scores.accuracy}/5 after rewrite: ${j.issues.join("; ")}`);
+    if (j.status === "scored" && !j.pass) throw new Error(`judge: ${j.average}/5 is under the ${cfg.judge.minAverage} bar after rewrite: ${j.issues.join("; ")}`);
     report.worker = { provider: w.provider, model: w.model, attempts: w.attempts };
     report.judge = j;
     store.writeJson(`${out}/draft.json`, w.draft);
@@ -258,6 +280,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     topics.record(topic, id, "awaiting-review", now);
     report.whatsapp = await tell(`${label} ready: ${topic.title}`, [
       j.status === "scored" ? `Judge ${j.average}/5` : "Judge unavailable",
+      r.fc.status === "checked" ? `${r.fc.claims.length} claims checked${r.fc.hasSource ? " against the source" : ""}` : "",
+      r.lab.steps.length ? `${r.lab.steps.filter((x) => x.ran).length}/${r.lab.steps.length} commands really run` : "",
       `voice ${reuse ? "reused (no Gemini)" : v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
       topic.source ? `source: ${topic.source.url}` : "",
       `reply on WhatsApp with post, redo, kill or what to change (${id})`,
@@ -290,7 +314,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
 
 export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport | null> {
   const c = context(opts);
-  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now });
+  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource });
   if (!topic) {
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
     return null;
@@ -310,11 +334,14 @@ export function splitNote(note: string): { edit: string; lessons: string[] } {
 
 /** The topic a past run was about, with its source re-read (docs/articles can change). */
 async function topicOf(c: Ctx, r: KobiReport): Promise<Topic> {
+  const ever = c.topics.evergreen().find((t) => t.id === r.topic.id);
   const base: Topic = { id: r.topic.id, title: r.topic.title, kind: r.topic.kind,
-    angle: c.topics.evergreen().find((t) => t.id === r.topic.id)?.angle ?? "Explain what happened and what it means for people building apps, using only the source." };
-  if (!r.topic.source) return base;
-  const text = await fetchSourceText(r.topic.source.url, c.fetchImpl);
-  return { ...base, source: { ...r.topic.source, points: 0, text } };
+    angle: ever?.angle ?? "Explain what happened and what it means for people building apps, using only the source." };
+  // A topic made before it had a source (e.g. vid_0002) picks up the link added to evergreen.md since.
+  const src = r.topic.source ?? (ever?.sourceUrl ? { url: ever.sourceUrl, title: r.topic.title, site: new URL(ever.sourceUrl).hostname } : undefined);
+  if (!src) return base;
+  const text = await fetchSourceText(src.url, c.fetchImpl);
+  return { ...base, source: { ...src, points: 0, text } };
 }
 
 /**

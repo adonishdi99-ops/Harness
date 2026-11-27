@@ -74,7 +74,7 @@ export async function fetchSourceText(url: string, fetchImpl: FetchLike = fetch)
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 6000);
+    .slice(0, 12000); // enough for the writer and the fact-checker to see the relevant part of a docs page
 }
 
 export class Topics {
@@ -111,7 +111,7 @@ export class Topics {
    * Next topic. Every `trendingEvery`-th video is a trending one when a fresh story fits;
    * otherwise the next unused evergreen topic.
    */
-  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date }): Promise<Topic | undefined> {
+  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean }): Promise<Topic | undefined> {
     const used = this.usedIds(), made = this.log().done.filter((d) => d.status !== "failed").length;
     if (opts.trendingEvery > 0 && (made + 1) % opts.trendingEvery === 0) {
       for (const c of (await scoutTrending(opts.fetchImpl, opts.now)).slice(0, 5)) {
@@ -129,7 +129,11 @@ export class Topics {
     // Sourced evergreen topics (AI tools change fast): facts come only from the official docs page.
     for (const t of this.evergreen().filter((x) => !used.has(x.id))) {
       const { sourceUrl, ...topic } = t;
-      if (!sourceUrl) return topic;
+      if (!sourceUrl) {
+        // No source = the writer would be working from memory. Skip until the topic gets an official docs link.
+        if (opts.requireSource) { console.warn(`topics: ${topic.id} has no source link; skipping (kobi.requireSource)`); continue; }
+        return topic;
+      }
       try {
         const text = await fetchSourceText(sourceUrl, opts.fetchImpl);
         if (text.length >= 800) return { ...topic, source: { url: sourceUrl, title: topic.title, site: new URL(sourceUrl).hostname, points: 0, text } };

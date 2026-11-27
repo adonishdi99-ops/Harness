@@ -1,0 +1,232 @@
+{
+  "id": "vid_0008",
+  "briefId": "trend-ai-made-self-hosting-fun-again",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-27T21:40:01.141Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "trend-ai-made-self-hosting-fun-again",
+    "title": "AI made self-hosting fun again",
+    "kind": "trending",
+    "source": {
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "title": "AI made self-hosting fun again",
+      "site": "Hacker News"
+    }
+  },
+  "rewrites": 1,
+  "llmCalls": 17,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "status": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invali"
+    },
+    {
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46071684537",
+  "editOf": {
+    "runId": "vid_0007",
+    "note": "make it less complex so viewers understand it easier",
+    "voiceReused": false
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Updating a service traditionally required reading docs/changelogs, editing Docker Compose files, SSHing into the server, and manually deploying.",
+        "verdict": "supported",
+        "why": "The source explicitly states that updating a service previously involved adjusting Docker Compose files, SSHing into the server, pulling changes, deploying them, and reading changelogs/documentation."
+      },
+      {
+        "claim": "Keeping infrastructure configurations in Git repos allows AI coding agents to edit configs and create automations.",
+        "verdict": "supported",
+        "why": "The source states that storing infrastructure configurations in Git repos (Docker Compose, scripts) enables AI coding agents to adjust configs and automate setups."
+      },
+      {
+        "claim": "Renovate creates pull requests for software updates that can be merged from a phone to trigger deployment workflows.",
+        "verdict": "supported",
+        "why": "The source mentions that Renovate generates PRs that can be reviewed and merged on a phone, triggering GitHub Actions or Forgejo Actions to build and deploy changes."
+      },
+      {
+        "claim": "AI makes using unfamiliar technologies like NixOS approachable by allowing users to learn as they go instead of studying everything first.",
+        "verdict": "supported",
+        "why": "The source specifically cites using AI to help configure NixOS on a home server without needing to understand every detail before starting."
+      },
+      {
+        "claim": "AI can be used to build custom tools in Go for tasks like downloading invoices or Linux ISOs.",
+        "verdict": "supported",
+        "why": "The source explicitly notes building (or having AI build) small custom tools in Go to automatically download invoices, e-papers, or Linux ISOs."
+      },
+      {
+        "claim": "AI-generated software can contain bugs, security issues, and technical debt.",
+        "verdict": "supported",
+        "why": "The source explicitly cautions that AI-generated software isn't exempt from bugs, security issues, or technical debt."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "worker": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "json: unterminated JSON object in reply"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "unavailable",
+    "reason": "all providers failed: gemini/gemini-3.6-flash=HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det, gemini/gemini-3.5-flash=HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det, openrouter/openrouter/free=empty completion"
+  },
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 54.07,
+    "transcriptMatch": 1,
+    "transcript": "If you stopped self-hosting because tweaking configs felt like a chore, AI agents are making self-hosting fun again. Updating a service used to mean reading long documentation, editing Docker Compose files, and manually deploying over SSH. When your infrastructure lives in Git repositories, AI coding agents can adjust configs or create automations for you. Tools like Renovate can create pull requests for software updates, letting you review and merge changes right from your phone. Trying unfamiliar tech like Nix OS becomes much more approachable because you can learn as you go instead of studying everything first. You can even ask AI to build small custom tools in Go for specific needs like grabbing invoices or Linux ISOs. You still need to check for bugs and security issues, but the tedious maintenance friction is mostly gone. If you have a home server running, tell me what you host on it in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 54 s; target is 55–75 s"
+  ],
+  "files": [
+    "runs/vid_0008/video.mp4",
+    "runs/vid_0008/preview.mp4",
+    "runs/vid_0008/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_c6aee76d9d38a47e52f81384",
+    "wa_f134540f1137431d784f3ea8"
+  ]
+}

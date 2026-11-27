@@ -1,0 +1,58 @@
+{
+  "id": "vid_0003",
+  "briefId": "env-files-in-git",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-27T00:02:41.605Z",
+  "status": "failed",
+  "topic": {
+    "id": "env-files-in-git",
+    "title": "Your .env file is on GitHub",
+    "kind": "evergreen"
+  },
+  "rewrites": 1,
+  "llmCalls": 6,
+  "llmLog": [
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "45914315877",
+  "editOf": {
+    "runId": "vid_0002",
+    "note": "git rm --cached only stops tracking .env, it does NOT remove it from history. To actually erase it: git filter-repo --path .env --invert-paths (or BFG), then force-push, then rotate every key. Keep the \"rotate keys\" point as the most important step.",
+    "voiceReused": false
+  },
+  "failure": "judge: accuracy 2/5 after rewrite: The git filter-repo command in beat 6 is split into two separate commands ($ git filter-repo --path .env and $ git filter-repo --invert-paths); running the first command alone strips everything except .env. It should be a single command: git filter-repo --path .env --invert-paths.; Beat 5 is repetitive after Beat 4's summary and has robotic phrasing ('Ignoring them keeps your credentials safe').",
+  "whatsapp": "sent (text; template failed: WhatsApp API 404: {\"error\":{\"message\":\"(#132001) Template name does not exist in the translation\",\"code\":132001,\"type\":\")",
+  "whatsappMessageIds": [
+    "wa_cc71c271d2b15981811210ad"
+  ]
+}

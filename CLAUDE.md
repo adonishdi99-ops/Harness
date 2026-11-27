@@ -18,3 +18,12 @@ renders, Adonis approves. He learns from this code, so explain what you change a
 ## Commands
 `npm test` · `npm run typecheck` · `npm run e2e` (fake LLM + real render) · `npm run studio`
 Offline sandboxes: `CHROME=/path/to/chrome npm run e2e` (fonts are bundled from npm, no Google Fonts needed).
+
+## Social media skills (`.claude/skills/`)
+16 skills from github.com/social-media-skills/skills (MIT, see `LICENSE-social-media-skills`), picked for this
+harness: scripting (short-form-video-script, hook-writer, educational-content-and-how-to, youtube-shorts,
+tiktok-script, reels-script, scripting-and-storyboarding), publishing (caption-writer, platform-specs-and-validation,
+tiktok-video-publishing, instagram-reels-publishing, youtube-publishing-and-metadata, scheduling-and-queue) and
+growth/measurement (analytics-and-reporting, tiktok-growth, instagram-growth). Use with discretion: their stats are
+self-reported ("verify quarterly"), they assume a human films and WoopSocial publishes (here: code renders, Buffer
+posts), and "brand-profile"/"voice-builder" = `src/brand.ts` + `knowledge/`. Their rules never override ours above.

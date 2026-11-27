@@ -157,6 +157,53 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
   );
 };
 
+// ---------------------------------------------------------------- V2.2b: motion that follows the words
+
+const STOP = new Set(["the", "a", "an", "and", "or", "to", "of", "in", "on", "it", "is", "your", "you", "for", "with", "this", "that", "just", "its", "it's", "are", "be"]);
+const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
+const toks = (s: string) => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
+
+/** Local times when each item of a card should land: the moment Kobi first says one of its words (in order).
+ *  An item whose words he never says falls back to even timing inside the card. */
+function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number | undefined)[] | undefined {
+  const c = b.card;
+  const items = c.kind === "checklist" || c.kind === "steps" ? c.items : c.kind === "verdict" ? c.items.map((x) => x.text)
+    : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good] : null;
+  if (!items) return undefined;
+  let from = b.w0;
+  return items.map((it) => {
+    const want = new Set(toks(it));
+    for (let i = from; i <= b.w1; i++) {
+      if (toks(W[i].w).some((w) => want.has(w))) { from = i + 1; return Math.max(0, W[i].start - b.t0 - 0.12); }
+    }
+    return undefined;
+  });
+}
+
+/** When the important line lights up: the first caption key Kobi says in this beat. */
+function keyAt(b: TimedBeat, W: ExplainerScene["voice"]["words"]): number | undefined {
+  const keys = new Set(b.keys.map((k) => bare(k)));
+  for (let i = b.w0; i <= b.w1; i++) if (keys.has(bare(W[i].w))) return Math.max(0, W[i].start - b.t0 - 0.05);
+  return undefined;
+}
+
+/** Scene changes, never hard cuts. Three moves, rotated so it doesn't feel templated:
+ *  push (old slides out left, new in from the right), fly-through (camera flies into the old card,
+ *  new one opens up), stack (old shrinks and dims behind, new one drops on top of it). */
+const TRANS = 0.5;
+type Move = "push" | "fly" | "stack";
+const moveFor = (i: number): Move => (["fly", "push", "stack"] as const)[i % 3];
+function enterStyle(m: Move, e: number): React.CSSProperties {
+  if (m === "push") return { transform: `translateX(${(1 - e) * 1080}px)` };
+  if (m === "fly") return { transform: `scale(${0.82 + 0.18 * e})`, opacity: e };
+  return { transform: `translateY(${(1 - e) * 280}px) rotate(${(1 - e) * -5}deg)`, opacity: Math.min(1, e * 2) };
+}
+function exitStyle(m: Move, e: number): React.CSSProperties {
+  if (m === "push") return { transform: `translateX(${-e * 1080}px)` };
+  if (m === "fly") return { transform: `scale(${1 + 0.45 * e})`, opacity: 1 - e, filter: `blur(${10 * e}px)` };
+  return { transform: `scale(${1 - 0.2 * e}) translateY(${-60 * e}px)`, opacity: 1 - 0.85 * e, filter: `blur(${6 * e}px)` };
+}
+
 /** Sound design (our own synthesized files in public/sfx, kept quiet under the voice): a soft whoosh on
  *  every card change, a tick as list items land, a pop on the call to action. */
 function sfx(beats: TimedBeat[]): { at: number; src: string; volume: number }[] {
@@ -174,11 +221,11 @@ function sfx(beats: TimedBeat[]): { at: number; src: string; volume: number }[] 
 /** The camera on the card: gentle push-in for the whole beat, plus a punch-in on the important line of
  *  code/terminal cards halfway through. It scales around the card's anchor (the point Kobi aims at), so
  *  his pointing stays on target while the card grows. */
-function camera(b: TimedBeat, t: number, fps: number): { scale: number; origin: [number, number] } {
+function camera(b: TimedBeat, t: number, fps: number, punchAt?: number): { scale: number; origin: [number, number] } {
   const local = t - b.t0, dur = b.t1 - b.t0, a = cardAnchor(b.card);
   const push = 1.08 + 0.05 * clamp(local / Math.max(1, dur));
   const punchy = (b.card.kind === "code" && b.card.highlight) || b.card.kind === "terminal";
-  const p = punchy && dur > 2.4 ? spring({ frame: Math.round((local - dur * 0.45) * fps), fps, config: { damping: 18, stiffness: 120 } }) : 0;
+  const p = punchy && dur > 2.4 ? spring({ frame: Math.round((local - (punchAt ?? dur * 0.45)) * fps), fps, config: { damping: 18, stiffness: 120 } }) : 0;
   // never let the zoom push the card off screen: cap the scale so both side edges keep a 24 px margin
   const L = AREA.left, R = AREA.left + AREA.width, M = 24;
   const fit = Math.min(a[0] > L ? (a[0] - M) / (a[0] - L) : 9, R > a[0] ? (1080 - M - a[0]) / (R - a[0]) : 9);
@@ -207,12 +254,14 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   const st = stage(moves, t, fps);
   const beat = scene.beats.find((b) => t >= b.t0 && t < b.t1);
 
-  let cardStyle: React.CSSProperties = {};
-  if (beat) {
-    const local = t - beat.t0, inS = spring({ frame: Math.round(local * fps), fps, config: { damping: 15, stiffness: 170 } });
-    const out = clamp((t - (beat.t1 - 0.16)) / 0.16);
-    cardStyle = { opacity: clamp(inS * 1.6) * (1 - out), transform: `translateY(${(1 - inS) * 60 - out * 40}px) scale(${0.94 + 0.06 * inS})` };
-  }
+  // Only the very first card springs in and only the last one leaves before the outro; every change in
+  // between is a scene transition (enterStyle/exitStyle) instead of fade-out + fade-in.
+  const firstAndLast = (b: TimedBeat): React.CSSProperties => {
+    const i = scene.beats.indexOf(b), last = i === scene.beats.length - 1;
+    const inS = i === 0 ? spring({ frame: Math.round((t - b.t0) * fps), fps, config: { damping: 15, stiffness: 170 } }) : 1;
+    const out = last ? clamp((t - (b.t1 - 0.16)) / 0.16) : 0;
+    return { opacity: clamp(inS * 1.6) * (1 - out), transform: `translateY(${(1 - inS) * 60 - out * 40}px) scale(${0.94 + 0.06 * inS})` };
+  };
 
   return (
     <AbsoluteFill style={{ background: P.bg }}>
@@ -226,13 +275,29 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
       <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} />
       <Captions scene={scene} t={t} P={P} fps={fps} />
       {beat && t < D && (() => {
-        const cam = camera(beat, t, fps);
-        return (
-          <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
-            <div style={{ position: "absolute", inset: 0, ...cardStyle }}>
-              <CardView card={beat.card} P={P} t={t - beat.t0} dur={beat.t1 - beat.t0} fps={fps} />
+        const bi = scene.beats.indexOf(beat), prev = bi > 0 ? scene.beats[bi - 1] : undefined;
+        const local = t - beat.t0, move = moveFor(bi), e = bi > 0 ? ease(local / TRANS) : 1;
+        // gentle idle drift so a card is never perfectly still
+        const drift = `translateY(${Math.sin(t * 1.4) * 5}px) rotate(${Math.sin(t * 0.9) * 0.3}deg)`;
+        const card = (b: TimedBeat, style: React.CSSProperties) => {
+          const cam = camera(b, t, fps, keyAt(b, scene.voice.words));
+          return (
+            <div style={{ position: "absolute", inset: 0, ...style }}>
+              <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
+                <div style={{ position: "absolute", inset: 0, transform: drift }}>
+                  <div style={{ position: "absolute", inset: 0, ...firstAndLast(b) }}>
+                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} />
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          );
+        };
+        return (
+          <>
+            {prev && e < 1 && card(prev, exitStyle(move, e))}
+            {card(beat, e < 1 ? enterStyle(move, e) : {})}
+          </>
         );
       })()}
       <div style={{ position: "absolute", inset: 0, transform: `scale(${kobiScale(scene.beats, t, fps)})`, transformOrigin: `${st.left + KOBI_W / 2}px 1920px` }}>

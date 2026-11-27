@@ -47,6 +47,14 @@
       "runId": "vid_0006",
       "at": "2026-11-27T16:52:03.176Z",
       "status": "failed"
+    },
+    {
+      "id": "trend-ai-made-self-hosting-fun-again",
+      "title": "AI made self-hosting fun again",
+      "kind": "trending",
+      "runId": "vid_0007",
+      "at": "2026-11-27T17:15:52.175Z",
+      "status": "awaiting-review"
     }
   ]
 }

@@ -49,6 +49,10 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     if (c.kind === "stat") { add(`${w} label`, c.label); add(`${w} source`, c.source); }
     if (c.kind === "screenshot") add(`${w} caption`, c.caption);
     if (c.kind === "cta") add(`${w} cta`, c.text);
+    if (c.kind === "flow") { add(`${w} title`, c.title); c.nodes.forEach((n) => add(`${w} node`, n.label)); }
+    if (c.kind === "concept") { add(`${w} word`, c.word); add(`${w} sub`, c.sub); }
+    if (c.kind === "verdict") { add(`${w} title`, c.title); c.items.forEach((x) => add(`${w} item`, x.text)); }
+    add(`${w} chapter`, b.chapter);
   });
   Object.entries(d.posts).forEach(([k, v]) => add(`posts.${k}`, v));
   return out;
@@ -72,6 +76,9 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string })
   d.beats.forEach((b, i) => {
     const c = b.card, sayWords = new Set(wordsOf(b.say).map(norm));
     if (c.kind === "code" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the card has ${c.lines.length} lines`);
+    if (c.kind === "flow" && c.bad && c.bad > c.nodes.length) e2.push(`beat ${i + 1}: flow "bad" is ${c.bad} but there are ${c.nodes.length} nodes`);
+    if (b.chapter && i === 0) e2.push(`beat 1: no chapter on the hook (the tracker shows only dots there)`);
+    if (b.chapter && /\b(hook|intro|cta|outro|call to action)\b/i.test(b.chapter)) e2.push(`beat ${i + 1}: chapter "${b.chapter}" is production jargon; name it for the viewer ("THE FIX")`);
     for (const k of b.keys) if (!sayWords.has(norm(k))) e2.push(`beat ${i + 1}: key "${k}" is not a word in its "say" line`);
     if (wordsOf(b.say).length < 3) e2.push(`beat ${i + 1}: "say" needs at least 3 words (a card needs time on screen)`);
   });

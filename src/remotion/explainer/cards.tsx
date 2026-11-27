@@ -10,6 +10,10 @@ import { Img, spring, staticFile } from "remotion";
 import type { Card } from "../../explainer.schema.ts";
 import { PALETTE } from "../../brand.ts";
 import { fontFamily } from "../fonts.ts";
+import { Ban, Bell, Bot, Brain, Bug, Check, Clock, Cloud, Database, DollarSign, Download, Eye, EyeOff, File, FileCode, Flame, Folder,
+  Gauge, GitBranch, GitCommitHorizontal, Globe, Key, Laptop, Link, Lock, LockOpen, Mail, MessageSquare, Package, RefreshCw, Search, Server, Code as CodeIcon,
+  Shield, ShieldCheck, Smartphone, Sparkles, Terminal as TerminalIcon, Trash2, TriangleAlert, Upload, User, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
+import type { ICONS } from "../../explainer.schema.ts";
 
 export type Pal = { bg: string; card: string; ink: string; muted: string; accent: string; line: string; onAccent: string; dark: boolean };
 type Pt = [number, number];
@@ -22,7 +26,7 @@ const CODE_ROW = 58, CODE_HEAD = 86, CODE_PAD = 24;
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
 /** When item i of n appears inside a beat of `dur` seconds. */
-const itemAt = (i: number, n: number, dur: number) => 0.25 + (Math.max(0.6, dur - 1.2) * i) / Math.max(1, n);
+export const itemAt = (i: number, n: number, dur: number) => 0.25 + (Math.max(0.6, dur - 1.2) * i) / Math.max(1, n);
 const springAt = (t: number, at: number, fps: number, stiff = 170) => spring({ frame: Math.round((t - at) * fps), fps, config: { damping: 14, stiffness: stiff } });
 
 /** Where Kobi points / looks while this card is up (screen px). */
@@ -34,6 +38,9 @@ export function cardAnchor(c: Card): Pt {
     case "compare": return [AREA.left + 520, AREA.top + 430];
     case "cta": return [AREA.left + 450, AREA.top + 330];
     case "checklist": case "steps": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
+    case "verdict": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
+    case "concept": return [AREA.left + 450, AREA.top + 170];
+    case "flow": return [AREA.left + 450, AREA.top + (c.title ? 230 : 130)];
     default: return [AREA.left + 450, AREA.top + 240];
   }
 }
@@ -62,7 +69,19 @@ export const CardView: React.FC<Props> = (p) => {
     case "stat": return <Stat {...p} c={card} />;
     case "screenshot": return <Shot {...p} c={card} />;
     case "cta": return <Cta {...p} c={card} />;
+    case "flow": return <Flow {...p} c={card} />;
+    case "concept": return <Concept {...p} c={card} />;
+    case "verdict": return <Verdict {...p} c={card} />;
   }
+};
+
+/** Draft icon names → line icons (Lucide, ISC licence). A fixed set: workers can't ask for logos. */
+const ICON: Record<(typeof ICONS)[number], LucideIcon> = {
+  lock: Lock, unlock: LockOpen, key: Key, warning: TriangleAlert, check: Check, cross: X, file: File, "code-file": FileCode, folder: Folder,
+  server: Server, cloud: Cloud, bug: Bug, shield: Shield, "shield-ok": ShieldCheck, user: User, users: Users, database: Database, terminal: TerminalIcon,
+  branch: GitBranch, commit: GitCommitHorizontal, bot: Bot, eye: Eye, hidden: EyeOff, clock: Clock, money: DollarSign, bolt: Zap, globe: Globe,
+  phone: Smartphone, laptop: Laptop, code: CodeIcon, package: Package, mail: Mail, search: Search, bell: Bell, refresh: RefreshCw, trash: Trash2,
+  upload: Upload, download: Download, sparkles: Sparkles, brain: Brain, chat: MessageSquare, wrench: Wrench, gauge: Gauge, fire: Flame, blocked: Ban, link: Link,
 };
 
 type C<K extends Card["kind"]> = Props & { c: Extract<Card, { kind: K }> };
@@ -226,7 +245,7 @@ const Stat: React.FC<C<"stat">> = ({ c, P, t, fps }) => {
   const s = springAt(t, 0.1, fps, 140);
   return (
     <Frame P={P} style={{ padding: "50px 48px", textAlign: "center" }}>
-      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 200, lineHeight: 1, color: P.accent, letterSpacing: -6, transform: `scale(${0.7 + 0.3 * s})` }}>{c.value}</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 200, lineHeight: 1, color: P.accent, letterSpacing: -6, transform: `scale(${0.7 + 0.3 * s})` }}>{countUp(c.value, t)}</div>
       <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 50, marginTop: 20 }}>{c.label}</div>
       <div style={{ fontFamily: MONO, fontSize: 26, color: P.muted, marginTop: 18 }}>source: {c.source}</div>
     </Frame>
@@ -264,3 +283,91 @@ const Cta: React.FC<C<"cta">> = ({ c, P, t, fps }) => {
     </Frame>
   );
 };
+
+/** "4,000" counts up from 0 over ~1 s, keeping its prefix/suffix and separators; non-numbers show as-is. */
+function countUp(value: string, t: number): string {
+  const m = /^(\D*)([\d,.]+)(\D*)$/.exec(value);
+  if (!m) return value;
+  const n = Number(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] ?? "").length;
+  if (!Number.isFinite(n)) return value;
+  const k = ease((t - 0.15) / 1.0), cur = n * k;
+  const txt = cur.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: m[2].includes(",") });
+  return `${m[1]}${txt}${m[3]}`;
+}
+
+/** Chain of icons joined by arrows; nodes and arrows draw in order; the "bad" node shakes and gets a ✗. */
+const Flow: React.FC<C<"flow">> = ({ c, P, t, dur, fps }) => {
+  const n = c.nodes.length, gap = n === 4 ? 20 : 30, size = n === 4 ? 156 : n === 3 ? 200 : 230, arrow = n === 4 ? 40 : 70;
+  const total = n * size + (n - 1) * (arrow + 2 * gap), x0 = (AREA.width - total) / 2;
+  const at = (i: number) => 0.2 + (Math.max(0.8, dur * 0.7) * i) / n;
+  return (
+    <div style={{ position: "absolute", left: AREA.left, top: AREA.top + 20, width: AREA.width, color: P.ink }}>
+      {c.title && <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1, textAlign: "center", marginBottom: 46, opacity: clamp(springAt(t, 0, fps) * 1.4) }}>{c.title}</div>}
+      <div style={{ position: "relative", height: size + 90 }}>
+        {c.nodes.map((nd, i) => {
+          const s = springAt(t, at(i), fps, 190), Ico = ICON[nd.icon], bad = c.bad === i + 1, x = x0 + i * (size + arrow + 2 * gap);
+          const shake = bad && t > at(i) + 0.5 ? Math.sin((t - at(i)) * 40) * 6 * clamp(1 - (t - at(i) - 0.5) / 0.6) : 0;
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: "absolute", left: x, top: 0, width: size, textAlign: "center", opacity: t < at(i) ? 0 : clamp(s * 1.5), transform: `translate(${shake}px, ${(1 - s) * 30}px) scale(${0.85 + 0.15 * s})` }}>
+                <div style={{ width: size, height: size, borderRadius: 34, background: bad ? P.ink : P.card, border: `5px solid ${P.ink}`, boxShadow: `9px 9px 0 ${P.ink}`,
+                  display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+                  <Ico size={size * 0.48} strokeWidth={2.2} color={bad ? P.card : i === n - 1 && !c.bad ? P.accent : P.ink} />
+                  {bad && t > at(i) + 0.35 && <div style={{ position: "absolute", right: -18, top: -18, width: 62, height: 62, borderRadius: 31, background: P.card, border: `5px solid ${P.ink}`,
+                    display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${springAt(t, at(i) + 0.35, fps, 260)})` }}><X size={34} strokeWidth={3.5} color={P.ink} /></div>}
+                </div>
+                <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: n === 4 ? 26 : 30, marginTop: 20, letterSpacing: 1 }}>{nd.label}</div>
+              </div>
+              {i < n - 1 && (() => {
+                const k = ease((t - at(i) - 0.15) / Math.max(0.2, at(i + 1) - at(i) - 0.15));
+                return (
+                  <svg style={{ position: "absolute", left: x + size + gap, top: size / 2 - 20, overflow: "visible" }} width={arrow} height={40}>
+                    <path d={`M0 20 L${arrow * k} 20`} stroke={P.ink} strokeWidth={7} strokeLinecap="round" />
+                    {k > 0.9 && <path d={`M${arrow - 16} 6 L${arrow} 20 L${arrow - 16} 34`} fill="none" stroke={P.ink} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />}
+                  </svg>
+                );
+              })()}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** One idea as a picture: a huge icon in a badge, the word slams in under it. */
+const Concept: React.FC<C<"concept">> = ({ c, P, t, fps }) => {
+  const s = springAt(t, 0.05, fps, 150), w = springAt(t, 0.35, fps, 230), Ico = ICON[c.icon];
+  const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, stroke = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.card;
+  return (
+    <div style={{ position: "absolute", left: AREA.left, top: AREA.top, width: AREA.width, display: "flex", flexDirection: "column", alignItems: "center", color: P.ink }}>
+      <div style={{ width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`, boxShadow: `14px 14px 0 ${P.ink}`,
+        display: "flex", alignItems: "center", justifyContent: "center", transform: `rotate(${(1 - s) * -10}deg) scale(${0.6 + 0.4 * s})` }}>
+        <Ico size={180} strokeWidth={2} color={stroke} />
+      </div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 118, letterSpacing: -3, lineHeight: 1, marginTop: 50, textTransform: "uppercase",
+        opacity: t < 0.35 ? 0 : 1, transform: `scale(${1.4 - 0.4 * w})` }}>{c.word}</div>
+      {c.sub && <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, color: P.muted, marginTop: 18, textAlign: "center", opacity: clamp(springAt(t, 0.7, fps) * 1.4) }}>{c.sub}</div>}
+    </div>
+  );
+};
+
+/** Items pop in one by one and get stamped ✓ (accent) or ✗ (ink, struck through). */
+const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps }) => (
+  <Frame P={P} style={{ padding: "38px 44px 44px" }}>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1 }}>{c.title}</div>
+    {c.items.map((it, i) => {
+      const at = itemAt(i, c.items.length, dur), s = springAt(t, at, fps), stamp = springAt(t, at + 0.3, fps, 260), done = t >= at + 0.3;
+      return (
+        <div key={i} style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 30, opacity: t < at ? 0 : 1, transform: `translateX(${(1 - s) * 40}px)` }}>
+          <div style={{ width: 64, height: 64, borderRadius: 32, flexShrink: 0, background: done ? (it.ok ? P.accent : P.ink) : "transparent", border: `5px solid ${P.ink}`,
+            display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${done ? 0.6 + 0.4 * stamp : 1})` }}>
+            {done && (it.ok ? <Check size={38} strokeWidth={4} color={P.onAccent} /> : <X size={38} strokeWidth={4} color={P.card} />)}
+          </div>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: done && !it.ok ? P.muted : P.ink,
+            textDecoration: done && !it.ok ? "line-through" : "none", textDecorationThickness: 4 }}>{it.text}</div>
+        </div>
+      );
+    })}
+  </Frame>
+);

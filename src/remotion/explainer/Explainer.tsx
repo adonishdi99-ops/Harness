@@ -12,14 +12,14 @@
  * the CTA, smaller while a card needs the room.
  */
 import React from "react";
-import { AbsoluteFill, Audio, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { LOOKS, WARDROBE, pickLook, type Look } from "../../brand.ts";
+import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ACCENT_GLYPHS, LOOKS, WARDROBE, pickLook, type Look } from "../../brand.ts";
 import type { ExplainerScene } from "../../harness/explainer.ts";
 import type { TimedBeat } from "../../explainer.schema.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
-import { AREA, CardView, cardAnchor, type Pal } from "./cards.tsx";
+import { AREA, CardView, cardAnchor, itemAt, type Pal } from "./cards.tsx";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -118,7 +118,10 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
         return (
           <span key={i} style={{ display: "inline-block", margin: "0 14px", opacity: on ? clamp(k * 1.5) : 0.14,
             transform: `translateY(${on ? (1 - k) * 26 : 10}px) scale(${on ? 0.9 + 0.1 * k : 0.96})`,
-            ...(key ? { fontFamily: ACCENT, fontStyle: "italic", fontWeight: 400, fontSize: "1.16em", letterSpacing: 0, color: on ? P.accent : P.ink } : {}) }}>
+            ...(key ? (ACCENT_GLYPHS.test(w.w)
+              // Voltage Cut is a single thin weight: a stroke in the same colour thickens it for phone screens
+              ? { fontFamily: ACCENT, fontWeight: 400, fontSize: "1.12em", letterSpacing: 1, textTransform: "uppercase" as const, color: on ? P.accent : P.ink, WebkitTextStroke: `3px ${on ? P.accent : P.ink}` }
+              : { color: on ? P.accent : P.ink }) : {}) }}>
             {w.w}
           </span>
         );
@@ -127,20 +130,25 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
   );
 };
 
-/** What each part of the video is doing, for the chapter tracker (derived from the card, no new draft field). */
-const CHAPTER: Record<string, string> = { hook: "THE HOOK", code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE",
-  checklist: "CHECKLIST", steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", cta: "YOUR TURN" };
+/** Fallback labels when the writer gave no chapter names (older drafts). Never "the hook": viewers don't need the jargon. */
+const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
+  steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", cta: "YOUR TURN" };
 
 const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number }> = ({ beats, t, P, fps, end }) => {
   const i = Math.max(0, beats.findIndex((b) => t >= b.t0 && t < b.t1));
   if (t >= end) return null;
-  const b = beats[i], k = spring({ frame: Math.round((t - b.t0) * fps), fps, config: { damping: 16, stiffness: 200 } });
+  const usesChapters = beats.some((b) => b.chapter);
+  // the chapter carries on until a later beat starts a new one; the hook shows only the dots
+  const own = beats.slice(1, i + 1).map((b) => b.chapter).filter(Boolean).pop();
+  const label = i === 0 ? "" : usesChapters ? (beats[i].card.kind === "cta" ? beats[i].chapter ?? "YOUR TURN" : own ?? "") : CHAPTER[beats[i].card.kind] ?? "";
+  const startedAt = beats.slice(0, i + 1).reduce((acc, b, j) => (j === 0 || b.chapter || !usesChapters ? b.t0 : acc), beats[0].t0);
+  const k = spring({ frame: Math.round((t - startedAt) * fps), fps, config: { damping: 16, stiffness: 200 } });
   return (
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
-      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.ink, color: P.bg, padding: "9px 18px", borderRadius: 999,
+      {label && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.ink, color: P.bg, padding: "9px 18px", borderRadius: 999,
         transform: `translateY(${(1 - k) * -14}px)`, opacity: clamp(k * 1.4) }}>
-        {String(i + 1).padStart(2, "0")} · {CHAPTER[b.card.kind] ?? ""}
-      </div>
+        {label}
+      </div>}
       {beats.map((_, j) => (
         <div key={j} style={{ width: j === i ? 34 : 12, height: 12, borderRadius: 6, background: j <= i ? (j === i ? P.accent : P.ink) : "transparent",
           border: `3px solid ${j === i ? P.accent : P.muted}`, opacity: j < i ? 0.45 : 1 }} />
@@ -148,6 +156,20 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
     </div>
   );
 };
+
+/** Sound design (our own synthesized files in public/sfx, kept quiet under the voice): a soft whoosh on
+ *  every card change, a tick as list items land, a pop on the call to action. */
+function sfx(beats: TimedBeat[]): { at: number; src: string; volume: number }[] {
+  const out: { at: number; src: string; volume: number }[] = [];
+  beats.forEach((b, i) => {
+    const dur = b.t1 - b.t0, c = b.card;
+    if (i > 0) out.push({ at: Math.max(0, b.t0 - 0.12), src: "sfx/whoosh.wav", volume: 0.1 });
+    const items = c.kind === "checklist" || c.kind === "steps" ? c.items.length : c.kind === "verdict" ? c.items.length : 0;
+    for (let k = 0; k < items; k++) out.push({ at: b.t0 + itemAt(k, items, dur) + (c.kind === "verdict" ? 0.3 : 0), src: "sfx/tick.wav", volume: 0.15 });
+    if (c.kind === "cta") out.push({ at: b.t0 + 0.1, src: "sfx/pop.wav", volume: 0.14 });
+  });
+  return out;
+}
 
 /** The camera on the card: gentle push-in for the whole beat, plus a punch-in on the important line of
  *  code/terminal cards halfway through. It scales around the card's anchor (the point Kobi aims at), so
@@ -195,6 +217,11 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   return (
     <AbsoluteFill style={{ background: P.bg }}>
       <Audio src={staticFile(scene.audio)} />
+      {sfx(scene.beats).map((x, i) => (
+        <Sequence key={i} from={Math.round(x.at * fps)} durationInFrames={Math.round(0.6 * fps)} layout="none">
+          <Audio src={staticFile(x.src)} volume={x.volume} />
+        </Sequence>
+      ))}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${P.line} 2.5px, transparent 2.5px)`, backgroundSize: "44px 44px" }} />
       <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} />
       <Captions scene={scene} t={t} P={P} fps={fps} />

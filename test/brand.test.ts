@@ -26,8 +26,8 @@ test("Kobi's hoodie always stands out from the background it's paired with", () 
 });
 
 test("only the approved fonts; the accent is green (no pink/purple slipped in)", () => {
-  // Instrument Serif (italic) added 2026-11-27 for V2: the one accent word per caption phrase
-  assert.deepEqual(Object.values(BRAND.fonts), ["Bricolage Grotesque", "JetBrains Mono", "Instrument Serif"]);
+  // Voltage Cut (Adonis's own font, 2026-11-27) for V2: the one accent word per caption phrase
+  assert.deepEqual(Object.values(BRAND.fonts), ["Bricolage Grotesque", "JetBrains Mono", "Voltage Cut"]);
   for (const hex of [PALETTE.terminal, PALETTE.terminalLight, ...LOOKS.map((l) => l.accent)]) {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     assert.ok(g > r && g > b, `${hex} is not green`);

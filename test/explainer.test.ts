@@ -73,3 +73,18 @@ test("E2: exactly one CTA, last; a comment CTA must ask a question", () => {
   const two = sample(); two.beats[3].card = { kind: "cta", action: "save", text: "Save this" };
   assert.match(failing(two).find((c) => c.id === "E2")!.details.join(), /found 2/);
 });
+
+test("V2.2 picture cards: the example uses flow + verdict + chapters and passes; bad shapes are caught", async () => {
+  const { checkDraft } = await import("../src/harness/explainer.ts");
+  const facts = { allowedNumbers: new Set<string>(), bannedPhrases: [] } as unknown as Parameters<typeof checkDraft>[1]["facts"];
+  const ok = checkDraft(sample(), { facts, root: repo });
+  assert.ok(ok.checks.every((c) => c.pass), JSON.stringify(ok.checks.filter((c) => !c.pass)));
+  const d = sample();
+  d.beats[3].card.bad = 4; d.beats[3].card.nodes = d.beats[3].card.nodes.slice(0, 3);
+  d.beats[2].chapter = "THE HOOK";
+  const r = checkDraft(d, { facts, root: repo });
+  assert.match(JSON.stringify(r.checks), /flow \\"bad\\" is 4 but there are 3 nodes/);
+  assert.match(JSON.stringify(r.checks), /production jargon/);
+  const logo = sample(); logo.beats[3].card.nodes[0].icon = "github";
+  assert.equal(checkDraft(logo, { facts, root: repo }).checks[0].pass, false, "only the fixed icon set");
+});

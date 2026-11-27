@@ -88,6 +88,38 @@ export const ScreenshotCard = z.object({
   caption: S(36).optional(),
 }).strict();
 
+/** V2.2 picture cards. Icons are a fixed set (line icons drawn in code, never brand logos). */
+export const ICONS = ["lock", "unlock", "key", "warning", "check", "cross", "file", "code-file", "folder", "server", "cloud", "bug",
+  "shield", "shield-ok", "user", "users", "database", "terminal", "branch", "commit", "bot", "eye", "hidden", "clock", "money",
+  "bolt", "globe", "phone", "laptop", "code", "package", "mail", "search", "bell", "refresh", "trash", "upload", "download",
+  "sparkles", "brain", "chat", "wrench", "gauge", "fire", "blocked", "link"] as const;
+const Icon = z.enum(ICONS);
+
+/** A short chain of steps, drawn as icons joined by arrows, e.g. .env → commit → GitHub → anyone. */
+export const FlowCard = z.object({
+  kind: z.literal("flow"),
+  title: S(30).optional(),
+  nodes: z.array(z.object({ icon: Icon, label: S(14) }).strict()).min(2).max(4),
+  /** 1-based node where it goes wrong: it gets a ✗ and a shake. */
+  bad: z.number().int().min(1).max(4).optional(),
+}).strict();
+
+/** One idea as a picture: a big icon and one or two words, e.g. [unlock] "PUBLIC". */
+export const ConceptCard = z.object({
+  kind: z.literal("concept"),
+  icon: Icon,
+  word: S(16),
+  sub: S(40).optional(),
+  tone: z.enum(["good", "bad", "neutral"]).default("neutral"),
+}).strict();
+
+/** Short items that each get a ✓ or ✗ as they pop in. */
+export const VerdictCard = z.object({
+  kind: z.literal("verdict"),
+  title: S(30),
+  items: z.array(z.object({ text: S(26), ok: z.boolean() }).strict()).min(2).max(4),
+}).strict();
+
 /** Engagement ask, always the last beat: a question to answer in the comments, save, or share. */
 export const CtaCard = z.object({
   kind: z.literal("cta"),
@@ -96,9 +128,9 @@ export const CtaCard = z.object({
   text: S(40),
 }).strict();
 
-export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard]);
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard]);
 export type Card = z.infer<typeof CardSchema>;
-export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta"] as const;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict"] as const;
 
 /** What Kobi does during a beat. "auto" = picked from the card kind. */
 export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;
@@ -108,8 +140,10 @@ export const BeatSchema = z.object({
   say: S(240),
   card: CardSchema,
   kobi: z.enum(KOBI_MOVES).default("auto"),
-  /** Up to 4 words from `say` that get an accent box in the captions. */
+  /** Up to 4 words from `say` that get the accent style in the captions. */
   keys: z.array(z.string().trim().min(1)).max(4).default([]),
+  /** V2.2: starts a new section, shown in the top tracker, e.g. "THE LEAK", "WHY IT MATTERS", "THE FIX". */
+  chapter: S(18).optional(),
 }).strict();
 export type Beat = z.infer<typeof BeatSchema>;
 

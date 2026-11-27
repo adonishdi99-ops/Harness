@@ -7,6 +7,8 @@ extra fields.
 
 VOICE (this is read aloud, so write how a person talks):
 - Casual, warm, plain words, short sentences. A friend explaining, not an ad or a news reader.
+- Keep it SIMPLE (Adonis's rule): talk to someone who started coding a few months ago. One idea, the
+  fewest steps that work, no stacked jargon, no side details. If a sentence needs re-reading, cut it.
 - Statements end with a full stop. Only real questions get a question mark.
 - Contractions are good ("it's", "don't"). No slang that dates fast, no hype words.
 - Total 145–200 words across all "say" lines (about 55–75 seconds; aim for ~1 minute).

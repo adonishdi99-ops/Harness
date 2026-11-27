@@ -4,7 +4,7 @@
     "last": "E2: beat 5: key \"custom tools\" is not a word in its \"say\" line"
   },
   "json": {
-    "count": 2,
+    "count": 5,
     "last": "json: unterminated JSON object in reply"
   }
 }

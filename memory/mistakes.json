@@ -1,6 +1,6 @@
 {
   "other": {
-    "count": 5,
-    "last": "E2: beat 7: key \"accident\" is not a word in its \"say\" line"
+    "count": 6,
+    "last": "E1: beats.3.card.items.2: Too big: expected string to have <=30 characters"
   }
 }

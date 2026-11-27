@@ -1,0 +1,144 @@
+{
+  "topic": "Give Claude your project rules",
+  "keyword": "CLAUDE.md",
+  "beats": [
+    {
+      "say": "You want Claude to remember your project's rules without re-typing them every session.",
+      "card": {
+        "kind": "hook",
+        "title": "Why use CLAUDE.md?",
+        "kicker": "Project rules saved"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "rules"
+      ]
+    },
+    {
+      "say": "Run /context all and you'll see which memory files Claude loaded for this session.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /context all",
+          "Memory files:",
+          " - ./CLAUDE.md",
+          " - ~/.claude/CLAUDE.md"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "context",
+        "files"
+      ]
+    },
+    {
+      "say": "In a CLAUDE.md you write plain instructions, like build commands, naming conventions, or rules you always want followed.",
+      "card": {
+        "kind": "code",
+        "file": "CLAUDE.md",
+        "lines": [
+          "- build: npm run build",
+          "- lint: npm run lint",
+          "- naming: use kebab-case"
+        ],
+        "highlight": 1,
+        "badge": "project rules"
+      },
+      "kobi": "auto",
+      "keys": [
+        "build",
+        "naming"
+      ]
+    },
+    {
+      "say": "Put the file where it matches the scope you need: your user home, the project root, or a local override.",
+      "card": {
+        "kind": "steps",
+        "title": "Where to put CLAUDE.md",
+        "items": [
+          "User home: ~/.claude/CLAUDE.md",
+          "Project: ./CLAUDE.md",
+          "Local: ./CLAUDE.local.md"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "user",
+        "project"
+      ]
+    },
+    {
+      "say": "Relying on memory alone makes Claude guess, while a CLAUDE.md file gives it clear guidance.",
+      "card": {
+        "kind": "compare",
+        "bad": "Rely on memory alone",
+        "good": "Provide a CLAUDE.md file",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "memory",
+        "clear"
+      ]
+    },
+    {
+      "say": "Keep it to facts Claude should hold every session. Multi-step procedures belong in a skill or a path-scoped rule.",
+      "card": {
+        "kind": "checklist",
+        "title": "What to leave out",
+        "items": [
+          "Facts for every session",
+          "Multi-step procedures",
+          "Path-scoped rules"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "facts",
+        "session"
+      ]
+    },
+    {
+      "say": "Ask Claude what rules it loaded, and it will list them from the file.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "What rules do you have for this project?"
+          },
+          {
+            "from": "ai",
+            "text": "I see the build command, lint script, and naming convention defined in CLAUDE.md."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "rules",
+        "file"
+      ]
+    },
+    {
+      "say": "What rule have you added to your CLAUDE.md that saved you time?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What rule saved you time?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "rule",
+        "saved"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "CLAUDE.md lets Claude keep your project rules across sessions.\nAdd the file once and stop re-explaining.\nWhat rule saved you time? Let me know below.",
+    "instagram": "CLAUDE.md lets Claude keep your project rules across sessions.\nAdd it once and avoid re-typing.\nWhat rule saved you time? Share in the comments.",
+    "x": "CLAUDE.md lets Claude keep your project rules across sessions.\nAdd it once and stop re-explaining.\nWhat rule saved you time?"
+  }
+}

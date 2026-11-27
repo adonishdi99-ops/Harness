@@ -33,7 +33,8 @@
       "keys": [
         "frontend",
         "every"
-      ]
+      ],
+      "chapter": "THE LEAK"
     },
     {
       "say": "And finding it is easy. Open your site, right click, inspect, search the code for your key, and copy it.",
@@ -54,13 +55,27 @@
     {
       "say": "Now they're using your account. Every request they make goes on your bill, not theirs.",
       "card": {
-        "kind": "checklist",
-        "title": "With your key, they can",
-        "items": [
-          "Use your account",
-          "Run up your bill",
-          "Burn your credits"
-        ]
+        "kind": "flow",
+        "title": "Where your key ends up",
+        "nodes": [
+          {
+            "icon": "code-file",
+            "label": "your code"
+          },
+          {
+            "icon": "globe",
+            "label": "browser"
+          },
+          {
+            "icon": "user",
+            "label": "anyone"
+          },
+          {
+            "icon": "money",
+            "label": "your bill"
+          }
+        ],
+        "bad": 3
       },
       "kobi": "shocked",
       "keys": [
@@ -78,7 +93,8 @@
       "keys": [
         "never",
         "server"
-      ]
+      ],
+      "chapter": "THE FIX"
     },
     {
       "say": "Your app asks your own server, your server calls the AI, and the key never leaves the server.",
@@ -122,19 +138,29 @@
     {
       "say": "And if your key was already public, don't just move it. Delete it and make a new one, because the old one is already out there.",
       "card": {
-        "kind": "checklist",
+        "kind": "verdict",
         "title": "Already shipped it?",
         "items": [
-          "Delete the old key",
-          "Make a new one",
-          "Store it on the server"
+          {
+            "text": "Just move the key",
+            "ok": false
+          },
+          {
+            "text": "Delete the old key",
+            "ok": true
+          },
+          {
+            "text": "Make a new one",
+            "ok": true
+          }
         ]
       },
       "kobi": "think",
       "keys": [
         "Delete",
         "new"
-      ]
+      ],
+      "chapter": "ALREADY LEAKED?"
     },
     {
       "say": "So go check your frontend today. And if a key ever slipped into your code, tell me what happened in the comments.",

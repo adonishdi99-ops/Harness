@@ -24,6 +24,9 @@ export const PALETTE = {
   sage: "#B9C4BC",
 } as const;
 
+/** Characters Voltage Cut has; a word with anything else stays in the display font (still accent green). */
+export const ACCENT_GLYPHS = /^[A-Za-z0-9 !\-.:?]+$/;
+
 export const COLOR_KEYS = ["bg", "surface", "ink", "muted", "accent"] as const;
 export type ColorKey = (typeof COLOR_KEYS)[number];
 
@@ -44,8 +47,9 @@ export const BRAND = {
   fonts: {
     display: "Bricolage Grotesque",
     mono: "JetBrains Mono",
-    /** V2: the one emphasised word per caption phrase, italic serif in the accent colour. */
-    accent: "Instrument Serif",
+    /** V2: the one emphasised word per caption phrase, in the accent colour. Adonis's own font (he made
+     *  it and owns it; full permission to use, 2026-11-27). Caps-only, limited glyphs: see ACCENT_GLYPHS. */
+    accent: "Voltage Cut",
   } satisfies Record<FontKey, string>,
   /** Minimum font sizes in px at 1080 wide (playbook §4.1). */
   type: {

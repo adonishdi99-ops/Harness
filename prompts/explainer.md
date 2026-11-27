@@ -67,6 +67,22 @@ CARDS (hard limits; longer text is rejected):
 - compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do").
 - screenshot: only an asset path you were given in the brief.
 - cta: action "comment" | "save" | "share", text ≤ 40 chars (a question when action is "comment").
+- flow: optional title ≤ 30, 2–4 nodes {icon, label ≤ 14}, optional bad (1-based node where it goes wrong).
+  Use it for anything that HAPPENS in steps: where data goes, what a command does, how a leak spreads.
+- concept: icon, word ≤ 16 chars (one or two words, shown huge), optional sub ≤ 40, tone "good"|"bad"|"neutral".
+  Use it to land one idea as a picture ("PUBLIC" with an unlock icon).
+- verdict: title ≤ 30, 2–4 items {text ≤ 26, ok: true|false}: things that work (✓) vs don't (✗).
+- icons (flow/concept): lock, unlock, key, warning, check, cross, file, code-file, folder, server, cloud,
+  bug, shield, shield-ok, user, users, database, terminal, branch, commit, bot, eye, hidden, clock, money,
+  bolt, globe, phone, laptop, code, package, mail, search, bell, refresh, trash, upload, download,
+  sparkles, brain, chat, wrench, gauge, fire, blocked, link. Nothing else (no logos).
+- chapter (optional, on a beat, ≤ 18 chars, CAPS): starts a section in the top tracker. Give 2–4 per video
+  on the beat where a new part starts, named for the viewer ("THE LEAK", "WHY IT MATTERS", "THE FIX").
+  Never on beat 1 and never words like HOOK, INTRO or CTA.
+
+SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into pictures. Prefer flow, concept,
+verdict, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
+sentence on a card that Kobi is already saying word for word.
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
 - kobi: leave "auto" unless a beat needs "shocked" (a bad surprise), "think" (a question) or "neutral".
 

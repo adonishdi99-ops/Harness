@@ -11,25 +11,25 @@ import display500 from "@fontsource/bricolage-grotesque/files/bricolage-grotesqu
 import display800 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2";
 import mono500 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2";
 import mono700 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2";
-import accent400i from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2";
+import accent400 from "./fonts/VoltageCut-Regular.ttf";
 import { BRAND, type FontKey } from "../brand.ts";
 
-const FILES: [FontKey, string, string, ("normal" | "italic")?][] = [
+const FILES: [FontKey, string, string, ("normal" | "italic")?, ("woff2" | "truetype")?][] = [
   ["display", display500, "500"],
   ["display", display800, "800"],
   ["mono", mono500, "500"],
   ["mono", mono700, "700"],
-  ["accent", accent400i, "400", "italic"],
+  ["accent", accent400, "400", "normal", "truetype"],
 ];
-for (const [key, url, weight, style] of FILES) {
-  loadFont({ family: BRAND.fonts[key], url, weight, style: style ?? "normal", format: "woff2" });
+for (const [key, url, weight, style, format] of FILES) {
+  loadFont({ family: BRAND.fonts[key], url, weight, style: style ?? "normal", format: format ?? "woff2" });
 }
 
 // Only used if a font file is missing; H-checks and review should catch that visually.
 const FALLBACK: Record<FontKey, string> = {
   display: "Arial, sans-serif",
   mono: "monospace",
-  accent: "Georgia, serif",
+  accent: "monospace",
 };
 
 export const fontFamily = (key: FontKey) => `'${BRAND.fonts[key]}', ${FALLBACK[key]}`;

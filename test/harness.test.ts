@@ -44,7 +44,9 @@ test("LLM client falls back past 429 to the next model/provider and logs it", as
   const llm = new LlmClient(cfg, KEYS, fakeFetch({ worker: [{ ok: true }], judge: [], failFirst: [429] }));
   const c = await llm.complete({ role: "worker", messages: [{ role: "system", content: "x" }, { role: "user", content: "y" }] });
   assert.equal(llm.log[0].status.startsWith("HTTP 429"), true);
-  assert.equal(c.provider, "groq"); // openrouter has 1 model → 429 → next provider
+  // worker order is gemini → groq → openrouter: the first Gemini model 429s → the next Gemini model answers
+  assert.equal(c.provider, "gemini");
+  assert.equal(llm.log[0].provider, "gemini");
   assert.equal(llm.calls, 2);
 });
 

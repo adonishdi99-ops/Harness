@@ -34,6 +34,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q kokoro-onnx soundfile
       - run: npm ci
+      # the fact-check command lab really runs git commands; filter-repo is the usual way to scrub history
+      - run: pip install --quiet git-filter-repo
       - name: Cache voice tools
         uses: actions/cache@v4
         with:

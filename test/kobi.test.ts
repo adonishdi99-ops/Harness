@@ -29,6 +29,7 @@ function sandbox(trendingEvery = 3): string {
 }
 
 const ARTICLE = `<html><body><nav>menu</nav><article><h1>AI tool leaked keys</h1>${"<p>A popular AI coding tool shipped a bug that exposed about 4,000 API keys in public build logs. ".repeat(12)}</p></article><script>x()</script></body></html>`;
+const DOCS = `<html><body><main><h1>Removing sensitive data from a repository</h1>${"<p>Removing a file with git rm --cached stops tracking it but keeps it in history. Use git filter-repo to rewrite history, then rotate any exposed secrets. ".repeat(12)}</p></main></body></html>`;
 /** Feeds + article by URL; everything else goes to the scripted LLM. */
 function routed(llm: typeof fetch): typeof fetch {
   return (async (url: unknown, init?: RequestInit) => {
@@ -40,6 +41,8 @@ function routed(llm: typeof fetch): typeof fetch {
     ] });
     if (u.includes("dev.to/api")) return Response.json([]);
     if (u === "https://example.com/story") return new Response(ARTICLE, { status: 200 });
+    // topic source pages (every evergreen topic now has one): any non-LLM URL gets a docs page
+    if (!/openrouter\.ai|api\.groq\.com|generativelanguage\.googleapis\.com|graph\.facebook\.com/.test(u)) return new Response(DOCS, { status: 200 });
     return llm(url as string, init);
   }) as typeof fetch;
 }
@@ -194,4 +197,30 @@ test("kobi-edit: revises the reviewed draft, reuses the voice when words don't c
 
   // failed runs can't be edited
   await assert.rejects(editKobiVideo({ root, runId: "vid_9999", note: "x", render: false, env: KEYS }), /ENOENT|no such file/);
+});
+
+test("stage 2: a WRONG fact forces a rewrite (with the reason) and blocks the video if it stays wrong", async () => {
+  const wrongFact = { claims: [{ claim: "force-push removes .env from history", verdict: "contradicted", why: "lab: still in origin's history" }] };
+  const fine = { claims: [{ claim: "filter-repo rewrites history", verdict: "supported", why: "source" }] };
+  const root = sandbox(0);
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
+    fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [verdict(5), verdict(5)], check: [wrongFact, fine] })) }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.rewrites, 1);
+  assert.equal(r.factCheck?.status === "checked" && r.factCheck.pass, true);
+  const root2 = sandbox(0);
+  const r2 = (await makeKobiVideo({ root: root2, render: false, preview: true, env: KEYS, now: () => NOW,
+    fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [verdict(5), verdict(5)], check: [wrongFact, wrongFact] })) }))!;
+  assert.equal(r2.status, "failed");
+  assert.match(r2.failure!, /fact-check after rewrite: WRONG: "force-push removes \.env from history"/);
+});
+
+test("stage 2: a judge score under the 4.0 bar now fails the run instead of reaching review", async () => {
+  // accurate (4) but weak elsewhere: average 3.5
+  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 3, visuals: 3, cta: 4 }, issues: ["hook is weak"] };
+  const root = sandbox(0);
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
+    fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [meh, meh] })) }))!;
+  assert.equal(r.status, "failed");
+  assert.match(r.failure!, /under the 4 bar/);
 });

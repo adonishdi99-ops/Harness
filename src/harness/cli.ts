@@ -137,6 +137,20 @@ async function main(): Promise<number> {
       console.log("test message:", await notify(cfg, { token, to }, ["WhatsApp is connected", "This is a test from the Harness setup workflow.", "https://github.com/adonishdi99-ops/Harness/actions"]));
       return 0;
     }
+    case "topics": {
+      // topics --check: fetch every evergreen source link the way a real run does, so a dead or thin link is caught early
+      const { Topics, fetchSourceText } = await import("./topics.ts");
+      let bad = 0;
+      for (const t of new Topics(root).evergreen()) {
+        if (!t.sourceUrl) { console.log(`NO SOURCE  ${t.id}`); bad++; continue; }
+        try {
+          const n = (await fetchSourceText(t.sourceUrl)).length;
+          console.log(`${n >= 800 ? "ok        " : "TOO THIN  "} ${t.id}  ${n} chars  ${t.sourceUrl}`);
+          if (n < 800) bad++;
+        } catch (e) { console.log(`FAILED     ${t.id}  ${(e as Error).message}  ${t.sourceUrl}`); bad++; }
+      }
+      return bad ? 1 : 0;
+    }
     case "wa-command": {
       // one WhatsApp message from Adonis (via the Vercel relay → whatsapp-command workflow) → act → reply
       // Text comes through env (WA_TEXT), never the command line, so quotes/newlines in his message can't break anything.

@@ -23,6 +23,14 @@
       "runId": "vid_0003",
       "at": "2026-11-27T00:02:41.605Z",
       "status": "failed"
+    },
+    {
+      "id": "claude-md",
+      "title": "Give Claude your project rules",
+      "kind": "evergreen",
+      "runId": "vid_0004",
+      "at": "2026-11-27T00:05:59.783Z",
+      "status": "awaiting-review"
     }
   ]
 }

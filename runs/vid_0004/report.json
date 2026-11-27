@@ -1,0 +1,132 @@
+{
+  "id": "vid_0004",
+  "briefId": "claude-md",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-27T00:05:59.783Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-md",
+    "title": "Give Claude your project rules",
+    "kind": "evergreen",
+    "source": {
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "title": "Give Claude your project rules",
+      "site": "code.claude.com"
+    }
+  },
+  "rewrites": 0,
+  "llmCalls": 4,
+  "llmLog": [
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "openrouter",
+      "model": "particle-ai/particle-1:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "45914575642",
+  "worker": {
+    "provider": "openrouter",
+    "model": "particle-ai/particle-1:free",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "errors": [
+          "E1: beats.3.card.items.2: Too big: expected string to have <=30 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "openrouter",
+        "model": "particle-ai/particle-1:free",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 3.83,
+    "scores": {
+      "hook": 4,
+      "clarity": 3,
+      "accuracy": 4,
+      "voice": 4,
+      "visuals": 3,
+      "cta": 5
+    },
+    "issues": [
+      "Beat 6 visual 'What to leave out' incorrectly lists 'Facts for every session' as something to leave out, contradicting the spoken text.",
+      "Beat 2 shows `/context all` terminal output before Beat 3 explains what CLAUDE.md is and what goes inside it."
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 46.52,
+    "transcriptMatch": 1,
+    "transcript": "You want Claude to remember your project's rules without retyping them every session. Run slash context all, and you'll see which memory files Claude loaded for this session. In a Claude.md, you write plain instructions, like build commands, naming conventions, or rules you always want followed. Put the file where it matches the scope you need, your user home, the project root, or a local override. Relying on memory alone makes Claude guess, while a Claude.md file gives it clear guidance. Keep it to facts Claude should hold every session. Multi-step procedures belong in a skill or a path-scoped rule. Ask Claude what rules it loaded, and it will list them from the file. What rule have you added to your Claude.md that saved you time?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0004/video.mp4",
+    "runs/vid_0004/preview.mp4",
+    "runs/vid_0004/thumb.jpg"
+  ],
+  "whatsapp": "sent (text; template failed: WhatsApp API 404: {\"error\":{\"message\":\"(#132001) Template name does not exist in the translation\",\"code\":132001,\"type\":\") · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFBOUY5MjU3RDVCRkI0ODQ1OAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjgwRjBCRDJBMzEwQjZDRDhEOQA="
+  ]
+}

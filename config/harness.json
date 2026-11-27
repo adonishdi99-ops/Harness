@@ -13,6 +13,7 @@
       "keyEnv": "GROQ_API_KEY",
       "models": [
         "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
         "llama-3.3-70b-versatile"
       ]
     },
@@ -40,8 +41,8 @@
   "limits": {
     "workerAttempts": 4,
     "judgeRewrites": 1,
-    "maxLlmCallsPerRun": 16,
-    "requestTimeoutMs": 90000
+    "maxLlmCallsPerRun": 24,
+    "requestTimeoutMs": 180000
   },
   "judge": {
     "minAverage": 4.0,

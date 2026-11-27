@@ -82,3 +82,12 @@ test("fact-check fails closed when no model is reachable", async () => {
   assert.equal(r.status, "unavailable");
   assert.equal(r.pass, false);
 });
+
+test("fact-check waits out a per-minute 429 once, then succeeds", async () => {
+  // groq is the only key: first call 429s (one Groq model per this test's config would fall through; failFirst covers all 3)
+  let slept = 0;
+  const llm = new LlmClient(cfg, { GROQ_API_KEY: "k" }, fakeFetch({ worker: [], judge: [], failFirst: [429, 429, 429], check: [{ claims: [] }] }));
+  const r = await factCheck({ llm, system: "technical fact-checker", topic, draft: draft(["$ git status"]), lab: { steps: [] }, avoidProvider: "gemini", sleep: async (ms) => { slept = ms; } });
+  assert.equal(slept, 65_000);
+  assert.equal(r.status, "checked");
+});

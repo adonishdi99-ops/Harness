@@ -136,7 +136,20 @@ export type FactCheck =
   | { status: "checked"; pass: boolean; claims: Claim[]; problems: string[]; hasSource: boolean; provider: string; model: string }
   | { status: "unavailable"; pass: false; reason: string };
 
-export async function factCheck(opts: { llm: LlmClient; system: string; topic: Topic; draft: ExplainerDraft; lab: LabResult; avoidProvider: string }): Promise<FactCheck> {
+/**
+ * Free tiers limit tokens per MINUTE: the judge and the fact-check land in the same minute and the second
+ * one gets a 429. If every provider failed and a 429 was among the reasons, wait for the window to reset
+ * and try once more instead of failing the whole video.
+ */
+export async function factCheck(opts: { llm: LlmClient; system: string; topic: Topic; draft: ExplainerDraft; lab: LabResult; avoidProvider: string; sleep?: (ms: number) => Promise<void> }): Promise<FactCheck> {
+  const first = await factCheckOnce(opts);
+  if (first.status !== "unavailable" || !/\b429\b|rate limit/i.test(first.reason)) return first;
+  console.warn("fact-check: rate-limited everywhere; waiting 65 s for the per-minute limit to reset");
+  await (opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(65_000);
+  return factCheckOnce(opts);
+}
+
+async function factCheckOnce(opts: { llm: LlmClient; system: string; topic: Topic; draft: ExplainerDraft; lab: LabResult; avoidProvider: string }): Promise<FactCheck> {
   const hasSource = !!opts.topic.source?.text;
   const user = [
     `TOPIC: ${opts.topic.title}\nANGLE: ${opts.topic.angle}`,

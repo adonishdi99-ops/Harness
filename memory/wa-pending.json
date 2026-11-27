@@ -1,1 +1,9 @@
-null
+{
+  "intent": {
+    "action": "edit",
+    "text": "make it less complex so that the viewers will be able to understand easier\nEverything else is okay",
+    "understoodBy": "rules"
+  },
+  "needs": "video",
+  "at": "2026-11-27T17:52:13.239Z"
+}

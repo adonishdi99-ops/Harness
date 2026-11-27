@@ -11,22 +11,25 @@ import display500 from "@fontsource/bricolage-grotesque/files/bricolage-grotesqu
 import display800 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2";
 import mono500 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2";
 import mono700 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2";
+import accent400i from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2";
 import { BRAND, type FontKey } from "../brand.ts";
 
-const FILES: [FontKey, string, string][] = [
+const FILES: [FontKey, string, string, ("normal" | "italic")?][] = [
   ["display", display500, "500"],
   ["display", display800, "800"],
   ["mono", mono500, "500"],
   ["mono", mono700, "700"],
+  ["accent", accent400i, "400", "italic"],
 ];
-for (const [key, url, weight] of FILES) {
-  loadFont({ family: BRAND.fonts[key], url, weight, format: "woff2" });
+for (const [key, url, weight, style] of FILES) {
+  loadFont({ family: BRAND.fonts[key], url, weight, style: style ?? "normal", format: "woff2" });
 }
 
 // Only used if a font file is missing; H-checks and review should catch that visually.
 const FALLBACK: Record<FontKey, string> = {
   display: "Arial, sans-serif",
   mono: "monospace",
+  accent: "Georgia, serif",
 };
 
 export const fontFamily = (key: FontKey) => `'${BRAND.fonts[key]}', ${FALLBACK[key]}`;

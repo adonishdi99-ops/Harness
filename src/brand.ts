@@ -27,7 +27,7 @@ export const PALETTE = {
 export const COLOR_KEYS = ["bg", "surface", "ink", "muted", "accent"] as const;
 export type ColorKey = (typeof COLOR_KEYS)[number];
 
-export const FONT_KEYS = ["display", "mono"] as const;
+export const FONT_KEYS = ["display", "mono", "accent"] as const;
 export type FontKey = (typeof FONT_KEYS)[number];
 
 export const BRAND = {
@@ -44,6 +44,8 @@ export const BRAND = {
   fonts: {
     display: "Bricolage Grotesque",
     mono: "JetBrains Mono",
+    /** V2: the one emphasised word per caption phrase, italic serif in the accent colour. */
+    accent: "Instrument Serif",
   } satisfies Record<FontKey, string>,
   /** Minimum font sizes in px at 1080 wide (playbook §4.1). */
   type: {

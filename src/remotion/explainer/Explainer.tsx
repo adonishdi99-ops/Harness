@@ -3,8 +3,13 @@
  * src/harness/explainer.ts): every beat's t0/t1 comes from the real word timestamps, so each card
  * lands on the words that introduce it. Ends with the signature ultra-wide "Kobi here." outro.
  *
- * Layout (1080×1920): captions y≈250–470 · card y≈560–1200 · Kobi along the bottom, stepping
- * between three spots (left / centre / centre-right) when the card changes.
+ * Layout (1080×1920): chapter tracker y≈150 · captions y≈250–470 · card y≈560–1200 · Kobi along the
+ * bottom, stepping between three spots (left / centre / centre-right) when the card changes.
+ *
+ * V2 (after Adonis's reference reel): fewer, bigger caption words with ONE italic-serif accent word;
+ * a chapter tracker; a "camera" that pushes in on every card and punches in on the important line
+ * (scaling around the point Kobi points at, so his aim stays true); Kobi full size for the hook and
+ * the CTA, smaller while a card needs the room.
  */
 import React from "react";
 import { AbsoluteFill, Audio, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -14,7 +19,7 @@ import type { TimedBeat } from "../../explainer.schema.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
-import { CardView, cardAnchor, type Pal } from "./cards.tsx";
+import { AREA, CardView, cardAnchor, type Pal } from "./cards.tsx";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -28,7 +33,7 @@ type Station = keyof typeof STATION;
 /** His eyes on screen when standing at `left`: looking here = looking at the viewer. */
 const viewer = (left: number): [number, number] => [left + (200 - 40) * KOBI_S, KOBI_TOP + (253 - 128) * KOBI_S];
 const MOVE_S = 0.55; // seconds to step from one spot to another
-const DISPLAY = fontFamily("display");
+const DISPLAY = fontFamily("display"), ACCENT = fontFamily("accent"), MONO = fontFamily("mono");
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 
@@ -83,7 +88,7 @@ function stage(moves: [number, number][], t: number, fps: number): { left: numbe
   return { left, bounce, lean };
 }
 
-/** Caption phrases: ≤ 6 words, broken at punctuation, never across beats. */
+/** Caption phrases: ≤ 4 words (big type reads in one glance), broken at punctuation, never across beats. */
 function phrases(scene: ExplainerScene): { i0: number; i1: number; keys: Set<string> }[] {
   const out: { i0: number; i1: number; keys: Set<string> }[] = [], W = scene.voice.words;
   for (const b of scene.beats) {
@@ -92,31 +97,84 @@ function phrases(scene: ExplainerScene): { i0: number; i1: number; keys: Set<str
     for (let i = b.w0; i <= b.w1; i++) {
       if (!cur) { cur = { i0: i, i1: i, keys }; out.push(cur); }
       cur.i1 = i;
-      // break at a sentence end, at a comma once there are 3+ words, or at 6 words; never leave 1 word alone at a beat's end
+      // break at a sentence end, at a comma once there are 2+ words, or at 4 words; never leave 1 word alone at a beat's end
       const n = cur.i1 - cur.i0 + 1, left = b.w1 - i;
-      if ((/[.?!]$/.test(W[i].w) || (/[,;:]$/.test(W[i].w) && n >= 3) || n >= 6) && left !== 1) cur = null;
+      if ((/[.?!]$/.test(W[i].w) || (/[,;:]$/.test(W[i].w) && n >= 2) || n >= 4) && left !== 1) cur = null;
     }
   }
   return out;
 }
 
-const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal }> = ({ scene, t, P }) => {
-  const W = scene.voice.words, cur = phrases(scene).filter((p) => W[p.i0].start <= t + 0.05).pop();
+const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number }> = ({ scene, t, P, fps }) => {
+  const W = scene.voice.words, all = phrases(scene), cur = all.filter((p) => W[p.i0].start <= t + 0.05).pop();
   if (!cur || t > W[cur.i1].end + 0.4) return null;
+  // the phrase's accent word: a "key" if it has one, else none (accent stays rare, so it means something)
   return (
-    <div style={{ position: "absolute", top: 250, left: 80, right: 80, textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 74, lineHeight: 1.18, color: P.ink, letterSpacing: -1 }}>
+    <div style={{ position: "absolute", top: 262, left: 70, right: 70, height: 230, display: "flex", flexWrap: "wrap", alignContent: "center", justifyContent: "center",
+      textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 94, lineHeight: 1.08, color: P.ink, letterSpacing: -2 }}>
       {W.slice(cur.i0, cur.i1 + 1).map((w, i) => {
-        const on = t >= w.start - 0.03, key = cur.keys.has(bare(w.w)), lit = on && key;
+        const on = t >= w.start - 0.03, key = cur.keys.has(bare(w.w));
+        const k = spring({ frame: Math.round((t - w.start + 0.03) * fps), fps, config: { damping: 13, stiffness: 210 } });
         return (
-          <span key={i} style={{ opacity: on ? 1 : 0.2, display: "inline-block", margin: "0 10px", position: "relative", transform: `translateY(${on ? 0 : 8}px)` }}>
-            {key && <span style={{ position: "absolute", inset: "4px -10px 0 -10px", background: P.accent, borderRadius: 10, transform: `scaleX(${lit ? clamp((t - w.start) / 0.15) : 0})`, transformOrigin: "left", zIndex: -1 }} />}
-            <span style={{ color: lit ? P.onAccent : P.ink }}>{w.w}</span>
+          <span key={i} style={{ display: "inline-block", margin: "0 14px", opacity: on ? clamp(k * 1.5) : 0.14,
+            transform: `translateY(${on ? (1 - k) * 26 : 10}px) scale(${on ? 0.9 + 0.1 * k : 0.96})`,
+            ...(key ? { fontFamily: ACCENT, fontStyle: "italic", fontWeight: 400, fontSize: "1.16em", letterSpacing: 0, color: on ? P.accent : P.ink } : {}) }}>
+            {w.w}
           </span>
         );
       })}
     </div>
   );
 };
+
+/** What each part of the video is doing, for the chapter tracker (derived from the card, no new draft field). */
+const CHAPTER: Record<string, string> = { hook: "THE HOOK", code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE",
+  checklist: "CHECKLIST", steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", cta: "YOUR TURN" };
+
+const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number }> = ({ beats, t, P, fps, end }) => {
+  const i = Math.max(0, beats.findIndex((b) => t >= b.t0 && t < b.t1));
+  if (t >= end) return null;
+  const b = beats[i], k = spring({ frame: Math.round((t - b.t0) * fps), fps, config: { damping: 16, stiffness: 200 } });
+  return (
+    <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.ink, color: P.bg, padding: "9px 18px", borderRadius: 999,
+        transform: `translateY(${(1 - k) * -14}px)`, opacity: clamp(k * 1.4) }}>
+        {String(i + 1).padStart(2, "0")} · {CHAPTER[b.card.kind] ?? ""}
+      </div>
+      {beats.map((_, j) => (
+        <div key={j} style={{ width: j === i ? 34 : 12, height: 12, borderRadius: 6, background: j <= i ? (j === i ? P.accent : P.ink) : "transparent",
+          border: `3px solid ${j === i ? P.accent : P.muted}`, opacity: j < i ? 0.45 : 1 }} />
+      ))}
+    </div>
+  );
+};
+
+/** The camera on the card: gentle push-in for the whole beat, plus a punch-in on the important line of
+ *  code/terminal cards halfway through. It scales around the card's anchor (the point Kobi aims at), so
+ *  his pointing stays on target while the card grows. */
+function camera(b: TimedBeat, t: number, fps: number): { scale: number; origin: [number, number] } {
+  const local = t - b.t0, dur = b.t1 - b.t0, a = cardAnchor(b.card);
+  const push = 1.08 + 0.05 * clamp(local / Math.max(1, dur));
+  const punchy = (b.card.kind === "code" && b.card.highlight) || b.card.kind === "terminal";
+  const p = punchy && dur > 2.4 ? spring({ frame: Math.round((local - dur * 0.45) * fps), fps, config: { damping: 18, stiffness: 120 } }) : 0;
+  // never let the zoom push the card off screen: cap the scale so both side edges keep a 24 px margin
+  const L = AREA.left, R = AREA.left + AREA.width, M = 24;
+  const fit = Math.min(a[0] > L ? (a[0] - M) / (a[0] - L) : 9, R > a[0] ? (1080 - M - a[0]) / (R - a[0]) : 9);
+  return { scale: Math.max(1, Math.min(1.18, fit, push + 0.09 * p)), origin: a };
+}
+
+/** Kobi's size: full for the hook and the CTA (he's the one talking to you), smaller while a card needs the room. */
+function kobiScale(beats: TimedBeat[], t: number, fps: number): number {
+  let from = 1, to = 1, at = 0;
+  beats.forEach((b, i) => {
+    if (t < b.t0) return;
+    const big = (i === 0 && b.card.kind === "hook") || b.card.kind === "cta";
+    const want = big ? 1 : 0.74;
+    if (want !== to) { from = to; to = want; at = b.t0; }
+  });
+  const k = spring({ frame: Math.round((t - at) * fps), fps, config: { damping: 18, stiffness: 140 } });
+  return from + (to - from) * k;
+}
 
 export const Explainer: React.FC<ExplainerScene> = (scene) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
@@ -138,14 +196,22 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
     <AbsoluteFill style={{ background: P.bg }}>
       <Audio src={staticFile(scene.audio)} />
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${P.line} 2.5px, transparent 2.5px)`, backgroundSize: "44px 44px" }} />
-      <Captions scene={scene} t={t} P={P} />
-      {beat && t < D && (
-        <div style={{ position: "absolute", inset: 0, ...cardStyle }}>
-          <CardView card={beat.card} P={P} t={t - beat.t0} dur={beat.t1 - beat.t0} fps={fps} />
-        </div>
-      )}
-      <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={scene.voice.mouthCues} env={scene.voice.env}
-        place={{ left: st.left, top: KOBI_TOP + st.bounce, width: KOBI_W }} moveLean={st.lean} theme={WARDROBE[look.outfit]} />
+      <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} />
+      <Captions scene={scene} t={t} P={P} fps={fps} />
+      {beat && t < D && (() => {
+        const cam = camera(beat, t, fps);
+        return (
+          <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
+            <div style={{ position: "absolute", inset: 0, ...cardStyle }}>
+              <CardView card={beat.card} P={P} t={t - beat.t0} dur={beat.t1 - beat.t0} fps={fps} />
+            </div>
+          </div>
+        );
+      })()}
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${kobiScale(scene.beats, t, fps)})`, transformOrigin: `${st.left + KOBI_W / 2}px 1920px` }}>
+        <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={scene.voice.mouthCues} env={scene.voice.env}
+          place={{ left: st.left, top: KOBI_TOP + st.bounce, width: KOBI_W }} moveLean={st.lean} theme={WARDROBE[look.outfit]} />
+      </div>
       <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: look.dark ? 0.1 : 0.07, mixBlendMode: look.dark ? "screen" : "multiply", pointerEvents: "none" }}>
         <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={Math.floor(frame / 2) % 50} stitchTiles="stitch" /></filter>
         <rect width="100%" height="100%" filter="url(#g)" />

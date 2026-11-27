@@ -146,7 +146,14 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   if (intent.action === "help") return { reply: HELP, did: "help" };
   if (intent.action === "status") return { reply: statusText(runs), did: "status" };
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
-  if (intent.action === "make") return execute(store, intent, runs, dispatch, now);
+  if (intent.action === "make") {
+    // Starting a render costs quota: if a model guessed it ("I said okay" → make), ask first.
+    if (intent.understoodBy === "model") {
+      writePending(store, { intent, needs: "yes", at: now.toISOString() });
+      return { reply: "I read that as: make a new video now.\n\nReply yes to go, no to cancel.", did: "asked to confirm" };
+    }
+    return execute(store, intent, runs, dispatch, now);
+  }
 
   // post / redo / kill / edit need a video.
   const byContext = d.contextId ? runs.find((r) => r.whatsappMessageIds?.includes(d.contextId!)) : undefined;

@@ -244,3 +244,13 @@ test("'asked': popular questions with no source are shown as hints, numbers chec
   assert.match(ideasMessage([idea], a), /add 1[\s\S]*People are also asking[\s\S]*• Q two \(YouTube \(A\), 1,000 views\)\n   how to do it/);
   assert.doesNotMatch(ideasMessage([idea]), /also asking/);
 });
+
+test("a new batch keeps the ideas Adonis hasn't answered yet (first, renumbered)", async () => {
+  const dir = sandbox(), s = new Scout(dir);
+  const old: Idea = { n: 1, id: "old-idea", title: "Old idea", angle: "An earlier idea still waiting.", pillar: "free-tools", list: false, save: 4, why: "", url: "https://e.com/old" };
+  s.save({ history: [{ url: old.url, id: old.id, status: "proposed", at: "" }], batch: { at: "2026-11-20T00:00:00Z", ideas: [old] } });
+  const llm = fakeFetch({ worker: [{ ideas: [{ candidate: 1, pillar: "skills-plugins", id: "skills-from-mcp", title: "Claude Code runs skills from MCP servers now", angle: "New in 2.1.332: skills from MCP servers show up in the slash menu; how to find them.", save: 5 }] }], judge: [] });
+  const r = await s.run({ env: { GROQ_API_KEY: "k" }, fetchImpl: feeds(llm), now: NOW });
+  assert.deepEqual(r.ideas.map((i) => [i.n, i.id]), [[1, "old-idea"], [2, "skills-from-mcp"]]);
+  assert.match((await handleCommand({ root: dir, text: "add 1", env: {}, now: () => NOW })).reply!, /Old idea/);
+});

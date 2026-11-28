@@ -3,43 +3,17 @@
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-331",
       "id": "claude-doctor-api-check",
-      "status": "proposed",
-      "at": "2026-11-28T20:53:07.194Z"
+      "status": "skipped",
+      "at": "2026-11-28T23:32:21.657Z"
     },
     {
       "url": "https://github.com/KKKKhazix/agent-autoloop",
       "id": "agent-autoloop-background",
-      "status": "proposed",
-      "at": "2026-11-28T22:50:52.912Z"
+      "status": "added",
+      "at": "2026-11-28T23:32:21.657Z"
     }
   ],
   "lastScoutAt": "2026-11-28T22:50:52.912Z",
   "lastChangelogVersion": "2.1.332",
-  "batch": {
-    "at": "2026-11-28T22:50:52.912Z",
-    "ideas": [
-      {
-        "n": 1,
-        "id": "claude-doctor-api-check",
-        "title": "claude doctor now checks if the API is reachable",
-        "angle": "Run claude doctor and the new API connectivity section tells you whether the API can be reached, with the HTTP status or the error, or why it wasn't tested. Use it next time Claude Code fails to connect.",
-        "pillar": "ai-workflow",
-        "list": false,
-        "save": 4,
-        "why": "One command that turns a vague connection failure into a status code or error.",
-        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-331"
-      },
-      {
-        "n": 2,
-        "id": "agent-autoloop-background",
-        "title": "Let your CLI agent work in the background",
-        "angle": "Agent Autoloop runs a command-line agent on your own Windows, Mac or Linux machine, follows tasks through, and sends you a card only when it needs a decision.",
-        "pillar": "ai-workflow",
-        "list": false,
-        "save": 4,
-        "why": "Turns Claude Code or Codex from a watched terminal into a background worker with approval cards.",
-        "url": "https://github.com/KKKKhazix/agent-autoloop"
-      }
-    ]
-  }
+  "batch": null
 }

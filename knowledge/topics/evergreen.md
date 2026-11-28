@@ -28,6 +28,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - git-before-ai | Commit before you let AI edit | A commit before every big AI change means you can always roll back. | https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
 - read-the-diff | Read what your AI changed | Accepting AI edits blindly breaks things you didn't touch; review the diff before you accept it. | https://git-scm.com/docs/git-diff
 - ai-code-review | Ask your AI to review its own code | A second prompt that asks for bugs and security issues catches a lot. | https://code.claude.com/docs/en/common-workflows.md
+- agent-autoloop-background | Let your CLI agent work in the background | Agent Autoloop runs a command-line agent on your own Windows, Mac or Linux machine, follows tasks through, and sends you a card only when it needs a decision. | https://github.com/KKKKhazix/agent-autoloop
 
 ## pillar: design
 > Making sites look designed, not AI-made: typography, colour, layout, accessibility, design skills.

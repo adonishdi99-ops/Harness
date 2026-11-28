@@ -146,7 +146,7 @@ export async function fetchSourceText(url: string, fetchImpl: FetchLike = fetch,
     // the anchor's words in order, any punctuation between them ("keep-claude-md-short" ↔ "Keep CLAUDE.md short")
     const words = section.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join("[^a-z0-9]+");
     // prefer the heading ("## Reduce token usage"): the same words often appear earlier as a link to it
-    const low = text.toLowerCase(), heading = new RegExp(`#{1,6} +${words}`).exec(low), any = new RegExp(words).exec(low);
+    const low = text.toLowerCase(), heading = new RegExp(`#{1,6} +${words}(?![a-z0-9])`).exec(low), any = new RegExp(`${words}(?![a-z0-9])`).exec(low);
     const at = heading ? heading.index : any ? any.index : -1;
     if (at < 0) throw new Error(`section "#${section}" not found on the page`);
     text = text.slice(at);

@@ -54,10 +54,10 @@ jobs:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
         run: npx tsx src/harness/cli.ts wa-command
-      - name: Save (decisions, lessons, pending question)
+      - name: Save (decisions, lessons, pending question, topics you added)
         if: always()
         run: |
           git config user.name "harness-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs memory content 2>/dev/null || true
+          git add runs memory content knowledge/topics 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "whatsapp: command [skip ci]" && git pull --rebase -q && git push)

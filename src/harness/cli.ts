@@ -173,6 +173,23 @@ async function main(): Promise<number> {
       }
       return bad ? 1 : 0;
     }
+    case "scout": {
+      // topic scout: new topic ideas → WhatsApp (weekly, or sooner when a pillar is low). --force runs it anyway.
+      const { Scout } = await import("./scout.ts");
+      const { sendText } = await import("./whatsapp.ts");
+      const scout = new Scout(root), due = scout.due(new Date());
+      if (!args.includes("--force") && !due.due) { console.log(`scout: not due (${due.why})`); return 0; }
+      console.log(`scout: running (${args.includes("--force") ? "forced" : due.why})`);
+      const r = await scout.run({ env: process.env });
+      console.log(`scout: ${r.why}`);
+      if (!r.message) return 0;
+      console.log(r.message);
+      const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
+      const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
+      // plain text only reaches you inside WhatsApp's 24 h window; the ideas are saved either way ("ideas" shows them)
+      if (wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, r.message).then(() => "sent", (e: Error) => `failed (send "ideas" to see them): ${e.message.slice(0, 200)}`));
+      return 0;
+    }
     case "wa-command": {
       // one WhatsApp message from Adonis (via the Vercel relay → whatsapp-command workflow) → act → reply
       // Text comes through env (WA_TEXT), never the command line, so quotes/newlines in his message can't break anything.

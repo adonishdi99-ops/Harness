@@ -64,7 +64,19 @@ free; README: default OmniVoice weights are **CC-BY-NC, non-commercial**). Chatt
 unsupported archive). Piper moved to OHF-Voice/piper1-gpl. Yaak dropped (licence unclear), Bruno/Hoppscotch only 2
 items. The sandbox can't reach many hosts: **run Actions → topics-check** to verify every link before the first run.
 
-Next: topics-check on GitHub → first real `kobi` run (claude-tokens list) → Buffer posting → analytics → per-topic learnings.
+Merged to main 2026-11-28 (topics-check on GitHub: all 34 topics load).
+
+## Topic scout (built 2026-11-28; unit-tested + one REAL run in the sandbox with Groq gpt-oss-120b, no WhatsApp)
+`src/harness/scout.ts`, `prompts/topic-scout.md`, `.github/workflows/topic-scout.yml`, state in `memory/topic-ideas.json`.
+Collect (changelog "Added" lines per version since the last seen; anthropics/skills dirs; GitHub search per topic,
+created < 60 days, > 200 stars, licensed; Show HN posts linking a GitHub repo) → drop known/proposed URLs (round-robin
+across sources) → each must pass fetchSources → one model call (`avoid: ["gemini"]`, no Gemini key in the workflow)
+→ acceptIdeas validates (pillar exists, save ≥ 4, no "|", unique slug id, "free"/"open source" only if the page says it)
+→ top 5 → WhatsApp text (24 h window; "ideas" re-shows them). WhatsApp: add 1 3 / add all / skip / ideas → appended
+to the end of the pillar; history means a URL is never proposed twice. Each pillar has a "> what" line the scout reads.
+First live run caught: the model called a Pro/Max-only feature "free" → the code check above.
+
+Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
 
 ### Models + research (checked 2026-11-28, not built yet)
 - Configured: OpenRouter free pool (random model, often empty), Groq gpt-oss-120b / gpt-oss-20b (llama-3.3-70b 404s
@@ -90,7 +102,7 @@ Next: topics-check on GitHub → first real `kobi` run (claude-tokens list) → 
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (101 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (108 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

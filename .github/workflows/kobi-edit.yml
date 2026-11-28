@@ -90,6 +90,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          GITHUB_TOKEN: ${{ github.token }} # read-only GitHub API calls for repo sources (licence, archived, last push)
           RUN_ID: ${{ inputs.run_id }} # inputs through env, never pasted into the script
           EDIT_NOTE: ${{ inputs.note }}
           LOOK: ${{ inputs.look }}

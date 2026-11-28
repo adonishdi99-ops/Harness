@@ -2,7 +2,7 @@
  * explainer.ts — Kobi explainer: draft checks, script, beat timing and the post-voice checks.
  *
  * Order matters because Gemini voice requests are scarce (10 a day):
- *   1. checkDraft()  — everything that can be judged from the words alone (E1–E5). A draft that
+ *   1. checkDraft()  — everything that can be judged from the words alone (E1–E5, E7). A draft that
  *                      fails here never spends a voice request.
  *   2. makeVoice()   — one request for the whole script (voice.ts), word timestamps from Whisper.
  *   3. timeBeats()   — each beat starts on its first spoken word, so cards land on the words.
@@ -10,7 +10,7 @@
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
+import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
 import { DEFAULT_BANNED, NUMBER_RE, normNumber, type CheckResult, type Facts } from "../validate_scene.ts";
 import { norm, pcm16ToWav, stripTags, type VoiceData } from "./voice.ts";
 
@@ -52,14 +52,28 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     if (c.kind === "flow") { add(`${w} title`, c.title); c.nodes.forEach((n) => add(`${w} node`, n.label)); }
     if (c.kind === "concept") { add(`${w} word`, c.word); add(`${w} sub`, c.sub); }
     if (c.kind === "verdict") { add(`${w} title`, c.title); c.items.forEach((x) => add(`${w} item`, x.text)); }
+    // a pick's name is checked against the sources by E7 (names like "Kokoro-82M" carry digits), its line is a claim
+    if (c.kind === "pick") { add(`${w} pick name`, c.name, false); add(`${w} pick`, c.does); }
     add(`${w} chapter`, b.chapter);
   });
   Object.entries(d.posts).forEach(([k, v]) => add(`posts.${k}`, v));
   return out;
 }
 
-/** E1–E5: checks that need no audio. `root` is the repo (screenshots are looked up in public/). */
-export function checkDraft(input: unknown, opts: { facts: Facts; root: string }): { draft?: ExplainerDraft; checks: CheckResult[] } {
+/** Lowercase, punctuation → spaces (keeps / . - + inside names like "/clear" or "piper1-gpl"), padded for whole-word search. */
+const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9/.+-]+/g, " ").replace(/\s+/g, " ").trim()} `;
+/** Is this tool/step name written in the source? Whole words only ("Piper" must not match "pipe"). */
+export function namedInSource(name: string, sourceText: string): boolean {
+  const n = plain(name).trim(), src = plain(sourceText);
+  if (!n) return false;
+  return src.includes(` ${n} `) || new RegExp(`[^a-z0-9]${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^a-z0-9]`).test(src);
+}
+
+/** What checkDraft needs to know about the topic: its format and the source text picks must come from. */
+export type DraftTopic = { format?: "list"; source?: { text: string } };
+
+/** E1–E5 and E7: checks that need no audio. `root` is the repo (screenshots are looked up in public/). */
+export function checkDraft(input: unknown, opts: { facts: Facts; root: string; topic?: DraftTopic }): { draft?: ExplainerDraft; checks: CheckResult[] } {
   const parsed = ExplainerDraftSchema.safeParse(input);
   if (!parsed.success)
     return { checks: [{ id: "E1", pass: false, details: parsed.error.issues.map((i) => `${i.path.join(".") || "draft"}: ${i.message}`) }] };
@@ -85,13 +99,18 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string })
   checks.push({ id: "E2", pass: !e2.length, details: e2 });
 
   // E3 truth: banned phrases, numbers only from facts.md, stat values must be allowed numbers.
+  // A list video may say how many picks it has and number them ("3 skills", "tip 2"): those numbers are
+  // counted from this draft's own pick cards, not invented, so they're allowed for this draft only.
   const e3: string[] = [];
+  const picks = d.beats.filter((b) => b.card.kind === "pick").length;
+  const allowed = new Set(opts.facts.allowedNumbers);
+  for (let n = 1; n <= picks; n++) allowed.add(normNumber(String(n)));
   const banned = [...new Set([...DEFAULT_BANNED, ...opts.facts.bannedPhrases])];
   for (const { where, text, numbers } of texts(d)) {
     const lower = text.toLowerCase();
     for (const p of banned) if (lower.includes(p)) e3.push(`${where}: banned phrase "${p}"`);
     if (numbers) for (const m of text.matchAll(NUMBER_RE)) {
-      if (!opts.facts.allowedNumbers.has(normNumber(m[0])) && !opts.facts.allowedNumbers.has(normNumber(m[1])))
+      if (!allowed.has(normNumber(m[0])) && !allowed.has(normNumber(m[1])))
         e3.push(`${where}: number "${m[0].trim()}" is not in facts.md "Allowed numbers"`);
     }
   }
@@ -114,6 +133,24 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string })
     if (b.card.kind === "screenshot" && !existsSync(join(opts.root, "public", b.card.asset))) e5.push(`beat ${i + 1}: public/${b.card.asset} does not exist`);
   });
   checks.push({ id: "E5", pass: !e5.length, details: e5 });
+
+  // E7 picks: a "save this" list has 3–5 pick cards, and every tool/step it names is written in the topic's
+  // fetched source pages. Plain string matching, before any model sees it: no invented tools, ever.
+  const e7: string[] = [];
+  const pickBeats = d.beats.map((b, i) => ({ c: b.card, i })).filter((x) => x.c.kind === "pick");
+  if (opts.topic?.format === "list" && (pickBeats.length < LIST_PICKS.min || pickBeats.length > LIST_PICKS.max))
+    e7.push(`this is a "save this" list: use ${LIST_PICKS.min}–${LIST_PICKS.max} "pick" cards, one per tool or step (found ${pickBeats.length})`);
+  const seen = new Set<string>();
+  for (const { c, i } of pickBeats) {
+    if (c.kind !== "pick") continue;
+    const key = plain(c.name).trim();
+    if (seen.has(key)) e7.push(`beat ${i + 1}: "${c.name}" is already a pick; each pick must be a different tool or step`);
+    seen.add(key);
+    if (!opts.topic?.source?.text) e7.push(`beat ${i + 1}: pick cards need a topic with source pages (nothing to check "${c.name}" against)`);
+    else if (!namedInSource(c.name, opts.topic.source.text))
+      e7.push(`beat ${i + 1}: pick "${c.name}" is not named in the source pages; use only tools/steps the sources name, spelled the same way`);
+  }
+  checks.push({ id: "E7", pass: !e7.length, details: e7 });
   return { draft: d, checks };
 }
 

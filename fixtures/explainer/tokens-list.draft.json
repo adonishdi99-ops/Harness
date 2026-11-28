@@ -1,0 +1,62 @@
+{
+  "topic": "Stop wasting Claude tokens",
+  "keyword": "Claude tokens",
+  "beats": [
+    {
+      "say": "Your Claude tokens are vanishing, and it's not the big tasks. It's what every message drags along with it.",
+      "card": { "kind": "hook", "title": "Stop wasting Claude tokens", "kicker": "4 fixes from the docs" },
+      "keys": ["tokens", "vanishing"]
+    },
+    {
+      "say": "Each message sends your old chat back again, so leftovers from earlier tasks cost you on every single turn.",
+      "card": { "kind": "flow", "nodes": [
+        { "icon": "chat", "label": "old chat" },
+        { "icon": "upload", "label": "sent again" },
+        { "icon": "money", "label": "tokens gone" }
+      ], "bad": 3 },
+      "chapter": "THE LEAK",
+      "keys": ["again", "every"]
+    },
+    {
+      "say": "First. When you switch to unrelated work, type slash clear, so the old task stops riding along.",
+      "card": { "kind": "pick", "name": "/clear", "does": "Starts fresh when you switch tasks", "icon": "refresh", "tag": "built in" },
+      "chapter": "THE FIXES",
+      "keys": ["clear"]
+    },
+    {
+      "say": "Two. Slash compact with focus instructions, like focus on the API code, so the summary keeps what you need.",
+      "card": { "kind": "pick", "name": "/compact", "does": "Shrinks the chat, keeps what you name", "icon": "file", "tag": "built in" },
+      "keys": ["compact", "focus"]
+    },
+    {
+      "say": "Three. For complex tasks, start in plan mode, so a wrong direction costs you a plan instead of a rewrite.",
+      "card": { "kind": "pick", "name": "plan mode", "does": "You approve the approach before any edits", "icon": "brain" },
+      "keys": ["plan", "rewrite"]
+    },
+    {
+      "say": "Four. Hand noisy jobs, like running tests, to subagents. The long output stays with them and only a summary comes back.",
+      "card": { "kind": "pick", "name": "subagents", "does": "Noisy test output stays out of your chat", "icon": "bot" },
+      "keys": ["subagents", "summary"]
+    },
+    {
+      "say": "So clear between tasks, compact on purpose, plan the big stuff, and send the noisy work away.",
+      "card": { "kind": "verdict", "title": "Your new habits", "items": [
+        { "text": "clear between tasks", "ok": true },
+        { "text": "compact with a focus", "ok": true },
+        { "text": "plan the big stuff", "ok": true },
+        { "text": "one endless chat", "ok": false }
+      ] },
+      "chapter": "RECAP"
+    },
+    {
+      "say": "Your tokens last longer when the chat only carries what it needs. So tell me, what's eating your tokens?",
+      "card": { "kind": "cta", "action": "comment", "text": "What's eating your tokens?" },
+      "keys": ["eating"]
+    }
+  ],
+  "posts": {
+    "tiktok": "Claude tokens vanishing? It's what every message drags along.\n4 fixes from Claude Code's own docs: /clear, /compact with a focus, plan mode, subagents.\nWhat's eating your tokens? #claudecode #vibecoding #aitools",
+    "instagram": "Claude tokens disappearing faster than your tasks? Every message resends your old chat.\n\nSave these 4 fixes from Claude Code's docs:\n1. /clear when you switch tasks\n2. /compact with focus instructions\n3. plan mode for complex tasks\n4. subagents for noisy jobs like tests\n\nWhat's eating your tokens? #claudecode #vibecoding #aitools #coding",
+    "x": "Claude tokens vanishing? Every message resends your old chat. 4 fixes from the Claude Code docs: /clear between tasks, /compact with a focus, plan mode first, subagents for noisy jobs."
+  }
+}

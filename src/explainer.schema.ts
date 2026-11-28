@@ -13,6 +13,8 @@ import { z } from "zod";
 
 export const EXPLAINER_MAX_SECONDS = 100; // voice length cap (target 55–75 s); the outro adds ~2 s
 export const EXPLAINER_TARGET = { min: 55, max: 75 } as const; // Adonis: aim for ~1 minute
+/** "save this" list videos: how many pick cards (check E7). */
+export const LIST_PICKS = { min: 3, max: 5 } as const;
 export const BEAT_SECONDS = { min: 1.5, max: 14 } as const;
 
 const S = (max: number) => z.string().trim().min(1).max(max);
@@ -120,6 +122,21 @@ export const VerdictCard = z.object({
   items: z.array(z.object({ text: S(26), ok: z.boolean() }).strict()).min(2).max(4),
 }).strict();
 
+/**
+ * One item of a "save this" list: a named tool or step, numbered by the template in the order the pick
+ * cards appear ("1 of 4"). The name must appear in the topic's source pages (check E7): no invented tools.
+ */
+export const PickCard = z.object({
+  kind: z.literal("pick"),
+  /** The tool, skill, command or step, exactly as the source names it, e.g. "frontend-design", "/clear". */
+  name: S(24),
+  /** What it makes happen, plainly: "Claude picks fonts on purpose", "Starts a fresh chat". */
+  does: S(48),
+  icon: Icon,
+  /** Small tag; only when the source says so (the fact-check reads it as a claim). */
+  tag: z.enum(["free", "open source", "built in", "paid"]).optional(),
+}).strict();
+
 /** Engagement ask, always the last beat: a question to answer in the comments, save, or share. */
 export const CtaCard = z.object({
   kind: z.literal("cta"),
@@ -128,9 +145,9 @@ export const CtaCard = z.object({
   text: S(40),
 }).strict();
 
-export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard]);
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard, PickCard]);
 export type Card = z.infer<typeof CardSchema>;
-export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict"] as const;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick"] as const;
 
 /** What Kobi does during a beat. "auto" = picked from the card kind. */
 export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;

@@ -41,6 +41,7 @@ export function cardAnchor(c: Card): Pt {
     case "verdict": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
     case "concept": return [AREA.left + 450, AREA.top + 170];
     case "flow": return [AREA.left + 450, AREA.top + (c.title ? 230 : 130)];
+    case "pick": return [AREA.left + 380, AREA.top + 250];
     default: return [AREA.left + 450, AREA.top + 240];
   }
 }
@@ -56,7 +57,9 @@ const Tag: React.FC<{ P: Pal; children: React.ReactNode; s?: number }> = ({ P, c
 
 /** cues: local times (s) when each item should land, synced to the words Kobi says (see Explainer.revealCues);
  *  hlAt: when the important line lights up. Both optional: cards fall back to even timing. */
-type Props = { card: Card; P: Pal; t: number; dur: number; fps: number; cues?: (number | undefined)[]; hlAt?: number };
+type Props = { card: Card; P: Pal; t: number; dur: number; fps: number; cues?: (number | undefined)[]; hlAt?: number;
+  /** pick cards: their place in the list ("2 of 4"), counted by the template from the beats. */
+  pick?: { n: number; of: number } };
 
 export const CardView: React.FC<Props> = (p) => {
   const { card } = p;
@@ -74,6 +77,7 @@ export const CardView: React.FC<Props> = (p) => {
     case "flow": return <Flow {...p} c={card} />;
     case "concept": return <Concept {...p} c={card} />;
     case "verdict": return <Verdict {...p} c={card} />;
+    case "pick": return <Pick {...p} c={card} />;
   }
 };
 
@@ -378,3 +382,33 @@ const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps, cues }) => (
   </Frame>
 );
 
+
+/** One item of a "save this" list. The number stamps in first (accent), the name rises, then what it does;
+ *  the tag pops last. The icon breathes while the card holds (idle things breathe). Name size steps by length
+ *  so a 24-character name still fits on one line, without measuring text. */
+const Pick: React.FC<C<"pick">> = ({ c, P, t, fps, pick }) => {
+  const num = springAt(t, 0.05, fps, 300), name = springAt(t, 0.22, fps, 200), does = springAt(t, 0.5, fps), tag = springAt(t, 0.85, fps, 260);
+  const Ico = ICON[c.icon], size = c.name.length <= 12 ? 104 : c.name.length <= 18 ? 80 : 64, breathe = 1 + 0.025 * Math.sin(t * 2.4);
+  return (
+    <Frame P={P} style={{ padding: "40px 44px 46px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+        <div style={{ width: 120, height: 120, borderRadius: 60, background: P.accent, border: `5px solid ${P.ink}`, display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, color: P.onAccent, opacity: t < 0.05 ? 0 : 1, transform: `scale(${1.6 - 0.6 * num}) rotate(${(1 - num) * -10}deg)` }}>
+          {pick?.n ?? "•"}
+        </div>
+        {pick && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, color: P.muted, letterSpacing: 2, opacity: clamp(num * 1.4) }}>OF {pick.of}</div>}
+        <div style={{ marginLeft: "auto", width: 132, height: 132, borderRadius: 34, border: `5px solid ${P.ink}`, background: P.bg, display: "flex", alignItems: "center", justifyContent: "center",
+          transform: `scale(${clamp(springAt(t, 0.3, fps, 220)) * breathe})` }}>
+          <Ico size={76} strokeWidth={2.2} color={P.ink} />
+        </div>
+      </div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: size, letterSpacing: -2, lineHeight: 1.05, marginTop: 36, whiteSpace: "nowrap",
+        opacity: clamp(name * 1.5), transform: `translateY(${(1 - name) * 36}px)` }}>{c.name}</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 46, lineHeight: 1.2, color: P.muted, marginTop: 18,
+        opacity: clamp(does * 1.4), transform: `translateY(${(1 - does) * 20}px)` }}>{c.does}</div>
+      {c.tag && <div style={{ display: "flex", marginTop: 30 }}><div style={{ transform: `scale(${t < 0.85 ? 0 : tag})`, transformOrigin: "left center" }}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 28, background: P.ink, color: P.card, padding: "8px 18px", borderRadius: 999, textTransform: "uppercase", letterSpacing: 1 }}>{c.tag}</div>
+      </div></div>}
+    </Frame>
+  );
+};

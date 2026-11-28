@@ -71,7 +71,7 @@ export async function buildExplainer(opts: {
 
 // ---------------------------------------------------------------- worker + judge
 
-/** For trending topics, numbers that appear in the source article count as allowed facts. */
+/** For sourced topics (trending and evergreen), numbers that appear in the source pages count as allowed facts. */
 export function factsFor(base: Facts, topic: Topic): Facts {
   if (!topic.source) return base;
   const allowed = new Set(base.allowedNumbers);
@@ -80,11 +80,18 @@ export function factsFor(base: Facts, topic: Topic): Facts {
 }
 
 export function topicBrief(t: Topic): string {
-  const lines = [`TOPIC: ${t.title}`, `ANGLE: ${t.angle}`, `KIND: ${t.kind}`];
-  if (t.source) lines.push(
-    `SOURCE (${t.source.site}): ${t.source.title} — ${t.source.url}`,
-    `Use ONLY facts from this source text for anything about the story; if it doesn't say it, don't claim it:\n"""${t.source.text}"""`,
-  );
+  const lines = [`TOPIC: ${t.title}`, `ANGLE: ${t.angle}`, `KIND: ${t.kind}${t.pillar ? ` (pillar: ${t.pillar})` : ""}`];
+  if (t.format === "list") lines.push(
+    `FORMAT: "save this" list. Use 3–5 "pick" cards, one per tool or step, in the order you talk about them. Every pick's ` +
+    `"name" must be written exactly as a source page names it (checked by code). Only tag "free"/"open source"/"built in"/"paid" when a source says so.`);
+  if (t.source) {
+    const many = (t.sources?.length ?? 1) > 1;
+    lines.push(
+      many ? `SOURCES (${t.sources!.length} official pages, each marked "=== SOURCE n: url ==="):\n${t.sources!.map((x) => `- ${x.url}`).join("\n")}`
+        : `SOURCE (${t.source.site}): ${t.source.title} — ${t.source.url}`,
+      `Use ONLY facts from this source text for anything about the topic; if it doesn't say it, don't claim it:\n"""${t.source.text}"""`,
+    );
+  }
   return lines.join("\n");
 }
 
@@ -116,7 +123,7 @@ export async function writeExplainer(opts: {
     let errors: string[];
     let draft: ExplainerDraft | undefined;
     try {
-      const r = checkDraft(extractJson(c.text), { facts: opts.facts, root: opts.store.root });
+      const r = checkDraft(extractJson(c.text), { facts: opts.facts, root: opts.store.root, topic: opts.topic });
       draft = r.draft;
       errors = r.checks.filter((x) => !x.pass).flatMap((x) => x.details.map((d) => `${x.id}: ${d}`));
     } catch (e) {
@@ -133,7 +140,8 @@ export async function writeExplainer(opts: {
 
 const Score = z.number().min(1).max(5);
 const VerdictSchema = z.object({
-  scores: z.object({ hook: Score, clarity: Score, accuracy: Score, voice: Score, visuals: Score, cta: Score }),
+  // save: would a viewer save this to come back to? (the 2026-11-28 overhaul: practical, save-worthy videos)
+  scores: z.object({ hook: Score, clarity: Score, accuracy: Score, voice: Score, visuals: Score, cta: Score, save: Score }),
   issues: z.array(z.string()).default([]),
 });
 export type ExplainerJudge =
@@ -167,7 +175,7 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
 export type KobiReport = {
   id: string; briefId: string; project: "kobi"; pillar: Topic["kind"]; createdAt: string;
   status: "awaiting-review" | "failed" | "approved" | "redo" | "killed" | "edited";
-  topic: { id: string; title: string; kind: Topic["kind"]; source?: { url: string; title: string; site: string } };
+  topic: { id: string; title: string; kind: Topic["kind"]; pillar?: string; format?: "list"; source?: { url: string; title: string; site: string }; sources?: { url: string; site: string }[] };
   worker?: { provider: string; model: string; attempts: WriteAttempt[] };
   judge?: ExplainerJudge; rewrites: number;
   voice?: { provider: string; voice: string; fallbackReason?: string; duration: number; transcriptMatch: number; transcript: string };
@@ -235,7 +243,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     label = o.restyle ? `Restyled Kobi video (${id}, ${o.restyle.look} look of ${o.edit!.runId}, same audio)` : o.edit ? `Edited Kobi video (${id}, edit of ${o.edit.runId})` : `New Kobi video (${id})`;
   const report: KobiReport = {
     id, briefId: topic.id, project: "kobi", pillar: topic.kind, createdAt: now.toISOString(), status: "failed",
-    topic: { id: topic.id, title: topic.title, kind: topic.kind, source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site } },
+    topic: { id: topic.id, title: topic.title, kind: topic.kind, ...(topic.pillar ? { pillar: topic.pillar } : {}), ...(topic.format ? { format: topic.format } : {}),
+      source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site }, ...(topic.sources ? { sources: topic.sources } : {}) },
     rewrites: 0, llmCalls: 0, llmLog: [], actionsRunId: env.GITHUB_RUN_ID,
     editOf: o.edit && { runId: o.edit.runId, note: o.edit.note, voiceReused: false },
   };
@@ -310,7 +319,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       r.fc.status === "checked" ? `${r.fc.claims.length} claims checked${r.fc.hasSource ? " against the source" : ""}` : "",
       r.lab.steps.length ? `${r.lab.steps.filter((x) => x.ran).length}/${r.lab.steps.length} commands really run` : "",
       `voice ${reuse ? "reused (no Gemini)" : v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
-      topic.source ? `source: ${topic.source.url}` : "",
+      topic.sources && topic.sources.length > 1 ? `sources: ${topic.sources.map((x) => x.url).join(" ")}` : topic.source ? `source: ${topic.source.url}` : "",
       `reply on WhatsApp with post, redo, kill or what to change (${id})`,
     ].filter(Boolean).join(" · "));
     report.whatsapp += await sendPreview(`${id}: ${topic.title}\n\nReply to this with "post", "redo: why", "kill: why", or just tell me what to change.`);
@@ -319,7 +328,9 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     summary([
       `## 🎬 ${label}: ${topic.title} (${topic.kind})`,
       o.edit ? `**Your note:** ${o.edit.note}` : "",
-      topic.source ? `**Source:** [${topic.source.title}](${topic.source.url}) (${topic.source.site})` : "",
+      topic.sources && topic.sources.length > 1 ? `**Sources:** ${topic.sources.map((x) => `[${x.site}](${x.url})`).join(" · ")}`
+        : topic.source ? `**Source:** [${topic.source.title}](${topic.source.url}) (${topic.source.site})` : "",
+      topic.pillar ? `**Pillar:** ${topic.pillar}${topic.format === "list" ? " (save-this list)" : ""}` : "",
       `**Worker:** ${w.provider}/${w.model} · ${w.attempts.length} draft(s), ${report.rewrites} rewrite(s)`,
       j.status === "scored" ? `**Judge:** ${j.average}/5 via ${j.provider}${j.issues.length ? `\n${j.issues.map((x) => `- ${x}`).join("\n")}` : ""}` : `**Judge:** unavailable`,
       `**Voice:** ${reuse ? "reused from the reviewed version (no Gemini request)" : `${v.provider}/${v.voice}${v.fallbackReason ? ` (fallback: ${v.fallbackReason})` : ""}`} · ${v.duration.toFixed(0)} s`,
@@ -381,16 +392,18 @@ export function splitNote(note: string): { edit: string; lessons: string[] } {
   return { edit: edit.join("\n"), lessons };
 }
 
-/** The topic a past run was about, with its source re-read (docs/articles can change). */
+/** The topic a past run was about, with its sources re-read (docs/articles can change). */
 async function topicOf(c: Ctx, r: KobiReport): Promise<Topic> {
   const ever = c.topics.evergreen().find((t) => t.id === r.topic.id);
-  const base: Topic = { id: r.topic.id, title: r.topic.title, kind: r.topic.kind,
+  // Still in the topic list: load it the way a new run would (all its pages, its pillar and format).
+  // A topic made before it had a source (e.g. vid_0002) picks up the links added to evergreen.md since.
+  if (ever?.sourceUrl) return { ...(await c.topics.load(ever, c.fetchImpl, c.now)), title: r.topic.title };
+  const base: Topic = { id: r.topic.id, title: r.topic.title, kind: r.topic.kind, ...(ever?.pillar ? { pillar: ever.pillar } : {}),
     angle: ever?.angle ?? "Explain what happened and what it means for people building apps, using only the source." };
-  // A topic made before it had a source (e.g. vid_0002) picks up the link added to evergreen.md since.
-  const src = r.topic.source ?? (ever?.sourceUrl ? { url: ever.sourceUrl, title: r.topic.title, site: new URL(ever.sourceUrl).hostname } : undefined);
+  const src = r.topic.source;
   if (!src) return base;
   const text = await fetchSourceText(src.url, c.fetchImpl);
-  return { ...base, source: { ...src, points: 0, text } };
+  return { ...base, source: { ...src, points: 0, text }, sources: [{ url: src.url, site: src.site }] };
 }
 
 /**

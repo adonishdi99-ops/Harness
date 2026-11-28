@@ -18,3 +18,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsx src/harness/cli.ts topics --check
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # GitHub API for repo sources; shared runner IPs hit the anonymous limit

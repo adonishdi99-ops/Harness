@@ -1,29 +1,65 @@
 # Evergreen topics for Kobi Explains
 
-Always-useful advice for vibe coders and new devs. The daily run takes the first topic here that
-hasn't been made yet, so ORDER = PRIORITY. Edit freely from the GitHub web editor:
-`- id | title | angle` (id: lowercase-with-dashes, never reuse one; angle: what the video should land).
-Topics about AI tools change fast, so they end with `| official docs URL`: the worker may only state facts
-from that page (it's fetched fresh each time and linked in your review).
+Practical, save-worthy help for vibe coders and new devs. Edit freely from the GitHub web editor.
+
+HOW THE PICKER WORKS
+- Topics sit under `## pillar: name` headings. Each video takes the pillar used least recently (a pillar never
+  used yet goes first, in the order below), then the first topic in it that hasn't been made. So inside a
+  pillar, ORDER = PRIORITY. Trending stories still come in every 3rd video.
+- Line format: `- id | title | angle | official URL(s)` (id: lowercase-with-dashes, never reuse one).
+  The worker may only state facts from those pages (fetched fresh each run, linked in your review).
+  Several URLs (separated by spaces) = several sources; every one must load or the topic waits.
+  `https://page#section-name` starts the text at that heading (long pages are cut at 12,000 characters).
+  A `https://github.com/owner/repo` link is read through the GitHub API: licence, last push and README.
+  Archived repos, or repos with no push in a year, make the topic wait (we never recommend dead tools).
+- Add `| list` at the end for a "save this" list video: 3–5 numbered "pick" cards, and every tool or step on
+  them must be named in the sources (check E7, plain code, no model).
+- Check every link: Actions → topics-check (also runs on every edit of this file).
 Delete a line to drop a topic. Already-made topics are tracked in memory/topics.json, not here.
 
-- env-files-in-git | Your .env file is on GitHub | Committing .env leaks every secret; check .gitignore, and rotate anything already pushed. | https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+## pillar: ai-workflow
+- claude-tokens | Stop wasting Claude tokens | Habits from Claude Code's own docs that cut token use: /clear between unrelated tasks, /compact with focus instructions, plan mode for complex tasks, moving workflow instructions from CLAUDE.md into skills, subagents for verbose work. Pick the most useful and say what each one changes. | https://code.claude.com/docs/en/costs.md#reduce-token-usage | list
+- plan-first | Make Claude plan before it codes | Work in phases: plan mode lets Claude read and propose an approach you approve before it edits anything, so a wrong direction costs a plan, not a rewrite. How to turn it on and when it's worth it. | https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode
+- claude-md-short | Your CLAUDE.md is too long | Every line in CLAUDE.md is loaded on every task; keep only what Claude can't work out from the code (commands, misleading spots, decisions, things you corrected twice), and the commands that help trim it. | https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short
+- git-before-ai | Commit before you let AI edit | A commit before every big AI change means you can always roll back. | https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
+- read-the-diff | Read what your AI changed | Accepting AI edits blindly breaks things you didn't touch; review the diff before you accept it. | https://git-scm.com/docs/git-diff
+- ai-code-review | Ask your AI to review its own code | A second prompt that asks for bugs and security issues catches a lot. | https://code.claude.com/docs/en/common-workflows.md
+
+## pillar: design
+- ai-slop-tells | Your site looks AI-made. Here's why | The giveaway defaults Anthropic's own frontend-design skill lists (the warm cream background, the SaaS-card kit, template chrome like ALL-CAPS eyebrow labels, fade-and-slide on every section) and what to choose instead. | https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md | list
+- frontend-design-skill | One skill that un-slops your UI | What the frontend-design skill makes Claude do instead of its generic defaults (a design plan first, deliberate fonts and colours, one bold element), and how to add it. | https://claude.com/resources/articles/improving-frontend-design-through-skills https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md
+- text-contrast | Nobody can read your grey text | Low-contrast text fails people on phones in sunlight and people with low vision; the contrast ratio rule and how to check yours. | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+
+## pillar: free-tools
+- free-voice-ai | Free alternatives to ElevenLabs | Free voice tools that run on your own machine: VoiceStudio, Kokoro and Piper. For each: what it does and its licence, and say plainly when model weights are non-commercial so nobody uses them for client work by mistake. | https://github.com/debpalash/VoiceStudio https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md https://github.com/OHF-Voice/piper1-gpl | list
+
+## pillar: skills-plugins
+- claude-skills | What are Claude Skills? | Skills are folders with a SKILL.md that Claude loads only when they're relevant; what they're good for and how to start one. | https://claude.com/docs/skills/overview.md
+- skills-not-claude-md | Move this out of your CLAUDE.md | CLAUDE.md loads every session, skills load only when used: move workflow instructions (PR reviews, migrations) into skills to keep your base context small. | https://code.claude.com/docs/en/costs.md#move-instructions-from-claude-md-to-skills
 - claude-md | Give Claude your project rules | A CLAUDE.md file tells Claude Code your commands, conventions and rules at the start of every session; what to put in it and what to leave out. | https://code.claude.com/docs/en/memory.md
+- claude-code-plugins | Claude Code plugins, explained | A plugin bundles skills, agents, hooks and MCP servers into one install; how to find and install them, and only trusting sources you know. | https://code.claude.com/docs/en/plugins/overview.md
+- plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
+
+## pillar: after-launch
+- privacy-policy | You shipped without a privacy policy | What a privacy notice has to tell users (what you collect, why, who you share it with, how long you keep it, their rights), and that app stores ask for one. General info, not legal advice. | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/ https://support.google.com/googleplay/android-developer/answer/10144311
+- security-txt | Where do people report your bugs? | A security.txt file tells researchers how to report a vulnerability instead of posting it; where it goes and the fields it needs. | https://www.rfc-editor.org/rfc/rfc9116.html
+- security-headers | Headers your site is missing | A few HTTP response headers that browsers use to block common attacks; which ones and what each stops. | https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html | list
+- free-tier-bills | Free tiers that turn into bills | Set spending limits and billing alerts before a traffic spike does it for you. | https://vercel.com/docs/spend-management
+- backups | You have no backups | Know where your data lives and how to restore it before something deletes it. | https://supabase.com/docs/guides/platform/backups
+- logs | You can't fix what you can't see | Basic logging and error tracking so you know when your app breaks before users tell you. | https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+
+## pillar: clients
+- google-business-profile | Let local clients find you | A free Google Business Profile puts you on Google Search and Maps; how to add or claim one and get it verified. | https://support.google.com/business/answer/2911778
+- github-portfolio | Turn your GitHub into a portfolio | A profile README and pinned repos make your GitHub show your best work first, the page clients and employers actually open. | https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile
+
+## pillar: ship-safe
+- env-files-in-git | Your .env file is on GitHub | Committing .env leaks every secret; check .gitignore, and rotate anything already pushed. | https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 - supabase-rls | Your database might be wide open | Supabase/Firebase tables without row-level security rules can be read by anyone with your public key; how to check and turn rules on. | https://supabase.com/docs/guides/database/postgres/row-level-security
 - rate-limiting | One user can burn your AI budget | Without rate limits, a script can call your AI route thousands of times; add per-user limits and a spending cap. | https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
-- claude-skills | What are Claude Skills? | Skills are folders with a SKILL.md that Claude loads only when they're relevant; what they're good for and how to start one. | https://claude.com/docs/skills/overview.md
-- read-the-diff | Read what your AI changed | Accepting AI edits blindly breaks things you didn't touch; review the diff before you accept it. | https://git-scm.com/docs/git-diff
-- git-before-ai | Commit before you let AI edit | A commit before every big AI change means you can always roll back. | https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
-- claude-code-plugins | Claude Code plugins, explained | A plugin bundles skills, agents, hooks and MCP servers into one install; how to find and install them, and only trusting sources you know. | https://code.claude.com/docs/en/plugins/overview.md
-- backups | You have no backups | Know where your data lives and how to restore it before something deletes it. | https://supabase.com/docs/guides/platform/backups
 - prompt-injection | Users can hijack your AI feature | Text from users or web pages can carry instructions your AI follows; keep secrets and powerful tools away from it. | https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-- plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
-- free-tier-bills | Free tiers that turn into bills | Set spending limits and billing alerts before a traffic spike does it for you. | https://vercel.com/docs/spend-management
 - client-side-checks | Hiding a button isn't security | Anything checked only in the browser can be skipped; check permissions on the server. | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 - error-messages | Your error messages talk too much | Raw errors can show stack traces, keys and database details to users; log them, show a short message. | https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
 - dependencies | That package might not be safe | AI can suggest packages that are abandoned or don't exist; check before you install. | https://docs.npmjs.com/threats-and-mitigations
 - localhost-to-prod | Works on my machine | Things that break when you deploy: env variables, URLs, CORS; a short pre-launch check. | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 - input-validation | Never trust user input | Validate what users send on the server, not just in the form. | https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 - auth-yourself | Don't build login from scratch | Use a proven auth provider instead of rolling your own password handling. | https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-- logs | You can't fix what you can't see | Basic logging and error tracking so you know when your app breaks before users tell you. | https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
-- ai-code-review | Ask your AI to review its own code | A second prompt that asks for bugs and security issues catches a lot. | https://code.claude.com/docs/en/common-workflows.md

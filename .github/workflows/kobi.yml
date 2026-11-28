@@ -58,6 +58,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          GITHUB_TOKEN: ${{ github.token }} # read-only GitHub API calls for repo sources (licence, archived, last push)
         run: npx tsx src/harness/cli.ts kobi
       - name: Upload video
         if: always()

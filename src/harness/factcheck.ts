@@ -153,7 +153,9 @@ async function factCheckOnce(opts: { llm: LlmClient; system: string; topic: Topi
   const hasSource = !!opts.topic.source?.text;
   const user = [
     `TOPIC: ${opts.topic.title}\nANGLE: ${opts.topic.angle}`,
-    hasSource ? `SOURCE (${opts.topic.source!.url}):\n${opts.topic.source!.text}` : "SOURCE: none. Judge with your own knowledge; only mark a claim contradicted when you are sure it is wrong.",
+    hasSource ? ((opts.topic.sources?.length ?? 1) > 1
+      ? `SOURCES (${opts.topic.sources!.length} pages; each starts with "=== SOURCE n: url ==="; a claim is supported if any of them says it):\n${opts.topic.source!.text}`
+      : `SOURCE (${opts.topic.source!.url}):\n${opts.topic.source!.text}`) : "SOURCE: none. Judge with your own knowledge; only mark a claim contradicted when you are sure it is wrong.",
     `COMMAND LAB (these commands were really run; this output is ground truth):\n${labTranscript(opts.lab)}`,
     `DRAFT:\n${JSON.stringify(opts.draft, null, 2)}`,
     "Return the JSON.",

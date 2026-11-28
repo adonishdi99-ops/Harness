@@ -75,6 +75,13 @@ across sources) → each must pass fetchSources → one model call (`avoid: ["ge
 → top 5 → WhatsApp text (24 h window; "ideas" re-shows them). WhatsApp: add 1 3 / add all / skip / ideas → appended
 to the end of the pillar; history means a URL is never proposed twice. Each pillar has a "> what" line the scout reads.
 First live run caught: the model called a Pro/Max-only feature "free" → the code check above.
+Live on Actions 2026-11-28: run 1 failed (Groq 429 on both models) → smaller request (8 × 800 chars) + 65 s wait/retry;
+run 2 OK (OpenRouter free model answered), 1 idea sent to WhatsApp.
+Agent Reach (Panniantong/agent-reach, MIT) looked at and NOT used: its useful channels need copied browser logins
+(no browser on Actions; account-ban risk per its own README), TikTok unsupported. Instead: **YouTube Data API**
+(`YOUTUBE_API_KEY`, 4 searches + 4 video lookups per scout) and **Reddit official API** (`REDDIT_CLIENT_ID/SECRET`,
+app-only OAuth; Reddit's Responsible Builder Policy needs manual approval, non-commercial only). Both are demand
+signals (S1…) in the prompt + "asked" hints; GitHub repos they link become normal candidates. No keys = skipped.
 
 Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
 
@@ -102,7 +109,7 @@ Next: first real `kobi` run → Buffer posting → analytics (then: scout pillar
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (108 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (112 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

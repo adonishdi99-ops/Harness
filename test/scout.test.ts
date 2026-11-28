@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
-import { acceptIdeas, freshOnly, insertTopic, parseChangelog, pillarNotes, Scout, type Idea } from "../src/harness/scout.ts";
+import { acceptAsked, acceptIdeas, collect, freshOnly, githubRepos, ideasMessage, insertTopic, parseChangelog, pillarNotes, Scout, type Idea } from "../src/harness/scout.ts";
 import { parseEvergreen, Topics } from "../src/harness/topics.ts";
 import { handleCommand, parseRules } from "../src/harness/wa-command.ts";
 
@@ -186,4 +186,61 @@ test("scout waits out a per-minute 429 once, then asks again (first live run hit
   const always = fakeFetch({ failFirst: Array(20).fill(429), worker: [], judge: [] });
   await assert.rejects(new Scout(dir2).run({ env: { GROQ_API_KEY: "k" }, fetchImpl: feeds(always), now: NOW, sleep: async () => {} }), /429/);
   assert.equal(new Scout(dir2).log().lastScoutAt, undefined);
+});
+
+test("githubRepos finds repo links in post text and video descriptions, not GitHub's own pages", () => {
+  assert.deepEqual(githubRepos("Code: https://github.com/acme/tool. Docs at https://github.com/features/actions and github.com/x/y; clone https://github.com/acme/tool.git or (https://www.github.com/b/c-d.js/tree/main)"),
+    ["https://github.com/acme/tool", "https://github.com/b/c-d.js"]);
+});
+
+/** Reddit (OAuth) + YouTube (key) feeds, scripted. */
+function demandFeeds(seen: { url: string; init?: RequestInit }[]): typeof fetch {
+  return (async (url: unknown, init?: RequestInit) => {
+    const u = String(url); seen.push({ url: u, init });
+    if (u === "https://www.reddit.com/api/v1/access_token") return Response.json({ access_token: "tok" });
+    if (u.startsWith("https://oauth.reddit.com/r/webdev/")) return Response.json({ data: { children: [
+      { data: { title: "How do you stop AI sites looking the same?", score: 900, num_comments: 300, permalink: "/r/webdev/comments/1/x/", is_self: true, selftext: "I tried https://github.com/acme/unslop and it helped" } },
+      { data: { title: "NSFW thing", score: 5000, num_comments: 1, permalink: "/r/webdev/comments/2/", over_18: true, url: "https://github.com/no/no" } },
+      { data: { title: "Weekly thread", score: 4000, num_comments: 1, permalink: "/r/webdev/comments/3/", stickied: true } },
+    ] } });
+    if (u.startsWith("https://oauth.reddit.com/")) return new Response("", { status: 404 }); // a missing sub is skipped
+    if (u.startsWith("https://www.googleapis.com/youtube/v3/search")) return Response.json({ items: u.includes("vibe") ? [{ id: { videoId: "v1" } }] : [] });
+    if (u.startsWith("https://www.googleapis.com/youtube/v3/videos")) return Response.json({ items: [
+      { id: "v1", snippet: { title: "I built 5 apps with free AI tools", channelTitle: "DevChan", description: "Repo: https://github.com/dev/freekit" }, statistics: { viewCount: "250000" } }] });
+    return new Response("off", { status: 503 }); // every other feed is down in this test
+  }) as typeof fetch;
+}
+
+test("Reddit + YouTube: demand signals for the model, linked GitHub repos become candidates; keys stay out of logs", async () => {
+  const seen: { url: string; init?: RequestInit }[] = [];
+  const warnings: string[] = [], warn = console.warn;
+  console.warn = (m: string) => { warnings.push(String(m)); };
+  try {
+    const r = await collect({ fetchImpl: demandFeeds(seen), log: { history: [] }, now: NOW,
+      env: { REDDIT_CLIENT_ID: "id", REDDIT_CLIENT_SECRET: "secret", YOUTUBE_API_KEY: "SECRET-YT-KEY" } });
+    assert.deepEqual(r.signals.map((x) => x.where), ["YouTube (DevChan)", "r/webdev"]); // NSFW + stickied dropped, best first
+    assert.equal(r.signals[1].engagement, "900 upvotes, 300 comments");
+    assert.deepEqual(r.candidates.map((c) => [c.from, c.url]), [["reddit", "https://github.com/acme/unslop"], ["youtube", "https://github.com/dev/freekit"]]);
+    const tok = seen.find((x) => x.url.endsWith("/access_token"))!;
+    assert.equal((tok.init!.headers as Record<string, string>).authorization, `Basic ${Buffer.from("id:secret").toString("base64")}`);
+    assert.equal(tok.init!.body, "grant_type=client_credentials");
+    assert.ok(seen.some((x) => x.url.startsWith("https://oauth.reddit.com/r/ClaudeAI/top?t=week")));
+  } finally { console.warn = warn; }
+  assert.ok(warnings.length > 0 && !warnings.some((w) => w.includes("SECRET-YT-KEY")), "the YouTube key never appears in logs");
+  // no keys → neither is touched (never scraped)
+  const none: { url: string }[] = [];
+  const r2 = await collect({ fetchImpl: demandFeeds(none), log: { history: [] }, now: NOW, env: {} });
+  assert.equal(r2.signals.length, 0);
+  assert.ok(!none.some((x) => /reddit\.com|googleapis/.test(x.url)));
+});
+
+test("'asked': popular questions with no source are shown as hints, numbers checked by code", () => {
+  const sig = [{ title: "Q one", where: "r/webdev", engagement: "9 upvotes", url: "https://www.reddit.com/r/webdev/1", score: 9 },
+    { title: "Q two", where: "YouTube (A)", engagement: "1,000 views", url: "https://www.youtube.com/watch?v=a", score: 10 }];
+  const a = acceptAsked({ asked: [{ signal: "S2", note: "how to do it" }, { signal: 9 }, { signal: "S2" }, { signal: 1 }] }, sig);
+  assert.deepEqual(a.map((x) => x.title), ["Q two", "Q one"]);
+  assert.deepEqual(acceptAsked({}, sig), []);
+  const idea: Idea = { n: 1, id: "x", title: "X", angle: "angle", pillar: "design", list: false, save: 5, why: "r/webdev keeps asking", url: "https://github.com/a/b" };
+  assert.match(ideasMessage([idea], a), /add 1[\s\S]*People are also asking[\s\S]*• Q two \(YouTube \(A\), 1,000 views\)\n   how to do it/);
+  assert.doesNotMatch(ideasMessage([idea]), /also asking/);
 });

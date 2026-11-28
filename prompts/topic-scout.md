@@ -3,6 +3,12 @@ practical workflow help they SAVE and come back to, and want to comment on. You 
 the topics already made or queued) and a numbered list of CANDIDATES that code found this week. Each candidate
 comes with the start of its page: a video on it may only use facts from that page.
 
+You may also get WHAT PEOPLE ASK AND WATCH THIS WEEK (S1, S2, …): top Reddit posts and YouTube videos from this
+audience. Use them only to judge DEMAND: prefer candidates that answer something people are asking or watching,
+and say so in "why" ("r/webdev keeps asking about this"). They are never facts and never a topic's source.
+If a few signals are popular, useful questions that no candidate covers, list up to 3 of them in "asked" with a
+short note on what a video would answer (Adonis may find a source himself).
+
 Turn the best candidates into topic ideas. Be picky: zero ideas is fine if nothing is good.
 A good idea:
 - is something a viewer can act on today: a command, a setting, a free tool, a file to add, a step to take;
@@ -29,4 +35,6 @@ benefit the page doesn't state. If the page says a feature needs a paid plan (e.
 it or say so in the angle; never call it free. (Code drops ideas that say "free" or "open source" when the page doesn't.)
 
 Never put "|" or line breaks in title or angle. Return ONLY this JSON:
-{"ideas":[{"candidate":1,"pillar":"...","id":"...","title":"...","angle":"...","list":false,"save":4,"why":"..."}]}
+{"ideas":[{"candidate":1,"pillar":"...","id":"...","title":"...","angle":"...","list":false,"save":4,"why":"..."}],
+ "asked":[{"signal":"S3","note":"what a video would answer"}]}
+("asked" may be empty or left out.)

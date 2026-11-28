@@ -159,7 +159,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
   if (intent.action === "ideas") {
     const b = new Scout(store.root).log().batch;
-    return { reply: b?.ideas.length ? ideasMessage(b.ideas) : "No topic ideas are waiting. They come weekly, or sooner when a pillar runs low.", did: "show ideas" };
+    return { reply: b?.ideas.length ? ideasMessage(b.ideas, b.asked) : "No topic ideas are waiting. They come weekly, or sooner when a pillar runs low.", did: "show ideas" };
   }
   if (intent.action === "add-topics" || intent.action === "skip-topics") {
     const pick = intent.action === "skip-topics" ? "skip" as const : intent.text === "all" ? "all" as const : intent.text.split(" ").map(Number);

@@ -106,10 +106,14 @@ npm run studio      # preview templates in the browser
 - **Judge:** hook, clarity, accuracy (≥ 4), voice, visuals, cta and **save** ("would they save this?"), avg ≥ 4.
 - **New topics (topic scout):** Actions → **topic-scout** (daily check; acts weekly, or after 3 days when a pillar is
   down to its last topic). It reads the Claude Code changelog, Anthropic's skills repo, young fast-growing GitHub
-  repos (self-hosted, text-to-speech, mcp, …) and Show HN tools; drops anything already a topic, proposed before,
+  repos (self-hosted, text-to-speech, mcp, …) and Show HN tools; with keys, also Reddit + YouTube as "what people ask
+  and watch this week" (demand only, never a video's facts; repos they link become candidates); drops anything already a topic, proposed before,
   unlicensed, archived or whose page won't load; one free model (never Gemini) writes title + angle; code drops
   ideas that say "free"/"open source" when the page doesn't. You get up to 5 on WhatsApp: **add 1 3** · **add all** ·
   **skip** · **ideas** (show again). Added ideas go to the end of their pillar. Nothing is added without your "add".
+  Popular questions with no official source come under "People are also asking" as hints only.
+  Keys (GitHub Secrets, both optional): `YOUTUBE_API_KEY` (Google Cloud → YouTube Data API v3, free 10,000 units/day;
+  a scout uses ~400) and `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (Reddit must approve API access first).
 - **Run:** Actions → **kobi** → Run workflow (or turn on the daily 09:23 schedule with the variable
   `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5, E7 (retries) → judge + fact-check (rewrites) → Mako → render → H1–H3.
 - **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and

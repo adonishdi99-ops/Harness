@@ -233,3 +233,26 @@ test("a second rewrite gets its chance when the first one is still under the bar
   assert.equal(r.status, "awaiting-review", r.failure);
   assert.equal(r.rewrites, 2);
 });
+
+test("V2.3 restyle: same draft + same recording in another look, no model calls; no recording = clear failure", async () => {
+  const { restyleKobiVideo } = await import("../src/harness/kobi.ts");
+  const { previewVoice } = await import("../src/harness/explainer.ts");
+  const root = sandbox(0);
+  const first = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW }))!;
+  assert.equal(first.status, "awaiting-review", first.failure);
+  const vdir = join(root, "orig"); mkdirSync(vdir);
+  const pv = previewVoice(good.beats.map((b: { say: string }) => b.say.trim()).join(" "));
+  writeFileSync(join(vdir, "voice.json"), JSON.stringify(pv.voice)); writeFileSync(join(vdir, "voice.wav"), pv.wav);
+  let llmCalls = 0;
+  const counting = (async (url: unknown, init?: RequestInit) => { if (/openrouter|groq|generativelanguage/.test(String(url))) llmCalls++; return new Response("{}"); }) as typeof fetch;
+  const r = await restyleKobiVideo({ root, runId: first.id, look: "paper", voiceDir: vdir, render: false, env: KEYS, fetchImpl: routed(counting), now: () => NOW });
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.look, "paper");
+  assert.equal(r.restyleOf, first.id);
+  assert.equal(r.editOf?.voiceReused, true);
+  assert.equal(llmCalls, 0, "no writer, judge or fact-check calls");
+  const none = await restyleKobiVideo({ root, runId: first.id, look: "paper", render: false, env: KEYS, fetchImpl: routed(counting), now: () => NOW });
+  assert.equal(none.status, "failed");
+  assert.match(none.failure!, /needs .*original recording/);
+  await assert.rejects(restyleKobiVideo({ root, runId: first.id, look: "neon", render: false, env: KEYS, now: () => NOW }), /unknown look "neon"/);
+});

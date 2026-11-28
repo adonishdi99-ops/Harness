@@ -46,3 +46,11 @@ test("recolouring Kobi: a green hoodie stays green when the drawstrings change c
   assert.ok(svg.includes(`fill="${PALETTE.terminal}"`), "hoodie lost its green");
   assert.ok(svg.includes('stroke="#E9E6DF"'), "drawstrings didn't turn off-white");
 });
+
+test("V2.3: runs alternate dark (odd) and light (even) looks", async () => {
+  const { lookForRun } = await import("../src/brand.ts");
+  assert.equal(lookForRun("vid_0007").dark, true);
+  assert.equal(lookForRun("vid_0008").dark, false);
+  assert.equal(lookForRun("vid_0011").dark, true);
+  assert.equal(lookForRun("vid_0008").name, lookForRun("vid_0008").name, "stable per id");
+});

@@ -35,6 +35,27 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
   every evergreen topic has an official source (`topics-check` workflow: all 20 fetch OK). Next: Visual v2 (dark
   first, then light with the same audio), then Buffer posting, then analytics. 16 social-media skills in `.claude/skills`.
 
+- **Visual V2 done (2026-11-28):** V2.1 kinetic captions + chapter tracker + camera; V2.2 picture cards (flow,
+  concept, verdict, 46 Lucide icons), chapters, Voltage Cut accent font (Adonis's own font, full permission),
+  synthesized sfx; V2.2b word-synced reveals; V2.2c morph transitions (card → bar → card), riser/blip/stamp/scan
+  sounds; V2.3 videos alternate dark (odd run no.) / light (even) via `lookForRun`, and a same-audio restyle:
+  kobi-edit workflow `look` input, `kobi-restyle` CLI, or WhatsApp "light version" / "dark version".
+  Ceiling accepted by Adonis: reference reels are hand-animated per video; ours are templates.
+
+## NEXT PHASE: script/topic overhaul (Adonis, 2026-11-28, in his words condensed)
+Scripts work but aren't SAVE-worthy. Keep the format, change topics + script angle to practical workflow help people
+save and come back to, and comment/ask about. His examples (a direction, not a closed list; he'll send more):
+- maximising Claude / AI tokens; breaking work into phases to save tokens
+- best plugins / skills for specific workflows (what a skill is, "this skill makes Claude do X instead of Y")
+- un-slopping websites / front-end design advice (skills that help with it)
+- free alternatives to paid tools (he mentioned "Voice Studios" vs ElevenLabs: UNVERIFIED, research first)
+- post-launch security, privacy policy, legal terms people forget after shipping
+- the business side: attracting clients, etc.
+Plan to propose (not built): new pillars in knowledge/topics with an official source per topic (requireSource stays),
+a "save this" list format (3–5 concrete named tools/steps, each shown as a picture card), stronger CTA asking a
+question people want to answer, every tool claim checked by the fact-check (no invented tools/prices). Then Buffer
+posting, then analytics → per-topic learnings (he wants to learn what performs from real numbers).
+
 ## Runs so far
 - `vid_0001` failed (V1 88% on ".env" → fixed). `vid_0002` = ".env on GitHub", awaiting review: **inaccurate**
   (claims git rm --cached + force push removes history) → should be **redo** or **kobi-edit**.

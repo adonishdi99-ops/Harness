@@ -2,6 +2,7 @@
 # The worker revises THAT draft as your note says (nothing else), then checks → judge → render → WhatsApp.
 # If the spoken words didn't change, the original Mako recording is reused (no Gemini request).
 # Lines in your note that start with "lesson:" become rules for every future video.
+# V2.3: fill "look" (and leave the note empty) for a same-audio re-render in another look, to compare.
 name: kobi-edit
 on:
   workflow_dispatch:
@@ -12,7 +13,11 @@ on:
         type: string
       note:
         description: "What to change, in your own words (add 'lesson: ...' for rules for all videos)"
-        required: true
+        required: false
+        type: string
+      look:
+        description: "Instead of an edit: re-render with the SAME audio in this look (paper, sand, sage = light; charcoal, slate = dark)"
+        required: false
         type: string
 
 permissions:
@@ -87,7 +92,13 @@ jobs:
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
           RUN_ID: ${{ inputs.run_id }} # inputs through env, never pasted into the script
           EDIT_NOTE: ${{ inputs.note }}
-        run: npx tsx src/harness/cli.ts kobi-edit --run "$RUN_ID" ${VOICE_DIR:+--voice-dir "$VOICE_DIR"}
+          LOOK: ${{ inputs.look }}
+        run: |
+          if [ -n "$LOOK" ]; then
+            npx tsx src/harness/cli.ts kobi-restyle --run "$RUN_ID" --look "$LOOK" ${VOICE_DIR:+--voice-dir "$VOICE_DIR"}
+          else
+            npx tsx src/harness/cli.ts kobi-edit --run "$RUN_ID" ${VOICE_DIR:+--voice-dir "$VOICE_DIR"}
+          fi
       - name: Upload video
         if: always()
         uses: actions/upload-artifact@v4

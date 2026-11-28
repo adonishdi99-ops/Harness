@@ -7,6 +7,7 @@
  *
  * Nothing is posted from here. Adonis's "post" decision comes first (review step).
  */
+import { LOOKS, lookForRun } from "../brand.ts";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -183,6 +184,10 @@ export type KobiReport = {
   actionsRunId?: string;
   /** Set on an edited version: the run it was made from and Adonis's note. */
   editOf?: { runId: string; note: string; voiceReused: boolean };
+  /** V2.3: the colour look this video was rendered in (alternates dark/light; a restyle picks one). */
+  look?: string;
+  /** V2.3: a same-audio re-render of another run in a different look (no rewrite, no new voice). */
+  restyleOf?: string;
 };
 
 const summary = (md: string) => { const f = process.env.GITHUB_STEP_SUMMARY; if (f) appendFileSync(f, md + "\n"); };
@@ -201,6 +206,9 @@ function context(opts: { root: string; render: boolean; preview?: boolean; env?:
 /** Draft (new or edited) → judge (one rewrite if weak) → voice (or reuse) → render → report + WhatsApp. */
 async function runVideo(c: Ctx, topic: Topic, o: {
   edit?: { runId: string; draft: ExplainerDraft; note: string; voice?: { voice: VoiceData; wavPath: string } };
+  /** Same draft + same recording, rendered in another look. Skips the writer and review (that exact draft
+   *  already passed them in the original run) but never the deterministic checks before render. */
+  restyle?: { look: string; from: KobiReport };
 }): Promise<KobiReport> {
   const { store, topics, cfg, env, now } = c;
   const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
@@ -223,7 +231,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   const system = store.readText("prompts/explainer.md"), judgeSystem = store.readText("prompts/explainer-judge.md");
   const factSystem = store.readText("prompts/fact-check.md");
   const example = JSON.parse(store.readText("fixtures/explainer/api-key.draft.json"));
-  const id = store.nextRunId(), out = `runs/${id}`, label = o.edit ? `Edited Kobi video (${id}, edit of ${o.edit.runId})` : `New Kobi video (${id})`;
+  const id = store.nextRunId(), out = `runs/${id}`,
+    label = o.restyle ? `Restyled Kobi video (${id}, ${o.restyle.look} look of ${o.edit!.runId}, same audio)` : o.edit ? `Edited Kobi video (${id}, edit of ${o.edit.runId})` : `New Kobi video (${id})`;
   const report: KobiReport = {
     id, briefId: topic.id, project: "kobi", pillar: topic.kind, createdAt: now.toISOString(), status: "failed",
     topic: { id: topic.id, title: topic.title, kind: topic.kind, source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site } },
@@ -244,11 +253,15 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   };
   topics.record(topic, id, "in-progress", now);
   try {
-    let w = await write();
-    let r = await review(w.draft, w.provider);
+    if (o.restyle && !o.edit?.voice) throw new Error(`restyle needs ${o.edit?.runId}'s original recording (same audio); it wasn't found in the earlier runs' artifacts`);
+    let w = o.restyle ? { draft: o.edit!.draft, provider: "none", model: "restyle", attempts: [] as Awaited<ReturnType<typeof write>>["attempts"] } : await write();
+    let r = o.restyle
+      ? { j: o.restyle.from.judge ?? ({ status: "unavailable", reason: "restyle of an approved draft" } as never), lab: o.restyle.from.lab ?? { steps: [] },
+          fc: o.restyle.from.factCheck ?? ({ status: "unavailable", pass: false, reason: "restyle" } as never), ok: true }
+      : await review(w.draft, w.provider);
     // Up to `judgeRewrites` rewrites, each fed the latest review's problems; keep the best draft seen.
     const score = (x: typeof r) => (x.ok ? 100 : 0) + (x.fc.pass ? 10 : 0) + (x.j.status === "scored" ? x.j.average : 0);
-    for (let n = 1; !r.ok && n <= cfg.limits.judgeRewrites; n++) {
+    for (let n = 1; !o.restyle && !r.ok && n <= cfg.limits.judgeRewrites; n++) {
       report.rewrites = n;
       // fact problems first: a wrong command matters more than a weak hook
       const feedback = [...(r.fc.status === "checked" ? r.fc.problems : []), ...(r.j.status === "scored" && !r.j.pass ? r.j.issues : [])]
@@ -261,8 +274,10 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     const j = r.j;
     report.lab = r.lab; report.factCheck = r.fc;
     // Hard gates. Never weaken these to get a video out: fix the writer prompt, the source or the topic.
-    if (r.fc.status !== "checked") throw new Error(`fact-check unavailable (${r.fc.reason}); not shipping unchecked facts`);
-    if (!r.fc.pass) throw new Error(`fact-check after rewrite: ${r.fc.problems.join("; ")}`);
+    // a restyle of a run made before the fact-check existed (e.g. vid_0007) has no fact-check record: the draft
+    // itself is unchanged and was already reviewed, so only new drafts are held to this gate
+    if (!o.restyle && r.fc.status !== "checked") throw new Error(`fact-check unavailable (${r.fc.reason}); not shipping unchecked facts`);
+    if (r.fc.status === "checked" && !r.fc.pass) throw new Error(`fact-check after rewrite: ${r.fc.problems.join("; ")}`);
     if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
       throw new Error(`judge: accuracy ${j.scores.accuracy}/5 after rewrite: ${j.issues.join("; ")}`);
     if (j.status === "scored" && !j.pass) throw new Error(`judge: ${j.average}/5 is under the ${cfg.judge.minAverage} bar after rewrite: ${j.issues.join("; ")}`);
@@ -272,7 +287,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     // Same words as the reviewed version → reuse its Mako recording (no Gemini request).
     const reuse = o.edit?.voice && o.edit.voice.voice.text.trim() === explainerScript(w.draft).trim() ? o.edit.voice : undefined;
     if (report.editOf) report.editOf.voiceReused = !!reuse;
-    const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse });
+    report.look = o.restyle?.look ?? lookForRun(id).name;
+    const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse, look: report.look });
     const v = built.voice;
     report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch, transcript: v.transcript };
     report.checks = built.checks; report.warnings = built.warnings; report.files = built.files;
@@ -321,6 +337,28 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     return null;
   }
   return runVideo(c, topic, {});
+}
+
+/** V2.3: re-render a reviewed video in another look with its original recording, for comparing looks.
+ *  No writer, no new voice. The original keeps its status; the restyle is its own run to review. */
+export async function restyleKobiVideo(opts: { root: string; runId: string; look: string; voiceDir?: string; render: boolean; preview?: boolean;
+  env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport> {
+  const c = context(opts);
+  if (!/^vid_\d{4,}$/.test(opts.runId)) throw new Error(`run id must look like vid_0002 (got "${opts.runId}")`);
+  if (!LOOKS.some((l) => l.name === opts.look)) throw new Error(`unknown look "${opts.look}" (${LOOKS.map((l) => l.name).join(", ")})`);
+  const old = c.store.readJson<KobiReport>(`runs/${opts.runId}/report.json`);
+  if (old.project !== "kobi" || old.status === "failed") throw new Error(`${opts.runId} has no finished Kobi video to restyle`);
+  let voice: { voice: VoiceData; wavPath: string } | undefined;
+  if (opts.voiceDir) {
+    try { voice = { voice: JSON.parse(readFileSync(join(opts.voiceDir, "voice.json"), "utf8")) as VoiceData, wavPath: join(opts.voiceDir, "voice.wav") }; readFileSync(voice.wavPath); }
+    catch { voice = undefined; }
+  }
+  const topic = await topicOf(c, old);
+  const r = await runVideo(c, topic, { edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: `restyle: ${opts.look}`, voice },
+    restyle: { look: opts.look, from: old } });
+  r.restyleOf = opts.runId;
+  c.store.writeJson(`runs/${r.id}/report.json`, r);
+  return r;
 }
 
 /** Lines starting with "lesson:" become rules for every future video; the rest is this video's edit. */

@@ -95,8 +95,16 @@ export const LOOKS: Look[] = [
 ];
 
 /** Same seed (e.g. the run id) → same look, so a re-render of a video doesn't change its colours. */
-export function pickLook(seed: string): Look {
+export function pickLook(seed: string, tone?: "dark" | "light"): Look {
   let h = 2166136261;
   for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return LOOKS[(h >>> 0) % LOOKS.length];
+  const pool = tone ? LOOKS.filter((l) => l.dark === (tone === "dark")) : LOOKS;
+  return pool[(h >>> 0) % pool.length];
+}
+
+/** V2.3: videos alternate dark / light (Adonis: "switching it up between videos"): odd run numbers are
+ *  dark, even ones light, and the exact look within that tone varies by id. */
+export function lookForRun(id: string): Look {
+  const n = Number(/(\d+)$/.exec(id)?.[1] ?? 0);
+  return pickLook(id, n % 2 ? "dark" : "light");
 }

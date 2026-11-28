@@ -123,6 +123,15 @@ async function main(): Promise<number> {
       console.log(JSON.stringify({ id: r.id, status: r.status, editOf: r.editOf, judge: r.judge, voice: r.voice && { provider: r.voice.provider, duration: r.voice.duration }, failure: r.failure }, null, 2));
       return r.status === "awaiting-review" ? 0 : 1;
     }
+    case "kobi-restyle": {
+      // same draft + same recording in another look (compare dark vs light), no writer, no new voice
+      const runId = flag("--run"), look = flag("--look");
+      if (!runId || !look) { console.error("usage: kobi-restyle --run vid_0007 --look paper [--voice-dir dir] [--no-render]"); return 2; }
+      const { restyleKobiVideo } = await import("./kobi.ts");
+      const r = await restyleKobiVideo({ root, runId, look, voiceDir: flag("--voice-dir"), render: !args.includes("--no-render"), preview: args.includes("--preview") });
+      console.log(JSON.stringify({ id: r.id, status: r.status, restyleOf: r.restyleOf, look: r.look, failure: r.failure }, null, 2));
+      return r.status === "awaiting-review" ? 0 : 1;
+    }
     case "whatsapp": {
       // whatsapp setup  → submit the "video_ready" template for Meta's review, show its status, send a test
       const { createTemplate, notify, sendHelloWorld, subscribedApps, templateStatus } = await import("./whatsapp.ts");

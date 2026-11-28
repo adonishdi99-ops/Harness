@@ -181,3 +181,13 @@ test("a model-read 'make' waits for yes (\"I said okay\" once started a render)"
   await handleCommand({ root: dir, text: "yes", env: KEYS, fetchImpl: noModel, now: NOW, dispatch: async (w) => { calls.push(w); } });
   assert.deepEqual(calls, ["kobi.yml"]);
 });
+
+test("'light version' asks for a same-audio restyle of the video", async () => {
+  assert.equal(parseRules("light version")?.action, "restyle");
+  assert.equal(parseRules("dark look vid_0007")?.runId, "vid_0007");
+  const dir = sandbox([{ id: "vid_0007" }]);
+  const calls: [string, Record<string, string>][] = [];
+  const r = await handleCommand({ root: dir, text: "light version", env: {}, fetchImpl: noModel, now: NOW, dispatch: async (w, i) => { calls.push([w, i]); } });
+  assert.deepEqual(calls, [["kobi-edit.yml", { run_id: "vid_0007", look: "paper" }]]);
+  assert.match(r.reply!, /light version of vid_0007 with the same audio/);
+});

@@ -56,6 +56,16 @@ a "save this" list format (3–5 concrete named tools/steps, each shown as a pic
 question people want to answer, every tool claim checked by the fact-check (no invented tools/prices). Then Buffer
 posting, then analytics → per-topic learnings (he wants to learn what performs from real numbers).
 
+### Models + research (checked 2026-11-28, not built yet)
+- Configured: OpenRouter free pool (random model, often empty), Groq gpt-oss-120b / gpt-oss-20b (llama-3.3-70b 404s
+  on this account), Gemini 3.6-flash / 3.5-flash. Real bottleneck: Gemini DAILY quota + Groq per-minute limits.
+- Candidates to add: Mistral free "Experiment" tier, GitHub Models (Actions token with models:read, no new key, small
+  per-request limits), Cerebras (fast, ~8K context on free), NVIDIA build.nvidia.com (40 RPM, ToS: dev/prototyping).
+- "Research model": Gemini Search grounding is NOT on the free API tier; Groq Compound (web search) was shut down
+  2026-09-21 and its tools were paid. Free plan instead: code fetches each named tool's official page + GitHub API
+  repo facts (stars, licence, archived, last push) and the fact-check judges against those.
+- Judge is now fail-closed like the fact-check (vid_0008 shipped unjudged before the fix).
+
 ## Runs so far
 - `vid_0001` failed (V1 88% on ".env" → fixed). `vid_0002` = ".env on GitHub", awaiting review: **inaccurate**
   (claims git rm --cached + force push removes history) → should be **redo** or **kobi-edit**.

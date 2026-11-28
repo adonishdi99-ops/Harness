@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-11-26T14:08:04.453Z",
-  "status": "awaiting-review",
+  "status": "killed",
   "topic": {
     "id": "env-files-in-git",
     "title": "Your .env file is on GitHub",
@@ -137,5 +137,10 @@
     "runs/vid_0002/preview.mp4",
     "runs/vid_0002/thumb.jpg"
   ],
-  "whatsapp": "sent (text; template failed: WhatsApp API 404: {\"error\":{\"message\":\"(#132001) Template name does not exist in the translation\",\"code\":132001,\"type\":\")"
+  "whatsapp": "sent (text; template failed: WhatsApp API 404: {\"error\":{\"message\":\"(#132001) Template name does not exist in the translation\",\"code\":132001,\"type\":\")",
+  "decision": {
+    "decision": "kill",
+    "reason": "vid0002",
+    "at": "2026-11-28T20:38:23.554Z"
+  }
 }

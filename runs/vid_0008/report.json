@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "trending",
   "createdAt": "2026-11-27T21:40:01.141Z",
-  "status": "awaiting-review",
+  "status": "killed",
   "topic": {
     "id": "trend-ai-made-self-hosting-fun-again",
     "title": "AI made self-hosting fun again",
@@ -228,5 +228,10 @@
   "whatsappMessageIds": [
     "wa_c6aee76d9d38a47e52f81384",
     "wa_f134540f1137431d784f3ea8"
-  ]
+  ],
+  "decision": {
+    "decision": "kill",
+    "reason": "made before the overhaul",
+    "at": "2026-11-28T23:51:48.719Z"
+  }
 }

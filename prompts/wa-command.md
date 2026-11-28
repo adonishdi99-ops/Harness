@@ -9,8 +9,10 @@ action is one of:
 - "redo": throw the script away and write a fresh one on the same topic. text = why.
 - "kill": drop the video and the topic, never make it again. text = why.
 - "make": make a new video now.
-- "status": he asks what's waiting or how things are going.
-- "unknown": anything else, or you are not sure.
+- "status": he only asks what's waiting for review, nothing more specific.
+- "ask": a question or request for information or explanation ("explain idea 1", "what haven't I posted?",
+  "how many videos so far?", "why did vid_0008 fail?"), or anything else that isn't clearly one of the above.
+  When in doubt between an action and "ask", choose "ask": a question never changes anything.
 
 Rules:
 - If he complains about specific parts but keeps the idea, that is "edit", not "redo".

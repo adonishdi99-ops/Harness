@@ -191,3 +191,36 @@ test("'light version' asks for a same-audio restyle of the video", async () => {
   assert.deepEqual(calls, [["kobi-edit.yml", { run_id: "vid_0007", look: "paper" }]]);
   assert.match(r.reply!, /light version of vid_0007 with the same audio/);
 });
+
+test("questions get real answers from a read-only snapshot; answering never changes anything", async () => {
+  const dir = sandbox([{ id: "vid_0004", title: "Give Claude your project rules" }, { id: "vid_0007", status: "approved", title: "AI made self-hosting fun again" }]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n- ai-slop-tells | Your site looks AI-made | angle | https://e.com/a | list\n");
+  writeFileSync(join(dir, "memory/topic-ideas.json"), JSON.stringify({ history: [], lastScoutAt: "2026-11-26T08:00:00Z", batch: { at: "2026-11-26T08:00:00Z", ideas: [
+    { n: 1, id: "doctor", title: "claude doctor now checks if the API is reachable", angle: "Run claude doctor to see if the API is reachable.", pillar: "ai-workflow", list: false, save: 4, why: "turns a vague failure into a status code", url: "https://e.com/changelog" }] } }));
+  const sent: string[] = [];
+  const llm = fakeFetch({ worker: [{ action: "ask", runId: null, text: "" }, { answer: "Idea 1 teaches one command: claude doctor. Send add 1 if you want it." }], judge: [] });
+  const spy = (async (u: unknown, init?: RequestInit) => { sent.push(String(init?.body)); return llm(u as string, init); }) as typeof fetch;
+  const r = await handleCommand({ root: dir, text: "explain the first idea a bit more so I can pick", env: KEYS, fetchImpl: spy, now: NOW });
+  assert.equal(r.reply, "Idea 1 teaches one command: claude doctor. Send add 1 if you want it.");
+  assert.equal(r.did, "answered a question");
+  const shown = JSON.parse(sent[1]).messages[1].content as string;
+  assert.match(shown, /vid_0004 \[awaiting-review\] "Give Claude your project rules"/);
+  assert.match(shown, /vid_0007 \[approved\]/);
+  assert.match(shown, /design: 1 left \(next: "Your site looks AI-made" \[list\]\)/);
+  assert.match(shown, /1\) "claude doctor now checks[\s\S]*angle: Run claude doctor[\s\S]*source: https:\/\/e\.com\/changelog/);
+  assert.match(shown, /COMMANDS HE CAN SEND/);
+  assert.match(shown, /TOTALS \(use these, don't count yourself\): 2 runs; 1 awaiting-review, 1 approved\. Finished videos \(not failed\): 2\. Approved: 1\. Published to platforms: 0/);
+  assert.equal(status(dir, "vid_0004"), "awaiting-review", "a question never changes a video");
+  assert.equal(JSON.parse(readFileSync(join(dir, "memory/topic-ideas.json"), "utf8")).batch.ideas.length, 1, "or the ideas");
+});
+
+test("'unknown' is answered too; no model for the answer → a clear fallback", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  const llm = fakeFetch({ worker: [{ action: "unknown", runId: null, text: "" }, { answer: "Nothing is published yet: approved videos wait for posting, which isn't connected." }], judge: [] });
+  const r = await handleCommand({ root: dir, text: "how many videos have been posted?", env: KEYS, fetchImpl: llm, now: NOW });
+  assert.match(r.reply!, /Nothing is published yet/);
+  const once = fakeFetch({ worker: [{ action: "ask", runId: null, text: "" }], judge: [] }); // the answer call fails
+  const r2 = await handleCommand({ root: dir, text: "what's next?", env: KEYS, fetchImpl: once, now: NOW });
+  assert.match(r2.reply!, /couldn't answer that right now/);
+});

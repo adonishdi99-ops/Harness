@@ -57,6 +57,25 @@ test("LLM client skips providers without keys and errors clearly with none", asy
   await assert.rejects(none.complete({ role: "worker", messages: [] }), AllProvidersFailedError);
 });
 
+test("Mistral and GitHub Models: after Groq, before OpenRouter; right URLs and keys", async () => {
+  const seen: { url: string; auth: string; model: string }[] = [];
+  const f = (async (url: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    seen.push({ url: String(url), auth: (init?.headers as Record<string, string>).Authorization, model: body.model });
+    if (String(url).includes("mistral")) return new Response(JSON.stringify({ error: { message: "rate limited" } }), { status: 429 });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const llm = new LlmClient(cfg, { MISTRAL_API_KEY: "m-key", GITHUB_MODELS_TOKEN: "gh-token", OPENROUTER_API_KEY: "o" }, f);
+  assert.deepEqual(llm.available("worker"), ["mistral", "github", "openrouter"]);
+  const c = await llm.complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
+  assert.equal(c.provider, "github");
+  assert.deepEqual(seen.map((x) => [x.url, x.auth, x.model]), [
+    ["https://api.mistral.ai/v1/chat/completions", "Bearer m-key", "mistral-medium-latest"],
+    ["https://api.mistral.ai/v1/chat/completions", "Bearer m-key", "mistral-small-latest"],
+    ["https://models.github.ai/inference/chat/completions", "Bearer gh-token", "openai/gpt-4.1"],
+  ]);
+});
+
 test("compiled example draft passes every validator check", () => {
   const scene = compileDraft(goodDraft, brief, { id: "vid_0001", music: null });
   const facts = parseFacts(read("fixtures/knowledge/facts.md"));

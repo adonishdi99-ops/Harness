@@ -15,7 +15,9 @@ content/briefs.json ──► worker LLM writes a DRAFT ──► compile → SC
 
 ## Setup (all doable from a phone browser)
 1. **Secrets:** repo → Settings → Secrets and variables → Actions → *New repository secret*:
-   `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`. Any subset works; missing providers are skipped.
+   `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY` (free "Experiment" plan: phone
+   verification; its requests may be used for training). Any subset works; missing providers are skipped.
+   GitHub Models needs no secret: workflows pass their own token (`models: read`). Check which answer: Actions → **llm-check**.
    (In Chrome on Android: ⋮ → tick *Desktop site* first. The GitHub app can't edit secrets.)
 2. **Your brand:** edit `src/brand.ts` (colours, fonts) and the matching imports in `src/remotion/fonts.ts`.
 3. **Facts:** edit `knowledge/facts.md`: only verified numbers and clients.

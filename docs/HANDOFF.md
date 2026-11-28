@@ -83,6 +83,10 @@ Agent Reach (Panniantong/agent-reach, MIT) looked at and NOT used: its useful ch
 app-only OAuth; Reddit's Responsible Builder Policy needs manual approval, non-commercial only). Both are demand
 signals (S1…) in the prompt + "asked" hints; GitHub repos they link become normal candidates. No keys = skipped.
 
+Providers (2026-11-28): gemini → groq (gpt-oss-120b/20b; llama-3.3-70b removed, 404s) → mistral (MISTRAL_API_KEY,
+Experiment plan) → github (GitHub Models, GITHUB_MODELS_TOKEN = Actions token, models: read; gpt-4.1, 4.1-mini) →
+openrouter. Actions → llm-check sends one tiny request per provider. Scout: Gemini only as the last resort.
+
 Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
 
 ### Models + research (checked 2026-11-28, not built yet)
@@ -109,7 +113,7 @@ Next: first real `kobi` run → Buffer posting → analytics (then: scout pillar
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (114 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (115 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

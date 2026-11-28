@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   actions: write # to start kobi-edit / kobi
+  models: read # GitHub Models (free LLM fallback) via the Actions token
 
 # Its own queue: a reply shouldn't wait 30 min behind a render in the "harness" queue.
 # Commands still run one at a time, so "yes" always sees the question before it.
@@ -50,6 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}

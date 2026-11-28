@@ -89,6 +89,14 @@ openrouter. Actions → llm-check sends one tiny request per provider. Scout: Ge
 GitHub Models: endpoint returns HTTP 200 text/plain "OK" to the Actions token even with its API headers → removed from
 roles (config kept). Likely needs Models enabled for the account/repo; re-add "github" to roles when llm-check says OK.
 
+WhatsApp "ask" mode (2026-11-28, tested with a real Groq call on a copy of the live state): non-commands → classifier
+says "ask" → answerQuestion() with snapshot() (code-counted TOTALS: a live test showed the model counting failed runs
+as videos). Answers never act. Adonis's decisions: X is NOT an auto-post target (he uses X for promo/personal brand;
+drafts keep posts.x for that); posting = Buffer to TikTok/YouTube/Instagram after he creates the accounts; analytics
+dashboard = he builds it (suggested: daily Action pulls YouTube Analytics / IG Graph / TikTok stats → Neon Postgres →
+Next.js on Vercel; a committed summary feeds the topic picker + scout). He wants a foreign (UK/US) audience: English,
+global topics, UK/US evening posting times; no VPN tricks.
+
 Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
 
 ### Models + research (checked 2026-11-28, not built yet)
@@ -115,7 +123,7 @@ Next: first real `kobi` run → Buffer posting → analytics (then: scout pillar
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (115 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (117 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

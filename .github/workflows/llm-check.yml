@@ -1,0 +1,26 @@
+# Which free models answer right now? One tiny request per provider that has a key (Gemini, Groq, Mistral,
+# GitHub Models, OpenRouter). Run it when videos or the topic scout fail with "rate limit". Actions → llm-check.
+name: llm-check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  models: read # GitHub Models via the Actions token
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx src/harness/cli.ts llm-check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

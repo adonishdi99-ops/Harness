@@ -23,6 +23,7 @@ on:
 permissions:
   contents: write
   actions: read
+  models: read # GitHub Models (free LLM fallback) via the Actions token
 
 concurrency:
   group: harness
@@ -87,6 +88,8 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}

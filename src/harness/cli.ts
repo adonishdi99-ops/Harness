@@ -173,6 +173,22 @@ async function main(): Promise<number> {
       }
       return bad ? 1 : 0;
     }
+    case "llm-check": {
+      // one tiny request to every provider that has a key: which free models answer right now?
+      const { LlmClient } = await import("./llm.ts");
+      const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
+      let ok = 0;
+      for (const [name, p] of Object.entries(cfg.providers)) {
+        if (!process.env[p.keyEnv]) { console.log(`${name.padEnd(11)} no key (${p.keyEnv})`); continue; }
+        const one = new LlmClient({ ...cfg, roles: { worker: [name], judge: [name] } }, process.env);
+        try {
+          const c = await one.complete({ role: "worker", maxTokens: 400, temperature: 0, messages: [{ role: "user", content: 'Reply with exactly {"ok":true}' }] });
+          console.log(`${name.padEnd(11)} OK via ${c.model}${one.log.length > 1 ? ` (after: ${one.log.slice(0, -1).map((a) => `${a.model} ${a.status.slice(0, 40)}`).join("; ")})` : ""}`);
+          ok++;
+        } catch (e) { console.log(`${name.padEnd(11)} FAILED ${(e as Error).message.slice(0, 300)}`); }
+      }
+      return ok ? 0 : 1;
+    }
     case "scout": {
       // topic scout: new topic ideas → WhatsApp (weekly, or sooner when a pillar is low). --force runs it anyway.
       const { Scout } = await import("./scout.ts");

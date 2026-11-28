@@ -1,5 +1,5 @@
 {
-  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed.",
+  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed. Free providers (2026-11-28): Gemini, Groq, Mistral (Experiment plan: requests may be used for training), GitHub Models (the Actions token, models: read), OpenRouter free pool.",
   "providers": {
     "openrouter": {
       "baseUrl": "https://openrouter.ai/api/v1",
@@ -13,8 +13,7 @@
       "keyEnv": "GROQ_API_KEY",
       "models": [
         "openai/gpt-oss-120b",
-        "openai/gpt-oss-20b",
-        "llama-3.3-70b-versatile"
+        "openai/gpt-oss-20b"
       ]
     },
     "gemini": {
@@ -24,17 +23,37 @@
         "gemini-3.6-flash",
         "gemini-3.5-flash"
       ]
+    },
+    "mistral": {
+      "baseUrl": "https://api.mistral.ai/v1",
+      "keyEnv": "MISTRAL_API_KEY",
+      "models": [
+        "mistral-medium-latest",
+        "mistral-small-latest"
+      ]
+    },
+    "github": {
+      "baseUrl": "https://models.github.ai/inference",
+      "keyEnv": "GITHUB_MODELS_TOKEN",
+      "models": [
+        "openai/gpt-4.1",
+        "openai/gpt-4.1-mini"
+      ]
     }
   },
   "roles": {
     "worker": [
       "gemini",
       "groq",
+      "mistral",
+      "github",
       "openrouter"
     ],
     "judge": [
       "gemini",
       "groq",
+      "mistral",
+      "github",
       "openrouter"
     ]
   },

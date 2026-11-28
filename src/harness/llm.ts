@@ -9,7 +9,7 @@
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-export type ProviderConfig = { baseUrl: string; keyEnv: string; models: string[] };
+export type ProviderConfig = { baseUrl: string; keyEnv: string; models: string[]; /** extra request headers (GitHub Models wants its API headers) */ headers?: Record<string, string> };
 export type HarnessConfig = {
   providers: Record<string, ProviderConfig>;
   roles: Record<"worker" | "judge", string[]>;
@@ -126,6 +126,7 @@ export class LlmClient {
           // OpenRouter attribution headers (optional, harmless elsewhere)
           "HTTP-Referer": "https://github.com/adonishdi99-ops/harness",
           "X-Title": "adonisbuilds promo harness",
+          ...(p.headers ?? {}),
         },
         body: JSON.stringify(body),
         signal: ctrl.signal,

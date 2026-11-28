@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-11-27T00:05:59.783Z",
-  "status": "awaiting-review",
+  "status": "killed",
   "topic": {
     "id": "claude-md",
     "title": "Give Claude your project rules",
@@ -128,5 +128,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFBOUY5MjU3RDVCRkI0ODQ1OAA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjgwRjBCRDJBMzEwQjZDRDhEOQA="
-  ]
+  ],
+  "decision": {
+    "decision": "kill",
+    "reason": "made before the overhaul",
+    "at": "2026-11-28T23:51:19.441Z"
+  }
 }

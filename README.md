@@ -134,6 +134,10 @@ you reply on WhatsApp ──► Meta ──► Vercel relay (relay/api/whatsapp.
   to it, or just type. Exact words run straight away: `post` · `redo: why` · `kill: why` · `edit: what` ·
   `lesson: rule` · `status` · `make`. **Anything else** is read by one free-model call
   (`prompts/wa-command.md`), and it tells you what it understood and waits for `yes` (or `no`).
+- **Questions get answers** ("explain idea 1", "what haven't I posted?", "why did vid_0008 fail?"): a second model call
+  answers in plain words from a read-only snapshot (videos + statuses, totals counted by code, topic queue per pillar,
+  waiting ideas with angles and sources, lessons, scout, commands; `prompts/wa-ask.md`). Answers never do anything:
+  to act it tells you the exact command.
 - Which video: the one you replied to → a `vid_NNNN` in your text → the only one waiting → it asks.
 - Same message delivered twice by Meta runs once (`memory/wa-seen.json`). Unanswered questions expire after 1 h
   (`memory/wa-pending.json`). Voice notes/images get "type it out" for now.

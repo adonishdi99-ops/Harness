@@ -14,10 +14,14 @@ HOW THE PICKER WORKS
   Archived repos, or repos with no push in a year, make the topic wait (we never recommend dead tools).
 - Add `| list` at the end for a "save this" list video: 3–5 numbered "pick" cards, and every tool or step on
   them must be named in the sources (check E7, plain code, no model).
+- The `> ` line under a pillar says what belongs there (the topic scout reads it).
+- New ideas: the topic scout (Actions → topic-scout, weekly or when a pillar runs low) sends you up to 5 on
+  WhatsApp; "add 1 3" puts them at the end of their pillar here. You can still add lines by hand any time.
 - Check every link: Actions → topics-check (also runs on every edit of this file).
 Delete a line to drop a topic. Already-made topics are tracked in memory/topics.json, not here.
 
 ## pillar: ai-workflow
+> Getting more out of AI coding tools: saving tokens, working in phases, habits that prevent broken code.
 - claude-tokens | Stop wasting Claude tokens | Habits from Claude Code's own docs that cut token use: /clear between unrelated tasks, /compact with focus instructions, plan mode for complex tasks, moving workflow instructions from CLAUDE.md into skills, subagents for verbose work. Pick the most useful and say what each one changes. | https://code.claude.com/docs/en/costs.md#reduce-token-usage | list
 - plan-first | Make Claude plan before it codes | Work in phases: plan mode lets Claude read and propose an approach you approve before it edits anything, so a wrong direction costs a plan, not a rewrite. How to turn it on and when it's worth it. | https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode
 - claude-md-short | Your CLAUDE.md is too long | Every line in CLAUDE.md is loaded on every task; keep only what Claude can't work out from the code (commands, misleading spots, decisions, things you corrected twice), and the commands that help trim it. | https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short
@@ -26,14 +30,17 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - ai-code-review | Ask your AI to review its own code | A second prompt that asks for bugs and security issues catches a lot. | https://code.claude.com/docs/en/common-workflows.md
 
 ## pillar: design
+> Making sites look designed, not AI-made: typography, colour, layout, accessibility, design skills.
 - ai-slop-tells | Your site looks AI-made. Here's why | The giveaway defaults Anthropic's own frontend-design skill lists (the warm cream background, the SaaS-card kit, template chrome like ALL-CAPS eyebrow labels, fade-and-slide on every section) and what to choose instead. | https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md | list
 - frontend-design-skill | One skill that un-slops your UI | What the frontend-design skill makes Claude do instead of its generic defaults (a design plan first, deliberate fonts and colours, one bold element), and how to add it. | https://claude.com/resources/articles/improving-frontend-design-through-skills https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md
 - text-contrast | Nobody can read your grey text | Low-contrast text fails people on phones in sunlight and people with low vision; the contrast ratio rule and how to check yours. | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 
 ## pillar: free-tools
+> Free or open-source alternatives to paid tools (run locally or self-hosted), with their real licence limits.
 - free-voice-ai | Free alternatives to ElevenLabs | Free voice tools that run on your own machine: VoiceStudio, Kokoro and Piper. For each: what it does and its licence, and say plainly when model weights are non-commercial so nobody uses them for client work by mistake. | https://github.com/debpalash/VoiceStudio https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md https://github.com/OHF-Voice/piper1-gpl | list
 
 ## pillar: skills-plugins
+> Claude skills, plugins, MCP servers and new Claude Code features: what each makes Claude do instead.
 - claude-skills | What are Claude Skills? | Skills are folders with a SKILL.md that Claude loads only when they're relevant; what they're good for and how to start one. | https://claude.com/docs/skills/overview.md
 - skills-not-claude-md | Move this out of your CLAUDE.md | CLAUDE.md loads every session, skills load only when used: move workflow instructions (PR reviews, migrations) into skills to keep your base context small. | https://code.claude.com/docs/en/costs.md#move-instructions-from-claude-md-to-skills
 - claude-md | Give Claude your project rules | A CLAUDE.md file tells Claude Code your commands, conventions and rules at the start of every session; what to put in it and what to leave out. | https://code.claude.com/docs/en/memory.md
@@ -41,6 +48,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
 
 ## pillar: after-launch
+> What people forget after shipping: privacy policy, legal pages, security contact, bills, backups, monitoring.
 - privacy-policy | You shipped without a privacy policy | What a privacy notice has to tell users (what you collect, why, who you share it with, how long you keep it, their rights), and that app stores ask for one. General info, not legal advice. | https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/ https://support.google.com/googleplay/android-developer/answer/10144311
 - security-txt | Where do people report your bugs? | A security.txt file tells researchers how to report a vulnerability instead of posting it; where it goes and the fields it needs. | https://www.rfc-editor.org/rfc/rfc9116.html
 - security-headers | Headers your site is missing | A few HTTP response headers that browsers use to block common attacks; which ones and what each stops. | https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html | list
@@ -49,10 +57,12 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - logs | You can't fix what you can't see | Basic logging and error tracking so you know when your app breaks before users tell you. | https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
 
 ## pillar: clients
+> The business side for solo devs: being findable, a portfolio that shows your work, getting and keeping clients.
 - google-business-profile | Let local clients find you | A free Google Business Profile puts you on Google Search and Maps; how to add or claim one and get it verified. | https://support.google.com/business/answer/2911778
 - github-portfolio | Turn your GitHub into a portfolio | A profile README and pinned repos make your GitHub show your best work first, the page clients and employers actually open. | https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile
 
 ## pillar: ship-safe
+> Security basics for vibe-coded apps: secrets, database rules, auth, input, dependencies, AI-feature risks.
 - env-files-in-git | Your .env file is on GitHub | Committing .env leaks every secret; check .gitignore, and rotate anything already pushed. | https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 - supabase-rls | Your database might be wide open | Supabase/Firebase tables without row-level security rules can be read by anyone with your public key; how to check and turn rules on. | https://supabase.com/docs/guides/database/postgres/row-level-security
 - rate-limiting | One user can burn your AI budget | Without rate limits, a script can call your AI route thousands of times; add per-user limits and a spending cap. | https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/

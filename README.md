@@ -104,6 +104,12 @@ npm run studio      # preview templates in the browser
   `config/harness.json → kobi.trendingEvery`). Videos may only use facts from their sources; links are in the
   run summary. `memory/topics.json` stops repeats. Check every link: Actions → **topics-check**.
 - **Judge:** hook, clarity, accuracy (≥ 4), voice, visuals, cta and **save** ("would they save this?"), avg ≥ 4.
+- **New topics (topic scout):** Actions → **topic-scout** (daily check; acts weekly, or after 3 days when a pillar is
+  down to its last topic). It reads the Claude Code changelog, Anthropic's skills repo, young fast-growing GitHub
+  repos (self-hosted, text-to-speech, mcp, …) and Show HN tools; drops anything already a topic, proposed before,
+  unlicensed, archived or whose page won't load; one free model (never Gemini) writes title + angle; code drops
+  ideas that say "free"/"open source" when the page doesn't. You get up to 5 on WhatsApp: **add 1 3** · **add all** ·
+  **skip** · **ideas** (show again). Added ideas go to the end of their pillar. Nothing is added without your "add".
 - **Run:** Actions → **kobi** → Run workflow (or turn on the daily 09:23 schedule with the variable
   `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5, E7 (retries) → judge + fact-check (rewrites) → Mako → render → H1–H3.
 - **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and

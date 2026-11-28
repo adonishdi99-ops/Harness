@@ -5,7 +5,8 @@
  * Adonis's number) → GitHub workflow `whatsapp-command` → handleCommand() here → reply on WhatsApp.
  *
  * Understanding the message, cheapest first:
- *   1. Rules: "post", "redo: …", "kill: …", "edit: …", "status", "make", "yes"/"no", "lesson: …", "vid_0003".
+ *   1. Rules: "post", "redo: …", "kill: …", "edit: …", "status", "make", "yes"/"no", "lesson: …", "vid_0003",
+ *      and for topic ideas from the scout: "add 1 3", "add all", "skip", "ideas".
  *      These run straight away: he typed the exact word.
  *   2. Anything else (normal typing) → one free-model call reads it (prompts/wa-command.md).
  *      A model can misread, so what it understood is sent back first and only runs after "yes".
@@ -20,8 +21,9 @@ import { extractJson, LlmClient, type HarnessConfig } from "./llm.ts";
 import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
+import { ideasMessage, Scout } from "./scout.ts";
 
-export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle";
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
 
 /** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
@@ -45,6 +47,11 @@ export function parseRules(raw: string): Intent | null {
   if (/^(status|what'?s waiting|list|queue)\??$/i.test(text)) return r("status");
   if (/^(make|new video|make one|make a video)[.!\s]*$/i.test(text)) return r("make");
   if (/^(help|commands|\?)$/i.test(text)) return r("help");
+  // topic ideas from the scout: "add 1 3", "add 2, 4 and 5", "add all", "skip", "ideas"
+  if (/^add\s+all[.!\s]*$/i.test(text)) return r("add-topics", "all");
+  if (/^add\s+\d+(?:\s*(?:,|and|&|\s)\s*\d+)*[.!\s]*$/i.test(text)) return r("add-topics", (text.match(/\d+/g) ?? []).join(" "));
+  if (/^skip(\s+(all|them|ideas|those))?[.!\s]*$/i.test(text)) return r("skip-topics");
+  if (/^(topic\s+)?ideas\??$/i.test(text)) return r("ideas");
   let m: RegExpExecArray | null;
   if ((m = /^lesson\s*:/i.exec(text))) return r("lesson", text.slice(m[0].length).trim());
   // "light version", "dark look vid_0007": same audio, other look (V2.3)
@@ -104,6 +111,7 @@ export const HELP = [
   "• lesson: a rule for every future video",
   "• status: what's waiting · make: a new video now",
   "• light version / dark version: same video and audio in the other look",
+  "• topic ideas: add 1 3 · add all · skip · ideas (show them again)",
 ].join("\n");
 
 export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
@@ -149,6 +157,14 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   if (intent.action === "help") return { reply: HELP, did: "help" };
   if (intent.action === "status") return { reply: statusText(runs), did: "status" };
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
+  if (intent.action === "ideas") {
+    const b = new Scout(store.root).log().batch;
+    return { reply: b?.ideas.length ? ideasMessage(b.ideas) : "No topic ideas are waiting. They come weekly, or sooner when a pillar runs low.", did: "show ideas" };
+  }
+  if (intent.action === "add-topics" || intent.action === "skip-topics") {
+    const pick = intent.action === "skip-topics" ? "skip" as const : intent.text === "all" ? "all" as const : intent.text.split(" ").map(Number);
+    return { reply: new Scout(store.root).answer(pick, now), did: `topic ideas: ${intent.action === "skip-topics" ? "skip" : `add ${intent.text}`}` };
+  }
   if (intent.action === "make") {
     // Starting a render costs quota: if a model guessed it ("I said okay" → make), ask first.
     if (intent.understoodBy === "model") {

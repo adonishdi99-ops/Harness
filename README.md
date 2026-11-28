@@ -108,7 +108,7 @@ npm run studio      # preview templates in the browser
   down to its last topic). It reads the Claude Code changelog, Anthropic's skills repo, young fast-growing GitHub
   repos (self-hosted, text-to-speech, mcp, …) and Show HN tools; with keys, also Reddit + YouTube as "what people ask
   and watch this week" (demand only, never a video's facts; repos they link become candidates); drops anything already a topic, proposed before,
-  unlicensed, archived or whose page won't load; one free model (never Gemini) writes title + angle; code drops
+  unlicensed, archived or whose page won't load; one free model (Gemini only as a last resort) writes title + angle; code drops
   ideas that say "free"/"open source" when the page doesn't. You get up to 5 on WhatsApp: **add 1 3** · **add all** ·
   **skip** · **ideas** (show again). Added ideas go to the end of their pillar. Nothing is added without your "add".
   Popular questions with no official source come under "People are also asking" as hints only.

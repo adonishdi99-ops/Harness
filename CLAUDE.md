@@ -27,3 +27,11 @@ tiktok-video-publishing, instagram-reels-publishing, youtube-publishing-and-meta
 growth/measurement (analytics-and-reporting, tiktok-growth, instagram-growth). Use with discretion: their stats are
 self-reported ("verify quarterly"), they assume a human films and WoopSocial publishes (here: code renders, Buffer
 posts), and "brand-profile"/"voice-builder" = `src/brand.ts` + `knowledge/`. Their rules never override ours above.
+
+## Motion-graphics skills (`.claude/skills/`, added 2026-11-28 at Adonis's request)
+remotion-motion-graphics (haidrrrry, MIT), motion-effects + reference-to-motion (charlie947, MIT), motion-graphic
+(JakeB-5, MIT; SKILL.md + references only, its HTML engine/scripts are not included: we render with Remotion),
+kinetic-text-video (clueso, Apache-2.0). The official remotion-dev/skills has no licence file, so it isn't
+vendored; install it from GitHub when needed. Their shared rules, applied in `src/remotion/explainer/`:
+one object changing shape beats slides swapping; sound on the same frame as its move; exits faster than
+entrances; stagger; idle things breathe; no particle bursts/glow/gradient heroes; render → look at frames → fix.

@@ -187,33 +187,52 @@ function keyAt(b: TimedBeat, W: ExplainerScene["voice"]["words"]): number | unde
   return undefined;
 }
 
-/** Scene changes, never hard cuts. Three moves, rotated so it doesn't feel templated:
- *  push (old slides out left, new in from the right), fly-through (camera flies into the old card,
- *  new one opens up), stack (old shrinks and dims behind, new one drops on top of it). */
-const TRANS = 0.5;
-type Move = "push" | "fly" | "stack";
-const moveFor = (i: number): Move => (["fly", "push", "stack"] as const)[i % 3];
-function enterStyle(m: Move, e: number): React.CSSProperties {
-  if (m === "push") return { transform: `translateX(${(1 - e) * 1080}px)` };
-  if (m === "fly") return { transform: `scale(${0.82 + 0.18 * e})`, opacity: e };
-  return { transform: `translateY(${(1 - e) * 280}px) rotate(${(1 - e) * -5}deg)`, opacity: Math.min(1, e * 2) };
-}
-function exitStyle(m: Move, e: number): React.CSSProperties {
+/** Scene changes, never hard cuts (motion-graphics rule: "premium = one object changing shape").
+ *  - morph (default, inside a chapter): the old card squashes into a thin bar at the centre, the bar
+ *    then opens up into the new card. Read as ONE object changing shape, not two slides.
+ *  - fly (a new chapter starts): the camera flies into the old card, the new section opens behind it.
+ *  - push (hook → first card): the hook slides away, the story arrives.
+ *  Exits are quicker than entrances. Times are in seconds from the new beat's start. */
+type Move = "push" | "fly" | "morph";
+const EXIT = 0.2, ENTER = 0.38, TRANS = EXIT + ENTER;
+const moveFor = (beats: TimedBeat[], i: number): Move => (i === 1 ? "push" : beats[i].chapter || beats[i].card.kind === "cta" ? "fly" : "morph");
+const MORPH_ORIGIN = `540px ${AREA.top + 300}px`;
+function exitStyle(m: Move, local: number): React.CSSProperties {
+  const e = ease(local / EXIT);
   if (m === "push") return { transform: `translateX(${-e * 1080}px)` };
-  if (m === "fly") return { transform: `scale(${1 + 0.45 * e})`, opacity: 1 - e, filter: `blur(${10 * e}px)` };
-  return { transform: `scale(${1 - 0.2 * e}) translateY(${-60 * e}px)`, opacity: 1 - 0.85 * e, filter: `blur(${6 * e}px)` };
+  if (m === "fly") return { transform: `scale(${1 + 0.5 * e})`, opacity: 1 - e, filter: `blur(${10 * e}px)` };
+  return { transform: `scale(${1 - 0.42 * e}, ${1 - 0.94 * e})`, transformOrigin: MORPH_ORIGIN, opacity: local > EXIT * 0.85 ? 0 : 1 };
+}
+function enterStyle(m: Move, local: number, fps: number): React.CSSProperties {
+  const k = spring({ frame: Math.round((local - EXIT * (m === "morph" ? 1 : 0.4)) * fps), fps, config: { damping: 22, stiffness: 300 } }); // ~2% overshoot
+  if (local < EXIT * (m === "morph" ? 1 : 0.4)) return { opacity: 0 };
+  if (m === "push") return { transform: `translateX(${(1 - k) * 1080}px)` };
+  if (m === "fly") return { transform: `scale(${0.8 + 0.2 * k})`, opacity: clamp(k * 1.6) };
+  return { transform: `scale(${0.58 + 0.42 * k}, ${0.06 + 0.94 * k})`, transformOrigin: MORPH_ORIGIN };
 }
 
-/** Sound design (our own synthesized files in public/sfx, kept quiet under the voice): a soft whoosh on
- *  every card change, a tick as list items land, a pop on the call to action. */
-function sfx(beats: TimedBeat[]): { at: number; src: string; volume: number }[] {
+/** Sound design: every sound lands on the same frame as the move it belongs to (our own synthesized
+ *  files in public/sfx, quiet under the voice). Riser into a new chapter, soft thud on a morph, whoosh on
+ *  fly/push, rising blips as items land, a stamp when something is stamped, a scan with the code sweep. */
+function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"]): { at: number; src: string; volume: number }[] {
   const out: { at: number; src: string; volume: number }[] = [];
+  const at = (t: number, src: string, volume: number) => out.push({ at: Math.max(0, t), src, volume });
   beats.forEach((b, i) => {
-    const dur = b.t1 - b.t0, c = b.card;
-    if (i > 0) out.push({ at: Math.max(0, b.t0 - 0.12), src: "sfx/whoosh.wav", volume: 0.1 });
-    const items = c.kind === "checklist" || c.kind === "steps" ? c.items.length : c.kind === "verdict" ? c.items.length : 0;
-    for (let k = 0; k < items; k++) out.push({ at: b.t0 + itemAt(k, items, dur) + (c.kind === "verdict" ? 0.3 : 0), src: "sfx/tick.wav", volume: 0.15 });
-    if (c.kind === "cta") out.push({ at: b.t0 + 0.1, src: "sfx/pop.wav", volume: 0.14 });
+    const dur = b.t1 - b.t0, c = b.card, cues = revealCues(b, W), key = keyAt(b, W);
+    if (i > 0) {
+      const m = moveFor(beats, i);
+      if (m === "fly" && b.card.kind !== "cta") at(b.t0 - 1.1, "sfx/riser.wav", 0.07);
+      at(b.t0 - 0.03, m === "morph" ? "sfx/morph.wav" : "sfx/whoosh.wav", m === "morph" ? 0.18 : 0.1);
+    }
+    const n = c.kind === "checklist" || c.kind === "steps" || c.kind === "verdict" ? c.items.length : c.kind === "flow" ? c.nodes.length : 0;
+    for (let k = 0; k < n; k++) {
+      const t = b.t0 + (cues?.[k] ?? itemAt(k, n, dur));
+      at(t, `sfx/blip${Math.min(k, 3)}.wav`, 0.12);
+      if (c.kind === "verdict") at(t + 0.3, "sfx/stamp.wav", 0.16);
+    }
+    if (c.kind === "concept") at(b.t0 + 0.12, "sfx/stamp.wav", 0.2);
+    if (c.kind === "code" && c.highlight) at(b.t0 + (key ?? Math.min(1.1, dur * 0.35)), "sfx/scan.wav", 0.1);
+    if (c.kind === "cta") at(b.t0 + 0.1, "sfx/pop.wav", 0.14);
   });
   return out;
 }
@@ -266,7 +285,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   return (
     <AbsoluteFill style={{ background: P.bg }}>
       <Audio src={staticFile(scene.audio)} />
-      {sfx(scene.beats).map((x, i) => (
+      {sfx(scene.beats, scene.voice.words).map((x, i) => (
         <Sequence key={i} from={Math.round(x.at * fps)} durationInFrames={Math.round(0.6 * fps)} layout="none">
           <Audio src={staticFile(x.src)} volume={x.volume} />
         </Sequence>
@@ -276,7 +295,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
       <Captions scene={scene} t={t} P={P} fps={fps} />
       {beat && t < D && (() => {
         const bi = scene.beats.indexOf(beat), prev = bi > 0 ? scene.beats[bi - 1] : undefined;
-        const local = t - beat.t0, move = moveFor(bi), e = bi > 0 ? ease(local / TRANS) : 1;
+        const local = t - beat.t0, move = bi > 0 ? moveFor(scene.beats, bi) : "push", moving = bi > 0 && local < TRANS;
         // gentle idle drift so a card is never perfectly still
         const drift = `translateY(${Math.sin(t * 1.4) * 5}px) rotate(${Math.sin(t * 0.9) * 0.3}deg)`;
         const card = (b: TimedBeat, style: React.CSSProperties) => {
@@ -295,8 +314,14 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
         };
         return (
           <>
-            {prev && e < 1 && card(prev, exitStyle(move, e))}
-            {card(beat, e < 1 ? enterStyle(move, e) : {})}
+            {prev && moving && local < EXIT && card(prev, exitStyle(move, local))}
+            {card(beat, moving ? enterStyle(move, local, fps) : {})}
+            {moving && move === "morph" && local > EXIT * 0.55 && local < EXIT + 0.16 && (() => {
+              // the solid bar the old card squashes into and the new one opens out of: one object changing shape
+              const k = clamp((local - EXIT * 0.55) / (EXIT * 0.45 + 0.16)), w = 520 + 380 * ease(clamp((local - EXIT) / 0.16));
+              return <div style={{ position: "absolute", left: 540 - w / 2, top: AREA.top + 300 - 20, width: w, height: 40, borderRadius: 20, background: P.card,
+                border: `5px solid ${P.ink}`, boxSizing: "border-box", opacity: local > EXIT + 0.08 ? 1 - (local - EXIT - 0.08) / 0.08 : Math.min(1, k * 3) }} />;
+            })()}
           </>
         );
       })()}

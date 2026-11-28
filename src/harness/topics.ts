@@ -2,7 +2,10 @@
  * topics.ts — what Kobi talks about next.
  *
  * Two sources:
- *  - evergreen: knowledge/topics/evergreen.md, edited by Adonis. Order = priority.
+ *  - evergreen: knowledge/topics/evergreen.md, edited by Adonis, grouped under "## pillar: name"
+ *               headings. The picker rotates pillars (the one used least recently goes next); inside a
+ *               pillar, order = priority. A topic can name several official pages (a "save this" list
+ *               names one per tool), and every one must load or the topic waits.
  *  - trending:  a scout reads free public feeds (Hacker News front page, dev.to top articles; no keys),
  *               keeps tech stories that fit the channel, and saves the article text so the worker can
  *               only use facts from that source (the source link goes into the review message).
@@ -16,21 +19,42 @@ export type Topic = {
   title: string;
   angle: string;
   kind: "evergreen" | "trending";
+  /** evergreen only: the "## pillar:" heading it sits under ("general" if none). */
+  pillar?: string;
+  /** "list" = a "save this" video: 3–5 named tools/steps, each on its own "pick" card (check E7). */
+  format?: "list";
+  /** All source text the writer, judge and fact-check see. With several pages, each is headed "=== SOURCE n: url ===". */
   source?: { url: string; title: string; site: string; points: number; text: string };
+  /** Every page behind `source` (several for list topics), for the review links. */
+  sources?: { url: string; site: string }[];
 };
-export type TopicLog = { done: { id: string; title: string; kind: Topic["kind"]; runId: string; at: string; status: string }[] };
+export type EvergreenTopic = Topic & { sourceUrl?: string; sourceUrls?: string[] };
+export type TopicLog = { done: { id: string; title: string; kind: Topic["kind"]; runId: string; at: string; status: string; pillar?: string }[] };
 type FetchLike = typeof fetch;
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
-/** `- id | title | angle` or `- id | title | angle | https://official-docs-url` (sourced topic). */
-export function parseEvergreen(md: string): (Topic & { sourceUrl?: string })[] {
+/**
+ * `- id | title | angle`, `- id | title | angle | https://url [https://url2 ...]`, optionally `| list` at the end.
+ * A "## pillar: name" heading puts the topics below it in that pillar.
+ */
+export function parseEvergreen(md: string): EvergreenTopic[] {
+  let pillar = "general";
   return md.split("\n").flatMap((l) => {
+    const h = /^\s*##\s*pillar:\s*([a-z0-9-]+)\s*$/i.exec(l);
+    if (h) { pillar = h[1].toLowerCase(); return []; }
     if (!/^\s*-\s*[a-z0-9-]+\s*\|/.test(l)) return [];
     const f = l.replace(/^\s*-\s*/, "").split("|").map((x) => x.trim());
-    if (f.length < 3 || f.length > 4 || f.some((x) => !x)) return [];
-    const url = f[3] && /^https:\/\/\S+$/.test(f[3]) ? f[3] : undefined;
-    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, ...(url ? { sourceUrl: url } : {}) }];
+    const list = f.length === 5 && f[4] === "list";
+    if (f.length < 3 || f.length > 5 || (f.length === 5 && !list) || f.some((x) => !x)) return [];
+    const urls = f[3] ? f[3].split(/\s+/) : [];
+    if (urls.length && !urls.every((u) => /^https:\/\/\S+$/.test(u))) {
+      if (list) return []; // a list topic with a bad link would be written from memory: drop it
+      urls.length = 0;
+    }
+    if (list && !urls.length) return [];
+    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, pillar, ...(list ? { format: "list" as const } : {}),
+      ...(urls.length ? { sourceUrl: urls[0], sourceUrls: urls } : {}) }];
   });
 }
 
@@ -63,19 +87,85 @@ export async function scoutTrending(fetchImpl: FetchLike = fetch, now = new Date
     .map((x) => x.c);
 }
 
-/** Article text for the worker, tags stripped, capped. */
-export async function fetchSourceText(url: string, fetchImpl: FetchLike = fetch): Promise<string> {
-  const r = await fetchImpl(url, { headers: { "user-agent": "kobi-explains-harness" }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const html = await r.text();
+/** github.com/owner/repo (the repo itself, not a file in it). */
+const GH_REPO = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)\/?$/;
+const STALE_DAYS = 365;
+
+/**
+ * A GitHub repo as a source: the facts code can check (licence, archived, last push, description) from the
+ * GitHub API, then the README. Archived repos and repos with no push in a year are refused, so a video never
+ * recommends a dead tool. Star counts are left out on purpose: they change daily, and numbers in a source
+ * become allowed numbers for the video.
+ */
+async function fetchRepoSource(owner: string, repo: string, fetchImpl: FetchLike, now: Date): Promise<string> {
+  const headers: Record<string, string> = { "user-agent": "kobi-explains-harness", accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const api = `https://api.github.com/repos/${owner}/${repo}`;
+  let r = await fetchImpl(api, { headers, signal: AbortSignal.timeout(20000) });
+  if (r.status === 401 && headers.authorization) { delete headers.authorization; r = await fetchImpl(api, { headers, signal: AbortSignal.timeout(20000) }); } // a token the API rejects: public repos work without one
+  if (!r.ok) throw new Error(`GitHub API HTTP ${r.status}`);
+  const j = (await r.json()) as { full_name: string; description?: string | null; archived?: boolean; pushed_at?: string; license?: { spdx_id?: string; name?: string } | null; homepage?: string | null };
+  if (j.archived) throw new Error(`${j.full_name} is archived on GitHub (no longer maintained)`);
+  const pushed = j.pushed_at ? Date.parse(j.pushed_at) : NaN;
+  if (!Number.isFinite(pushed) || (now.getTime() - pushed) / 864e5 > STALE_DAYS) throw new Error(`${j.full_name} has had no push in over a year`);
+  const rm = await fetchImpl(`${api}/readme`, { headers: { ...headers, accept: "application/vnd.github.raw" }, signal: AbortSignal.timeout(20000) });
+  const readme = rm.ok ? cleanText(await rm.text()) : "";
+  const lic = j.license?.spdx_id && j.license.spdx_id !== "NOASSERTION" ? j.license.spdx_id : j.license?.name ?? "none stated";
+  return `GitHub repo ${j.full_name} (checked by code from the GitHub API): licence ${lic}; archived: no; last push ${j.pushed_at!.slice(0, 7)}; ` +
+    `description: ${j.description ?? "none"}${j.homepage ? `; website ${j.homepage}` : ""}. README: ${readme}`;
+}
+
+/** HTML or markdown → plain text. */
+function cleanText(html: string): string {
   return html
     .replace(/<(script|style|nav|footer|header|svg)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 12000); // enough for the writer and the fact-checker to see the relevant part of a docs page
+    .trim();
 }
+
+/**
+ * Source text for the worker, tags stripped, capped at `max` characters (12,000 is enough for the writer and the
+ * fact-checker to see the relevant part of a docs page). A `#section` on the URL starts the text at that heading,
+ * so a long page's useful part isn't cut off by the cap; if the heading isn't there the page has changed, and
+ * the topic waits rather than being written from the wrong part.
+ */
+export async function fetchSourceText(url: string, fetchImpl: FetchLike = fetch, opts: { max?: number; now?: Date } = {}): Promise<string> {
+  const [page, section] = url.split("#");
+  const max = opts.max ?? 12000;
+  const gh = GH_REPO.exec(page);
+  let text: string;
+  if (gh) text = await fetchRepoSource(gh[1], gh[2], fetchImpl, opts.now ?? new Date());
+  else {
+    const r = await fetchImpl(page, { headers: { "user-agent": "kobi-explains-harness" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    text = cleanText(await r.text());
+  }
+  if (section) {
+    // the anchor's words in order, any punctuation between them ("keep-claude-md-short" ↔ "Keep CLAUDE.md short")
+    const words = section.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join("[^a-z0-9]+");
+    // prefer the heading ("## Reduce token usage"): the same words often appear earlier as a link to it
+    const low = text.toLowerCase(), heading = new RegExp(`#{1,6} +${words}`).exec(low), any = new RegExp(words).exec(low);
+    const at = heading ? heading.index : any ? any.index : -1;
+    if (at < 0) throw new Error(`section "#${section}" not found on the page`);
+    text = text.slice(at);
+  }
+  return text.slice(0, max);
+}
+
+/** Several pages → one source. Every page must load with enough text, or the whole topic waits. */
+export async function fetchSources(urls: string[], fetchImpl: FetchLike = fetch, now?: Date): Promise<{ text: string; sources: { url: string; site: string }[] }> {
+  const per = Math.floor(12000 / urls.length);
+  const parts: string[] = [];
+  for (const u of urls) {
+    const t = await fetchSourceText(u, fetchImpl, { max: per, now });
+    if (t.length < MIN_SOURCE_CHARS) throw new Error(`${u} gave too little text (${t.length} chars)`);
+    parts.push(urls.length === 1 ? t : `=== SOURCE ${parts.length + 1}: ${u} ===\n${t}`);
+  }
+  return { text: parts.join("\n\n"), sources: urls.map((u) => ({ url: u, site: new URL(u).hostname })) };
+}
+export const MIN_SOURCE_CHARS = 800;
 
 export class Topics {
   constructor(private root: string) {}
@@ -94,7 +184,7 @@ export class Topics {
   record(t: Topic, runId: string, status: string, at = new Date()) {
     const l = this.log();
     l.done = l.done.filter((d) => d.runId !== runId);
-    l.done.push({ id: t.id, title: t.title, kind: t.kind, runId, at: at.toISOString(), status });
+    l.done.push({ id: t.id, title: t.title, kind: t.kind, runId, at: at.toISOString(), status, ...(t.pillar ? { pillar: t.pillar } : {}) });
     this.save(l);
   }
   setStatus(runId: string, status: string) {
@@ -103,13 +193,38 @@ export class Topics {
     d.status = status;
     this.save(l);
   }
-  evergreen(): (Topic & { sourceUrl?: string })[] {
+  evergreen(): EvergreenTopic[] {
     return parseEvergreen(readFileSync(join(this.root, "knowledge/topics/evergreen.md"), "utf8"));
+  }
+
+  /** Fetches an evergreen topic's pages. Throws (with the reason) when any page is down, thin or a dead repo. */
+  async load(t: EvergreenTopic, fetchImpl?: FetchLike, now?: Date): Promise<Topic> {
+    const { sourceUrl, sourceUrls, ...topic } = t;
+    const urls = sourceUrls ?? (sourceUrl ? [sourceUrl] : []);
+    if (!urls.length) return topic;
+    const { text, sources } = await fetchSources(urls, fetchImpl, now);
+    return { ...topic, source: { url: urls[0], title: topic.title, site: sources[0].site, points: 0, text }, sources };
+  }
+
+  /**
+   * Pillars in the order they should go next: the one used least recently first (never-used pillars first,
+   * in file order). Trending videos don't count toward any pillar.
+   */
+  pillarOrder(all = this.evergreen()): string[] {
+    const pillars = [...new Set(all.map((t) => t.pillar ?? "general"))];
+    const pillarOf = new Map(all.map((t) => [t.id, t.pillar ?? "general"]));
+    const last = new Map<string, number>();
+    for (const d of this.log().done) {
+      if (d.status === "failed" || d.kind !== "evergreen") continue;
+      const p = d.pillar ?? pillarOf.get(d.id);
+      if (p) last.set(p, Math.max(last.get(p) ?? -Infinity, Date.parse(d.at)));
+    }
+    return pillars.map((p, i) => ({ p, i, t: last.get(p) ?? -Infinity })).sort((a, b) => a.t - b.t || a.i - b.i).map((x) => x.p);
   }
 
   /**
    * Next topic. Every `trendingEvery`-th video is a trending one when a fresh story fits;
-   * otherwise the next unused evergreen topic.
+   * otherwise the next unused evergreen topic from the pillar whose turn it is.
    */
   async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean }): Promise<Topic | undefined> {
     const used = this.usedIds(), made = this.log().done.filter((d) => d.status !== "failed").length;
@@ -119,26 +234,26 @@ export class Topics {
         if (used.has(id)) continue;
         try {
           const text = await fetchSourceText(c.url, opts.fetchImpl);
-          if (text.length < 800) continue; // paywall / script-only page: not enough to work from
+          if (text.length < MIN_SOURCE_CHARS) continue; // paywall / script-only page: not enough to work from
           return { id, title: c.title, angle: "Explain what happened and what it means for people building apps, using only the source.", kind: "trending",
-            source: { url: c.url, title: c.title, site: c.site, points: c.points, text } };
+            source: { url: c.url, title: c.title, site: c.site, points: c.points, text }, sources: [{ url: c.url, site: c.site }] };
         } catch (e) { console.warn(`scout: couldn't read ${c.url} (${(e as Error).message})`); }
       }
       console.log("scout: no usable trending story; using an evergreen topic");
     }
-    // Sourced evergreen topics (AI tools change fast): facts come only from the official docs page.
-    for (const t of this.evergreen().filter((x) => !used.has(x.id))) {
-      const { sourceUrl, ...topic } = t;
-      if (!sourceUrl) {
-        // No source = the writer would be working from memory. Skip until the topic gets an official docs link.
-        if (opts.requireSource) { console.warn(`topics: ${topic.id} has no source link; skipping (kobi.requireSource)`); continue; }
-        return topic;
+    // Sourced evergreen topics (AI tools change fast): facts come only from the official pages.
+    const all = this.evergreen();
+    for (const pillar of this.pillarOrder(all)) {
+      for (const t of all.filter((x) => (x.pillar ?? "general") === pillar && !used.has(x.id))) {
+        if (!t.sourceUrl) {
+          // No source = the writer would be working from memory. Skip until the topic gets an official docs link.
+          if (opts.requireSource) { console.warn(`topics: ${t.id} has no source link; skipping (kobi.requireSource)`); continue; }
+          const { sourceUrl: _u, sourceUrls: _us, ...topic } = t;
+          return topic;
+        }
+        try { return await this.load(t, opts.fetchImpl, opts.now); }
+        catch (e) { console.warn(`topics: ${t.id} waits (${(e as Error).message})`); }
       }
-      try {
-        const text = await fetchSourceText(sourceUrl, opts.fetchImpl);
-        if (text.length >= 800) return { ...topic, source: { url: sourceUrl, title: topic.title, site: new URL(sourceUrl).hostname, points: 0, text } };
-        console.warn(`topics: ${sourceUrl} gave too little text; skipping ${topic.id} for now`);
-      } catch (e) { console.warn(`topics: couldn't read ${sourceUrl} (${(e as Error).message}); skipping ${topic.id} for now`); }
     }
     return undefined;
   }

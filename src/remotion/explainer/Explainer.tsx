@@ -132,7 +132,7 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
 
 /** Fallback labels when the writer gave no chapter names (older drafts). Never "the hook": viewers don't need the jargon. */
 const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
-  steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", cta: "YOUR TURN" };
+  steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", pick: "THE LIST", cta: "YOUR TURN" };
 
 const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number }> = ({ beats, t, P, fps, end }) => {
   const i = Math.max(0, beats.findIndex((b) => t >= b.t0 && t < b.t1));
@@ -178,6 +178,13 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
     }
     return undefined;
   });
+}
+
+/** A pick card's place in its list: "2 of 4", counted over the whole video. */
+function pickPlace(beats: TimedBeat[], i: number): { n: number; of: number } | undefined {
+  if (beats[i].card.kind !== "pick") return undefined;
+  const all = beats.filter((b) => b.card.kind === "pick");
+  return { n: beats.slice(0, i + 1).filter((b) => b.card.kind === "pick").length, of: all.length };
 }
 
 /** When the important line lights up: the first caption key Kobi says in this beat. */
@@ -231,6 +238,7 @@ function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"]): { at: num
       if (c.kind === "verdict") at(t + 0.3, "sfx/stamp.wav", 0.16);
     }
     if (c.kind === "concept") at(b.t0 + 0.12, "sfx/stamp.wav", 0.2);
+    if (c.kind === "pick") { at(b.t0 + 0.1, "sfx/stamp.wav", 0.18); if (c.tag) at(b.t0 + 0.85, "sfx/blip0.wav", 0.1); }
     if (c.kind === "code" && c.highlight) at(b.t0 + (key ?? Math.min(1.1, dur * 0.35)), "sfx/scan.wav", 0.1);
     if (c.kind === "cta") at(b.t0 + 0.1, "sfx/pop.wav", 0.14);
   });
@@ -305,7 +313,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
               <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
                 <div style={{ position: "absolute", inset: 0, transform: drift }}>
                   <div style={{ position: "absolute", inset: 0, ...firstAndLast(b) }}>
-                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} />
+                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} pick={pickPlace(scene.beats, scene.beats.indexOf(b))} />
                   </div>
                 </div>
               </div>

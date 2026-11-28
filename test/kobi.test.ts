@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
 import { factsFor, makeKobiVideo } from "../src/harness/kobi.ts";
-import { parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
+import { fetchSourceText, parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
 import { review } from "../src/harness/pipeline.ts";
 import { parseFacts } from "../src/validate_scene.ts";
 
@@ -14,7 +14,7 @@ const repo = new URL("..", import.meta.url).pathname;
 const read = (p: string) => readFileSync(join(repo, p), "utf8");
 const KEYS = { OPENROUTER_API_KEY: "k", GROQ_API_KEY: "k", GEMINI_API_KEY: "k" };
 const good = JSON.parse(read("fixtures/explainer/api-key.draft.json"));
-const verdict = (n: number) => ({ scores: { hook: n, clarity: n, accuracy: n, voice: n, visuals: n, cta: n }, issues: n < 4 ? ["hook is weak"] : [] });
+const verdict = (n: number) => ({ scores: { hook: n, clarity: n, accuracy: n, voice: n, visuals: n, cta: n, save: n }, issues: n < 4 ? ["hook is weak"] : [] });
 const NOW = new Date("2026-11-26T09:00:00Z");
 
 function sandbox(trendingEvery = 3): string {
@@ -47,17 +47,100 @@ function routed(llm: typeof fetch): typeof fetch {
   }) as typeof fetch;
 }
 
-test("evergreen list parses in order; used topics are skipped", async () => {
+test("evergreen list: pillars rotate (least recently used first); inside a pillar order = priority; redo frees a topic", async () => {
   const t = parseEvergreen(read("knowledge/topics/evergreen.md"));
   assert.ok(t.length >= 10);
-  assert.equal(t[0].id, "env-files-in-git");
   assert.equal(new Set(t.map((x) => x.id)).size, t.length, "topic ids must be unique");
+  assert.ok(t.every((x) => x.sourceUrl), "every topic has an official source (kobi.requireSource)");
   const root = sandbox(0), topics = new Topics(root);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), [
+    "## pillar: alpha", "- a1 | A1 | x | https://d.example.com/a1", "- a2 | A2 | x | https://d.example.com/a2",
+    "## pillar: beta", "- b1 | B1 | x | https://d.example.com/b1",
+    "## pillar: gamma", "- g1 | G1 | x | https://d.example.com/g1",
+  ].join("\n"));
   const docs = (async () => new Response("Official docs text. ".repeat(80))) as typeof fetch; // no network in tests
-  topics.record(t[0], "vid_0001", "approved");
-  assert.equal((await topics.pick({ trendingEvery: 0, fetchImpl: docs }))!.id, t[1].id);
+  const next = async () => (await topics.pick({ trendingEvery: 0, fetchImpl: docs }))!;
+  const day = (n: number) => new Date(Date.UTC(2026, 10, n));
+  const first = await next();
+  assert.deepEqual([first.id, first.pillar], ["a1", "alpha"]);
+  topics.record(first, "vid_0001", "approved", day(1));
+  assert.equal((await next()).id, "b1"); // alpha was just used: beta's turn, not a2
+  topics.record(await next(), "vid_0002", "approved", day(2));
+  topics.record(await next(), "vid_0003", "approved", day(3)); // gamma
+  assert.equal((await next()).id, "a2"); // back to alpha, its next topic
+  assert.deepEqual(topics.pillarOrder(), ["alpha", "beta", "gamma"]);
+  assert.equal(topics.log().done[0].pillar, "alpha");
   topics.setStatus("vid_0001", "redo"); // a redo frees the topic again
-  assert.equal((await topics.pick({ trendingEvery: 0, fetchImpl: docs }))!.id, t[0].id);
+  assert.equal((await next()).id, "a1");
+  // a pillar with nothing left is skipped, a failed run doesn't count as using its pillar
+  topics.record({ id: "a2", title: "A2", angle: "x", kind: "evergreen", pillar: "alpha" }, "vid_0004", "failed", day(4));
+  assert.equal((await next()).id, "a1");
+});
+
+test("topic line format: several URLs, | list, #section; a list topic with a bad link is dropped", () => {
+  const t = parseEvergreen([
+    "- one | One | angle | https://a.example.com/x.md#some-part",
+    "## pillar: free-tools",
+    "- many | Many | angle | https://a.example.com/1 https://github.com/o/r | list",
+    "- nolink | No link | angle | list-without-urls | list",
+    "- badlist | Bad | angle | https://ok.example.com not-a-url | list",
+    "- weird | W | angle | https://a.example.com | extra",
+  ].join("\n"));
+  assert.deepEqual(t.map((x) => x.id), ["one", "many"]);
+  assert.equal(t[0].pillar, "general");
+  assert.deepEqual([t[1].pillar, t[1].format, t[1].sourceUrls], ["free-tools", "list", ["https://a.example.com/1", "https://github.com/o/r"]]);
+});
+
+const ghFetch = (repo: Record<string, unknown>, readme = "# Tool\n" + "A local tool that turns text into speech. ".repeat(40)) => {
+  const calls: string[] = [];
+  const f = (async (url: unknown, init?: RequestInit) => {
+    const u = String(url); calls.push(`${u} ${(init?.headers as Record<string, string>)?.accept ?? ""}`);
+    if (u === "https://api.github.com/repos/o/tool") return Response.json({ full_name: "o/tool", description: "Local text to speech", archived: false,
+      pushed_at: "2026-11-20T10:00:00Z", license: { spdx_id: "Apache-2.0" }, stargazers_count: 12345, ...repo });
+    if (u === "https://api.github.com/repos/o/tool/readme") return new Response(readme);
+    if (u === "https://docs.example.com/page.md") return new Response("# Intro\nSee [the setup](#setup).\n" + "Filler text. ".repeat(100) + "\n## Setup\n" + "Install it with one command. ".repeat(60));
+    return new Response("nope", { status: 404 });
+  }) as typeof fetch;
+  return { f, calls };
+};
+
+test("GitHub repo sources: licence + last push from the API, README text; archived or stale repos are refused", async () => {
+  const now = new Date("2026-11-28T00:00:00Z");
+  const { f, calls } = ghFetch({});
+  const text = await fetchSourceText("https://github.com/o/tool", f, { now });
+  assert.match(text, /licence Apache-2\.0; archived: no; last push 2026-11/);
+  assert.match(text, /turns text into speech/);
+  assert.doesNotMatch(text, /12345/, "star counts change daily: never part of the source (they'd become allowed numbers)");
+  assert.ok(calls.some((c) => c.includes("/readme") && c.includes("vnd.github.raw")));
+  await assert.rejects(fetchSourceText("https://github.com/o/tool", ghFetch({ archived: true }).f, { now }), /archived/);
+  await assert.rejects(fetchSourceText("https://github.com/o/tool", ghFetch({ pushed_at: "2025-06-01T00:00:00Z" }).f, { now }), /no push in over a year/);
+});
+
+test("#section starts the source at that heading (not at an earlier link to it); a missing section makes the topic wait", async () => {
+  const { f } = ghFetch({});
+  const text = await fetchSourceText("https://docs.example.com/page.md#setup", f);
+  assert.match(text.slice(0, 20), /^## Setup/);
+  await assert.rejects(fetchSourceText("https://docs.example.com/page.md#gone-now", f), /section "#gone-now" not found/);
+});
+
+test("several sources: each page labelled, text budget shared; one dead page makes the whole topic wait", async () => {
+  const { f } = ghFetch({});
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), [
+    "## pillar: free-tools",
+    "- voices | Free voices | angle | https://docs.example.com/page.md#setup https://github.com/o/tool | list",
+    "- dead | Dead | angle | https://github.com/o/tool https://docs.example.com/missing | list",
+  ].join("\n"));
+  const topics = new Topics(root);
+  const t = (await topics.pick({ trendingEvery: 0, fetchImpl: f, now: new Date("2026-11-28T00:00:00Z") }))!;
+  assert.equal(t.id, "voices");
+  assert.equal(t.format, "list");
+  assert.deepEqual(t.sources!.map((x) => x.site), ["docs.example.com", "github.com"]);
+  assert.match(t.source!.text, /=== SOURCE 1: https:\/\/docs\.example\.com\/page\.md#setup ===/);
+  assert.match(t.source!.text, /=== SOURCE 2: https:\/\/github\.com\/o\/tool ===/);
+  assert.ok(t.source!.text.length <= 12000 + 200);
+  topics.record(t, "vid_0001", "approved");
+  assert.equal(await topics.pick({ trendingEvery: 0, fetchImpl: f, now: new Date("2026-11-28T00:00:00Z") }), undefined, "the dead-link topic waits");
 });
 
 test("scout keeps fitting tech stories, drops hiring/off-topic, saves source text", async () => {
@@ -80,7 +163,9 @@ test("makeKobiVideo: rejected draft gets fixed, judged, voiced (preview) and que
   const llm = fakeFetch({ worker: [bad, good], judge: [verdict(4)] });
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
   assert.equal(r.status, "awaiting-review", r.failure);
-  assert.equal(r.topic.id, "env-files-in-git");
+  // first pillar (ai-workflow); its first three topics point at #sections the fake docs page doesn't have, so they wait
+  assert.equal(r.topic.id, "git-before-ai");
+  assert.equal(r.topic.pillar, "ai-workflow");
   assert.equal(r.worker!.attempts.length, 2);
   assert.match(r.worker!.attempts[0].errors.join(), /E2/);
   assert.equal(r.judge!.status, "scored");
@@ -108,7 +193,7 @@ test("a worker that never passes the checks fails the run and frees the topic", 
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
   assert.equal(r.status, "failed");
   assert.match(r.failure!, /worker failed/);
-  assert.equal(new Topics(root).usedIds().has("env-files-in-git"), false);
+  assert.equal(new Topics(root).usedIds().has(r.topic.id), false);
 });
 
 test("sourced evergreen topics carry their docs page as the only source", async () => {
@@ -145,7 +230,7 @@ test("WhatsApp alert: template first, text fallback, never breaks a run", async 
 });
 
 test("accuracy below 4 forces a rewrite, and fails the run if the rewrite is still inaccurate", async () => {
-  const wrong = { scores: { hook: 5, clarity: 5, accuracy: 3, voice: 5, visuals: 5, cta: 5 }, issues: ["git rm --cached does not remove history"] };
+  const wrong = { scores: { hook: 5, clarity: 5, accuracy: 3, voice: 5, visuals: 5, cta: 5, save: 5 }, issues: ["git rm --cached does not remove history"] };
   const root = sandbox(0);
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [wrong, verdict(5)] })), now: () => NOW }))!;
   assert.equal(r.status, "awaiting-review", r.failure);
@@ -217,7 +302,7 @@ test("stage 2: a WRONG fact forces a rewrite (with the reason) and blocks the vi
 
 test("stage 2: a judge score under the 4.0 bar now fails the run instead of reaching review", async () => {
   // accurate (4) but weak elsewhere: average 3.5
-  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 3, visuals: 3, cta: 4 }, issues: ["hook is weak"] };
+  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 3, visuals: 3, cta: 4, save: 4 }, issues: ["hook is weak"] };
   const root = sandbox(0);
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
     fetchImpl: routed(fakeFetch({ worker: [good, good], judge: [meh, meh] })) }))!;
@@ -226,7 +311,7 @@ test("stage 2: a judge score under the 4.0 bar now fails the run instead of reac
 });
 
 test("a second rewrite gets its chance when the first one is still under the bar", async () => {
-  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 4, visuals: 3, cta: 4 }, issues: ["hook could be punchier"] };
+  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 4, visuals: 3, cta: 4, save: 4 }, issues: ["hook could be punchier"] };
   const root = sandbox(0);
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
     fetchImpl: routed(fakeFetch({ worker: [good, good, good], judge: [meh, meh, verdict(5)] })) }))!;

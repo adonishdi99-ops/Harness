@@ -95,11 +95,17 @@ npm run studio      # preview templates in the browser
 - **V1** transcript (Whisper) matches ≥ 90% of the script words · **V2** audio and word timings exist.
 
 ## Kobi Explains (automatic)
-- **Topics:** `knowledge/topics/evergreen.md` (you edit; order = priority) + a trending scout (Hacker News
-  front page, dev.to top; every 3rd video, `config/harness.json → kobi.trendingEvery`). Trending videos may only
-  use facts from the saved source article; the link is in the run summary. `memory/topics.json` stops repeats.
+- **Topics:** `knowledge/topics/evergreen.md` (you edit) is grouped into **pillars** (`## pillar: design`, …).
+  Each video takes the pillar used least recently, then that pillar's first unmade topic (order = priority).
+  Every topic names its official page(s); all must load or it waits (`#section` links start at that heading;
+  `github.com/owner/repo` links are read through the GitHub API, and archived or year-old repos are refused).
+  `| list` makes a **"save this" list**: 3–5 numbered `pick` cards, each tool/step named in the sources
+  (check **E7**, plain code). Plus a trending scout (Hacker News front page, dev.to top; every 3rd video,
+  `config/harness.json → kobi.trendingEvery`). Videos may only use facts from their sources; links are in the
+  run summary. `memory/topics.json` stops repeats. Check every link: Actions → **topics-check**.
+- **Judge:** hook, clarity, accuracy (≥ 4), voice, visuals, cta and **save** ("would they save this?"), avg ≥ 4.
 - **Run:** Actions → **kobi** → Run workflow (or turn on the daily 09:23 schedule with the variable
-  `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5 (retries) → judge (one rewrite) → Mako → render → H1–H3.
+  `KOBI_SCHEDULE_ENABLED = true`). Worker → E1–E5, E7 (retries) → judge + fact-check (rewrites) → Mako → render → H1–H3.
 - **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and
   your reason becomes a lesson the workers read next time.
 - **Edit:** Actions → **kobi-edit** → run id + what to change in plain words. The worker revises that exact draft

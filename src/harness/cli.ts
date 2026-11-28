@@ -93,10 +93,20 @@ async function main(): Promise<number> {
     }
     case "explainer": {
       const draftPath = flag("--draft"), out = flag("--out") ?? "runs/explainer", preview = args.includes("--preview");
-      if (!draftPath) { console.error("usage: explainer --draft <draft.json> [--out runs/explainer] [--render] [--preview]"); return 2; }
-      const facts = parseFacts(readFileSync(join(root, "knowledge/facts.md"), "utf8"));
+      if (!draftPath) { console.error("usage: explainer --draft <draft.json> [--topic <evergreen id>] [--out runs/explainer] [--render] [--preview]"); return 2; }
+      let facts = parseFacts(readFileSync(join(root, "knowledge/facts.md"), "utf8"));
+      // --topic: check the draft against that topic's real sources (pick cards need them: E7), like a run does
+      let topic: import("./topics.ts").Topic | undefined;
+      const topicId = flag("--topic");
+      if (topicId) {
+        const { Topics } = await import("./topics.ts"), { factsFor } = await import("./kobi.ts"), T = new Topics(root);
+        const ever = T.evergreen().find((t) => t.id === topicId);
+        if (!ever) { console.error(`no topic "${topicId}" in knowledge/topics/evergreen.md`); return 2; }
+        topic = await T.load(ever);
+        facts = factsFor(facts, topic);
+      }
       // 1. word-only checks first, so a bad draft never spends a voice request
-      const pre = checkDraft(JSON.parse(readFileSync(join(root, draftPath), "utf8")), { facts, root });
+      const pre = checkDraft(JSON.parse(readFileSync(join(root, draftPath), "utf8")), { facts, root, topic });
       console.log(JSON.stringify(pre.checks));
       if (!pre.draft || pre.checks.some((c) => !c.pass)) return 1;
       const built = await buildExplainer({ root, draft: pre.draft, out, preview, render: args.includes("--render"), look: flag("--look"),
@@ -147,16 +157,19 @@ async function main(): Promise<number> {
       return 0;
     }
     case "topics": {
-      // topics --check: fetch every evergreen source link the way a real run does, so a dead or thin link is caught early
-      const { Topics, fetchSourceText } = await import("./topics.ts");
+      // topics --check: load every evergreen topic the way a real run does (every URL, sections, GitHub repo
+      // checks), so a dead, thin or archived source is caught before a run skips it
+      const { Topics } = await import("./topics.ts");
+      const topics = new Topics(root);
       let bad = 0;
-      for (const t of new Topics(root).evergreen()) {
-        if (!t.sourceUrl) { console.log(`NO SOURCE  ${t.id}`); bad++; continue; }
+      console.log(`pillar rotation (next first): ${topics.pillarOrder().join(" → ")}`);
+      for (const t of topics.evergreen()) {
+        const label = `${t.id}${t.format === "list" ? " [list]" : ""} (${t.pillar})`;
+        if (!t.sourceUrl) { console.log(`NO SOURCE  ${label}`); bad++; continue; }
         try {
-          const n = (await fetchSourceText(t.sourceUrl)).length;
-          console.log(`${n >= 800 ? "ok        " : "TOO THIN  "} ${t.id}  ${n} chars  ${t.sourceUrl}`);
-          if (n < 800) bad++;
-        } catch (e) { console.log(`FAILED     ${t.id}  ${(e as Error).message}  ${t.sourceUrl}`); bad++; }
+          const loaded = await topics.load(t);
+          console.log(`ok         ${label}  ${loaded.source!.text.length} chars from ${loaded.sources!.length} page(s)`);
+        } catch (e) { console.log(`FAILED     ${label}  ${(e as Error).message}  ${(t.sourceUrls ?? []).join(" ")}`); bad++; }
       }
       return bad ? 1 : 0;
     }

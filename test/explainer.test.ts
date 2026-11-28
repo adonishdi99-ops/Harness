@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats } from "../src/harness/explainer.ts";
+import { checkDraft, checkTiming, explainerScript, namedInSource, previewVoice, timeBeats } from "../src/harness/explainer.ts";
 import { parseFacts } from "../src/validate_scene.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -87,4 +87,40 @@ test("V2.2 picture cards: the example uses flow + verdict + chapters and passes;
   assert.match(JSON.stringify(r.checks), /production jargon/);
   const logo = sample(); logo.beats[3].card.nodes[0].icon = "github";
   assert.equal(checkDraft(logo, { facts, root: repo }).checks[0].pass, false, "only the fixed icon set");
+});
+
+const list = () => JSON.parse(readFileSync(`${repo}fixtures/explainer/tokens-list.draft.json`, "utf8"));
+const COSTS = "## Reduce token usage. Use /clear to start fresh. /compact Focus on code samples. Use plan mode for complex tasks. Delegate verbose operations to subagents.";
+const listTopic = { format: "list" as const, source: { text: COSTS } };
+
+test("E7: a 'save this' list needs 3–5 pick cards, each named in the sources (no invented tools)", () => {
+  const ok = checkDraft(list(), { facts, root: repo, topic: listTopic }).checks.filter((c) => !c.pass);
+  assert.deepEqual(ok, []);
+  // invented tool → rejected before any model sees it
+  const d = list(); d.beats[4].card.name = "TokenSaver Pro";
+  assert.match(checkDraft(d, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E7")!.details.join(), /"TokenSaver Pro" is not named in the source/);
+  // too few picks for a list
+  const few = list(); few.beats.splice(4, 2);
+  assert.match(checkDraft(few, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E7")!.details.join(), /use 3–5 "pick" cards.*found 2/);
+  // the same tool twice
+  const dup = list(); dup.beats[3].card.name = "/clear";
+  assert.match(checkDraft(dup, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E7")!.details.join(), /already a pick/);
+  // pick cards with no source at all
+  assert.match(checkDraft(list(), { facts, root: repo }).checks.find((c) => c.id === "E7")!.details.join(), /need a topic with source pages/);
+});
+
+test("E7 name matching: whole words, case and punctuation tolerant", () => {
+  assert.equal(namedInSource("Plan Mode", COSTS), true);
+  assert.equal(namedInSource("/clear", COSTS), true);
+  assert.equal(namedInSource("clear", "Use /clear to start"), true);
+  assert.equal(namedInSource("Piper", "a pipe and a piper1-gpl repo"), false);
+  assert.equal(namedInSource("piper1-gpl", "github.com/OHF-Voice/piper1-gpl."), true);
+});
+
+test("E3 + picks: the list's own count and item numbers may be digits; other numbers still need facts.md", () => {
+  assert.deepEqual(checkDraft(list(), { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E3")!.details, []); // "4 fixes", "1. /clear"
+  const d = list(); d.beats[0].card.kicker = "Save 9 hours a week";
+  assert.match(checkDraft(d, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E3")!.details.join(), /number "9"/);
+  const n = list(); n.beats[2].say = "Number one. " + n.beats[2].say.slice("First. ".length);
+  assert.match(checkDraft(n, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E3")!.details.join(), /banned phrase "number one"/);
 });

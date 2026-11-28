@@ -1,4 +1,4 @@
-# Handoff — Kobi Explains harness (state on 2026-11-26, evening)
+# Handoff — Kobi Explains harness (state on 2026-11-28)
 
 Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up the work.
 
@@ -42,19 +42,29 @@ Read `README.md` and `CLAUDE.md` first. This note is for a fresh chat picking up
   kobi-edit workflow `look` input, `kobi-restyle` CLI, or WhatsApp "light version" / "dark version".
   Ceiling accepted by Adonis: reference reels are hand-animated per video; ours are templates.
 
-## NEXT PHASE: script/topic overhaul (Adonis, 2026-11-28, in his words condensed)
-Scripts work but aren't SAVE-worthy. Keep the format, change topics + script angle to practical workflow help people
-save and come back to, and comment/ask about. His examples (a direction, not a closed list; he'll send more):
-- maximising Claude / AI tokens; breaking work into phases to save tokens
-- best plugins / skills for specific workflows (what a skill is, "this skill makes Claude do X instead of Y")
-- un-slopping websites / front-end design advice (skills that help with it)
-- free alternatives to paid tools (he mentioned "Voice Studios" vs ElevenLabs: UNVERIFIED, research first)
-- post-launch security, privacy policy, legal terms people forget after shipping
-- the business side: attracting clients, etc.
-Plan to propose (not built): new pillars in knowledge/topics with an official source per topic (requireSource stays),
-a "save this" list format (3–5 concrete named tools/steps, each shown as a picture card), stronger CTA asking a
-question people want to answer, every tool claim checked by the fact-check (no invented tools/prices). Then Buffer
-posting, then analytics → per-topic learnings (he wants to learn what performs from real numbers).
+## Script/topic overhaul (built 2026-11-28; unit-tested + one local render, NO real-model run yet)
+Adonis wanted save-worthy, practical videos people save and comment on. Built (all approved by him):
+- **Pillars + rotation** (`topics.ts`): `## pillar: x` headings in `knowledge/topics/evergreen.md`; the pillar
+  used least recently goes next (never-used first, file order), order = priority inside a pillar. Old topic ids kept.
+  Pillars: ai-workflow, design, free-tools, skills-plugins, after-launch, clients, ship-safe.
+- **Several sources per topic** (space-separated URLs; 12,000-char budget shared; every page must load ≥ 800 chars or
+  the topic waits). `#section` starts the text at that heading (costs.md's useful part was past the cap). GitHub repo
+  links go through the API: licence, last push, README; archived / no push in 365 days = refused. Stars left out
+  (they'd become "allowed numbers"). Workflows pass `GITHUB_TOKEN` (shared runner IPs hit the anonymous limit).
+- **"save this" lists** (`| list`): new `pick` card (name, does, icon, tag; numbered "1 OF 4" by the template).
+  **E7** (code, no model): 3–5 picks for list topics; every pick name must be in the sources (whole words); no
+  duplicates. E3: the draft's own pick count/numbers may be digits ("4 fixes"); everything else still needs facts.md.
+- **Judge** gets a 7th score, `save` (same avg ≥ 4 bar, accuracy ≥ 4). Writer prompt: SAVE-WORTHY rules, list hooks,
+  CTA asks for THEIR pick, "Not legal advice." on legal/privacy/money posts. Fact-check reads pick tags as claims
+  (unqualified "free" with non-commercial weights = contradicted).
+- `explainer --draft X --topic <id>` checks a draft against a topic's real sources. Sample: `fixtures/explainer/tokens-list.draft.json`.
+
+Research notes (2026-11-28): "Voice Studios" = **VoiceStudio** (github.com/debpalash/VoiceStudio, AGPL-3.0 app,
+free; README: default OmniVoice weights are **CC-BY-NC, non-commercial**). Chatterbox dropped (its README says it's an
+unsupported archive). Piper moved to OHF-Voice/piper1-gpl. Yaak dropped (licence unclear), Bruno/Hoppscotch only 2
+items. The sandbox can't reach many hosts: **run Actions → topics-check** to verify every link before the first run.
+
+Next: topics-check on GitHub → first real `kobi` run (claude-tokens list) → Buffer posting → analytics → per-topic learnings.
 
 ### Models + research (checked 2026-11-28, not built yet)
 - Configured: OpenRouter free pool (random model, often empty), Groq gpt-oss-120b / gpt-oss-20b (llama-3.3-70b 404s
@@ -80,7 +90,7 @@ posting, then analytics → per-topic learnings (he wants to learn what performs
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (79 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (101 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

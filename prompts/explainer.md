@@ -43,6 +43,19 @@ CRAFT (distilled from the short-form scripting playbooks in .claude/skills; watc
 - The last line before the CTA should make the start feel complete (a callback to the hook), so a
   rewatch flows.
 
+SAVE-WORTHY (Adonis, 2026-11-28: people should save these and come back, and want to comment):
+- Practical workflow help, not trivia: what to type, install, turn on or check, named exactly. A viewer
+  should be able to act on it the same day.
+- Concrete beats clever: "/clear between tasks" beats "manage your context". Every item gets what it is
+  plus what changes for the viewer ("Claude stops re-reading your whole chat").
+- No filler items. If the source gives only three strong ones, make three.
+- When the topic says FORMAT: "save this" list: hook = how many + the outcome ("3 commands that stop
+  Claude wasting tokens"); one "pick" card per item, each with its own beat; a quick recap; then the CTA.
+  The count and the item numbers may be written as digits (they're counted from your pick cards). Start items
+  with "First.", "Two.", "Three." (never "number one": banned, it reads as "#1").
+- Legal, privacy or money topics: general info only. End every post with "Not legal advice." on its own line
+  (TikTok and Instagram before the hashtags), and never say what the law requires where the viewer lives.
+
 STRUCTURE:
 - Beat 1 = a "hook" card. Its "say" makes a viewer stay: name the problem or the surprise in the
   first sentence. The KEYWORD must be in beat 1 (say or title) and in the first line of every post.
@@ -51,7 +64,8 @@ STRUCTURE:
 - Last beat = the call to action, on a "cta" card (the only one): wrap up in one short line, then ask
   viewers to do ONE thing. Pick the action that fits the topic:
   - "comment": ask a real question they can answer from their own experience ("Ever leaked a key?").
-    Not "like and subscribe", not a yes/no about the video itself.
+    Not "like and subscribe", not a yes/no about the video itself. For lists, ask for THEIR pick
+    ("Which one would you add?", "What's eating your tokens?"): people love to add to a list.
   - "save": for checklists and how-tos they'll need later ("Save this for your next deploy").
   - "share": when it helps someone they know ("Send this to a friend who vibe codes").
   The sign-off ("Kobi here.") and "Follow for more" come automatically after it; don't write them.
@@ -72,6 +86,10 @@ CARDS (hard limits; longer text is rejected):
 - concept: icon, word ≤ 16 chars (one or two words, shown huge), optional sub ≤ 40, tone "good"|"bad"|"neutral".
   Use it to land one idea as a picture ("PUBLIC" with an unlock icon).
 - verdict: title ≤ 30, 2–4 items {text ≤ 26, ok: true|false}: things that work (✓) vs don't (✗).
+- pick: name ≤ 24 (the tool, skill, command or step, spelled exactly as the source writes it), does ≤ 48
+  (what changes for the viewer), icon, optional tag "free" | "open source" | "built in" | "paid" (only when
+  a source says so). Shown big and numbered "1 of 3" automatically: don't write the number yourself.
+  Only for tools/steps named in the SOURCE pages (checked by code).
 - icons (flow/concept): lock, unlock, key, warning, check, cross, file, code-file, folder, server, cloud,
   bug, shield, shield-ok, user, users, database, terminal, branch, commit, bot, eye, hidden, clock, money,
   bolt, globe, phone, laptop, code, package, mail, search, bell, refresh, trash, upload, download,
@@ -81,7 +99,7 @@ CARDS (hard limits; longer text is rejected):
   Never on beat 1 and never words like HOOK, INTRO or CTA.
 
 SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into pictures. Prefer flow, concept,
-verdict, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
+verdict, pick, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
 sentence on a card that Kobi is already saying word for word.
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
 - kobi: leave "auto" unless a beat needs "shocked" (a bad surprise), "think" (a question) or "neutral".

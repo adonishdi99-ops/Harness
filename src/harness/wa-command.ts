@@ -21,7 +21,7 @@ import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 
-export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help";
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
 
 /** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
@@ -47,6 +47,8 @@ export function parseRules(raw: string): Intent | null {
   if (/^(help|commands|\?)$/i.test(text)) return r("help");
   let m: RegExpExecArray | null;
   if ((m = /^lesson\s*:/i.exec(text))) return r("lesson", text.slice(m[0].length).trim());
+  // "light version", "dark look vid_0007": same audio, other look (V2.3)
+  if ((m = /^(light|dark)\s+(version|look|mode)\b/i.exec(text))) return r("restyle", m[1].toLowerCase());
   // "post" alone or with a run id; "post it", "post vid_0003". Not "post … but change X" (that has more words).
   if ((m = /^(post|approve|approved|ship it)\b/i.exec(text)) && /^(it|this|that|now)?[.!\s]*$/i.test(rest(m))) return r("post");
   if ((m = /^(redo|kill|edit)\b/i.exec(text))) return r(m[1].toLowerCase() as Action, rest(m));
@@ -101,6 +103,7 @@ export const HELP = [
   "• kill: why: drop the video and the topic for good",
   "• lesson: a rule for every future video",
   "• status: what's waiting · make: a new video now",
+  "• light version / dark version: same video and audio in the other look",
 ].join("\n");
 
 export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
@@ -187,6 +190,11 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
     }
     const run = runs.find((r) => r.id === runId);
     if (!run) return { reply: `I can't find ${runId}.`, did: "unknown run" };
+    if (action === "restyle") {
+      const look = text === "light" ? "paper" : "charcoal";
+      await dispatch("kobi-edit.yml", { run_id: runId!, look });
+      return { reply: `Making a ${text} version of ${runId} with the same audio (${look} look). It comes back here in about 10 min.`, did: `dispatched restyle ${runId} → ${look}` };
+    }
     if (action === "edit") {
       if (!text) return { reply: `What should I change in ${runId}? Just describe it.`, did: "empty edit" };
       if (run.status === "failed") return { reply: `${runId} failed, so there's no video to edit. Send "redo: why" instead.`, did: "edit refused (failed run)" };

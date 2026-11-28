@@ -1,0 +1,28 @@
+{
+  "history": [
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-331",
+      "id": "claude-doctor-api-check",
+      "status": "proposed",
+      "at": "2026-11-28T20:53:07.194Z"
+    }
+  ],
+  "lastScoutAt": "2026-11-28T20:53:07.194Z",
+  "lastChangelogVersion": "2.1.332",
+  "batch": {
+    "at": "2026-11-28T20:53:07.194Z",
+    "ideas": [
+      {
+        "n": 1,
+        "id": "claude-doctor-api-check",
+        "title": "claude doctor now checks if the API is reachable",
+        "angle": "Run claude doctor and the new API connectivity section tells you whether the API can be reached, with the HTTP status or the error, or why it wasn't tested. Use it next time Claude Code fails to connect.",
+        "pillar": "ai-workflow",
+        "list": false,
+        "save": 4,
+        "why": "One command that turns a vague connection failure into a status code or error.",
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-331"
+      }
+    ]
+  }
+}

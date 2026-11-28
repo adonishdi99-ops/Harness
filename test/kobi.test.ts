@@ -256,3 +256,12 @@ test("V2.3 restyle: same draft + same recording in another look, no model calls;
   assert.match(none.failure!, /needs .*original recording/);
   await assert.rejects(restyleKobiVideo({ root, runId: first.id, look: "neon", render: false, env: KEYS, now: () => NOW }), /unknown look "neon"/);
 });
+
+test("no unjudged videos: if no model can judge, the run fails instead of shipping (vid_0008)", async () => {
+  const root = sandbox(0);
+  let slept = 0;
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW, sleep: async () => { slept++; },
+    fetchImpl: routed(fakeFetch({ worker: [good, good, good], judge: [] })) }))!;
+  assert.equal(r.status, "failed");
+  assert.match(r.failure!, /judge unavailable.*not shipping an unjudged video/);
+});

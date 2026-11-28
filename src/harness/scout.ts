@@ -11,7 +11,8 @@
  *          a video's facts; GitHub repos they link become candidates like any other. No keys = skipped.
  *   2. filter (code): drop anything already in the topic list or proposed before; every candidate's page must
  *      load like a real run would (fetchSources: ≥ 800 chars, repos licensed, not archived, pushed this year)
- *   3. one model call (never Gemini: its daily quota is for the videos) turns the survivors into title + angle +
+ *   3. one model call (Groq/OpenRouter first; Gemini only as the last resort, since its daily text quota is for the
+ *      videos, but one call a week is nothing) turns the survivors into title + angle +
  *      pillar and scores "would people save this?"; code validates every field and keeps the best 5
  *   4. WhatsApp: "5 new topic ideas … reply add 1 3 / add all / skip". Nothing joins the list without "add".
  *
@@ -290,7 +291,7 @@ export class Scout {
       ...ok.map((c, i) => `${i + 1}. [${c.from}${c.hint ? `, usually ${c.hint}` : ""}] ${c.what}\n   ${c.url}\n   """${c.excerpt}"""`),
       "", "Return the JSON.",
     ].join("\n");
-    const ask = () => llm.complete({ role: "judge", avoid: ["gemini"], temperature: 0.3, maxTokens: 1200,
+    const ask = (avoid: string[] = ["gemini"]) => llm.complete({ role: "judge", avoid, temperature: 0.3, maxTokens: 1200,
       messages: [{ role: "system", content: readFileSync(join(this.root, "prompts/topic-scout.md"), "utf8") }, { role: "user", content: user }] });
     let c;
     try { c = await ask(); }
@@ -299,7 +300,13 @@ export class Scout {
       if (!(e instanceof AllProvidersFailedError) || !/\b429\b|rate limit/i.test(e.message)) throw e;
       console.warn("scout: rate-limited everywhere; waiting 65 s for the per-minute limit to reset");
       await (opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(65_000);
-      c = await ask();
+      try { c = await ask(); }
+      catch (e2) {
+        // still nothing: Groq's DAILY free limit is spent (first live runs, 2026-11-28). Gemini, once, as the last resort.
+        if (!(e2 instanceof AllProvidersFailedError) || !llm.available("judge").includes("gemini")) throw e2;
+        console.warn("scout: Groq/OpenRouter still unavailable after the wait; asking Gemini once (last resort)");
+        c = await ask([]);
+      }
     }
     let raw: unknown = {};
     try { raw = extractJson(c.text); } catch { /* junk → no ideas */ }

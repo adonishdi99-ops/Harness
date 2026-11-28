@@ -106,7 +106,7 @@ export class LlmClient {
     try {
       json = JSON.parse(res.text);
     } catch {
-      return { error: "non-JSON response" };
+      return { error: `non-JSON response: ${res.text.replace(/\s+/g, " ").slice(0, 160)}` };
     }
     if (json.error) return { error: `provider error: ${json.error.message ?? "unknown"}` };
     const text = json.choices?.[0]?.message?.content;

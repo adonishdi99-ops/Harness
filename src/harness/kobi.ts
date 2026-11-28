@@ -194,13 +194,13 @@ const summary = (md: string) => { const f = process.env.GITHUB_STEP_SUMMARY; if 
 
 type Ctx = {
   root: string; store: Store; topics: Topics; cfg: HarnessConfig & { kobi: KobiConfig; whatsapp?: WaConfig };
-  env: Record<string, string | undefined>; fetchImpl?: typeof fetch; now: Date; render: boolean; preview?: boolean;
+  env: Record<string, string | undefined>; fetchImpl?: typeof fetch; now: Date; render: boolean; preview?: boolean; sleep?: (ms: number) => Promise<void>;
 };
 
-function context(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Ctx {
+function context(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void> }): Ctx {
   const store = new Store(opts.root);
   return { root: opts.root, store, topics: new Topics(opts.root), cfg: store.readJson("config/harness.json"), env: opts.env ?? process.env,
-    fetchImpl: opts.fetchImpl, now: (opts.now ?? (() => new Date()))(), render: opts.render, preview: opts.preview };
+    fetchImpl: opts.fetchImpl, now: (opts.now ?? (() => new Date()))(), render: opts.render, preview: opts.preview, sleep: opts.sleep };
 }
 
 /** Draft (new or edited) → judge (one rewrite if weak) → voice (or reuse) → render → report + WhatsApp. */
@@ -242,13 +242,21 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
   const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
     edit: o.edit && { draft: o.edit.draft, note: o.edit.note } });
-  const judge = (d: ExplainerDraft, avoid: string) => judgeExplainer({ llm, system: judgeSystem, topic, draft: d, avoidProvider: avoid, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
+  // Free tiers limit per minute: if every judge was rate-limited, wait for the window and try once more.
+  const judge = async (d: ExplainerDraft, avoid: string) => {
+    const go = () => judgeExplainer({ llm, system: judgeSystem, topic, draft: d, avoidProvider: avoid, ...cfg.judge, minAccuracy: cfg.kobi.minAccuracy });
+    const j = await go();
+    if (j.status !== "unavailable" || !/\b429\b|rate limit/i.test(j.reason)) return j;
+    console.warn("judge: rate-limited everywhere; waiting 65 s for the per-minute limit to reset");
+    await (c.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms))))(65_000);
+    return go();
+  };
   // One full review of a draft: judge (craft) + command lab + fact-check (truth).
   const review = async (d: ExplainerDraft, writer: string) => {
     const j = await judge(d, writer);
     const lab = runCommandLab(extractCommands(d));
     const fc = await factCheck({ llm, system: factSystem, topic, draft: d, lab, avoidProvider: writer });
-    const judgeOk = j.status !== "scored" || j.pass; // an unavailable judge stays advisory, as before
+    const judgeOk = j.status === "scored" && j.pass; // unjudged = not ok (vid_0008 shipped unjudged once)
     return { j, lab, fc, ok: judgeOk && fc.pass };
   };
   topics.record(topic, id, "in-progress", now);
@@ -276,6 +284,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     // Hard gates. Never weaken these to get a video out: fix the writer prompt, the source or the topic.
     // a restyle of a run made before the fact-check existed (e.g. vid_0007) has no fact-check record: the draft
     // itself is unchanged and was already reviewed, so only new drafts are held to this gate
+    // No unjudged videos (Adonis, 2026-11-28): if no model could judge, the run fails instead of shipping.
+    if (!o.restyle && j.status !== "scored") throw new Error(`judge unavailable (${j.reason.slice(0, 160)}); not shipping an unjudged video`);
     if (!o.restyle && r.fc.status !== "checked") throw new Error(`fact-check unavailable (${r.fc.reason}); not shipping unchecked facts`);
     if (r.fc.status === "checked" && !r.fc.pass) throw new Error(`fact-check after rewrite: ${r.fc.problems.join("; ")}`);
     if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
@@ -329,7 +339,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   }
 }
 
-export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date }): Promise<KobiReport | null> {
+export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void> }): Promise<KobiReport | null> {
   const c = context(opts);
   const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource });
   if (!topic) {

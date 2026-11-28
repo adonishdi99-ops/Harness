@@ -341,14 +341,15 @@ const Flow: React.FC<C<"flow">> = ({ c, P, t, dur, fps, cues }) => {
 
 /** One idea as a picture: a huge icon in a badge, the word slams in under it. */
 const Concept: React.FC<C<"concept">> = ({ c, P, t, fps }) => {
-  const s = springAt(t, 0.05, fps, 150), w = springAt(t, 0.35, fps, 230), Ico = ICON[c.icon];
+  // lands like a stamp: comes down big and fast, presses in (shadow grows as it "hits"), no bounce on the word
+  const s = springAt(t, 0.05, fps, 320), w = springAt(t, 0.35, fps, 230), Ico = ICON[c.icon];
   const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, stroke = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.card;
   return (
     <div style={{ position: "absolute", left: AREA.left, top: AREA.top, width: AREA.width, display: "flex", flexDirection: "column", alignItems: "center", color: P.ink }}>
-      <div style={{ position: "relative", width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`, boxShadow: `14px 14px 0 ${P.ink}`,
-        display: "flex", alignItems: "center", justifyContent: "center", transform: `rotate(${(1 - s) * -10}deg) scale(${0.6 + 0.4 * s})` }}>
+      <div style={{ position: "relative", width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`,
+        display: "flex", alignItems: "center", justifyContent: "center", opacity: t < 0.05 ? 0 : 1,
+        transform: `rotate(${(1 - s) * -6}deg) scale(${1.7 - 0.7 * s})`, boxShadow: `${14 * s}px ${14 * s}px 0 ${P.ink}` }}>
         <Ico size={180} strokeWidth={2} color={stroke} />
-        <Burst t={t - 0.3} color={c.tone === "bad" ? P.ink : P.accent} r={250} />
       </div>
       <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 118, letterSpacing: -3, lineHeight: 1, marginTop: 50, textTransform: "uppercase",
         opacity: t < 0.35 ? 0 : 1, transform: `scale(${1.4 - 0.4 * w})` }}>{c.word}</div>
@@ -368,7 +369,6 @@ const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps, cues }) => (
           <div style={{ position: "relative", width: 64, height: 64, borderRadius: 32, flexShrink: 0, background: done ? (it.ok ? P.accent : P.ink) : "transparent", border: `5px solid ${P.ink}`,
             display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${done ? 0.6 + 0.4 * stamp : 1})` }}>
             {done && (it.ok ? <Check size={38} strokeWidth={4} color={P.onAccent} /> : <X size={38} strokeWidth={4} color={P.card} />)}
-            {it.ok && <Burst t={t - at - 0.3} color={P.accent} r={70} />}
           </div>
           <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: done && !it.ok ? P.muted : P.ink,
             textDecoration: done && !it.ok ? "line-through" : "none", textDecorationThickness: 4 }}>{it.text}</div>
@@ -378,16 +378,3 @@ const Verdict: React.FC<C<"verdict">> = ({ c, P, t, dur, fps, cues }) => (
   </Frame>
 );
 
-/** A quick burst of short strokes from the centre of its parent: the "it landed" moment. Flat lines, no glow. */
-const Burst: React.FC<{ t: number; color: string; r: number }> = ({ t, color, r }) => {
-  if (t < 0 || t > 0.5) return null;
-  const k = ease(t / 0.5);
-  return (
-    <svg style={{ position: "absolute", left: "50%", top: "50%", overflow: "visible", pointerEvents: "none" }} width={0} height={0}>
-      {Array.from({ length: 8 }, (_, i) => {
-        const a = (i / 8) * Math.PI * 2 + 0.2, r0 = r * (0.55 + 0.45 * k), r1 = r0 + r * 0.22 * (1 - k);
-        return <line key={i} x1={Math.cos(a) * r0} y1={Math.sin(a) * r0} x2={Math.cos(a) * r1} y2={Math.sin(a) * r1} stroke={color} strokeWidth={8} strokeLinecap="round" opacity={1 - k} />;
-      })}
-    </svg>
-  );
-};

@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { extractJson, LlmClient } from "./llm.ts";
+import { AllProvidersFailedError, extractJson, LlmClient } from "./llm.ts";
 import { fetchSources, slug, Topics, type EvergreenTopic } from "./topics.ts";
 
 type FetchLike = typeof fetch;
@@ -41,7 +41,9 @@ export const GITHUB_TOPICS: { topic: string; pillar: string }[] = [
   { topic: "open-source-alternative", pillar: "free-tools" }, { topic: "claude-code", pillar: "skills-plugins" },
   { topic: "mcp-server", pillar: "skills-plugins" }, { topic: "design-system", pillar: "design" },
 ];
-const MAX_CANDIDATES = 10, KEEP = 5, MIN_SAVE = 4, EXCERPT = 1500;
+// Kept small on purpose: Groq's free tier counts input + max output against a per-MINUTE token limit, and the
+// first live run (2026-11-28) hit it with 10 × 1,500-character excerpts. ~8 × 800 chars ≈ 2k tokens in.
+const MAX_CANDIDATES = 8, KEEP = 5, MIN_SAVE = 4, EXCERPT = 800;
 /** Claims an idea may only make when its page makes them too. */
 const CLAIMS = /\b(free|open[- ]source|no cost)\b/gi;
 const DAY = 864e5;
@@ -193,7 +195,7 @@ export class Scout {
     return { due: false, why: `last scout ${since.toFixed(1)} days ago${low.length ? ` (low: ${low.join(", ")}, waiting 3 days between scouts)` : ""}` };
   }
 
-  async run(opts: { env: Record<string, string | undefined>; fetchImpl?: FetchLike; now?: Date }): Promise<{ ideas: Idea[]; message: string | null; why: string }> {
+  async run(opts: { env: Record<string, string | undefined>; fetchImpl?: FetchLike; now?: Date; sleep?: (ms: number) => Promise<void> }): Promise<{ ideas: Idea[]; message: string | null; why: string }> {
     const f = opts.fetchImpl ?? fetch, now = opts.now ?? new Date(), l = this.log();
     const topics = new Topics(this.root), all = topics.evergreen();
     const md = readFileSync(join(this.root, "knowledge/topics/evergreen.md"), "utf8"), pillars = pillarNotes(md);
@@ -219,8 +221,17 @@ export class Scout {
       ...ok.map((c, i) => `${i + 1}. [${c.from}${c.hint ? `, usually ${c.hint}` : ""}] ${c.what}\n   ${c.url}\n   """${c.excerpt}"""`),
       "", "Return the JSON.",
     ].join("\n");
-    const c = await llm.complete({ role: "judge", avoid: ["gemini"], temperature: 0.3, maxTokens: 1600,
+    const ask = () => llm.complete({ role: "judge", avoid: ["gemini"], temperature: 0.3, maxTokens: 1200,
       messages: [{ role: "system", content: readFileSync(join(this.root, "prompts/topic-scout.md"), "utf8") }, { role: "user", content: user }] });
+    let c;
+    try { c = await ask(); }
+    catch (e) {
+      // free tiers limit tokens per minute: if every provider said 429, wait for the window to reset and try once more
+      if (!(e instanceof AllProvidersFailedError) || !/\b429\b|rate limit/i.test(e.message)) throw e;
+      console.warn("scout: rate-limited everywhere; waiting 65 s for the per-minute limit to reset");
+      await (opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(65_000);
+      c = await ask();
+    }
     let raw: unknown = {};
     try { raw = extractJson(c.text); } catch { /* junk → no ideas */ }
     const ideas = acceptIdeas(raw, ok, pillars.map((p) => p.name), new Set([...all.map((t) => t.id), ...l.history.map((h) => h.id)]));

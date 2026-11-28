@@ -86,6 +86,8 @@ signals (S1…) in the prompt + "asked" hints; GitHub repos they link become nor
 Providers (2026-11-28): gemini → groq (gpt-oss-120b/20b; llama-3.3-70b removed, 404s) → mistral (MISTRAL_API_KEY,
 Experiment plan) → github (GitHub Models, GITHUB_MODELS_TOKEN = Actions token, models: read; gpt-4.1, 4.1-mini) →
 openrouter. Actions → llm-check sends one tiny request per provider. Scout: Gemini only as the last resort.
+GitHub Models: endpoint returns HTTP 200 text/plain "OK" to the Actions token even with its API headers → removed from
+roles (config kept). Likely needs Models enabled for the account/repo; re-add "github" to roles when llm-check says OK.
 
 Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
 

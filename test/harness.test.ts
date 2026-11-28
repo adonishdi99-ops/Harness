@@ -65,7 +65,9 @@ test("Mistral and GitHub Models: after Groq, before OpenRouter; right URLs and k
     if (String(url).includes("mistral")) return new Response(JSON.stringify({ error: { message: "rate limited" } }), { status: 429 });
     return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
   }) as typeof fetch;
-  const llm = new LlmClient(cfg, { MISTRAL_API_KEY: "m-key", GITHUB_MODELS_TOKEN: "gh-token", OPENROUTER_API_KEY: "o" }, f);
+  // GitHub Models is configured but out of the roles until it answers (see config _comment); test it as if it were in
+  const withGithub = { ...cfg, roles: { worker: ["gemini", "groq", "mistral", "github", "openrouter"], judge: cfg.roles.judge } } as HarnessConfig;
+  const llm = new LlmClient(withGithub, { MISTRAL_API_KEY: "m-key", GITHUB_MODELS_TOKEN: "gh-token", OPENROUTER_API_KEY: "o" }, f);
   assert.deepEqual(llm.available("worker"), ["mistral", "github", "openrouter"]);
   const c = await llm.complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
   assert.equal(c.provider, "github");

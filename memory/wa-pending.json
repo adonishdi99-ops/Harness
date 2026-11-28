@@ -1,9 +1,1 @@
-{
-  "intent": {
-    "action": "kill",
-    "text": "vid0002",
-    "understoodBy": "rules"
-  },
-  "needs": "video",
-  "at": "2026-11-28T20:23:33.260Z"
-}
+null

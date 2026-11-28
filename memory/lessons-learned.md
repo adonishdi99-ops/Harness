@@ -1,3 +1,6 @@
 # Lessons learned
 
 Written from Adonis's review decisions (redo/kill reasons). Workers read the most recent entries.
+
+## 2026-11-28 · vid_0002 · pillar=evergreen · status=kill
+- reason: vid0002

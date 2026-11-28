@@ -14,7 +14,7 @@
       "kind": "evergreen",
       "runId": "vid_0002",
       "at": "2026-11-26T14:08:04.453Z",
-      "status": "awaiting-review"
+      "status": "killed"
     },
     {
       "id": "env-files-in-git",

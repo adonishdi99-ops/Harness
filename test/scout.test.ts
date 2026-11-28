@@ -171,3 +171,19 @@ test("WhatsApp: 'add 1 3' puts those ideas in the topic list; 'skip' drops the r
   assert.match((await handleCommand({ root: dir, text: "skip", env: {}, now: () => NOW })).reply!, /no topic ideas waiting/);
   assert.match(readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8"), /- idea-3 \| Idea 3 \| Angle for idea 3, plain words\. \| https:\/\/github\.com\/i\/3\n/);
 });
+
+test("scout waits out a per-minute 429 once, then asks again (first live run hit Groq's per-minute limit)", async () => {
+  const dir = sandbox();
+  const llm = fakeFetch({ failFirst: [429, 429, 429], worker: [{ ideas: [
+    { candidate: 1, pillar: "skills-plugins", id: "skills-from-mcp", title: "Claude Code runs skills from MCP servers now", angle: "New in 2.1.332: skills from MCP servers show up in the slash menu; how to find them.", save: 5 },
+  ] }], judge: [] });
+  const waited: number[] = [];
+  const r = await new Scout(dir).run({ env: { GROQ_API_KEY: "k" }, fetchImpl: feeds(llm), now: NOW, sleep: async (ms) => { waited.push(ms); } });
+  assert.deepEqual(waited, [65_000]);
+  assert.equal(r.ideas.length, 1);
+  // still failing after the wait → the run fails loudly and nothing is marked as scouted (tomorrow tries again)
+  const dir2 = sandbox();
+  const always = fakeFetch({ failFirst: Array(20).fill(429), worker: [], judge: [] });
+  await assert.rejects(new Scout(dir2).run({ env: { GROQ_API_KEY: "k" }, fetchImpl: feeds(always), now: NOW, sleep: async () => {} }), /429/);
+  assert.equal(new Scout(dir2).log().lastScoutAt, undefined);
+});

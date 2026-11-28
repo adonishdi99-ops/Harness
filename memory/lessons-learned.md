@@ -4,3 +4,6 @@ Written from Adonis's review decisions (redo/kill reasons). Workers read the mos
 
 ## 2026-11-28 · vid_0002 · pillar=evergreen · status=kill
 - reason: vid0002
+
+## 2026-11-28 · vid_0004 · pillar=evergreen · status=kill
+- reason: made before the overhaul

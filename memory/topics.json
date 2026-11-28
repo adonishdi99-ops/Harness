@@ -30,7 +30,7 @@
       "kind": "evergreen",
       "runId": "vid_0004",
       "at": "2026-11-27T00:05:59.783Z",
-      "status": "awaiting-review"
+      "status": "killed"
     },
     {
       "id": "trend-ai-made-self-hosting-fun-again",

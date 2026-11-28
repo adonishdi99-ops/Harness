@@ -185,7 +185,14 @@ async function main(): Promise<number> {
           const c = await one.complete({ role: "worker", maxTokens: 400, temperature: 0, messages: [{ role: "user", content: 'Reply with exactly {"ok":true}' }] });
           console.log(`${name.padEnd(11)} OK via ${c.model}${one.log.length > 1 ? ` (after: ${one.log.slice(0, -1).map((a) => `${a.model} ${a.status.slice(0, 40)}`).join("; ")})` : ""}`);
           ok++;
-        } catch (e) { console.log(`${name.padEnd(11)} FAILED ${(e as Error).message.slice(0, 300)}`); }
+        } catch (e) {
+          console.log(`${name.padEnd(11)} FAILED ${(e as Error).message.slice(0, 300)}`);
+          // raw look at one request (no redirects followed), to see WHY: status, redirect target, content type
+          const r = await fetch(`${p.baseUrl.replace(/\/$/, "")}/chat/completions`, { method: "POST", redirect: "manual",
+            headers: { "content-type": "application/json", authorization: `Bearer ${process.env[p.keyEnv]}`, accept: "application/json" },
+            body: JSON.stringify({ model: p.models[0], messages: [{ role: "user", content: "Say ok" }], max_tokens: 50 }) }).catch((x: Error) => null);
+          if (r) console.log(`${"".padEnd(11)} raw: HTTP ${r.status} ${r.headers.get("content-type") ?? ""} ${r.headers.get("location") ? `→ ${r.headers.get("location")}` : ""} ${(await r.text()).replace(/\s+/g, " ").slice(0, 200)}`);
+        }
       }
       return ok ? 0 : 1;
     }

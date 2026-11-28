@@ -6,6 +6,9 @@
  *        - Anthropic's skills repo: skills not proposed before
  *        - GitHub search: young, fast-growing repos in pillar topics (self-hosted, text-to-speech, mcp, …)
  *        - Hacker News "Show HN" posts that link a GitHub repo
+ *        - Reddit (official API, needs Reddit's approval + REDDIT_CLIENT_ID/SECRET) and YouTube (Data API,
+ *          YOUTUBE_API_KEY): what people ask and watch this week. These are DEMAND SIGNALS for the model, never
+ *          a video's facts; GitHub repos they link become candidates like any other. No keys = skipped.
  *   2. filter (code): drop anything already in the topic list or proposed before; every candidate's page must
  *      load like a real run would (fetchSources: ≥ 800 chars, repos licensed, not archived, pushed this year)
  *   3. one model call (never Gemini: its daily quota is for the videos) turns the survivors into title + angle +
@@ -22,12 +25,16 @@ import { AllProvidersFailedError, extractJson, LlmClient } from "./llm.ts";
 import { fetchSources, slug, Topics, type EvergreenTopic } from "./topics.ts";
 
 type FetchLike = typeof fetch;
-export type Candidate = { url: string; what: string; from: "changelog" | "skills" | "github" | "show-hn"; hint?: string };
+export type Candidate = { url: string; what: string; from: "changelog" | "skills" | "github" | "show-hn" | "reddit" | "youtube"; hint?: string };
+/** What people are asking/watching this week (Reddit posts, YouTube videos). Context for the model only. */
+export type Signal = { title: string; where: string; engagement: string; url: string; score: number };
+/** A popular question with no official source yet: shown to Adonis as a hint, never auto-added. */
+export type Asked = { title: string; where: string; engagement: string; url: string; note: string };
 export type Idea = { n: number; id: string; title: string; angle: string; pillar: string; list: boolean; save: number; why: string; url: string };
 export type IdeaLog = {
   lastScoutAt?: string;
   lastChangelogVersion?: string;
-  batch?: { at: string; ideas: Idea[] } | null;
+  batch?: { at: string; ideas: Idea[]; asked?: Asked[] } | null;
   /** Every URL ever proposed, and what Adonis did with it (never proposed twice). */
   history: { url: string; id: string; status: "proposed" | "added" | "skipped"; at: string }[];
 };
@@ -43,7 +50,7 @@ export const GITHUB_TOPICS: { topic: string; pillar: string }[] = [
 ];
 // Kept small on purpose: Groq's free tier counts input + max output against a per-MINUTE token limit, and the
 // first live run (2026-11-28) hit it with 10 × 1,500-character excerpts. ~8 × 800 chars ≈ 2k tokens in.
-const MAX_CANDIDATES = 8, KEEP = 5, MIN_SAVE = 4, EXCERPT = 800;
+const MAX_CANDIDATES = 8, KEEP = 5, MIN_SAVE = 4, EXCERPT = 800, MAX_SIGNALS = 15, MAX_ASKED = 3;
 /** Claims an idea may only make when its page makes them too. */
 const CLAIMS = /\b(free|open[- ]source|no cost)\b/gi;
 const DAY = 864e5;
@@ -54,9 +61,26 @@ const getJson = async (f: FetchLike, url: string, headers: Record<string, string
   let r = await f(url, { headers, signal: AbortSignal.timeout(20000) });
   // a token GitHub rejects: public data works without one (better than silently scouting nothing)
   if (r.status === 401 && headers.authorization) { const { authorization: _a, ...anon } = headers; r = await f(url, { headers: anon, signal: AbortSignal.timeout(20000) }); }
-  if (!r.ok) throw new Error(`${url} → HTTP ${r.status}`);
+  if (!r.ok) throw new Error(`${redact(url)} → HTTP ${r.status}`);
   return r.json();
 };
+/** API keys travel in some URLs (YouTube): never print them in logs. */
+const redact = (u: string) => u.replace(/([?&](key|access_token)=)[^&]+/gi, "$1***");
+
+/** Subreddits and YouTube searches where this audience asks and learns. Edit freely. */
+export const REDDIT_SUBS = ["ClaudeAI", "webdev", "SideProject", "vibecoding", "selfhosted", "freelance"];
+export const YOUTUBE_QUERIES = ["claude code", "vibe coding", "web design tips", "free tools for developers"];
+const GH_LINK = /https?:\/\/(?:www\.)?github\.com\/([\w-][\w.-]*)\/([\w-][\w.-]*)/g;
+/** github.com/owner/repo links in free text (not github.com/features, /orgs, …). */
+export function githubRepos(text: string): string[] {
+  const skip = /^(features|orgs|topics|sponsors|marketplace|settings|login|about|pricing|apps|site|collections|trending)$/i;
+  const out = new Set<string>();
+  for (const m of text.matchAll(GH_LINK)) {
+    const repo = m[2].replace(/\.git$/i, "").replace(/\.+$/, ""); // "…/tool.git", "…/tool." at the end of a sentence
+    if (!skip.test(m[1]) && repo) out.add(`https://github.com/${m[1]}/${repo}`);
+  }
+  return [...out];
+}
 
 // ---------------------------------------------------------------- 1. collect
 
@@ -72,8 +96,8 @@ export function parseChangelog(md: string, since?: string): { version: string; a
   return out;
 }
 
-export async function collect(opts: { fetchImpl: FetchLike; log: IdeaLog; now: Date }): Promise<{ candidates: Candidate[]; newestVersion?: string }> {
-  const f = opts.fetchImpl, out: Candidate[] = [];
+export async function collect(opts: { fetchImpl: FetchLike; log: IdeaLog; now: Date; env?: Record<string, string | undefined> }): Promise<{ candidates: Candidate[]; signals: Signal[]; newestVersion?: string }> {
+  const f = opts.fetchImpl, out: Candidate[] = [], signals: Signal[] = [], env = opts.env ?? {};
   let newestVersion: string | undefined;
   const tryIt = async (name: string, fn: () => Promise<void>) => { try { await fn(); } catch (e) { console.warn(`scout: ${name} skipped (${(e as Error).message})`); } };
 
@@ -108,7 +132,50 @@ export async function collect(opts: { fetchImpl: FetchLike; log: IdeaLog; now: D
       if (m) out.push({ url: `https://github.com/${m[1]}/${m[2]}`, what: h.title.slice(0, 200), from: "show-hn" });
     }
   });
-  return { candidates: out, newestVersion };
+  // Reddit: official API only, app-only OAuth. Reddit approves new API access by hand (Responsible Builder
+  // Policy, Nov 2025); without approved keys this is skipped, never scraped.
+  if (env.REDDIT_CLIENT_ID && env.REDDIT_CLIENT_SECRET) await tryIt("Reddit", async () => {
+    const agent = env.REDDIT_USER_AGENT || "script:kobi-explains-topic-scout:1.0";
+    const tr = await f("https://www.reddit.com/api/v1/access_token", { method: "POST", signal: AbortSignal.timeout(20000),
+      headers: { "user-agent": agent, authorization: `Basic ${Buffer.from(`${env.REDDIT_CLIENT_ID}:${env.REDDIT_CLIENT_SECRET}`).toString("base64")}`, "content-type": "application/x-www-form-urlencoded" },
+      body: "grant_type=client_credentials" });
+    if (!tr.ok) throw new Error(`token → HTTP ${tr.status}`);
+    const token = ((await tr.json()) as { access_token?: string }).access_token;
+    if (!token) throw new Error("no access token");
+    for (const sub of REDDIT_SUBS) await tryIt(`r/${sub}`, async () => {
+      const j = (await getJson(f, `https://oauth.reddit.com/r/${sub}/top?t=week&limit=8&raw_json=1`, { "user-agent": agent, authorization: `Bearer ${token}` })) as
+        { data: { children: { data: { title: string; score: number; num_comments: number; permalink: string; url?: string; is_self?: boolean; selftext?: string; over_18?: boolean; stickied?: boolean } }[] } };
+      for (const { data: p } of j.data.children) {
+        if (p.over_18 || p.stickied) continue;
+        signals.push({ title: p.title.slice(0, 160), where: `r/${sub}`, engagement: `${p.score} upvotes, ${p.num_comments} comments`, url: `https://www.reddit.com${p.permalink}`, score: p.score + 2 * p.num_comments });
+        for (const repo of githubRepos(`${p.is_self ? "" : p.url ?? ""} ${p.selftext ?? ""}`).slice(0, 2))
+          out.push({ url: repo, what: `linked from r/${sub} (${p.score} upvotes): ${p.title}`.slice(0, 200), from: "reddit" });
+      }
+    });
+  });
+  // YouTube Data API: what dev tutorials took off in the last 2 weeks (4 searches ≈ 400 of 10,000 daily units).
+  if (env.YOUTUBE_API_KEY) await tryIt("YouTube", async () => {
+    const after = new Date(opts.now.getTime() - 14 * DAY).toISOString();
+    for (const q of YOUTUBE_QUERIES) await tryIt(`YouTube "${q}"`, async () => {
+      const s = (await getJson(f, `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&maxResults=6&relevanceLanguage=en&publishedAfter=${encodeURIComponent(after)}&q=${encodeURIComponent(q)}&key=${env.YOUTUBE_API_KEY}`)) as
+        { items: { id: { videoId: string } }[] };
+      const ids = s.items.map((i) => i.id.videoId).filter(Boolean);
+      if (!ids.length) return;
+      // search results cut descriptions short and have no view counts: one cheap videos call (1 unit) for both
+      const v = (await getJson(f, `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids.join(",")}&key=${env.YOUTUBE_API_KEY}`)) as
+        { items: { id: string; snippet: { title: string; channelTitle: string; description: string }; statistics?: { viewCount?: string } }[] };
+      for (const it of v.items) {
+        const views = Number(it.statistics?.viewCount ?? 0);
+        signals.push({ title: it.snippet.title.slice(0, 160), where: `YouTube (${it.snippet.channelTitle})`, engagement: `${views.toLocaleString("en")} views`, url: `https://www.youtube.com/watch?v=${it.id}`, score: views / 100 });
+        for (const repo of githubRepos(it.snippet.description).slice(0, 2))
+          out.push({ url: repo, what: `in "${it.snippet.title}" (YouTube, ${views.toLocaleString("en")} views)`.slice(0, 200), from: "youtube" });
+      }
+    });
+  });
+  // keep the strongest signals, de-duplicated, so the prompt stays small (Groq's per-minute limit)
+  const seenT = new Set<string>();
+  const top = signals.sort((a, b) => b.score - a.score).filter((x) => { const k = x.title.toLowerCase(); if (seenT.has(k)) return false; seenT.add(k); return true; }).slice(0, MAX_SIGNALS);
+  return { candidates: out, signals: top, newestVersion };
 }
 
 // ---------------------------------------------------------------- 2. filter
@@ -199,7 +266,7 @@ export class Scout {
     const f = opts.fetchImpl ?? fetch, now = opts.now ?? new Date(), l = this.log();
     const topics = new Topics(this.root), all = topics.evergreen();
     const md = readFileSync(join(this.root, "knowledge/topics/evergreen.md"), "utf8"), pillars = pillarNotes(md);
-    const { candidates, newestVersion } = await collect({ fetchImpl: f, log: l, now });
+    const { candidates, signals, newestVersion } = await collect({ fetchImpl: f, log: l, now, env: opts.env });
     l.lastScoutAt = now.toISOString();
     if (newestVersion) l.lastChangelogVersion = newestVersion;
 
@@ -217,6 +284,8 @@ export class Scout {
     const user = [
       `PILLARS (pick one per idea; low on topics: ${this.lowPillars().join(", ") || "none"}):`,
       ...pillars.map((p) => `- ${p.name}: ${p.what} | already made or queued: ${all.filter((t) => t.pillar === p.name).map((t) => t.title).join("; ")}`),
+      ...(signals.length ? ["", "WHAT PEOPLE ASK AND WATCH THIS WEEK (demand only: never a source of facts):",
+        ...signals.map((x, i) => `S${i + 1}. ${x.title} — ${x.where}, ${x.engagement}`)] : []),
       "", "CANDIDATES (only these; the excerpt is the start of the page the video would be limited to):",
       ...ok.map((c, i) => `${i + 1}. [${c.from}${c.hint ? `, usually ${c.hint}` : ""}] ${c.what}\n   ${c.url}\n   """${c.excerpt}"""`),
       "", "Return the JSON.",
@@ -235,11 +304,12 @@ export class Scout {
     let raw: unknown = {};
     try { raw = extractJson(c.text); } catch { /* junk → no ideas */ }
     const ideas = acceptIdeas(raw, ok, pillars.map((p) => p.name), new Set([...all.map((t) => t.id), ...l.history.map((h) => h.id)]));
+    const asked = acceptAsked(raw, signals);
     if (!ideas.length) { this.save(l); return { ideas: [], message: null, why: `the model found nothing save-worthy in ${ok.length} candidates` }; }
-    l.batch = { at: now.toISOString(), ideas };
+    l.batch = { at: now.toISOString(), ideas, ...(asked.length ? { asked } : {}) };
     for (const i of ideas) l.history.push({ url: i.url, id: i.id, status: "proposed", at: now.toISOString() });
     this.save(l);
-    return { ideas, message: ideasMessage(ideas), why: `${ideas.length} ideas from ${ok.length} candidates (${c.provider}/${c.model})` };
+    return { ideas, message: ideasMessage(ideas, asked), why: `${ideas.length} ideas from ${ok.length} candidates, ${signals.length} demand signals (${c.provider}/${c.model})` };
   }
 
   /**
@@ -283,10 +353,27 @@ export function insertTopic(md: string, i: Idea): string {
   return lines.join("\n") + "\n";
 }
 
-export function ideasMessage(ideas: Idea[]): string {
+export function ideasMessage(ideas: Idea[], asked: Asked[] = []): string {
   return [
     `${ideas.length} new topic idea${ideas.length > 1 ? "s" : ""} for Kobi:`,
     ...ideas.map((i) => `${i.n}) ${i.title} (${i.pillar}${i.list ? ", save-this list" : ""})\n   ${i.why || i.angle}\n   ${i.url}`),
     "", `Reply "add ${ideas.length > 1 ? `1 ${ideas.length}` : "1"}" (the numbers you want), "add all" or "skip".`,
+    ...(asked.length ? ["", "People are also asking (no official source found yet, so not a topic; add one by hand if you know a good page):",
+      ...asked.map((a) => `• ${a.title} (${a.where}, ${a.engagement})${a.note ? `\n   ${a.note}` : ""}\n   ${a.url}`)] : []),
   ].join("\n");
+}
+
+/** The model's "asked" picks: popular questions from the signals that no candidate covers. Code checks the numbers. */
+export function acceptAsked(raw: unknown, signals: Signal[]): Asked[] {
+  const list = Array.isArray((raw as { asked?: unknown })?.asked) ? (raw as { asked: unknown[] }).asked : [];
+  const out: Asked[] = [], used = new Set<number>();
+  for (const x of list) {
+    const n = Number(String((x as { signal?: unknown })?.signal ?? "").replace(/^S/i, ""));
+    const sig = signals[n - 1];
+    if (!sig || used.has(n) || out.length >= MAX_ASKED) continue;
+    used.add(n);
+    const note = String((x as { note?: unknown })?.note ?? "").replace(/\s+/g, " ").trim().slice(0, 140);
+    out.push({ title: sig.title, where: sig.where, engagement: sig.engagement, url: sig.url, note });
+  }
+  return out;
 }

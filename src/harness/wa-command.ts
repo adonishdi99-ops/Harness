@@ -10,6 +10,9 @@
  *      These run straight away: he typed the exact word.
  *   2. Anything else (normal typing) → one free-model call reads it (prompts/wa-command.md).
  *      A model can misread, so what it understood is sent back first and only runs after "yes".
+ *   3. Questions ("what haven't I posted?", "explain idea 1") → a second call answers in plain words from a
+ *      read-only snapshot of the harness (prompts/wa-ask.md). Answers never DO anything: for that it names
+ *      the exact command to send.
  *
  * Which video: the message he swipe-replied to → a run id in the text → the only video waiting for
  * review → otherwise ask him.
@@ -22,8 +25,9 @@ import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 import { ideasMessage, Scout } from "./scout.ts";
+import { Topics } from "./topics.ts";
 
-export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas";
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "ask";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
 
 /** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
@@ -67,8 +71,10 @@ export async function parseWithModel(llm: LlmClient, system: string, text: strin
   try {
     const c = await llm.complete({ role: "worker", temperature: 0, maxTokens: 300, messages: [{ role: "system", content: system }, { role: "user", content: text }] });
     const j = extractJson(c.text) as { action?: string; runId?: string | null; text?: string };
+    if (!j || typeof j !== "object") return null;
     const allowed = ["post", "redo", "kill", "edit", "make", "status"];
-    if (!j || !allowed.includes(String(j.action))) return null;
+    // anything that isn't a clear command (a question, "unknown", chit-chat) gets answered instead of rejected
+    if (!allowed.includes(String(j.action))) return { action: "ask", text: text.trim(), understoodBy: "model" };
     // The model may only repeat a run id that is really in the message.
     const runId = RUN_RE.exec(text) ? `vid_${RUN_RE.exec(text)![1]}` : undefined;
     return { action: j.action as Action, runId, text: String(j.text ?? "").trim(), understoodBy: "model" };
@@ -152,6 +158,10 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
     const llm = new LlmClient(cfg, env, f);
     intent = llm.available("worker").length ? await parseWithModel(llm, store.readText("prompts/wa-command.md"), d.text) : null;
     if (!intent) return { reply: "I didn't get that one.\n\n" + HELP, did: "not understood" };
+    if (intent.action === "ask") {
+      const answer = await answerQuestion(llm, store, d.text, runs, now);
+      return answer ? { reply: answer, did: "answered a question" } : { reply: "I couldn't answer that right now (no model reachable).\n\n" + HELP, did: "question, no model" };
+    }
   }
 
   if (intent.action === "help") return { reply: HELP, did: "help" };
@@ -259,3 +269,55 @@ function readPending(store: Store, now: Date): Pending | null {
 }
 const writePending = (store: Store, p: Pending) => store.writeJson(PENDING, p);
 const clearPending = (store: Store) => store.writeJson(PENDING, null);
+
+// ---------------------------------------------------------------- questions ("ask" mode)
+
+/** Read-only picture of the harness for answering questions. Everything here is already in the repo. */
+export function snapshot(store: Store, runs: KobiReport[], now: Date): string {
+  const lines: string[] = [`Today: ${now.toISOString().slice(0, 10)}`, "", "VIDEOS (newest last; approved = he replied post; nothing auto-publishes yet):"];
+  for (const r of runs) {
+    const j = r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : "";
+    lines.push(`• ${r.id} [${r.status}] "${r.topic.title}" (${r.topic.pillar ?? r.topic.kind}, ${r.createdAt.slice(0, 10)}${j}${r.look ? `, ${r.look} look` : ""}${r.editOf ? `, edit of ${r.editOf.runId}` : ""})` +
+      (r.failure ? `\n  failed because: ${r.failure.slice(0, 160)}` : "") + (r.decision?.reason ? `\n  his reason: ${r.decision.reason.slice(0, 120)}` : ""));
+  }
+  if (!runs.length) lines.push("• none yet");
+  // counted by code so the model never has to count (it miscounted failed runs as videos in a live test)
+  const by = new Map<string, number>();
+  for (const r of runs) by.set(r.status, (by.get(r.status) ?? 0) + 1);
+  lines.push(`TOTALS (use these, don't count yourself): ${runs.length} runs; ${[...by].map(([k, v]) => `${v} ${k}`).join(", ") || "none"}. ` +
+    `Finished videos (not failed): ${runs.filter((r) => r.status !== "failed").length}. Approved: ${by.get("approved") ?? 0}. Published to platforms: 0 (posting isn't connected yet).`);
+  try {
+    const t = new Topics(store.root), used = t.usedIds(), all = t.evergreen();
+    lines.push("", "TOPIC QUEUE (pillars in the order they go next; inside a pillar, top = next):");
+    for (const p of t.pillarOrder(all)) {
+      const left = all.filter((x) => x.pillar === p && !used.has(x.id));
+      lines.push(`• ${p}: ${left.length} left${left.length ? ` (next: ${left.slice(0, 3).map((x) => `"${x.title}"${x.format === "list" ? " [list]" : ""}`).join(", ")})` : ""}`);
+    }
+  } catch { /* no topic file */ }
+  const scout = new Scout(store.root), log = scout.log();
+  if (log.batch?.ideas.length) {
+    lines.push("", `TOPIC IDEAS WAITING FOR HIS ANSWER (from ${log.batch.at.slice(0, 10)}):`);
+    for (const i of log.batch.ideas) lines.push(`${i.n}) "${i.title}" (${i.pillar}${i.list ? ", list" : ""}, save score ${i.save}/5)\n   angle: ${i.angle}\n   why: ${i.why}\n   source: ${i.url}`);
+    for (const a of log.batch.asked ?? []) lines.push(`also asked by people: "${a.title}" (${a.where}, ${a.engagement})`);
+  } else lines.push("", "TOPIC IDEAS WAITING: none");
+  lines.push(`Scout: last ran ${log.lastScoutAt?.slice(0, 10) ?? "never"}; ${scout.due(now).why}.`);
+  let lessons = "";
+  try { lessons = store.recentLessons(5); } catch { /* no lessons yet */ }
+  if (lessons) lines.push("", "RECENT LESSONS (rules every video follows):", lessons);
+  lines.push("", "COMMANDS HE CAN SEND:", HELP);
+  return lines.join("\n");
+}
+
+/** One model call: a plain-words answer from the snapshot. null if no model answers. */
+export async function answerQuestion(llm: LlmClient, store: Store, question: string, runs: KobiReport[], now: Date): Promise<string | null> {
+  try {
+    const c = await llm.complete({ role: "worker", temperature: 0.3, maxTokens: 1200, messages: [
+      { role: "system", content: store.readText("prompts/wa-ask.md") },
+      { role: "user", content: `SNAPSHOT:\n${snapshot(store, runs, now)}\n\nHIS MESSAGE:\n${question}\n\nReturn the JSON.` },
+    ] });
+    const a = String((extractJson(c.text) as { answer?: unknown })?.answer ?? "").trim();
+    return a ? a.slice(0, 1500) : null;
+  } catch {
+    return null;
+  }
+}

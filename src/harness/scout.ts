@@ -306,10 +306,12 @@ export class Scout {
     const ideas = acceptIdeas(raw, ok, pillars.map((p) => p.name), new Set([...all.map((t) => t.id), ...l.history.map((h) => h.id)]));
     const asked = acceptAsked(raw, signals);
     if (!ideas.length) { this.save(l); return { ideas: [], message: null, why: `the model found nothing save-worthy in ${ok.length} candidates` }; }
-    l.batch = { at: now.toISOString(), ideas, ...(asked.length ? { asked } : {}) };
     for (const i of ideas) l.history.push({ url: i.url, id: i.id, status: "proposed", at: now.toISOString() });
+    // ideas Adonis hasn't answered yet stay in the list (first, renumbered) instead of being replaced
+    const all8 = [...(l.batch?.ideas ?? []), ...ideas].slice(0, 8).map((x, i) => ({ ...x, n: i + 1 }));
+    l.batch = { at: now.toISOString(), ideas: all8, ...(asked.length ? { asked } : {}) };
     this.save(l);
-    return { ideas, message: ideasMessage(ideas, asked), why: `${ideas.length} ideas from ${ok.length} candidates, ${signals.length} demand signals (${c.provider}/${c.model})` };
+    return { ideas: all8, message: ideasMessage(all8, asked), why: `${ideas.length} ideas from ${ok.length} candidates, ${signals.length} demand signals (${c.provider}/${c.model})` };
   }
 
   /**

@@ -63,6 +63,15 @@
       "runId": "vid_0008",
       "at": "2026-11-27T21:40:01.141Z",
       "status": "killed"
+    },
+    {
+      "id": "claude-tokens",
+      "title": "Stop wasting Claude tokens",
+      "kind": "evergreen",
+      "runId": "vid_0009",
+      "at": "2026-11-28T23:53:17.981Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

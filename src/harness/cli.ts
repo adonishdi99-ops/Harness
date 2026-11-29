@@ -173,6 +173,60 @@ async function main(): Promise<number> {
       }
       return bad ? 1 : 0;
     }
+    case "publish": {
+      // after "post": queue the approved video on Buffer (TikTok, Instagram, YouTube); never twice
+      const runId = flag("--run"), video = flag("--video");
+      if (!runId || !video) { console.error("usage: publish --run vid_0009 --video path/to/video.mp4"); return 2; }
+      const { publishRun } = await import("./publish.ts");
+      const { sendText } = await import("./whatsapp.ts");
+      const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
+      const tell = async (t: string) => { const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
+        if (wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, t).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`)); };
+      try {
+        const r = await publishRun({ root, runId, videoPath: video, env: process.env });
+        console.log(r.summary);
+        await tell(r.summary);
+        return r.state.posts.every((p) => p.postId) ? 0 : 1;
+      } catch (e) {
+        console.error(`publish failed: ${(e as Error).message}`);
+        await tell(`Couldn't queue ${runId}: ${(e as Error).message.slice(0, 300)}`);
+        return 1;
+      }
+    }
+    case "publish-status": {
+      // every 6 h: what Buffer did with queued posts (live links, errors, metrics); deletes temporary videos when done
+      const { refreshPublished } = await import("./publish.ts");
+      const { sendText } = await import("./whatsapp.ts");
+      const msgs = await refreshPublished({ root, env: process.env });
+      const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
+      const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
+      console.log(msgs.length ? msgs.join("\n") : "publish-status: nothing new");
+      if (msgs.length && wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, msgs.join("\n")).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`));
+      return 0;
+    }
+    case "buffer-check": {
+      // after adding the secrets: is the Buffer key valid, which channels are connected, does the Blob store work?
+      // Posts nothing. The Blob test uploads a tiny text file and deletes it again.
+      const { organizations, channels } = await import("./buffer.ts");
+      const { vercelBlob } = await import("./publish.ts");
+      let ok = true;
+      const key = process.env.BUFFER_API_KEY;
+      if (!key) { console.log("Buffer: BUFFER_API_KEY not set"); ok = false; }
+      else try {
+        const orgs = await organizations({ key });
+        console.log(`Buffer: key OK; organizations: ${orgs.map((o) => o.name).join(", ") || "none"}`);
+        for (const o of orgs) for (const c of await channels(o.id, { key }))
+          console.log(`  ${c.service.padEnd(10)} ${c.name}${c.isDisconnected ? " DISCONNECTED (reconnect it in Buffer)" : ""}${c.isLocked ? " LOCKED" : ""}${c.isQueuePaused ? " queue PAUSED" : ""} · timezone ${c.timezone ?? "?"}`);
+      } catch (e) { console.log(`Buffer: ${(e as Error).message}`); ok = false; }
+      const tok = process.env.BLOB_READ_WRITE_TOKEN;
+      if (!tok) { console.log("Blob: BLOB_READ_WRITE_TOKEN not set"); ok = false; }
+      else try {
+        const b = await vercelBlob(tok), url = await b.put("kobi/check.txt", Buffer.from("ok"));
+        const r = await fetch(url); console.log(`Blob: upload OK, public fetch HTTP ${r.status}`); await b.del(url); console.log("Blob: delete OK");
+        if (r.status !== 200) ok = false;
+      } catch (e) { console.log(`Blob: ${(e as Error).message}`); ok = false; }
+      return ok ? 0 : 1;
+    }
     case "llm-check": {
       // one tiny request to every provider that has a key: which free models answer right now?
       const { LlmClient } = await import("./llm.ts");
@@ -222,6 +276,11 @@ async function main(): Promise<number> {
       if (!text.trim()) { console.error("WA_TEXT is empty"); return 2; }
       const r = await handleCommand({ root, text, contextId: process.env.WA_CONTEXT_ID || undefined, messageId: process.env.WA_MESSAGE_ID || undefined });
       console.log("did:", r.did);
+      if (r.publish) {
+        // the workflow starts the publish job after it has saved the approval (see whatsapp-command.yml)
+        if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `publish=${r.publish}\n`);
+        else console.log(`publish requested for ${r.publish}: run Actions → publish (not inside GitHub Actions)`);
+      }
       const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       if (r.reply && wa && token && to) {

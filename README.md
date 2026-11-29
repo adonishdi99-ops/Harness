@@ -124,6 +124,21 @@ npm run studio      # preview templates in the browser
   (nothing else), it's re-checked, judged and rendered as a new version. Same spoken words → the original Mako
   recording is reused (no Gemini request). Lines starting `lesson:` become rules for every future video.
 
+## Posting (Buffer → TikTok, Instagram, YouTube; never X)
+```
+you reply "post" ──► approval saved ──► Actions: publish ──► video → Vercel Blob (public link) ──► Buffer: one post per
+                                         (only approved runs)    channel, added to that channel's QUEUE ──► WhatsApp: "queued for Mon 19:00 London"
+every 6 h: publish-status ──► live links, failures, metrics (30 days) ──► WhatsApp "live on TikTok: link" ──► temp video deleted when all done
+```
+- Secrets: `BUFFER_API_KEY` (Buffer → Settings → API) and `BLOB_READ_WRITE_TOKEN` (Vercel → project `harness` →
+  Storage → `kobi-videos`). Check both: Actions → **buffer-check** (posts nothing).
+- Queue times live in Buffer (each channel's posting schedule), e.g. UK evenings. `config/harness.json → publish`
+  lists the platforms; `enabled: false` stops all publishing.
+- Never twice: each platform's Buffer post id is saved the moment Buffer accepts it. If a platform failed or wasn't
+  connected, fix it in Buffer and send `post vid_NNNN` again: only the missing ones are sent.
+- Every post sets the network's "AI-generated" disclosure (TikTok, Instagram, YouTube). YouTube: Short, category
+  Education, title = the topic. Buffer's API docs are saved in `docs/vendor/buffer-api.txt` (Actions → buffer-docs).
+
 ## WhatsApp replies (review by just texting)
 ```
 you reply on WhatsApp ──► Meta ──► Vercel relay (relay/api/whatsapp.ts) ──► Actions: whatsapp-command ──► reply
@@ -141,7 +156,7 @@ you reply on WhatsApp ──► Meta ──► Vercel relay (relay/api/whatsapp.
 - Which video: the one you replied to → a `vid_NNNN` in your text → the only one waiting → it asks.
 - Same message delivered twice by Meta runs once (`memory/wa-seen.json`). Unanswered questions expire after 1 h
   (`memory/wa-pending.json`). Voice notes/images get "type it out" for now.
-- `post` records approval only; posting to the platforms is the next phase.
+- `post` approves AND queues it on Buffer (see Posting above).
 - Relay env vars are listed at the top of `relay/api/whatsapp.ts`. Test without WhatsApp: Actions →
   **whatsapp-command** → type a message.
 

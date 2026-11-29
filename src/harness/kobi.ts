@@ -196,6 +196,8 @@ export type KobiReport = {
   look?: string;
   /** V2.3: a same-audio re-render of another run in a different look (no rewrite, no new voice). */
   restyleOf?: string;
+  /** After "post": what was queued on Buffer per platform, status, links, metrics (publish.ts). */
+  publish?: import("./publish.ts").PublishState;
 };
 
 const summary = (md: string) => { const f = process.env.GITHUB_STEP_SUMMARY; if (f) appendFileSync(f, md + "\n"); };

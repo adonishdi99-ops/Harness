@@ -97,7 +97,18 @@ dashboard = he builds it (suggested: daily Action pulls YouTube Analytics / IG G
 Next.js on Vercel; a committed summary feeds the topic picker + scout). He wants a foreign (UK/US) audience: English,
 global topics, UK/US evening posting times; no VPN tricks.
 
-Next: first real `kobi` run → Buffer posting → analytics (then: scout pillars that perform more often; comments as a source).
+## Buffer posting (built 2026-11-29; unit-tested with a faked Buffer + Blob, NOT run live yet)
+`src/harness/buffer.ts` (GraphQL at api.buffer.com, written from docs/vendor/buffer-api.txt), `src/harness/publish.ts`,
+workflows publish / publish-status (6 h) / buffer-check / buffer-docs. Vercel Blob store `kobi-videos` (public, iad1,
+store_M2gQ5UavfCol1ANn) created via the Vercel connector and linked to Vercel project `harness`; @vercel/blob pinned 2.8.2.
+Gate: report.decision.decision === "post". WhatsApp `post` → CommandResult.publish → whatsapp-command.yml starts
+publish AFTER its Save step (dispatching from the handler raced the approval commit). Buffer fetches media at publish
+time, so the blob is deleted only when every platform is sent/failed. Post metrics (Buffer refreshes daily) are stored
+per platform for 30 days → the analytics phase can start from report.publish.posts[].metrics.
+Adonis to do: Buffer account + connect TikTok/Instagram (Creator/Business)/YouTube, set queue times (UK evening),
+secrets BUFFER_API_KEY + BLOB_READ_WRITE_TOKEN, then Actions → buffer-check.
+
+Next: buffer-check → first real `kobi` run → `post` → analytics dashboard (then: scout pillars that perform more often; comments as a source).
 
 ### Models + research (checked 2026-11-28, not built yet)
 - Configured: OpenRouter free pool (random model, often empty), Groq gpt-oss-120b / gpt-oss-20b (llama-3.3-70b 404s
@@ -123,7 +134,7 @@ Next: first real `kobi` run → Buffer posting → analytics (then: scout pillar
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (117 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (122 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

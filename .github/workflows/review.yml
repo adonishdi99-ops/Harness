@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # "post" starts the publish workflow
 
 concurrency:
   group: harness
@@ -50,3 +51,9 @@ jobs:
         env:
           RUN_ID: ${{ inputs.run_id }}
           DECISION: ${{ inputs.decision }}
+      - name: Start publishing (only for "post")
+        if: inputs.decision == 'post'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: gh workflow run publish.yml -R "$GITHUB_REPOSITORY" -f run_id="$RUN_ID"

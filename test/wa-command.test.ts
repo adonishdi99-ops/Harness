@@ -234,3 +234,17 @@ test("'unknown' is answered too; no model for the answer → a clear fallback", 
   const r2 = await handleCommand({ root: dir, text: "what's next?", env: KEYS, fetchImpl: once, now: NOW });
   assert.match(r2.reply!, /couldn't answer that right now/);
 });
+
+test("'post' on a part waits for the other part; approving the last part publishes both, in order", async () => {
+  const dir = sandbox([{ id: "vid_0030", title: "Two parts" }, { id: "vid_0031", title: "Two parts" }]);
+  for (const [id, part] of [["vid_0030", 1], ["vid_0031", 2]] as const) {
+    const p = join(dir, "runs", id, "report.json"), r = JSON.parse(readFileSync(p, "utf8"));
+    r.series = { group: "g@1", part, of: 2 }; writeFileSync(p, JSON.stringify(r));
+  }
+  const r1 = await handleCommand({ root: dir, text: "post vid_0030", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(r1.reply!, /Approved vid_0030\. vid_0030 is Part 1 of 2\. Nothing posts until every part is approved[\s\S]*Part 2 \(vid_0031\) isn't approved yet/);
+  assert.equal(r1.publish, undefined, "nothing is published yet");
+  const r2 = await handleCommand({ root: dir, text: "post vid_0031", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(r2.reply!, /Every part is approved: queuing Part 1 \(vid_0030\), then Part 2 \(vid_0031\)/);
+  assert.equal(r2.publish, "vid_0031");
+});

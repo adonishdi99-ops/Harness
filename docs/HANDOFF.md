@@ -117,7 +117,11 @@ First new-system videos: vid_0009 (claude-tokens list, judge 4.43) → Adonis ed
 2026-11-29: captions/hashtags overhaul: knowledge/hashtags.md (Community / Topic / Banned) fed to the writer; E8 in
 checkDraft enforces counts (TikTok/IG 3–5, X 0–2), ≥1 community tag, no banned/uppercase/repeated tags. vid_0010's
 captions predate it (#Claude #AI #coding #devtips) → caption-only kobi-edit started.
-Proposed, NOT built (waiting for Adonis): formats = "save the best for last" countdown lists, Part 1/Part 2, series.
+vid_0012 (caption edit of vid_0010) approved + queued for 2026-11-30 00:00Z (19:00 NY) on all 3 (verified in Buffer).
+Formats (built 2026-11-30): `| countdown` (pick cards 5→1, "LAST ONE" label, judge checks the payoff) and `| parts`
+(makeKobiVideo runs Part 1 then Part 2 with Part 1's lines in the brief; report.series {group, part, of}; E9; CTA
+"follow" only on Part 1; Tracker "PART n OF m" badge; publishPlan waits for all parts approved; Part 2 strictly after
+Part 1's slot; YouTube titles "(Part n)"; edits/restyles keep series via withPart()). Series (EP badges) later.
 
 Next: `post` vid_0010 → watch publish + publish-status live → analytics dashboard (then: scout pillars that perform more often; comments as a source).
 
@@ -145,7 +149,7 @@ Next: `post` vid_0010 → watch publish + publish-status live → analytics dash
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (125 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (131 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

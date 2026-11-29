@@ -26,6 +26,7 @@ import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 import { ideasMessage, Scout } from "./scout.ts";
 import { Topics } from "./topics.ts";
+import { publishPlan } from "./series.ts";
 
 export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "ask";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
@@ -238,6 +239,13 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
       return { reply: `${action} needs a reason: it becomes a lesson the writers read. e.g. ${action}: the hook is boring`, did: "missing reason" };
     }
     review({ root: store.root, runId: runId!, decision: action as "post" | "redo" | "kill", reason: text, now: () => now });
+    if (action === "post" && (run as { series?: unknown }).series) {
+      // a part: nothing posts until every part is approved; then all parts go, in order
+      const plan = publishPlan(store.root, runId!);
+      if ("wait" in plan) return { reply: `Approved ${runId}. ${plan.wait}`, did: `review ${runId} → post (waiting for the other part)` };
+      return { reply: `Approved ${runId}. Every part is approved: queuing ${plan.runs.map((x, i) => `Part ${i + 1} (${x})`).join(", then ")} in the next free slots; I'll confirm in a few minutes.`,
+        did: `review ${runId} → post (all parts)`, publish: runId };
+    }
     const replies: Record<string, string> = {
       post: `Approved ${runId} ("${run.topic.title}"). Queuing it on TikTok, Instagram and YouTube now; I'll message you what Buffer says in a few minutes.`,
       redo: `Okay, ${runId} is scrapped and the topic is free again. Lesson saved: "${text}". Send "make" to write a fresh one now.`,

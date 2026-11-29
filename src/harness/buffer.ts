@@ -73,8 +73,8 @@ const cut = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).tri
 const noAngles = (s: string) => s.replace(/[<>]/g, "");
 
 /** YouTube needs a title (≤ 100). The video's topic is already a short, true headline. */
-export function youtubeTitle(d: ExplainerDraft): string {
-  return cut(noAngles(d.topic).trim(), 100);
+export function youtubeTitle(d: ExplainerDraft, suffix = ""): string {
+  return cut(noAngles(d.topic).trim(), 100 - suffix.length) + suffix;
 }
 
 /**
@@ -83,7 +83,7 @@ export function youtubeTitle(d: ExplainerDraft): string {
  * Limits (docs "Character Limits"): TikTok with video 2,200 · Instagram 2,200 (2,196 counted by Buffer) · YouTube
  * description 5,000, title 100.
  */
-export function postInput(service: Service, channelId: string, d: ExplainerDraft, videoUrl: string, dueAt?: string): Record<string, unknown> {
+export function postInput(service: Service, channelId: string, d: ExplainerDraft, videoUrl: string, dueAt?: string, titleSuffix = ""): Record<string, unknown> {
   // dueAt: an exact time chosen by publish.ts (the audience's evening); without one, Buffer's own queue slots decide
   const base = { channelId, schedulingType: "automatic", aiAssisted: true, ...(dueAt ? { mode: "customScheduled", dueAt } : { mode: "addToQueue" }) };
   if (service === "tiktok") return { ...base, text: cut(d.posts.tiktok, 2200),
@@ -93,5 +93,5 @@ export function postInput(service: Service, channelId: string, d: ExplainerDraft
     metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: true } } };
   return { ...base, text: cut(noAngles(d.posts.instagram), 5000), assets: [{ video: { url: videoUrl } }],
     // 27 = Education (Buffer's list of YouTube category ids)
-    metadata: { youtube: { title: youtubeTitle(d), categoryId: "27", type: "short", privacy: "public", madeForKids: false, isAiGenerated: true } } };
+    metadata: { youtube: { title: youtubeTitle(d, titleSuffix), categoryId: "27", type: "short", privacy: "public", madeForKids: false, isAiGenerated: true } } };
 }

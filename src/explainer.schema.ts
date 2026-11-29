@@ -140,7 +140,8 @@ export const PickCard = z.object({
 /** Engagement ask, always the last beat: a question to answer in the comments, save, or share. */
 export const CtaCard = z.object({
   kind: z.literal("cta"),
-  action: z.enum(["comment", "save", "share"]),
+  /** "follow" only on Part 1 of a two-part video ("Part 2: the fix. Follow so you don't miss it"); checked by E9. */
+  action: z.enum(["comment", "save", "share", "follow"]),
   /** Big line on the card, e.g. "Ever leaked a key?" (for "comment" it must be a question). */
   text: S(40),
 }).strict();

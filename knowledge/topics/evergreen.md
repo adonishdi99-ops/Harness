@@ -14,6 +14,11 @@ HOW THE PICKER WORKS
   Archived repos, or repos with no push in a year, make the topic wait (we never recommend dead tools).
 - Add `| list` at the end for a "save this" list video: 3–5 numbered "pick" cards, and every tool or step on
   them must be named in the sources (check E7, plain code, no model).
+- `| countdown`: the same list, counted DOWN (5 → 1) with the strongest one last ("wait till the end"). The judge
+  checks the last one really is the best, so the hook's promise is kept.
+- `| parts`: one topic, TWO videos made in one run (Part 1: the problem + first half, ends "follow for Part 2";
+  Part 2: one-line recap + the payoff). Badged "PART 1 OF 2". Uses 2 voice requests. Nothing posts until you've
+  approved BOTH; then Part 1 goes in the next slot and Part 2 in the slot after.
 - The `> ` line under a pillar says what belongs there (the topic scout reads it).
 - New ideas: the topic scout (Actions → topic-scout, weekly or when a pillar runs low) sends you up to 5 on
   WhatsApp; "add 1 3" puts them at the end of their pillar here. You can still add lines by hand any time.
@@ -32,7 +37,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 
 ## pillar: design
 > Making sites look designed, not AI-made: typography, colour, layout, accessibility, design skills.
-- ai-slop-tells | Your site looks AI-made. Here's why | The giveaway defaults Anthropic's own frontend-design skill lists (the warm cream background, the SaaS-card kit, template chrome like ALL-CAPS eyebrow labels, fade-and-slide on every section) and what to choose instead. | https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md | list
+- ai-slop-tells | Your site looks AI-made. Here's why | The giveaway defaults Anthropic's own frontend-design skill lists (the warm cream background, the SaaS-card kit, template chrome like ALL-CAPS eyebrow labels, fade-and-slide on every section) and what to choose instead. | https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md | countdown
 - frontend-design-skill | One skill that un-slops your UI | What the frontend-design skill makes Claude do instead of its generic defaults (a design plan first, deliberate fonts and colours, one bold element), and how to add it. | https://claude.com/resources/articles/improving-frontend-design-through-skills https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md
 - text-contrast | Nobody can read your grey text | Low-contrast text fails people on phones in sunlight and people with low vision; the contrast ratio rule and how to check yours. | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 
@@ -65,7 +70,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 ## pillar: ship-safe
 > Security basics for vibe-coded apps: secrets, database rules, auth, input, dependencies, AI-feature risks.
 - env-files-in-git | Your .env file is on GitHub | Committing .env leaks every secret; check .gitignore, and rotate anything already pushed. | https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
-- supabase-rls | Your database might be wide open | Supabase/Firebase tables without row-level security rules can be read by anyone with your public key; how to check and turn rules on. | https://supabase.com/docs/guides/database/postgres/row-level-security
+- supabase-rls | Your database might be wide open | Supabase/Firebase tables without row-level security rules can be read by anyone with your public key; how to check and turn rules on. | https://supabase.com/docs/guides/database/postgres/row-level-security | parts
 - rate-limiting | One user can burn your AI budget | Without rate limits, a script can call your AI route thousands of times; add per-user limits and a spending cap. | https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/
 - prompt-injection | Users can hijack your AI feature | Text from users or web pages can carry instructions your AI follows; keep secrets and powerful tools away from it. | https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 - client-side-checks | Hiding a button isn't security | Anything checked only in the browser can be skipped; check permissions on the server. | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

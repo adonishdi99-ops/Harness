@@ -22,6 +22,12 @@ Score each 1–5 (5 = excellent, 3 = acceptable, 1 = unusable):
   can use today; 3 = useful but general; ≤ 2 = trivia or vague advice ("manage your context", "be careful").
   For a "save this" list: each pick must be a real, distinct, useful item with what it changes; a filler item
   or two picks that are the same thing scores ≤ 3.
+- Special formats (the topic says FORMAT: …), judged under hook and cta:
+  - COUNTDOWN: the hook promises the last pick is the best or the one people miss. If the last pick isn't clearly
+    the strongest, the promise is broken: hook ≤ 2.
+  - PART 1 of a two-parter: it must be worth watching on its own AND end on an honest promise of what Part 2 shows.
+    A cliffhanger that withholds the whole point (no value in Part 1) scores cta ≤ 2 and save ≤ 2.
+  - PART 2: opens with a one-line recap and delivers exactly what Part 1 promised; repeating Part 1 scores clarity ≤ 3.
 
 Return ONLY this JSON:
 {"scores":{"hook":n,"clarity":n,"accuracy":n,"voice":n,"visuals":n,"cta":n,"save":n},

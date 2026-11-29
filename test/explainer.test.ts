@@ -141,3 +141,41 @@ test("E8 hashtags: your rules in knowledge/hashtags.md — 3–5 specific tags, 
   const d = list(); d.posts.tiktok = "Claude tokens going fast?\n#fyp #foryou #viral";
   assert.match(checkDraft(d, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E8")!.details.join(), /banned/);
 });
+
+// ---------------------------------------------------------------- countdown + two-parters
+const part1 = () => {
+  const d = sample();
+  const last = d.beats[d.beats.length - 1];
+  last.say = "That's the leak. In part two, I'll show you how to move the key to a server route.";
+  last.card = { kind: "cta", action: "follow", text: "Part 2: the fix. Follow!" };
+  last.keys = [];
+  return d;
+};
+const part2 = () => {
+  const d = sample();
+  d.beats[0].say = "In part one, we saw your API key sitting in the browser. " + d.beats[0].say;
+  return d;
+};
+
+test("E9 two-parters: Part 1 ends on a follow + says what Part 2 shows; Part 2 opens with a recap", () => {
+  const p1 = { part: { n: 1, of: 2 } }, p2 = { part: { n: 2, of: 2 } };
+  const fail = (d: unknown, topic: object) => checkDraft(d, { facts, root: repo, topic }).checks.filter((c) => !c.pass);
+  assert.deepEqual(fail(part1(), p1), [], "a good Part 1 passes (incl. 'part two' allowed, E2 follow allowed)");
+  assert.deepEqual(fail(part2(), p2), [], "a good Part 2 passes");
+  const noFollow = part1(); noFollow.beats[noFollow.beats.length - 1].card = { kind: "cta", action: "save", text: "Save this" };
+  assert.match(fail(noFollow, p1).map((c) => c.details.join()).join(), /last card must be a "follow" cta/);
+  const noPromise = part1(); noPromise.beats[noPromise.beats.length - 1].say = "That's the leak. Follow so you don't miss what's next.";
+  assert.match(fail(noPromise, p1).map((c) => c.details.join()).join(), /must say what Part 2 shows/);
+  assert.match(fail(sample(), p2).map((c) => c.details.join()).join(), /open with a one-line recap of Part 1/);
+  // "follow" is only for Part 1; a normal video can't use it
+  assert.match(fail(part1(), {}).map((c) => c.details.join()).join(), /"follow" is only for Part 1/);
+  // digits for the part number are fine in a two-parter ("Part 2") and still not invented elsewhere
+  const digits = part1(); digits.beats[digits.beats.length - 1].say = "In part 2, I'll show you the fix.";
+  assert.deepEqual(fail(digits, p1), []);
+});
+
+test("countdown topics are lists too: 3–5 picks named in the sources (E7)", () => {
+  const d = list(); d.beats.splice(4, 2);
+  const e7 = checkDraft(d, { facts, root: repo, topic: { format: "countdown", source: { text: COSTS } } }).checks.find((c) => c.id === "E7")!;
+  assert.match(e7.details.join(), /use 3–5 "pick" cards/);
+});

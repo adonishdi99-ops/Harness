@@ -18,6 +18,7 @@ import { AllProvidersFailedError, extractJson, LlmBudgetError, LlmClient, type C
 import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
 import { fetchSourceText, Topics, type Topic } from "./topics.ts";
+import { seriesMembers } from "./series.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
 import { notify, sendVideo, messageId, type WaConfig } from "./whatsapp.ts";
 import { extractCommands, factCheck, runCommandLab, type FactCheck, type LabResult } from "./factcheck.ts";
@@ -34,6 +35,7 @@ export async function buildExplainer(opts: {
   env?: Record<string, string | undefined>; fetchImpl?: typeof fetch;
   /** Reuse a recording whose words match this script exactly (no new Gemini request). */
   reuse?: { voice: VoiceData; wavPath: string };
+  part?: { n: number; of: number }; countdown?: boolean;
 }): Promise<BuiltVideo> {
   const { root, draft, out } = opts, script = explainerScript(draft);
   mkdirSync(join(root, out), { recursive: true });
@@ -56,7 +58,8 @@ export async function buildExplainer(opts: {
   mkdirSync(join(root, "public/_voice"), { recursive: true });
   copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/explainer.wav"));
   const scene: ExplainerScene = { version: 1, id: opts.id, topic: draft.topic, look: opts.look, audio: "_voice/explainer.wav", voice,
-    outro: JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8")), beats };
+    outro: JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8")), beats,
+    ...(opts.part ? { part: { n: opts.part.n, of: opts.part.of } } : {}), ...(opts.countdown ? { countdown: true } : {}) };
   writeFileSync(join(root, out, "scene.json"), JSON.stringify(scene));
   const checks: CheckResult[] = [...voice.checks.map((c) => ({ id: c.id, pass: c.pass, details: c.pass ? [] : [c.detail] })), timing.check];
   let files: string[] = [];
@@ -84,6 +87,23 @@ export function topicBrief(t: Topic): string {
   if (t.format === "list") lines.push(
     `FORMAT: "save this" list. Use 3–5 "pick" cards, one per tool or step, in the order you talk about them. Every pick's ` +
     `"name" must be written exactly as a source page names it (checked by code). Only tag "free"/"open source"/"built in"/"paid" when a source says so.`);
+  if (t.format === "countdown") lines.push(
+    `FORMAT: COUNTDOWN list ("wait till the end"). 3–5 "pick" cards counted DOWN: the cards show 5, 4, 3… automatically. ` +
+    `Order them from good to BEST: the last pick must honestly be the most useful or most surprising one, because the hook ` +
+    `promises it ("the last one is the one most people miss"); a judge checks the payoff. Say "Five.", "Four.", … and for ` +
+    `the last: "And the last one:" (never "number one"). Pick names exactly as a source writes them (checked by code).`);
+  if (t.part) {
+    const { n, of } = t.part;
+    lines.push(n < of
+      ? `FORMAT: PART ${n} OF ${of} (a "PART ${n} OF ${of}" badge is drawn for you). Cover the problem, why it matters and the first ` +
+        `half; it must be worth watching on its own. End with a "follow" cta card (text like "Part ${n + 1}: the fix. Follow!") and a ` +
+        `last spoken line that says what part ${n + 1} shows ("In part ${n + 1}, I'll show you …"). Never a fake cliffhanger: ` +
+        `Part ${n + 1} must deliver exactly that. Captions: add "(Part ${n})" at the end of the first line.`
+      : `FORMAT: PART ${n} OF ${of}, the payoff. Open with a ONE-line recap that connects to part ${n - 1} ("In part ${n - 1}, we saw …; ` +
+        `here's the fix."), then deliver what part ${n - 1} promised. Don't repeat part ${n - 1}. Normal cta (comment, save or share). ` +
+        `Captions: add "(Part ${n})" at the end of the first line.`);
+    if (t.part.previous?.length) lines.push(`PART ${n - 1} SAID (already made; continue from it, don't repeat it):\n${t.part.previous.map((s) => `- ${s}`).join("\n")}`);
+  }
   if (t.source) {
     const many = (t.sources?.length ?? 1) > 1;
     lines.push(
@@ -176,7 +196,7 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
 export type KobiReport = {
   id: string; briefId: string; project: "kobi"; pillar: Topic["kind"]; createdAt: string;
   status: "awaiting-review" | "failed" | "approved" | "redo" | "killed" | "edited";
-  topic: { id: string; title: string; kind: Topic["kind"]; pillar?: string; format?: "list"; source?: { url: string; title: string; site: string }; sources?: { url: string; site: string }[] };
+  topic: { id: string; title: string; kind: Topic["kind"]; pillar?: string; format?: Topic["format"]; source?: { url: string; title: string; site: string }; sources?: { url: string; site: string }[] };
   worker?: { provider: string; model: string; attempts: WriteAttempt[] };
   judge?: ExplainerJudge; rewrites: number;
   voice?: { provider: string; voice: string; fallbackReason?: string; duration: number; transcriptMatch: number; transcript: string };
@@ -197,6 +217,8 @@ export type KobiReport = {
   look?: string;
   /** V2.3: a same-audio re-render of another run in a different look (no rewrite, no new voice). */
   restyleOf?: string;
+  /** Two-part videos: which group and part this is (edits keep it; series.ts finds the current run of each part). */
+  series?: import("./series.ts").SeriesInfo;
   /** After "post": what was queued on Buffer per platform, status, links, metrics (publish.ts). */
   publish?: import("./publish.ts").PublishState;
 };
@@ -220,6 +242,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   /** Same draft + same recording, rendered in another look. Skips the writer and review (that exact draft
    *  already passed them in the original run) but never the deterministic checks before render. */
   restyle?: { look: string; from: KobiReport };
+  /** Part of a two-part video (new run or an edit/restyle of one). */
+  series?: import("./series.ts").SeriesInfo;
 }): Promise<KobiReport> {
   const { store, topics, cfg, env, now } = c;
   const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
@@ -250,6 +274,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site }, ...(topic.sources ? { sources: topic.sources } : {}) },
     rewrites: 0, llmCalls: 0, llmLog: [], actionsRunId: env.GITHUB_RUN_ID,
     editOf: o.edit && { runId: o.edit.runId, note: o.edit.note, voiceReused: false },
+    ...(o.series ? { series: o.series } : {}),
   };
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
   const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
@@ -310,14 +335,15 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     const reuse = o.edit?.voice && o.edit.voice.voice.text.trim() === explainerScript(w.draft).trim() ? o.edit.voice : undefined;
     if (report.editOf) report.editOf.voiceReused = !!reuse;
     report.look = o.restyle?.look ?? lookForRun(id).name;
-    const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse, look: report.look });
+    const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse, look: report.look,
+      part: topic.part && { n: topic.part.n, of: topic.part.of }, countdown: topic.format === "countdown" });
     const v = built.voice;
     report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch, transcript: v.transcript };
     report.checks = built.checks; report.warnings = built.warnings; report.files = built.files;
     if (!built.pass) throw new Error(`checks failed: ${built.checks.filter((x) => !x.pass).map((x) => `${x.id} ${x.details.join("; ")}`).join(" | ")}`);
     report.status = "awaiting-review";
     topics.record(topic, id, "awaiting-review", now);
-    report.whatsapp = await tell(`${label} ready: ${topic.title}`, [
+    report.whatsapp = await tell(`${label} ready: ${topic.title}${topic.part ? ` (Part ${topic.part.n} of ${topic.part.of})` : ""}`, [
       j.status === "scored" ? `Judge ${j.average}/5` : "Judge unavailable",
       r.fc.status === "checked" ? `${r.fc.claims.length} claims checked${r.fc.hasSource ? " against the source" : ""}` : "",
       r.lab.steps.length ? `${r.lab.steps.filter((x) => x.ran).length}/${r.lab.steps.length} commands really run` : "",
@@ -333,7 +359,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       o.edit ? `**Your note:** ${o.edit.note}` : "",
       topic.sources && topic.sources.length > 1 ? `**Sources:** ${topic.sources.map((x) => `[${x.site}](${x.url})`).join(" · ")}`
         : topic.source ? `**Source:** [${topic.source.title}](${topic.source.url}) (${topic.source.site})` : "",
-      topic.pillar ? `**Pillar:** ${topic.pillar}${topic.format === "list" ? " (save-this list)" : ""}` : "",
+      topic.pillar ? `**Pillar:** ${topic.pillar}${topic.format === "list" ? " (save-this list)" : topic.format === "countdown" ? " (countdown)" : ""}${topic.part ? ` · Part ${topic.part.n} of ${topic.part.of}` : ""}` : "",
       `**Worker:** ${w.provider}/${w.model} · ${w.attempts.length} draft(s), ${report.rewrites} rewrite(s)`,
       j.status === "scored" ? `**Judge:** ${j.average}/5 via ${j.provider}${j.issues.length ? `\n${j.issues.map((x) => `- ${x}`).join("\n")}` : ""}` : `**Judge:** unavailable`,
       `**Voice:** ${reuse ? "reused from the reviewed version (no Gemini request)" : `${v.provider}/${v.voice}${v.fallbackReason ? ` (fallback: ${v.fallbackReason})` : ""}`} · ${v.duration.toFixed(0)} s`,
@@ -360,7 +386,25 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
     return null;
   }
-  return runVideo(c, topic, {});
+  if (topic.format !== "parts") return runVideo(c, topic, {});
+  // One topic, two videos, made in one run: Part 2's writer sees what Part 1 said. Nothing posts until both are approved.
+  const group = `${topic.id}@${c.now.toISOString()}`;
+  const r1 = await runVideo(c, { ...topic, part: { n: 1, of: 2 } }, { series: { group, part: 1, of: 2 } });
+  if (r1.status !== "awaiting-review") return r1;
+  const previous = c.store.readJson<ExplainerDraft>(`runs/${r1.id}/draft.json`).beats.map((b) => b.say);
+  return runVideo(c, { ...topic, part: { n: 2, of: 2, previous } }, { series: { group, part: 2, of: 2 } });
+}
+
+/** An edit or restyle of a part keeps its place in the series (and Part 2 again sees what Part 1 said). */
+function withPart(c: Ctx, old: KobiReport, t: Topic): Topic {
+  if (!old.series) return t;
+  const { part, of, group } = old.series;
+  let previous: string[] | undefined;
+  if (part > 1) {
+    const prev = seriesMembers(c.store, group).get(part - 1);
+    try { if (prev) previous = c.store.readJson<ExplainerDraft>(`runs/${prev.id}/draft.json`).beats.map((b) => b.say); } catch { /* no draft */ }
+  }
+  return { ...t, ...(t.format ? {} : { format: "parts" as const }), part: { n: part, of, ...(previous ? { previous } : {}) } };
 }
 
 /** V2.3: re-render a reviewed video in another look with its original recording, for comparing looks.
@@ -377,8 +421,8 @@ export async function restyleKobiVideo(opts: { root: string; runId: string; look
     try { voice = { voice: JSON.parse(readFileSync(join(opts.voiceDir, "voice.json"), "utf8")) as VoiceData, wavPath: join(opts.voiceDir, "voice.wav") }; readFileSync(voice.wavPath); }
     catch { voice = undefined; }
   }
-  const topic = await topicOf(c, old);
-  const r = await runVideo(c, topic, { edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: `restyle: ${opts.look}`, voice },
+  const topic = withPart(c, old, await topicOf(c, old));
+  const r = await runVideo(c, topic, { series: old.series, edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: `restyle: ${opts.look}`, voice },
     restyle: { look: opts.look, from: old } });
   r.restyleOf = opts.runId;
   c.store.writeJson(`runs/${r.id}/report.json`, r);
@@ -429,8 +473,8 @@ export async function editKobiVideo(opts: { root: string; runId: string; note: s
     const vj = join(opts.voiceDir, "voice.json"), vw = join(opts.voiceDir, "voice.wav");
     try { voice = { voice: JSON.parse(readFileSync(vj, "utf8")) as VoiceData, wavPath: vw }; readFileSync(vw); } catch { voice = undefined; }
   }
-  const topic = await topicOf(c, old);
-  const r = await runVideo(c, topic, { edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: edit || "(no changes to this video; lessons only)", voice } });
+  const topic = withPart(c, old, await topicOf(c, old));
+  const r = await runVideo(c, topic, { series: old.series, edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: edit || "(no changes to this video; lessons only)", voice } });
   if (r.status === "awaiting-review") {
     old.status = "edited";
     c.store.writeJson(`runs/${opts.runId}/report.json`, old);

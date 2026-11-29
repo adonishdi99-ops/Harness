@@ -175,18 +175,30 @@ async function main(): Promise<number> {
     }
     case "publish": {
       // after "post": queue the approved video on Buffer (TikTok, Instagram, YouTube); never twice
-      const runId = flag("--run"), video = flag("--video");
-      if (!runId || !video) { console.error("usage: publish --run vid_0009 --video path/to/video.mp4"); return 2; }
+      // --video-dir: where the publish workflow downloaded the runs' artifacts (a two-parter publishes every part, in order)
+      const runId = flag("--run"), video = flag("--video"), videoDir = flag("--video-dir");
+      if (!runId || (!video && !videoDir)) { console.error("usage: publish --run vid_0009 (--video file.mp4 | --video-dir dir)"); return 2; }
+      const { publishPlan } = await import("./series.ts");
+      const { execFileSync } = await import("node:child_process");
+      const findVideo = (id: string) => video && id === runId ? video
+        : execFileSync("find", [videoDir ?? ".", "-path", `*${id}/video.mp4`]).toString().split("\n").filter(Boolean)[0];
       const { publishRun } = await import("./publish.ts");
       const { sendText } = await import("./whatsapp.ts");
       const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
       const tell = async (t: string) => { const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
         if (wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, t).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`)); };
       try {
-        const r = await publishRun({ root, runId, videoPath: video, env: process.env });
-        console.log(r.summary);
-        await tell(r.summary);
-        return r.state.posts.every((p) => p.postId) ? 0 : 1;
+        const plan = publishPlan(root, runId);
+        if ("wait" in plan) { console.log(plan.wait); await tell(plan.wait); return 0; }
+        let allOk = true;
+        for (const id of plan.runs) {
+          const path = findVideo(id);
+          if (!path) throw new Error(`no video.mp4 for ${id} (its artifact may have expired)`);
+          const r = await publishRun({ root, runId: id, videoPath: path, env: process.env });
+          console.log(r.summary); await tell(r.summary);
+          allOk &&= r.state.posts.every((p) => p.postId);
+        }
+        return allOk ? 0 : 1;
       } catch (e) {
         console.error(`publish failed: ${(e as Error).message}`);
         await tell(`Couldn't queue ${runId}: ${(e as Error).message.slice(0, 300)}`);
@@ -202,6 +214,15 @@ async function main(): Promise<number> {
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       console.log(msgs.length ? msgs.join("\n") : "publish-status: nothing new");
       if (msgs.length && wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, msgs.join("\n")).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`));
+      return 0;
+    }
+    case "publish-plan": {
+      // which runs "post" on this run publishes (one per line; nothing if it must wait): the publish workflow downloads their videos
+      const runId = flag("--run");
+      if (!runId) { console.error("usage: publish-plan --run vid_0009"); return 2; }
+      const { publishPlan } = await import("./series.ts");
+      const plan = publishPlan(root, runId);
+      console.log("wait" in plan ? "" : plan.runs.join("\n"));
       return 0;
     }
     case "buffer-check": {

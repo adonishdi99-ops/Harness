@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { postInput, youtubeTitle } from "../src/harness/buffer.ts";
 import { nextSlot, publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
+import { publishPlan } from "../src/harness/series.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
 const draft = JSON.parse(readFileSync(join(repo, "fixtures/explainer/tokens-list.draft.json"), "utf8"));
@@ -157,4 +158,33 @@ test("a second approved video takes the next slot; a retry keeps its video's tim
   const b2 = fakeBuffer({ channels: [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }] });
   await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b2.f, now: NOW });
   assert.equal((b2.created[0] as any).dueAt, "2026-12-01T02:00:00.000Z", "the retried platform goes out with the others");
+});
+
+test("two-parters: nothing posts until both parts are approved; then Part 1 first, Part 2 in a later slot; edits stay linked", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  const mk = (id: string, part: number, status: string) => {
+    mkdirSync(join(dir, "runs", id), { recursive: true });
+    writeFileSync(join(dir, "runs", id, "draft.json"), JSON.stringify(draft));
+    writeFileSync(join(dir, "runs", id, "report.json"), JSON.stringify({ id, project: "kobi", status, topic: { id: "t", title: "Two parts", kind: "evergreen" },
+      series: { group: "t@1", part, of: 2 }, ...(status === "approved" ? { decision: { decision: "post", reason: "", at: "" } } : {}) }));
+  };
+  mk("vid_0020", 1, "approved"); mk("vid_0021", 2, "awaiting-review");
+  const b = fakeBuffer();
+  const pub = (id: string, f = b.f) => publishRun({ root: dir, runId: id, videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: f, now: NOW });
+  await assert.rejects(pub("vid_0020"), /Nothing posts until every part is approved[\s\S]*Part 2 \(vid_0021\) isn't approved yet: reply "post vid_0021"/);
+  assert.equal(b.created.length + bl.puts.length, 0);
+  assert.ok("wait" in publishPlan(dir, "vid_0020"));
+  // he edits Part 2 (new run id, same series) and approves the edit
+  const old = JSON.parse(readFileSync(join(dir, "runs/vid_0021/report.json"), "utf8")); old.status = "edited";
+  writeFileSync(join(dir, "runs/vid_0021/report.json"), JSON.stringify(old));
+  mk("vid_0022", 2, "approved");
+  assert.deepEqual(publishPlan(dir, "vid_0022"), { runs: ["vid_0020", "vid_0022"] });
+  // Part 2 can't jump the queue
+  await assert.rejects(pub("vid_0022"), /Part 1 \(vid_0020\) must be queued first/);
+  await pub("vid_0020"); await pub("vid_0022");
+  const due = (id: string) => JSON.parse(readFileSync(join(dir, "runs", id, "report.json"), "utf8")).publish.posts[0].dueAt;
+  assert.equal(due("vid_0020"), "2026-12-01T00:00:00.000Z", "Part 1: tonight 19:00 New York");
+  assert.equal(due("vid_0022"), "2026-12-01T02:00:00.000Z", "Part 2: the next slot after it");
+  const titles = (b.created as any[]).filter((i) => i.metadata?.youtube).map((i) => i.metadata.youtube.title);
+  assert.deepEqual(titles, ["Stop wasting Claude tokens (Part 1)", "Stop wasting Claude tokens (Part 2)"]);
 });

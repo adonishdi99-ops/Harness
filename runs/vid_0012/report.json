@@ -1,0 +1,176 @@
+{
+  "id": "vid_0012",
+  "briefId": "claude-tokens",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-29T22:05:38.807Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-tokens",
+    "title": "Stop wasting Claude tokens",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "format": "list",
+    "source": {
+      "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+      "title": "Stop wasting Claude tokens",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 3,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46315715147",
+  "editOf": {
+    "runId": "vid_0010",
+    "note": "Only rewrite the captions (posts.tiktok, posts.instagram, posts.x) to follow the new CAPTIONS and HASHTAGS rules: first line = the search phrase with the keyword, then the value, then the same question as the CTA, then specific lowercase hashtags (one community tag like #claudecode, plus topic tags for what's in the video). Change nothing in the beats: same words, same cards.",
+    "voiceReused": true
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Use `/clear` to start fresh when switching tasks",
+        "verdict": "supported",
+        "why": "Source states ‘Use `/clear` to start fresh when switching to unrelated work’."
+      },
+      {
+        "claim": "Customise `/compact` with focus instructions so summarization keeps only essential code and test results",
+        "verdict": "supported",
+        "why": "Source explains `/compact` with focus instructions tells Claude what to preserve during summarization."
+      },
+      {
+        "claim": "Press Shift+Tab for plan mode on complex work so Claude proposes an approach before making edits",
+        "verdict": "supported",
+        "why": "Source says press Shift+Tab to cycle to plan mode, which lets Claude explore and propose an approach before editing."
+      },
+      {
+        "claim": "Lower your thinking budget on simpler tasks with `/effort` to spend fewer tokens on deep reasoning",
+        "verdict": "supported",
+        "why": "Source notes you can lower the effort level with `/effort` to reduce token usage."
+      },
+      {
+        "claim": "Offload verbose operations to subagents on smaller models to keep heavy logs out of your main session",
+        "verdict": "supported",
+        "why": "Source recommends delegating verbose operations to subagents, keeping their context separate and allowing smaller models."
+      },
+      {
+        "claim": "When you take a break, your prompt cache expires and the next message reprocesses the entire context window",
+        "verdict": "supported",
+        "why": "Source states that after a break the prompt cache expires, requiring full context reprocessing on the next message."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Add a simple visual (e.g., cache icon with an X) for the cache‑expires concept card to reinforce the spoken point"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 60.29,
+    "transcriptMatch": 0.986,
+    "transcript": "Ever wonder why your Claude session consumes way more tokens right after you come back from a break? When you take a break, your prompt cache expires. Your very next message has to reprocess the entire context window from scratch. First, use slash clear to start fresh when switching tasks, so stale history stops adding to every subsequent message. Two, customize slash compact with focus instructions, so summarization keeps only essential code and test results. Three, press shift plus tab for plan mode on complex work, so Claude proposes an approach before making expensive edits. Four, lower your thinking budget on simpler tasks with slash effort, so you spend fewer tokens on deep reasoning. Five, offload verbose operations to subagents on smaller models to keep heavy logs out of your main session. These quick context habits keep your session small and cut your overall token waste. Which habit will you try first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0012/video.mp4",
+    "runs/vid_0012/preview.mp4",
+    "runs/vid_0012/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQwMThFOUJERkU5QUMyQTVFQwA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkIyNTdDQkRDN0Y0RURBMDkwOAA="
+  ]
+}

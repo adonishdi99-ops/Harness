@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { postInput, youtubeTitle } from "../src/harness/buffer.ts";
-import { publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
+import { nextSlot, publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
 const draft = JSON.parse(readFileSync(join(repo, "fixtures/explainer/tokens-list.draft.json"), "utf8"));
@@ -38,7 +38,7 @@ function fakeBuffer(o: { channels?: { id: string; service: string; isDisconnecte
       created.push(variables.input);
       const svc = (o.channels ?? []).find((c) => c.id === variables.input.channelId)?.service ?? variables.input.channelId;
       if (o.failFor?.some((x) => String(svc).includes(x))) return ok({ createPost: { message: "Instagram needs a Business account" } });
-      return ok({ createPost: { post: { id: `p${++n}`, status: "scheduled", dueAt: "2026-11-30T19:00:00.000Z" } } });
+      return ok({ createPost: { post: { id: `p${++n}`, status: "scheduled", dueAt: variables.input.dueAt ?? "2026-11-30T19:00:00.000Z" } } });
     }
     if (query.includes("post(input")) return ok({ post: (o.posts ?? {})[variables.input.id] });
     return Response.json({ errors: [{ message: "unknown query" }] });
@@ -72,15 +72,15 @@ test("approved: video uploaded once, queued on TikTok, Instagram and YouTube (ne
   assert.ok(b.auth.every((a) => a === "Bearer buf_test"));
   assert.deepEqual(b.created.map((i) => i.channelId), ["c-tt", "c-ig", "c-yt"], "X (twitter) is never auto-posted");
   const [tt, ig, yt] = b.created as Record<string, any>[];
-  for (const i of [tt, ig, yt]) { assert.equal(i.mode, "addToQueue"); assert.equal(i.schedulingType, "automatic"); assert.equal(i.assets[0].video.url, "https://blob.example.com/kobi/vid_0009.mp4"); }
+  // NOW = 05:00 New York → today's 19:00 New York slot (= 00:00 UTC next day), the same moment on every platform
+  for (const i of [tt, ig, yt]) { assert.equal(i.mode, "customScheduled"); assert.equal(i.dueAt, "2026-12-01T00:00:00.000Z"); assert.equal(i.schedulingType, "automatic"); assert.equal(i.assets[0].video.url, "https://blob.example.com/kobi/vid_0009.mp4"); }
   assert.deepEqual(tt.metadata, { tiktok: { isAiGenerated: true } });
   assert.equal(tt.text, draft.posts.tiktok);
   assert.deepEqual(ig.metadata.instagram, { type: "reel", shouldShareToFeed: true, isAiGenerated: true });
   assert.deepEqual(yt.metadata.youtube, { title: "Stop wasting Claude tokens", categoryId: "27", type: "short", privacy: "public", madeForKids: false, isAiGenerated: true });
   assert.equal(yt.assets[0].video.metadata, undefined, "YouTube takes no thumbnail offset");
   assert.deepEqual(report(dir).publish.posts.map((p: any) => [p.service, p.postId, p.status]), [["tiktok", "p1", "scheduled"], ["instagram", "p2", "scheduled"], ["youtube", "p3", "scheduled"]]);
-  // 19:00 UTC = 14:00 New York (winter, UTC-5) = 20:00 Lagos
-  assert.match(r.summary, /TikTok: queued for Mon 30 Nov, 14:00 New York \(20:00 Lagos\)/);
+  assert.match(r.summary, /TikTok: queued for Mon 30 Nov, 19:00 New York \(01:00 Lagos\)/);
   // sending "post" again changes nothing
   const again = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f });
   assert.match(again.summary, /already queued everywhere/);
@@ -130,4 +130,31 @@ test("captions fit each network's limit; YouTube titles/descriptions lose < and 
   assert.equal((ig.text as string).length, 2196);
   assert.ok((yt.text as string).length <= 5000 && !/[<>]/.test(yt.text));
   assert.ok(youtubeTitle(long).length <= 100 && !/[<>]/.test(youtubeTitle(long)));
+});
+
+test("slots: next free 19:00/21:00 New York, 20 min lead, never two videos at once, daylight saving handled", () => {
+  const S = ["21:00", "19:00"], NY = "America/New_York", iso = (d: Date) => d.toISOString();
+  // 05:00 New York (winter, UTC-5) → 19:00 the same day
+  assert.equal(iso(nextSlot(new Date("2026-11-30T10:00:00Z"), NY, S, new Set())), "2026-12-01T00:00:00.000Z");
+  // 18:50 New York: 19:00 is under 20 min away → 21:00
+  assert.equal(iso(nextSlot(new Date("2026-11-30T23:50:00Z"), NY, S, new Set())), "2026-12-01T02:00:00.000Z");
+  // both of today's slots held by other videos → tomorrow 19:00
+  const taken = new Set([Date.parse("2026-12-01T00:00:00Z"), Date.parse("2026-12-01T02:00:00Z")]);
+  assert.equal(iso(nextSlot(new Date("2026-11-30T10:00:00Z"), NY, S, taken)), "2026-12-02T00:00:00.000Z");
+  // summer (UTC-4): 19:00 New York = 23:00 UTC; the clock-change day itself (8 Mar 2026) too
+  assert.equal(iso(nextSlot(new Date("2026-07-01T12:00:00Z"), NY, S, new Set())), "2026-07-01T23:00:00.000Z");
+  assert.equal(iso(nextSlot(new Date("2026-03-08T12:00:00Z"), NY, S, new Set())), "2026-03-08T23:00:00.000Z");
+});
+
+test("a second approved video takes the next slot; a retry keeps its video's time", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  // another video already holds tonight's 19:00 New York
+  mkdirSync(join(dir, "runs/vid_0008"), { recursive: true });
+  writeFileSync(join(dir, "runs/vid_0008/report.json"), JSON.stringify({ id: "vid_0008", publish: { at: "", posts: [{ service: "tiktok", postId: "x", status: "scheduled", dueAt: "2026-12-01T00:00:00.000Z" }] } }));
+  const b = fakeBuffer({ channels: [{ id: "c-tt", service: "tiktok" }] });
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f, now: NOW });
+  assert.equal((b.created[0] as any).dueAt, "2026-12-01T02:00:00.000Z", "21:00 New York");
+  const b2 = fakeBuffer({ channels: [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }] });
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b2.f, now: NOW });
+  assert.equal((b2.created[0] as any).dueAt, "2026-12-01T02:00:00.000Z", "the retried platform goes out with the others");
 });

@@ -29,7 +29,52 @@ export type PublishedPost = {
 export type PublishState = { at: string; blobUrl?: string; blobDeleted?: boolean; posts: PublishedPost[]; notified?: string[] };
 /** Storage for the temporary public video. Injectable so tests never touch Vercel. */
 export type BlobStore = { put: (path: string, bytes: Buffer) => Promise<string>; del: (url: string) => Promise<void> };
-export type PublishConfig = { enabled: boolean; services?: Service[]; organizationId?: string; audienceTimezone?: string };
+export type PublishConfig = { enabled: boolean; services?: Service[]; organizationId?: string; audienceTimezone?: string;
+  /** "HH:MM" in audienceTimezone. Each video takes the next free one. Empty/missing = Buffer's own queue. */
+  slots?: string[] };
+
+/** Minutes between this timezone's wall clock and UTC at a given instant (e.g. -300 for New York in winter). */
+function tzOffsetMin(tz: string, at: number): number {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .formatToParts(new Date(at)).filter((x) => x.type !== "literal").map((x) => [x.type, Number(x.value)]));
+  return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(at / 60000) * 60000) / 60000;
+}
+/** The UTC instant when the wall clock in tz shows y-m-d hh:mm (daylight saving handled). */
+function wallToUtc(tz: string, y: number, m: number, d: number, hh: number, mm: number): number {
+  const guess = Date.UTC(y, m, d, hh, mm);
+  let t = guess - tzOffsetMin(tz, guess) * 60000;
+  t = guess - tzOffsetMin(tz, t) * 60000; // second pass settles a clock-change day
+  return t;
+}
+/**
+ * Next free slot: the first configured time (in the audience's timezone) at least 20 minutes from now that no other
+ * video already holds. All of a video's platforms share it.
+ */
+export function nextSlot(now: Date, tz: string, slots: string[], taken: Set<number>): Date {
+  const local = new Date(now.getTime() + tzOffsetMin(tz, now.getTime()) * 60000); // wall clock as if UTC
+  const times = slots.map((s) => s.split(":").map(Number)).sort((a, b) => a[0] * 60 + a[1] - (b[0] * 60 + b[1]));
+  for (let day = 0; day < 60; day++) {
+    for (const [hh, mm] of times) {
+      const t = wallToUtc(tz, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + day, hh, mm);
+      if (t >= now.getTime() + 20 * 60000 && !taken.has(t)) return new Date(t);
+    }
+  }
+  throw new Error("no free slot in the next 60 days");
+}
+
+/** Slots already held by other videos' scheduled posts (so two videos never go out at the same moment). */
+function takenSlots(store: Store, exceptRunId: string): Set<number> {
+  const taken = new Set<number>();
+  let ids: string[] = [];
+  try { ids = readdirSync(store.p("runs")).filter((n) => /^vid_\d+$/.test(n) && n !== exceptRunId); } catch { return taken; }
+  for (const id of ids) {
+    try {
+      const r = store.readJson<{ publish?: PublishState }>(`runs/${id}/report.json`);
+      for (const p of r.publish?.posts ?? []) if (p.postId && p.dueAt && p.status !== "error") taken.add(Date.parse(p.dueAt));
+    } catch { /* unreadable report: ignore */ }
+  }
+  return taken;
+}
 
 const FINAL = new Set(["sent", "error", "no-channel", "failed-to-queue"]);
 const METRICS_DAYS = 30;
@@ -80,6 +125,14 @@ export async function publishRun(opts: {
     state.blobUrl = await blob.put(`kobi/${opts.runId}.mp4`, readFileSync(opts.videoPath));
     save(); // a retry reuses this file instead of uploading again
   }
+  // one exact time for every platform of this video: reuse the time its other platforms already have (a retry),
+  // otherwise the next free audience-evening slot. No slots configured → Buffer's own queue decides.
+  let dueAt: string | undefined;
+  if (cfg.slots?.length) {
+    const tz = cfg.audienceTimezone ?? "America/New_York";
+    const have = state.posts.find((p) => p.postId && p.dueAt && Date.parse(p.dueAt) > now.getTime() + 10 * 60000)?.dueAt;
+    dueAt = have ?? nextSlot(now, tz, cfg.slots, takenSlots(store, opts.runId)).toISOString();
+  }
   const o = { key, fetchImpl: opts.fetchImpl };
   const orgId = cfg.organizationId ?? (await organizations(o))[0]?.id;
   if (!orgId) throw new Error("this Buffer account has no organization");
@@ -89,8 +142,11 @@ export async function publishRun(opts: {
     const ch = chans.find((c) => c.service === service && !c.isDisconnected && !c.isLocked);
     if (!ch) { state.posts.push({ service, status: "no-channel", error: `no connected ${service} channel in Buffer` }); continue; }
     try {
-      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl), o);
-      if (r.post) state.posts.push({ service, channelId: ch.id, postId: r.post.id, status: r.post.status, dueAt: r.post.dueAt ?? undefined,
+      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl, dueAt), o);
+      if (r.post) state.posts.push({ service, channelId: ch.id, postId: r.post.id, status: r.post.status,
+        // Buffer's answer if it gives one, otherwise the time we asked for
+        dueAt: r.post.dueAt ?? dueAt,
+        // Buffer: "a paused queue means scheduled posts won't be published" (custom-time posts included)
         ...(ch.isQueuePaused ? { error: "this channel's Buffer queue is paused: it won't go out until you resume it" } : {}) });
       else state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: r.error });
     } catch (e) { state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: (e as Error).message }); }

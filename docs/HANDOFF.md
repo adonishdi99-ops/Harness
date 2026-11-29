@@ -108,7 +108,13 @@ per platform for 30 days → the analytics phase can start from report.publish.p
 Adonis to do: Buffer account + connect TikTok/Instagram (Creator/Business)/YouTube, set queue times (US Eastern evening: 19:00 + 21:00 New York),
 secrets BUFFER_API_KEY + BLOB_READ_WRITE_TOKEN, then Actions → buffer-check.
 
-Next: buffer-check → first real `kobi` run → `post` → analytics dashboard (then: scout pillars that perform more often; comments as a source).
+2026-11-29: buffer-check green (key, 3 channels, Blob). Buffer MCP connector available in Claude sessions (read/post tools; no
+schedule/timezone editing). Channels came with random default slots in Africa/Lagos time → publish now uses
+customScheduled + dueAt = next free publish.slots time in America/New_York (nextSlot/takenSlots in publish.ts).
+First new-system videos: vid_0009 (claude-tokens list, judge 4.43) → Adonis edited (idle-token claim was wrong; added
+/effort) → vid_0010 (judge 4.71, 4 claims fact-checked) awaiting his post.
+
+Next: `post` vid_0010 → watch publish + publish-status live → analytics dashboard (then: scout pillars that perform more often; comments as a source).
 
 ### Models + research (checked 2026-11-28, not built yet)
 - Configured: OpenRouter free pool (random model, often empty), Groq gpt-oss-120b / gpt-oss-20b (llama-3.3-70b 404s
@@ -134,7 +140,7 @@ Next: buffer-check → first real `kobi` run → `post` → analytics dashboard 
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (122 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (124 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.

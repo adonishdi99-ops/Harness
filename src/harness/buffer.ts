@@ -83,8 +83,9 @@ export function youtubeTitle(d: ExplainerDraft): string {
  * Limits (docs "Character Limits"): TikTok with video 2,200 · Instagram 2,200 (2,196 counted by Buffer) · YouTube
  * description 5,000, title 100.
  */
-export function postInput(service: Service, channelId: string, d: ExplainerDraft, videoUrl: string): Record<string, unknown> {
-  const base = { channelId, schedulingType: "automatic", mode: "addToQueue", aiAssisted: true };
+export function postInput(service: Service, channelId: string, d: ExplainerDraft, videoUrl: string, dueAt?: string): Record<string, unknown> {
+  // dueAt: an exact time chosen by publish.ts (the audience's evening); without one, Buffer's own queue slots decide
+  const base = { channelId, schedulingType: "automatic", aiAssisted: true, ...(dueAt ? { mode: "customScheduled", dueAt } : { mode: "addToQueue" }) };
   if (service === "tiktok") return { ...base, text: cut(d.posts.tiktok, 2200),
     assets: [{ video: { url: videoUrl, metadata: { thumbnailOffset: 1500 } } }], metadata: { tiktok: { isAiGenerated: true } } };
   if (service === "instagram") return { ...base, text: cut(d.posts.instagram, 2196),

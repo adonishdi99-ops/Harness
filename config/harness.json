@@ -102,13 +102,17 @@
     "apiVersion": "v24.0"
   },
   "publish": {
-    "_comment": "After Adonis says post: queue on these Buffer channels (adds to each channel's Buffer queue; set the times in Buffer). X is never auto-posted. enabled=false stops all publishing. audienceTimezone: whose clock the WhatsApp confirmations show (Adonis targets a US audience); his own Lagos time is shown next to it.",
+    "_comment": "After Adonis says post: each video is scheduled for the next free slot (publish.slots, in publish.audienceTimezone) on these Buffer channels, all platforms at the same moment; Buffer's own queue slots are not used. Empty slots = add to Buffer's queue instead. X is never auto-posted. enabled=false stops all publishing. Confirmations show the audience's time and Lagos time.",
     "enabled": true,
     "services": [
       "tiktok",
       "instagram",
       "youtube"
     ],
-    "audienceTimezone": "America/New_York"
+    "audienceTimezone": "America/New_York",
+    "slots": [
+      "19:00",
+      "21:00"
+    ]
   }
 }

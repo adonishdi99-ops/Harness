@@ -1,0 +1,204 @@
+{
+  "id": "vid_0011",
+  "briefId": "claude-tokens",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-29T21:50:35.477Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-tokens",
+    "title": "Stop wasting Claude tokens",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "format": "list",
+    "source": {
+      "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+      "title": "Stop wasting Claude tokens",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 9,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46314320758",
+  "editOf": {
+    "runId": "vid_0010",
+    "note": "say subagents can run on a smaller model.",
+    "voiceReused": false
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Use `/clear` to start fresh when switching tasks so stale history stops adding to every subsequent message",
+        "verdict": "supported",
+        "why": "Source states: “Use `/clear` to start fresh when switching to unrelated work. Stale context wastes tokens on every subsequent message.”"
+      },
+      {
+        "claim": "Customise `/compact` with focus instructions so summarization keeps only essential code and test results",
+        "verdict": "supported",
+        "why": "Source explains `/compact Focus on code samples and API usage` tells Claude what to preserve during summarization."
+      },
+      {
+        "claim": "Press Shift+Tab for plan mode on complex work so Claude proposes an approach before making edits",
+        "verdict": "supported",
+        "why": "Source says: “Press Shift+Tab to cycle to plan mode before implementation. Claude explores the codebase and proposes an approach for your approval.”"
+      },
+      {
+        "claim": "Lower your thinking budget on simpler tasks with `/effort` to spend fewer tokens on deep reasoning",
+        "verdict": "supported",
+        "why": "Source notes you can reduce costs by lowering the effort level with `/effort`."
+      },
+      {
+        "claim": "Offload verbose operations to subagents on a smaller model to keep heavy logs out of your main session",
+        "verdict": "supported",
+        "why": "Source describes delegating verbose operations to subagents so the verbose output stays in the subagent’s context, and you can choose a smaller model for a subagent."
+      },
+      {
+        "claim": "When you take a break, your prompt cache expires and the next message must reprocess the entire context window",
+        "verdict": "supported",
+        "why": "Source’s “Background token usage” section states: “When you take a break, your prompt cache expires. Your very next message has to reprocess the entire context window from scratch.”"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 56.44,
+    "transcriptMatch": 0.993,
+    "transcript": "Ever wonder why your Claude session consumes way more tokens right after you come back from a break? When you take a break, your prompt cache expires. Your very next message has to reprocess the entire context window from scratch. First, use slash clear to start fresh when switching tasks, so stale history stops adding to every subsequent message. Two, customize slash compact with focus instructions, so summarization keeps only essential code and test results. 3. Press shift tab for plan mode on complex work so Claude proposes an approach before making expensive edits. 4. Lower your thinking budget on simpler tasks with slash effort so you spend fewer tokens on deep reasoning. 5. Offload verbose operations to sub-agents on a smaller model to keep heavy logs out of your main session. These quick context habits keep your session small and cut your overall token waste. Which habit will you try first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0011/video.mp4",
+    "runs/vid_0011/preview.mp4",
+    "runs/vid_0011/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_df3ef35f310f3e141e1fab12",
+    "wa_92262cb74aae03a1148eb83d"
+  ]
+}

@@ -79,6 +79,15 @@
       "kind": "evergreen",
       "runId": "vid_0010",
       "at": "2026-11-29T21:18:39.657Z",
+      "status": "edited",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "claude-tokens",
+      "title": "Stop wasting Claude tokens",
+      "kind": "evergreen",
+      "runId": "vid_0011",
+      "at": "2026-11-29T21:50:35.477Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
     }

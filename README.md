@@ -127,12 +127,12 @@ npm run studio      # preview templates in the browser
 ## Posting (Buffer → TikTok, Instagram, YouTube; never X)
 ```
 you reply "post" ──► approval saved ──► Actions: publish ──► video → Vercel Blob (public link) ──► Buffer: one post per
-                                         (only approved runs)    channel, added to that channel's QUEUE ──► WhatsApp: "queued for Mon 19:00 London"
+                                         (only approved runs)    channel, added to that channel's QUEUE ──► WhatsApp: "queued for Tue 19:00 New York (01:00 Lagos)"
 every 6 h: publish-status ──► live links, failures, metrics (30 days) ──► WhatsApp "live on TikTok: link" ──► temp video deleted when all done
 ```
 - Secrets: `BUFFER_API_KEY` (Buffer → Settings → API) and `BLOB_READ_WRITE_TOKEN` (Vercel → project `harness` →
   Storage → `kobi-videos`). Check both: Actions → **buffer-check** (posts nothing).
-- Queue times live in Buffer (each channel's posting schedule), e.g. UK evenings. `config/harness.json → publish`
+- Queue times live in Buffer (each channel's posting schedule): US audience, so channels on the New York timezone with 19:00 + 21:00 slots to start. `config/harness.json → publish`
   lists the platforms; `enabled: false` stops all publishing.
 - Never twice: each platform's Buffer post id is saved the moment Buffer accepts it. If a platform failed or wasn't
   connected, fix it in Buffer and send `post vid_NNNN` again: only the missing ones are sent.

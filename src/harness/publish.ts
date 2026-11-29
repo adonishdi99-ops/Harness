@@ -4,7 +4,7 @@
  *   publishRun()      (publish workflow, started by "post")
  *     approved? → never twice (each platform's Buffer post id is saved as soon as Buffer accepts it) →
  *     video → Vercel Blob (public, stable URL: Buffer has no upload endpoint) → one createPost per channel, added to
- *     the channel's Buffer queue (Adonis sets the queue times in Buffer, e.g. UK evenings) → report.publish
+ *     the channel's Buffer queue (Adonis sets the queue times in Buffer: US Eastern evenings) → report.publish
  *
  *   refreshPublished() (publish-status workflow, every 6 h)
  *     each queued post: status, live link, error, metrics (Buffer refreshes metrics daily; kept for 30 days after
@@ -29,7 +29,7 @@ export type PublishedPost = {
 export type PublishState = { at: string; blobUrl?: string; blobDeleted?: boolean; posts: PublishedPost[]; notified?: string[] };
 /** Storage for the temporary public video. Injectable so tests never touch Vercel. */
 export type BlobStore = { put: (path: string, bytes: Buffer) => Promise<string>; del: (url: string) => Promise<void> };
-export type PublishConfig = { enabled: boolean; services?: Service[]; organizationId?: string };
+export type PublishConfig = { enabled: boolean; services?: Service[]; organizationId?: string; audienceTimezone?: string };
 
 const FINAL = new Set(["sent", "error", "no-channel", "failed-to-queue"]);
 const METRICS_DAYS = 30;
@@ -43,10 +43,15 @@ export async function vercelBlob(token: string): Promise<BlobStore> {
   };
 }
 
-/** "Mon 19:00" in London time: Adonis's queue slots are set for a UK/US audience. */
-export const londonTime = (iso?: string | null) => iso
-  ? new Date(iso).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " London"
-  : "";
+const CITY: Record<string, string> = { "America/New_York": "New York", "America/Los_Angeles": "Los Angeles", "Europe/London": "London", "Africa/Lagos": "Lagos" };
+/** "Tue 1 Dec, 19:00 New York (01:00 Lagos)": the audience's clock (config publish.audienceTimezone), then Adonis's. */
+export const slotTime = (iso?: string | null, tz = "America/New_York") => {
+  if (!iso) return "";
+  const d = new Date(iso), city = CITY[tz] ?? tz;
+  const there = d.toLocaleString("en-GB", { timeZone: tz, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const lagos = d.toLocaleString("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" });
+  return tz === "Africa/Lagos" ? `${there} Lagos` : `${there} ${city} (${lagos} Lagos)`;
+};
 
 export async function publishRun(opts: {
   root: string; runId: string; videoPath: string; env: Record<string, string | undefined>;
@@ -91,13 +96,13 @@ export async function publishRun(opts: {
     } catch (e) { state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: (e as Error).message }); }
     save();
   }
-  return { state, summary: summarize(opts.runId, report.topic.title, state) };
+  return { state, summary: summarize(opts.runId, report.topic.title, state, cfg.audienceTimezone) };
 }
 
 const NAME: Record<Service, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
-export function summarize(runId: string, title: string, s: PublishState): string {
+export function summarize(runId: string, title: string, s: PublishState, tz?: string): string {
   const lines = s.posts.map((p) => p.postId
-    ? `• ${NAME[p.service]}: queued${p.dueAt ? ` for ${londonTime(p.dueAt)}` : ""}${p.error ? ` (${p.error})` : ""}`
+    ? `• ${NAME[p.service]}: queued${p.dueAt ? ` for ${slotTime(p.dueAt, tz)}` : ""}${p.error ? ` (${p.error})` : ""}`
     : `• ${NAME[p.service]}: NOT queued: ${p.error ?? p.status}`);
   return [`${runId} ("${title}")`, ...lines, s.posts.some((p) => !p.postId) ? `Fix it in Buffer, then send "post ${runId}" again: only the missing ones are retried.` : ""].filter(Boolean).join("\n");
 }

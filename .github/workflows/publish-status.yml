@@ -1,0 +1,45 @@
+# Every 6 hours: what Buffer did with queued videos (live links, failures, metrics for the analytics phase).
+# Messages you on WhatsApp when a video goes live or fails, and deletes the temporary video file once every
+# platform is done (Buffer fetches it at publish time, so not before). By hand: Actions → publish-status.
+name: publish-status
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Anything queued?
+        id: any
+        run: echo "n=$(grep -l '"postId"' runs/vid_*/report.json 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.any.outputs.n != '0'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.any.outputs.n != '0'
+        run: npm ci
+      - if: steps.any.outputs.n != '0'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+        run: npx tsx src/harness/cli.ts publish-status
+      - name: Save
+        if: always() && steps.any.outputs.n != '0'
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "publish-status [skip ci]" && git pull --rebase -q && git push)

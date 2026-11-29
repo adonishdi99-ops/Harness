@@ -47,11 +47,21 @@ test("rules: exact commands are read without a model", () => {
   assert.equal(parseRules("the hook is too slow, start with the leak"), null);
 });
 
-test("'post' approves the only waiting video; nothing is published", async () => {
+test("'post' approves the only waiting video and starts publishing (Buffer); 'post' again only retries", async () => {
   const dir = sandbox([{ id: "vid_0002" }]);
-  const r = await handleCommand({ root: dir, text: "post", env: {}, fetchImpl: noModel, now: NOW });
+  const calls: [string, Record<string, string>][] = [];
+  const dispatch = async (w: string, i: Record<string, string>) => { calls.push([w, i]); };
+  const r = await handleCommand({ root: dir, text: "post", env: {}, fetchImpl: noModel, now: NOW, dispatch });
   assert.equal(status(dir, "vid_0002"), "approved");
-  assert.match(r.reply!, /Approved vid_0002.*nothing went out/s);
+  assert.match(r.reply!, /Approved vid_0002.*Queuing it on TikTok, Instagram and YouTube/s);
+  // publishing is REQUESTED, not started here: the workflow starts it after saving the approval (no race)
+  assert.equal(r.publish, "vid_0002");
+  assert.equal(calls.length, 0);
+  const again = await handleCommand({ root: dir, text: "post vid_0002", env: {}, fetchImpl: noModel, now: NOW, dispatch });
+  assert.match(again.reply!, /already approved\. Retrying the platforms that weren't queued yet; nothing is posted twice/);
+  assert.equal(again.publish, "vid_0002");
+  const redo = await handleCommand({ root: sandbox([{ id: "vid_0003" }]), text: "redo: weak hook", env: {}, fetchImpl: noModel, now: NOW, dispatch });
+  assert.equal(redo.publish, undefined, "only post publishes");
 });
 
 test("normal typing → model reads it → asks to confirm → 'yes' runs it", async () => {
@@ -210,7 +220,7 @@ test("questions get real answers from a read-only snapshot; answering never chan
   assert.match(shown, /design: 1 left \(next: "Your site looks AI-made" \[list\]\)/);
   assert.match(shown, /1\) "claude doctor now checks[\s\S]*angle: Run claude doctor[\s\S]*source: https:\/\/e\.com\/changelog/);
   assert.match(shown, /COMMANDS HE CAN SEND/);
-  assert.match(shown, /TOTALS \(use these, don't count yourself\): 2 runs; 1 awaiting-review, 1 approved\. Finished videos \(not failed\): 2\. Approved: 1\. Published to platforms: 0/);
+  assert.match(shown, /TOTALS \(use these, don't count yourself\): 2 runs; 1 awaiting-review, 1 approved\. Finished videos \(not failed\): 2\. Approved: 1\. Queued on Buffer: 0\. Live on at least one platform: 0\./);
   assert.equal(status(dir, "vid_0004"), "awaiting-review", "a question never changes a video");
   assert.equal(JSON.parse(readFileSync(join(dir, "memory/topic-ideas.json"), "utf8")).batch.ideas.length, 1, "or the ideas");
 });

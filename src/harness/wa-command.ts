@@ -96,7 +96,9 @@ export type CommandDeps = {
   /** Starts a GitHub workflow (kobi-edit, kobi). Default: GitHub REST API with GH_TOKEN. */
   dispatch?: (workflow: string, inputs: Record<string, string>) => Promise<void>;
 };
-export type CommandResult = { reply: string | null; did: string };
+/** publish: an approved run to queue on Buffer. The workflow starts the publish job AFTER saving the approval
+ *  (starting it from here would race the commit, and the publish job would see the video as not approved). */
+export type CommandResult = { reply: string | null; did: string; publish?: string };
 
 export async function githubDispatch(env: Record<string, string | undefined>, fetchImpl: typeof fetch, workflow: string, inputs: Record<string, string>) {
   const repo = env.GITHUB_REPOSITORY, token = env.GH_TOKEN;
@@ -227,17 +229,21 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
       await dispatch("kobi-edit.yml", { run_id: runId!, note: text });
       return { reply: `Editing ${runId} ("${text.slice(0, 120)}"). The new version comes back here in about 10 min.`, did: `dispatched kobi-edit ${runId}` };
     }
+    if (action === "post" && run.status === "approved") {
+      // already approved: retry publishing (only platforms that weren't queued are sent; never twice)
+      return { reply: `${runId} is already approved. Retrying the platforms that weren't queued yet; nothing is posted twice.`, did: `publish retry ${runId}`, publish: runId };
+    }
     if (run.status !== "awaiting-review") return { reply: `${runId} is already "${run.status}", so I left it alone.`, did: "not awaiting review" };
     if ((action === "redo" || action === "kill") && !text) {
       return { reply: `${action} needs a reason: it becomes a lesson the writers read. e.g. ${action}: the hook is boring`, did: "missing reason" };
     }
     review({ root: store.root, runId: runId!, decision: action as "post" | "redo" | "kill", reason: text, now: () => now });
     const replies: Record<string, string> = {
-      post: `Approved ${runId} ("${run.topic.title}"). Posting to TikTok/YouTube/Instagram isn't connected yet, so nothing went out.`,
+      post: `Approved ${runId} ("${run.topic.title}"). Queuing it on TikTok, Instagram and YouTube now; I'll message you what Buffer says in a few minutes.`,
       redo: `Okay, ${runId} is scrapped and the topic is free again. Lesson saved: "${text}". Send "make" to write a fresh one now.`,
       kill: `Killed ${runId} and dropped the topic. Lesson saved: "${text}".`,
     };
-    return { reply: replies[action], did: `review ${runId} → ${action}` };
+    return { reply: replies[action], did: `review ${runId} → ${action}`, ...(action === "post" ? { publish: runId } : {}) };
   } catch (e) {
     return { reply: `That didn't work: ${(e as Error).message.slice(0, 200)}`, did: `error: ${(e as Error).message}` };
   }
@@ -278,14 +284,16 @@ export function snapshot(store: Store, runs: KobiReport[], now: Date): string {
   for (const r of runs) {
     const j = r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : "";
     lines.push(`• ${r.id} [${r.status}] "${r.topic.title}" (${r.topic.pillar ?? r.topic.kind}, ${r.createdAt.slice(0, 10)}${j}${r.look ? `, ${r.look} look` : ""}${r.editOf ? `, edit of ${r.editOf.runId}` : ""})` +
-      (r.failure ? `\n  failed because: ${r.failure.slice(0, 160)}` : "") + (r.decision?.reason ? `\n  his reason: ${r.decision.reason.slice(0, 120)}` : ""));
+      (r.failure ? `\n  failed because: ${r.failure.slice(0, 160)}` : "") + (r.decision?.reason ? `\n  his reason: ${r.decision.reason.slice(0, 120)}` : "") +
+      (r.publish?.posts.length ? `\n  platforms: ${r.publish.posts.map((p) => `${p.service} ${p.status}${p.link ? ` ${p.link}` : ""}${p.dueAt && p.status === "scheduled" ? ` (due ${p.dueAt.slice(0, 16)}Z)` : ""}${p.error ? ` [${p.error.slice(0, 80)}]` : ""}`).join("; ")}` : ""));
   }
   if (!runs.length) lines.push("• none yet");
   // counted by code so the model never has to count (it miscounted failed runs as videos in a live test)
   const by = new Map<string, number>();
   for (const r of runs) by.set(r.status, (by.get(r.status) ?? 0) + 1);
   lines.push(`TOTALS (use these, don't count yourself): ${runs.length} runs; ${[...by].map(([k, v]) => `${v} ${k}`).join(", ") || "none"}. ` +
-    `Finished videos (not failed): ${runs.filter((r) => r.status !== "failed").length}. Approved: ${by.get("approved") ?? 0}. Published to platforms: 0 (posting isn't connected yet).`);
+    `Finished videos (not failed): ${runs.filter((r) => r.status !== "failed").length}. Approved: ${by.get("approved") ?? 0}. ` +
+    `Queued on Buffer: ${runs.filter((r) => r.publish?.posts.some((p) => p.postId)).length}. Live on at least one platform: ${runs.filter((r) => r.publish?.posts.some((p) => p.status === "sent")).length}.`);
   try {
     const t = new Topics(store.root), used = t.usedIds(), all = t.evergreen();
     lines.push("", "TOPIC QUEUE (pillars in the order they go next; inside a pillar, top = next):");

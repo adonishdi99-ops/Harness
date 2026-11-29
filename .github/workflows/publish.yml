@@ -1,0 +1,62 @@
+# Queues an APPROVED video on Buffer (TikTok, Instagram, YouTube; never X). Started automatically when you reply
+# "post" on WhatsApp or pick "post" in the review workflow. By hand: Actions → publish → run_id. Sending it again
+# only retries platforms that weren't queued; nothing is posted twice. The code refuses videos you didn't approve.
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The approved video, e.g. vid_0009"
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read # to download the video from the run that made it
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Get the video from the run that made it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^vid_[0-9]+$ ]] || { echo "run_id must look like vid_0009"; exit 1; }
+          SRC=$(jq -r '.actionsRunId // empty' "runs/$RUN_ID/report.json")
+          CANDIDATES="$SRC"
+          [ -n "$SRC" ] || CANDIDATES=$(for w in kobi.yml kobi-edit.yml; do gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 15 --json databaseId -q '.[].databaseId' 2>/dev/null; done)
+          for R in $CANDIDATES; do
+            rm -rf /tmp/art && gh run download "$R" -R "$GITHUB_REPOSITORY" -D /tmp/art 2>/dev/null || continue
+            V=$(find /tmp/art -path "*$RUN_ID/video.mp4" | head -1)
+            if [ -n "$V" ]; then echo "VIDEO=$V" >> "$GITHUB_ENV"; echo "video from run $R"; break; fi
+          done
+          [ -n "$(grep '^VIDEO=' "$GITHUB_ENV" || true)" ] || { echo "no video.mp4 for $RUN_ID in its artifact (artifacts expire after 90 days)"; exit 1; }
+      - name: Queue on Buffer
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+        run: npx tsx src/harness/cli.ts publish --run "$RUN_ID" --video "$VIDEO"
+      - name: Save (what was queued, so nothing is ever posted twice)
+        if: always()
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "publish: $RUN_ID [skip ci]" && git pull --rebase -q && git push)

@@ -100,5 +100,14 @@
     "phoneNumberId": "1484061858122462",
     "wabaId": "2025183668867811",
     "apiVersion": "v24.0"
+  },
+  "publish": {
+    "_comment": "After Adonis says post: queue on these Buffer channels (adds to each channel's Buffer queue; set the times in Buffer). X is never auto-posted. enabled=false stops all publishing.",
+    "enabled": true,
+    "services": [
+      "tiktok",
+      "instagram",
+      "youtube"
+    ]
   }
 }

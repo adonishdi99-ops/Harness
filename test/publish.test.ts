@@ -1,0 +1,132 @@
+/** Publishing after "post": Buffer (GraphQL, faked) + Vercel Blob (faked). No network, nothing real posted. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { postInput, youtubeTitle } from "../src/harness/buffer.ts";
+import { publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
+
+const repo = new URL("..", import.meta.url).pathname;
+const draft = JSON.parse(readFileSync(join(repo, "fixtures/explainer/tokens-list.draft.json"), "utf8"));
+const NOW = new Date("2026-11-30T10:00:00Z");
+
+function sandbox(decision: "post" | "redo" | null = "post"): string {
+  const dir = mkdtempSync(join(tmpdir(), "pub-"));
+  cpSync(join(repo, "config"), join(dir, "config"), { recursive: true });
+  mkdirSync(join(dir, "runs/vid_0009"), { recursive: true });
+  writeFileSync(join(dir, "runs/vid_0009/draft.json"), JSON.stringify(draft));
+  writeFileSync(join(dir, "runs/vid_0009/report.json"), JSON.stringify({ id: "vid_0009", project: "kobi", status: decision === "post" ? "approved" : "awaiting-review",
+    topic: { id: "claude-tokens", title: "Stop wasting Claude tokens", kind: "evergreen" }, ...(decision ? { decision: { decision, reason: "", at: NOW.toISOString() } } : {}) }));
+  writeFileSync(join(dir, "video.mp4"), Buffer.from("fake mp4 bytes"));
+  return dir;
+}
+const report = (dir: string) => JSON.parse(readFileSync(join(dir, "runs/vid_0009/report.json"), "utf8"));
+
+/** A fake Buffer API: answers by operation; records every createPost input. */
+function fakeBuffer(o: { channels?: { id: string; service: string; isDisconnected?: boolean; isQueuePaused?: boolean }[]; failFor?: string[]; posts?: Record<string, unknown> } = {}) {
+  const created: Record<string, unknown>[] = [], auth: string[] = [];
+  let n = 0;
+  const f = (async (_u: unknown, init?: RequestInit) => {
+    auth.push((init?.headers as Record<string, string>).authorization);
+    const { query, variables } = JSON.parse(String(init?.body));
+    const ok = (data: unknown) => Response.json({ data });
+    if (query.includes("account")) return ok({ account: { organizations: [{ id: "org1", name: "Kobi" }] } });
+    if (query.includes("Channels")) return ok({ channels: (o.channels ?? [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }, { id: "c-yt", service: "youtube" }, { id: "c-x", service: "twitter" }])
+      .map((c) => ({ name: c.service, isLocked: false, isDisconnected: false, isQueuePaused: false, timezone: "Europe/London", ...c })) });
+    if (query.includes("createPost")) {
+      created.push(variables.input);
+      const svc = (o.channels ?? []).find((c) => c.id === variables.input.channelId)?.service ?? variables.input.channelId;
+      if (o.failFor?.some((x) => String(svc).includes(x))) return ok({ createPost: { message: "Instagram needs a Business account" } });
+      return ok({ createPost: { post: { id: `p${++n}`, status: "scheduled", dueAt: "2026-11-30T19:00:00.000Z" } } });
+    }
+    if (query.includes("post(input")) return ok({ post: (o.posts ?? {})[variables.input.id] });
+    return Response.json({ errors: [{ message: "unknown query" }] });
+  }) as typeof fetch;
+  return { f, created, auth };
+}
+function fakeBlob() {
+  const puts: string[] = [], dels: string[] = [];
+  const blob: BlobStore = { put: async (p) => { puts.push(p); return `https://blob.example.com/${p}`; }, del: async (u) => { dels.push(u); } };
+  return { blob, puts, dels };
+}
+const ENV = { BUFFER_API_KEY: "buf_test" };
+
+test("only an approved video publishes; nothing is uploaded or sent otherwise", async () => {
+  for (const d of [null, "redo"] as const) {
+    const dir = sandbox(d), b = fakeBuffer(), bl = fakeBlob();
+    await assert.rejects(publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f }), /isn't approved/);
+    assert.equal(bl.puts.length + b.created.length, 0);
+  }
+  const dir = sandbox(), b = fakeBuffer(), bl = fakeBlob();
+  await assert.rejects(publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: {}, blob: bl.blob, fetchImpl: b.f }), /BUFFER_API_KEY/);
+  const cfg = JSON.parse(readFileSync(join(dir, "config/harness.json"), "utf8")); cfg.publish.enabled = false;
+  writeFileSync(join(dir, "config/harness.json"), JSON.stringify(cfg));
+  await assert.rejects(publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f }), /switched off/);
+});
+
+test("approved: video uploaded once, queued on TikTok, Instagram and YouTube (never X) with each network's settings", async () => {
+  const dir = sandbox(), b = fakeBuffer(), bl = fakeBlob();
+  const r = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f, now: NOW });
+  assert.deepEqual(bl.puts, ["kobi/vid_0009.mp4"]);
+  assert.ok(b.auth.every((a) => a === "Bearer buf_test"));
+  assert.deepEqual(b.created.map((i) => i.channelId), ["c-tt", "c-ig", "c-yt"], "X (twitter) is never auto-posted");
+  const [tt, ig, yt] = b.created as Record<string, any>[];
+  for (const i of [tt, ig, yt]) { assert.equal(i.mode, "addToQueue"); assert.equal(i.schedulingType, "automatic"); assert.equal(i.assets[0].video.url, "https://blob.example.com/kobi/vid_0009.mp4"); }
+  assert.deepEqual(tt.metadata, { tiktok: { isAiGenerated: true } });
+  assert.equal(tt.text, draft.posts.tiktok);
+  assert.deepEqual(ig.metadata.instagram, { type: "reel", shouldShareToFeed: true, isAiGenerated: true });
+  assert.deepEqual(yt.metadata.youtube, { title: "Stop wasting Claude tokens", categoryId: "27", type: "short", privacy: "public", madeForKids: false, isAiGenerated: true });
+  assert.equal(yt.assets[0].video.metadata, undefined, "YouTube takes no thumbnail offset");
+  assert.deepEqual(report(dir).publish.posts.map((p: any) => [p.service, p.postId, p.status]), [["tiktok", "p1", "scheduled"], ["instagram", "p2", "scheduled"], ["youtube", "p3", "scheduled"]]);
+  assert.match(r.summary, /TikTok: queued for Mon 30 Nov, 19:00 London/);
+  // sending "post" again changes nothing
+  const again = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f });
+  assert.match(again.summary, /already queued everywhere/);
+  assert.equal(b.created.length, 3); assert.equal(bl.puts.length, 1);
+});
+
+test("a missing or failing platform is reported, and a retry sends only that one (no duplicates, no re-upload)", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  const first = fakeBuffer({ channels: [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }], failFor: ["instagram"] });
+  const r = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: first.f });
+  assert.match(r.summary, /Instagram: NOT queued: Instagram needs a Business account/);
+  assert.match(r.summary, /YouTube: NOT queued: no connected youtube channel in Buffer/);
+  assert.match(r.summary, /send "post vid_0009" again/);
+  // he fixes Buffer (connects YouTube, switches Instagram to Business) and says post again
+  const second = fakeBuffer({ channels: [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }, { id: "c-yt", service: "youtube" }] });
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: second.f });
+  assert.deepEqual(second.created.map((i) => i.channelId), ["c-ig", "c-yt"], "Instagram + the newly connected YouTube; TikTok is not sent twice");
+  assert.deepEqual(report(dir).publish.posts.map((p: any) => p.service).sort(), ["instagram", "tiktok", "youtube"]);
+  assert.equal(bl.puts.length, 1, "the video was uploaded once");
+});
+
+test("status check: live links + metrics recorded, failures reported once, temporary video deleted only when every platform is done", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: fakeBuffer().f });
+  // TikTok sent, Instagram still queued, YouTube failed
+  const mid = fakeBuffer({ posts: {
+    p1: { id: "p1", status: "sent", sentAt: "2026-11-30T19:00:00Z", externalLink: "https://www.tiktok.com/@kobiexplains/video/1", metrics: [{ type: "views", value: 120 }, { type: "saves", value: 9 }] },
+    p2: { id: "p2", status: "scheduled", dueAt: "2026-12-01T19:00:00Z" },
+    p3: { id: "p3", status: "error", error: { message: "YouTube channel needs phone verification for Shorts" } } } });
+  const m1 = await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: mid.f, now: NOW });
+  assert.deepEqual(m1, ["vid_0009 is live on TikTok: https://www.tiktok.com/@kobiexplains/video/1", "vid_0009 FAILED on YouTube: YouTube channel needs phone verification for Shorts"]);
+  assert.deepEqual(report(dir).publish.posts[0].metrics, { views: 120, saves: 9 });
+  assert.equal(bl.dels.length, 0, "Instagram hasn't gone out yet: Buffer still needs the file");
+  assert.deepEqual(await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: mid.f, now: NOW }), [], "no repeated messages");
+  const end = fakeBuffer({ posts: { p1: { id: "p1", status: "sent", sentAt: "2026-11-30T19:00:00Z", metrics: [{ type: "views", value: 300 }] },
+    p2: { id: "p2", status: "sent", sentAt: "2026-12-01T19:00:00Z", externalLink: "https://www.instagram.com/reel/abc" } } });
+  const m2 = await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: end.f, now: new Date("2026-12-01T20:00:00Z") });
+  assert.deepEqual(m2, ["vid_0009 is live on Instagram: https://www.instagram.com/reel/abc"]);
+  assert.deepEqual(bl.dels, ["https://blob.example.com/kobi/vid_0009.mp4"]);
+  assert.equal(report(dir).publish.posts[0].metrics.views, 300, "metrics keep updating for 30 days");
+});
+
+test("captions fit each network's limit; YouTube titles/descriptions lose < and >", () => {
+  const long = { ...draft, topic: "Use <script> tags? " + "x".repeat(150), posts: { tiktok: "t".repeat(3000), instagram: "Use <b> " + "i".repeat(6000), x: "" } };
+  const tt = postInput("tiktok", "c", long, "u"), ig = postInput("instagram", "c", long, "u"), yt = postInput("youtube", "c", long, "u") as any;
+  assert.equal((tt.text as string).length, 2200);
+  assert.equal((ig.text as string).length, 2196);
+  assert.ok((yt.text as string).length <= 5000 && !/[<>]/.test(yt.text));
+  assert.ok(youtubeTitle(long).length <= 100 && !/[<>]/.test(youtubeTitle(long)));
+});

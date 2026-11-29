@@ -70,6 +70,15 @@ STRUCTURE:
   - "share": when it helps someone they know ("Send this to a friend who vibe codes").
   The sign-off ("Kobi here.") and "Follow for more" come automatically after it; don't write them.
 - End the TikTok and Instagram captions with the same ask.
+
+CAPTIONS (posts.tiktok / posts.instagram / posts.x; Instagram's text is also the YouTube description):
+- Line 1 = the search phrase people would actually type, with the KEYWORD in it ("Stop wasting Claude tokens in
+  Claude Code"), not a greeting or a vague tease. TikTok search reads the first ~100 characters.
+- Line 2 = what they get from watching (the value). Then the same question/ask as the CTA card.
+- Hashtags last, lowercase, letters/numbers only: TikTok and Instagram 3–5, X 0–2. At least one COMMUNITY tag from
+  the HASHTAGS list you're given, plus 1–3 TOPIC tags naming what's actually in the video (the tool, command or idea,
+  the way people search it). Never a BANNED tag, never a tag for something the video doesn't cover. Hashtags tell the
+  platform who the video is for; they don't make it trend, so precise beats popular.
 - Don't use the same card kind more than twice in a row.
 
 CARDS (hard limits; longer text is rejected):

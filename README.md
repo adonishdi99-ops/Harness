@@ -106,6 +106,9 @@ npm run studio      # preview templates in the browser
   `config/harness.json → kobi.trendingEvery`). Videos may only use facts from their sources; links are in the
   run summary. `memory/topics.json` stops repeats. Check every link: Actions → **topics-check**.
 - **Judge:** hook, clarity, accuracy (≥ 4), voice, visuals, cta and **save** ("would they save this?"), avg ≥ 4.
+- **Captions + hashtags (check E8):** `knowledge/hashtags.md` (you edit it): TikTok/Instagram 3–5 tags incl. at least one
+  community tag (#claudecode, #vibecoding…) plus topic tags naming what's in the video; X 0–2; banned generic tags
+  (#fyp, #viral, #ai…). First caption line = the search phrase (E4). Hashtags classify; watch time and shares push.
 - **New topics (topic scout):** Actions → **topic-scout** (daily check; acts weekly, or after 3 days when a pillar is
   down to its last topic). It reads the Claude Code changelog, Anthropic's skills repo, young fast-growing GitHub
   repos (self-hosted, text-to-speech, mcp, …) and Show HN tools; with keys, also Reddit + YouTube as "what people ask

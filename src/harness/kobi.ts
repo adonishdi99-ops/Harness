@@ -108,6 +108,7 @@ export async function writeExplainer(opts: {
     { role: "user", content: [
       topicBrief(opts.topic),
       `FACTS (the only numbers and claims allowed besides the source):\n${opts.factsMd.trim()}`,
+      opts.store.readText("knowledge/hashtags.md").trim() ? `HASHTAGS (rules + lists, checked by code as E8):\n${opts.store.readText("knowledge/hashtags.md").trim()}` : "",
       opts.store.recentLessons() ? `LESSONS FROM ADONIS'S PAST REVIEWS (follow these):\n${opts.store.recentLessons()}` : "",
       opts.store.topMistakes() ? `MOST COMMON AUTOMATIC REJECTIONS SO FAR (avoid these):\n${opts.store.topMistakes()}` : "",
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",

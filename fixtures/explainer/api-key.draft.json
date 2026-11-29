@@ -176,8 +176,8 @@
     }
   ],
   "posts": {
-    "tiktok": "Is your API key sitting in your frontend? Anyone can copy it.\nHere's how to check and fix it before you ship.\nEver leaked one? Tell me below 👇\n#vibecoding #webdev #coding",
-    "instagram": "Is your API key in your frontend? Then it's public.\nHow to check it, fix it, and what to do if it already leaked.\nEver leaked a key? Tell me in the comments.",
+    "tiktok": "Is your API key sitting in your frontend? Anyone can copy it.\nHere's how to check and fix it before you ship.\nEver leaked one? Tell me below 👇\n#vibecoding #webdev #apikeys",
+    "instagram": "Is your API key in your frontend? Then it's public.\nHow to check it, fix it, and what to do if it already leaked.\nEver leaked a key? Tell me in the comments.\n#webdev #vibecoding #apisecurity",
     "x": "Your API key in frontend code = your API key on every visitor's browser.\nHow to check it and fix it:"
   }
 }

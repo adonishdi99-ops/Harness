@@ -2,13 +2,13 @@
  * explainer.ts — Kobi explainer: draft checks, script, beat timing and the post-voice checks.
  *
  * Order matters because Gemini voice requests are scarce (10 a day):
- *   1. checkDraft()  — everything that can be judged from the words alone (E1–E5, E7). A draft that
+ *   1. checkDraft()  — everything that can be judged from the words alone (E1–E5, E7, E8). A draft that
  *                      fails here never spends a voice request.
  *   2. makeVoice()   — one request for the whole script (voice.ts), word timestamps from Whisper.
  *   3. timeBeats()   — each beat starts on its first spoken word, so cards land on the words.
  *   4. checkTiming() — E6 pacing (each card long enough to read, total length).
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
 import { DEFAULT_BANNED, NUMBER_RE, normNumber, type CheckResult, type Facts } from "../validate_scene.ts";
@@ -67,6 +67,40 @@ export function namedInSource(name: string, sourceText: string): boolean {
   const n = plain(name).trim(), src = plain(sourceText);
   if (!n) return false;
   return src.includes(` ${n} `) || new RegExp(`[^a-z0-9]${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^a-z0-9]`).test(src);
+}
+
+/** knowledge/hashtags.md: "## Community" and "## Banned" bullet lists (Adonis edits the file, not code). */
+export type HashtagRules = { community: Set<string>; banned: Set<string> };
+export function parseHashtagRules(md: string): HashtagRules {
+  const out: HashtagRules = { community: new Set(), banned: new Set() };
+  let section: keyof HashtagRules | null = null;
+  for (const l of md.split("\n")) {
+    const h = /^##\s+(\w+)/.exec(l);
+    if (h) { section = /^community$/i.test(h[1]) ? "community" : /^banned$/i.test(h[1]) ? "banned" : null; continue; }
+    const t = /^\s*-\s*#([a-z0-9_]+)\s*$/i.exec(l);
+    if (section && t) out[section].add(t[1].toLowerCase());
+  }
+  return out;
+}
+/** How many hashtags each caption may carry (min, max). TikTok/IG: a few specific; YouTube shows only 3; X: 0–2. */
+export const HASHTAG_LIMITS = { tiktok: [3, 5], instagram: [3, 5], x: [0, 2] } as const;
+const tagsIn = (s: string) => [...s.matchAll(/(^|\s)#([\p{L}\p{N}_]+)/gu)].map((m) => m[2]);
+
+/** E8: hashtags that tell the platform what the video is about (knowledge/hashtags.md), never generic noise. */
+export function checkHashtags(d: ExplainerDraft, rules: HashtagRules): string[] {
+  const e: string[] = [];
+  for (const [k, [min, max]] of Object.entries(HASHTAG_LIMITS) as [keyof typeof HASHTAG_LIMITS, readonly [number, number]][]) {
+    const tags = tagsIn(d.posts[k]);
+    if (tags.length < min || tags.length > max) e.push(`posts.${k}: use ${min}–${max} hashtags (found ${tags.length})`);
+    for (const t of tags) {
+      if (t !== t.toLowerCase() || !/^[a-z0-9]+$/.test(t)) e.push(`posts.${k}: "#${t}" must be lowercase letters/numbers only (e.g. #${t.toLowerCase().replace(/[^a-z0-9]/g, "")})`);
+      if (rules.banned.has(t.toLowerCase())) e.push(`posts.${k}: "#${t}" is banned (generic, tells the algorithm nothing); use a community or topic tag`);
+    }
+    if (new Set(tags.map((t) => t.toLowerCase())).size !== tags.length) e.push(`posts.${k}: a hashtag is repeated`);
+    if (min > 0 && rules.community.size && !tags.some((t) => rules.community.has(t.toLowerCase())))
+      e.push(`posts.${k}: include at least one community tag from knowledge/hashtags.md (e.g. #${[...rules.community].slice(0, 3).join(", #")})`);
+  }
+  return e;
 }
 
 /** What checkDraft needs to know about the topic: its format and the source text picks must come from. */
@@ -151,6 +185,13 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
       e7.push(`beat ${i + 1}: pick "${c.name}" is not named in the source pages; use only tools/steps the sources name, spelled the same way`);
   }
   checks.push({ id: "E7", pass: !e7.length, details: e7 });
+
+  // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
+  const tagFile = join(opts.root, "knowledge/hashtags.md");
+  if (existsSync(tagFile)) {
+    const e8 = checkHashtags(d, parseHashtagRules(readFileSync(tagFile, "utf8")));
+    checks.push({ id: "E8", pass: !e8.length, details: e8 });
+  }
   return { draft: d, checks };
 }
 

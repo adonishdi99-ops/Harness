@@ -1,0 +1,143 @@
+{
+  "topic": "Stop wasting Claude tokens",
+  "keyword": "tokens",
+  "beats": [
+    {
+      "say": "Ever wonder why your Claude session consumes way more tokens right after you come back from a break?",
+      "card": {
+        "kind": "hook",
+        "title": "Stop wasting Claude tokens",
+        "kicker": "5 context habits"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "tokens",
+        "break"
+      ]
+    },
+    {
+      "say": "When you take a break, your prompt cache expires. Your very next message has to reprocess the entire context window from scratch.",
+      "card": {
+        "kind": "concept",
+        "icon": "clock",
+        "word": "CACHE EXPIRES",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "cache",
+        "expires",
+        "context"
+      ]
+    },
+    {
+      "say": "First. Use `/clear` to start fresh when switching tasks so stale history stops adding to every subsequent message.",
+      "card": {
+        "kind": "pick",
+        "name": "/clear",
+        "does": "starts fresh when switching tasks",
+        "icon": "trash"
+      },
+      "kobi": "auto",
+      "keys": [
+        "/clear",
+        "fresh",
+        "tasks"
+      ]
+    },
+    {
+      "say": "Two. Customise `/compact` with focus instructions so summarization keeps only essential code and test results.",
+      "card": {
+        "kind": "pick",
+        "name": "/compact",
+        "does": "preserves essential code during summaries",
+        "icon": "refresh"
+      },
+      "kobi": "auto",
+      "keys": [
+        "/compact",
+        "summarization",
+        "code"
+      ]
+    },
+    {
+      "say": "Three. Press Shift+Tab for plan mode on complex work so Claude proposes an approach before making expensive edits.",
+      "card": {
+        "kind": "pick",
+        "name": "plan mode",
+        "does": "proposes approach before editing",
+        "icon": "brain"
+      },
+      "kobi": "auto",
+      "keys": [
+        "plan",
+        "proposes",
+        "edits"
+      ]
+    },
+    {
+      "say": "Four. Lower your thinking budget on simpler tasks with `/effort` so you spend fewer tokens on deep reasoning.",
+      "card": {
+        "kind": "pick",
+        "name": "/effort",
+        "does": "lowers thinking budget on simpler tasks",
+        "icon": "gauge"
+      },
+      "kobi": "auto",
+      "keys": [
+        "/effort",
+        "tokens",
+        "reasoning"
+      ]
+    },
+    {
+      "say": "Five. Offload verbose operations to subagents on smaller models to keep heavy logs out of your main session.",
+      "card": {
+        "kind": "pick",
+        "name": "subagents",
+        "does": "keeps verbose logs out of main session",
+        "icon": "bot"
+      },
+      "kobi": "auto",
+      "keys": [
+        "subagents",
+        "smaller",
+        "session"
+      ]
+    },
+    {
+      "say": "These quick context habits keep your session small and cut your overall token waste.",
+      "card": {
+        "kind": "concept",
+        "icon": "check",
+        "word": "TOKEN SAVER",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "habits",
+        "session",
+        "waste"
+      ]
+    },
+    {
+      "say": "Which habit will you try first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which habit will you try first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "habit",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop wasting Claude tokens with these 5 context habits.\nWhen your cache expires after a break, history reprocesses. Here is how to keep context small.\nWhich habit will you try first? 👇\n#Claude #AI #coding #devtips",
+    "instagram": "Stop wasting Claude tokens with 5 simple context habits.\nLearn how /clear, /compact, plan mode, /effort, and subagents protect your context window.\nWhich habit will you try first?",
+    "x": "Stop wasting Claude tokens with these 5 context habits:\n1. /clear\n2. /compact\n3. plan mode\n4. /effort\n5. subagents"
+  }
+}

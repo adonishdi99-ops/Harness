@@ -1,0 +1,24 @@
+# Saves Buffer's official API docs (one text file) into docs/vendor/ so code and Claude can read them
+# (the Claude sandbox can't reach developers.buffer.com; GitHub can). Re-run when Buffer changes its API.
+name: buffer-docs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          mkdir -p docs/vendor
+          curl -sSfL --max-filesize 5000000 https://developers.buffer.com/llms-full.txt -o docs/vendor/buffer-api.txt
+          wc -c docs/vendor/buffer-api.txt
+      - run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/vendor
+          git diff --cached --quiet || (git commit -m "docs: Buffer API reference (llms-full.txt) [skip ci]" && git pull --rebase -q && git push)

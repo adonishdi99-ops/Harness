@@ -58,8 +58,8 @@ const Tag: React.FC<{ P: Pal; children: React.ReactNode; s?: number }> = ({ P, c
 /** cues: local times (s) when each item should land, synced to the words Kobi says (see Explainer.revealCues);
  *  hlAt: when the important line lights up. Both optional: cards fall back to even timing. */
 type Props = { card: Card; P: Pal; t: number; dur: number; fps: number; cues?: (number | undefined)[]; hlAt?: number;
-  /** pick cards: their place in the list ("2 of 4"), counted by the template from the beats. */
-  pick?: { n: number; of: number } };
+  /** pick cards: their place in the list ("2 of 4"), counted by the template from the beats; countdown: 5 → 1. */
+  pick?: { n: number; of: number; countdown?: boolean } };
 
 export const CardView: React.FC<Props> = (p) => {
   const { card } = p;
@@ -270,12 +270,14 @@ const Shot: React.FC<C<"screenshot">> = ({ c, P, t, fps }) => {
 };
 
 /** Simple line icons in house style (not any platform's own icons). */
-const CTA_ICON: Record<"comment" | "save" | "share", string> = {
+const CTA_ICON: Record<"comment" | "save" | "share" | "follow", string> = {
   comment: "M14 16 h52 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-30 l-14 12 v-12 h-8 a8 8 0 0 1 -8 -8 v-28 a8 8 0 0 1 8 -8 z",
   save: "M22 12 h36 a6 6 0 0 1 6 6 v54 l-24 -16 l-24 16 v-54 a6 6 0 0 1 6 -6 z",
   share: "M12 40 L70 14 L52 70 L40 46 Z M40 46 L70 14",
+  // a person with a plus: follow (for Part 2)
+  follow: "M32 38 a12 12 0 1 0 0.1 0 Z M10 72 c0 -14 10 -22 22 -22 s22 8 22 22 M62 30 v20 M52 40 h20",
 };
-const CTA_LABEL = { comment: "Tell me in the comments", save: "Save this", share: "Send this to a friend" } as const;
+const CTA_LABEL = { comment: "Tell me in the comments", save: "Save this", share: "Send this to a friend", follow: "Follow for the next part" } as const;
 
 const Cta: React.FC<C<"cta">> = ({ c, P, t, fps }) => {
   const s = springAt(t, 0.1, fps, 160), bounce = Math.max(0, Math.sin((t - 0.6) * 7)) * Math.exp(-Math.max(0, t - 0.6) * 1.6) * 14;
@@ -396,7 +398,8 @@ const Pick: React.FC<C<"pick">> = ({ c, P, t, fps, pick }) => {
           fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, color: P.onAccent, opacity: t < 0.05 ? 0 : 1, transform: `scale(${1.6 - 0.6 * num}) rotate(${(1 - num) * -10}deg)` }}>
           {pick?.n ?? "•"}
         </div>
-        {pick && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, color: P.muted, letterSpacing: 2, opacity: clamp(num * 1.4) }}>OF {pick.of}</div>}
+        {pick && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, color: pick.countdown && pick.n === 1 ? P.accent : P.muted, letterSpacing: 2, opacity: clamp(num * 1.4) }}>
+          {pick.countdown ? (pick.n === 1 ? "LAST ONE" : "COUNTDOWN") : `OF ${pick.of}`}</div>}
         <div style={{ marginLeft: "auto", width: 132, height: 132, borderRadius: 34, border: `5px solid ${P.ink}`, background: P.bg, display: "flex", alignItems: "center", justifyContent: "center",
           transform: `scale(${clamp(springAt(t, 0.3, fps, 220)) * breathe})` }}>
           <Ico size={76} strokeWidth={2.2} color={P.ink} />

@@ -89,7 +89,8 @@ CARDS (hard limits; longer text is rejected):
 - checklist / steps: title ≤ 30 chars, 2–5 items of ≤ 30 chars.
 - compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do").
 - screenshot: only an asset path you were given in the brief.
-- cta: action "comment" | "save" | "share", text ≤ 40 chars (a question when action is "comment").
+- cta: action "comment" | "save" | "share" | "follow", text ≤ 40 chars (a question when action is "comment").
+  "follow" only on Part 1 of a two-part video (the topic says so); text like "Part 2: the fix. Follow!".
 - flow: optional title ≤ 30, 2–4 nodes {icon, label ≤ 14}, optional bad (1-based node where it goes wrong).
   Use it for anything that HAPPENS in steps: where data goes, what a command does, how a leak spreads.
 - concept: icon, word ≤ 16 chars (one or two words, shown huge), optional sub ≤ 40, tone "good"|"bad"|"neutral".

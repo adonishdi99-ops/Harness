@@ -18,6 +18,7 @@ import { createPost, getPost, channels as listChannels, organizations, SERVICES,
 import type { ExplainerDraft } from "../explainer.schema.ts";
 import type { KobiReport } from "./kobi.ts";
 import { Store } from "./store.ts";
+import { publishPlan, seriesMembers } from "./series.ts";
 
 type FetchLike = typeof fetch;
 export type PublishedPost = {
@@ -50,13 +51,13 @@ function wallToUtc(tz: string, y: number, m: number, d: number, hh: number, mm: 
  * Next free slot: the first configured time (in the audience's timezone) at least 20 minutes from now that no other
  * video already holds. All of a video's platforms share it.
  */
-export function nextSlot(now: Date, tz: string, slots: string[], taken: Set<number>): Date {
+export function nextSlot(now: Date, tz: string, slots: string[], taken: Set<number>, after = 0): Date {
   const local = new Date(now.getTime() + tzOffsetMin(tz, now.getTime()) * 60000); // wall clock as if UTC
   const times = slots.map((s) => s.split(":").map(Number)).sort((a, b) => a[0] * 60 + a[1] - (b[0] * 60 + b[1]));
   for (let day = 0; day < 60; day++) {
     for (const [hh, mm] of times) {
       const t = wallToUtc(tz, local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + day, hh, mm);
-      if (t >= now.getTime() + 20 * 60000 && !taken.has(t)) return new Date(t);
+      if (t >= now.getTime() + 20 * 60000 && t > after && !taken.has(t)) return new Date(t);
     }
   }
   throw new Error("no free slot in the next 60 days");
@@ -107,6 +108,17 @@ export async function publishRun(opts: {
   const path = `runs/${opts.runId}/report.json`;
   const report = store.readJson<KobiReport & { publish?: PublishState }>(path);
   if (report.decision?.decision !== "post") throw new Error(`${opts.runId} isn't approved (decision: ${report.decision?.decision ?? "none"}); only "post" publishes`);
+  // a part of a two-parter only goes out once every part is approved (publishPlan), and never before the part before it
+  let after = 0, titleSuffix = "";
+  if (report.series) {
+    const plan = publishPlan(opts.root, opts.runId);
+    if ("wait" in plan) throw new Error(plan.wait);
+    titleSuffix = ` (Part ${report.series.part})`;
+    const prev = report.series.part > 1 ? seriesMembers(store, report.series.group).get(report.series.part - 1) : undefined;
+    const prevDue = (prev?.publish?.posts ?? []).map((p) => (p.postId && p.dueAt ? Date.parse(p.dueAt) : 0));
+    if (prev && !prevDue.some((x) => x > 0)) throw new Error(`Part ${report.series.part - 1} (${prev.id}) must be queued first`);
+    after = Math.max(0, ...prevDue);
+  }
   if (!cfg.enabled) throw new Error("publishing is switched off (config/harness.json → publish.enabled)");
   const key = opts.env.BUFFER_API_KEY;
   if (!key) throw new Error("BUFFER_API_KEY is not set (GitHub secret)");
@@ -131,7 +143,7 @@ export async function publishRun(opts: {
   if (cfg.slots?.length) {
     const tz = cfg.audienceTimezone ?? "America/New_York";
     const have = state.posts.find((p) => p.postId && p.dueAt && Date.parse(p.dueAt) > now.getTime() + 10 * 60000)?.dueAt;
-    dueAt = have ?? nextSlot(now, tz, cfg.slots, takenSlots(store, opts.runId)).toISOString();
+    dueAt = have ?? nextSlot(now, tz, cfg.slots, takenSlots(store, opts.runId), after).toISOString();
   }
   const o = { key, fetchImpl: opts.fetchImpl };
   const orgId = cfg.organizationId ?? (await organizations(o))[0]?.id;
@@ -142,7 +154,7 @@ export async function publishRun(opts: {
     const ch = chans.find((c) => c.service === service && !c.isDisconnected && !c.isLocked);
     if (!ch) { state.posts.push({ service, status: "no-channel", error: `no connected ${service} channel in Buffer` }); continue; }
     try {
-      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl, dueAt), o);
+      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl, dueAt, titleSuffix), o);
       if (r.post) state.posts.push({ service, channelId: ch.id, postId: r.post.id, status: r.post.status,
         // Buffer's answer if it gives one, otherwise the time we asked for
         dueAt: r.post.dueAt ?? dueAt,

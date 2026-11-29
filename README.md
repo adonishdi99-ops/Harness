@@ -106,6 +106,9 @@ npm run studio      # preview templates in the browser
   `config/harness.json → kobi.trendingEvery`). Videos may only use facts from their sources; links are in the
   run summary. `memory/topics.json` stops repeats. Check every link: Actions → **topics-check**.
 - **Judge:** hook, clarity, accuracy (≥ 4), voice, visuals, cta and **save** ("would they save this?"), avg ≥ 4.
+- **Formats:** add `| list`, `| countdown` (5 → 1, best last) or `| parts` (Part 1 + Part 2 in one run, check E9:
+  Part 1 ends on "follow for Part 2", Part 2 opens with a recap; both must be approved before either posts) to a
+  topic line. Edits of a part stay linked to it (`src/harness/series.ts`).
 - **Captions + hashtags (check E8):** `knowledge/hashtags.md` (you edit it): TikTok/Instagram 3–5 tags incl. at least one
   community tag (#claudecode, #vibecoding…) plus topic tags naming what's in the video; X 0–2; banned generic tags
   (#fyp, #viral, #ai…). First caption line = the search phrase (E4). Hashtags classify; watch time and shares push.

@@ -21,8 +21,11 @@ export type Topic = {
   kind: "evergreen" | "trending";
   /** evergreen only: the "## pillar:" heading it sits under ("general" if none). */
   pillar?: string;
-  /** "list" = a "save this" video: 3–5 named tools/steps, each on its own "pick" card (check E7). */
-  format?: "list";
+  /** "list" = a "save this" video: 3–5 named tools/steps, each on its own "pick" card (check E7).
+   *  "countdown" = the same, counted down 5 → 1, the strongest last. "parts" = one topic, two videos (Part 1, Part 2). */
+  format?: "list" | "countdown" | "parts";
+  /** Set by the run for a "parts" topic: which part this video is, and (for Part 2) what Part 1 said. */
+  part?: { n: number; of: number; previous?: string[] };
   /** All source text the writer, judge and fact-check see. With several pages, each is headed "=== SOURCE n: url ===". */
   source?: { url: string; title: string; site: string; points: number; text: string };
   /** Every page behind `source` (several for list topics), for the review links. */
@@ -45,15 +48,16 @@ export function parseEvergreen(md: string): EvergreenTopic[] {
     if (h) { pillar = h[1].toLowerCase(); return []; }
     if (!/^\s*-\s*[a-z0-9-]+\s*\|/.test(l)) return [];
     const f = l.replace(/^\s*-\s*/, "").split("|").map((x) => x.trim());
-    const list = f.length === 5 && f[4] === "list";
-    if (f.length < 3 || f.length > 5 || (f.length === 5 && !list) || f.some((x) => !x)) return [];
+    const fmt = f.length === 5 && ["list", "countdown", "parts"].includes(f[4]) ? (f[4] as "list" | "countdown" | "parts") : undefined;
+    const list = fmt === "list" || fmt === "countdown";
+    if (f.length < 3 || f.length > 5 || (f.length === 5 && !fmt) || f.some((x) => !x)) return [];
     const urls = f[3] ? f[3].split(/\s+/) : [];
     if (urls.length && !urls.every((u) => /^https:\/\/\S+$/.test(u))) {
       if (list) return []; // a list topic with a bad link would be written from memory: drop it
       urls.length = 0;
     }
     if (list && !urls.length) return [];
-    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, pillar, ...(list ? { format: "list" as const } : {}),
+    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, pillar, ...(fmt ? { format: fmt } : {}),
       ...(urls.length ? { sourceUrl: urls[0], sourceUrls: urls } : {}) }];
   });
 }

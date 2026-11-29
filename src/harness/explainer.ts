@@ -24,6 +24,10 @@ export type ExplainerScene = {
   voice: VoiceData;
   outro: import("../remotion/parts/Outro.tsx").OutroData;
   beats: TimedBeat[];
+  /** Two-part videos: "PART 1 OF 2" badge. */
+  part?: { n: number; of: number };
+  /** Countdown list: pick cards count down (5 → 1), the last one labelled. */
+  countdown?: boolean;
 };
 
 const wordsOf = (s: string) => stripTags(s).split(/\s+/).filter(Boolean);
@@ -104,7 +108,7 @@ export function checkHashtags(d: ExplainerDraft, rules: HashtagRules): string[] 
 }
 
 /** What checkDraft needs to know about the topic: its format and the source text picks must come from. */
-export type DraftTopic = { format?: "list"; source?: { text: string } };
+export type DraftTopic = { format?: "list" | "countdown" | "parts"; source?: { text: string }; part?: { n: number; of: number } };
 
 /** E1–E5 and E7: checks that need no audio. `root` is the repo (screenshots are looked up in public/). */
 export function checkDraft(input: unknown, opts: { facts: Facts; root: string; topic?: DraftTopic }): { draft?: ExplainerDraft; checks: CheckResult[] } {
@@ -121,6 +125,8 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   const last = d.beats[d.beats.length - 1].card, ctas = d.beats.filter((b) => b.card.kind === "cta").length;
   if (last.kind !== "cta" || ctas !== 1) e2.push(`the last beat must be the only "cta" card (found ${ctas}, last is ${last.kind})`);
   if (last.kind === "cta" && last.action === "comment" && !last.text.trim().endsWith("?")) e2.push(`cta "comment" text must be a question viewers can answer`);
+  if (last.kind === "cta" && last.action === "follow" && !(opts.topic?.part && opts.topic.part.n < opts.topic.part.of))
+    e2.push(`cta "follow" is only for Part 1 of a two-part video; use comment, save or share`);
   d.beats.forEach((b, i) => {
     const c = b.card, sayWords = new Set(wordsOf(b.say).map(norm));
     if (c.kind === "code" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the card has ${c.lines.length} lines`);
@@ -139,6 +145,8 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   const picks = d.beats.filter((b) => b.card.kind === "pick").length;
   const allowed = new Set(opts.facts.allowedNumbers);
   for (let n = 1; n <= picks; n++) allowed.add(normNumber(String(n)));
+  // a two-parter may say "Part 1" / "Part 2": counted from the format, not invented
+  for (let n = 1; n <= (opts.topic?.part?.of ?? 0); n++) allowed.add(normNumber(String(n)));
   const banned = [...new Set([...DEFAULT_BANNED, ...opts.facts.bannedPhrases])];
   for (const { where, text, numbers } of texts(d)) {
     const lower = text.toLowerCase();
@@ -172,7 +180,7 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   // fetched source pages. Plain string matching, before any model sees it: no invented tools, ever.
   const e7: string[] = [];
   const pickBeats = d.beats.map((b, i) => ({ c: b.card, i })).filter((x) => x.c.kind === "pick");
-  if (opts.topic?.format === "list" && (pickBeats.length < LIST_PICKS.min || pickBeats.length > LIST_PICKS.max))
+  if ((opts.topic?.format === "list" || opts.topic?.format === "countdown") && (pickBeats.length < LIST_PICKS.min || pickBeats.length > LIST_PICKS.max))
     e7.push(`this is a "save this" list: use ${LIST_PICKS.min}–${LIST_PICKS.max} "pick" cards, one per tool or step (found ${pickBeats.length})`);
   const seen = new Set<string>();
   for (const { c, i } of pickBeats) {
@@ -185,6 +193,22 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
       e7.push(`beat ${i + 1}: pick "${c.name}" is not named in the source pages; use only tools/steps the sources name, spelled the same way`);
   }
   checks.push({ id: "E7", pass: !e7.length, details: e7 });
+
+  // E9 two-parters: Part 1 sends viewers to Part 2 (and says so out loud); Part 2 opens by connecting to Part 1.
+  // The badge ("PART 1 OF 2") is drawn by the template; these are the words.
+  const part = opts.topic?.part;
+  if (part) {
+    const e9: string[] = [];
+    const spoken = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
+    const mentions = (s: string, n: number) => new RegExp(`\\bpart (${n}|${["zero", "one", "two", "three"][n]})\\b`).test(spoken(s));
+    if (part.n < part.of) {
+      if (last.kind !== "cta" || last.action !== "follow") e9.push(`Part ${part.n}: the last card must be a "follow" cta ("Part ${part.n + 1}: …, follow so you don't miss it")`);
+      if (!mentions(d.beats[d.beats.length - 1].say, part.n + 1)) e9.push(`Part ${part.n}: the last line must say what Part ${part.n + 1} shows ("in part ${part.n + 1}, …")`);
+    }
+    if (part.n > 1 && !mentions(d.beats[0].say, part.n - 1) && !mentions(d.beats[1]?.say ?? "", part.n - 1))
+      e9.push(`Part ${part.n}: open with a one-line recap of Part ${part.n - 1} ("In part ${part.n - 1}, …") in the first or second beat`);
+    checks.push({ id: "E9", pass: !e9.length, details: e9 });
+  }
 
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");

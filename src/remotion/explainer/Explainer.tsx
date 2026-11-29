@@ -134,7 +134,7 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
 const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
   steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", pick: "THE LIST", cta: "YOUR TURN" };
 
-const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number }> = ({ beats, t, P, fps, end }) => {
+const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number; part?: { n: number; of: number } }> = ({ beats, t, P, fps, end, part }) => {
   const i = Math.max(0, beats.findIndex((b) => t >= b.t0 && t < b.t1));
   if (t >= end) return null;
   const usesChapters = beats.some((b) => b.chapter);
@@ -145,6 +145,9 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
   const k = spring({ frame: Math.round((t - startedAt) * fps), fps, config: { damping: 16, stiffness: 200 } });
   return (
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
+      {part && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.accent, color: P.onAccent, padding: "9px 18px", borderRadius: 999 }}>
+        PART {part.n} OF {part.of}
+      </div>}
       {label && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.ink, color: P.bg, padding: "9px 18px", borderRadius: 999,
         transform: `translateY(${(1 - k) * -14}px)`, opacity: clamp(k * 1.4) }}>
         {label}
@@ -180,11 +183,11 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
   });
 }
 
-/** A pick card's place in its list: "2 of 4", counted over the whole video. */
-function pickPlace(beats: TimedBeat[], i: number): { n: number; of: number } | undefined {
+/** A pick card's place in its list: "2 of 4", counted over the whole video. A countdown counts down: 4, 3, 2, 1. */
+function pickPlace(beats: TimedBeat[], i: number, countdown = false): { n: number; of: number; countdown?: boolean } | undefined {
   if (beats[i].card.kind !== "pick") return undefined;
-  const all = beats.filter((b) => b.card.kind === "pick");
-  return { n: beats.slice(0, i + 1).filter((b) => b.card.kind === "pick").length, of: all.length };
+  const of = beats.filter((b) => b.card.kind === "pick").length, k = beats.slice(0, i + 1).filter((b) => b.card.kind === "pick").length;
+  return countdown ? { n: of - k + 1, of, countdown: true } : { n: k, of };
 }
 
 /** When the important line lights up: the first caption key Kobi says in this beat. */
@@ -299,7 +302,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
         </Sequence>
       ))}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${P.line} 2.5px, transparent 2.5px)`, backgroundSize: "44px 44px" }} />
-      <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} />
+      <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} part={scene.part} />
       <Captions scene={scene} t={t} P={P} fps={fps} />
       {beat && t < D && (() => {
         const bi = scene.beats.indexOf(beat), prev = bi > 0 ? scene.beats[bi - 1] : undefined;
@@ -313,7 +316,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
               <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
                 <div style={{ position: "absolute", inset: 0, transform: drift }}>
                   <div style={{ position: "absolute", inset: 0, ...firstAndLast(b) }}>
-                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} pick={pickPlace(scene.beats, scene.beats.indexOf(b))} />
+                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} pick={pickPlace(scene.beats, scene.beats.indexOf(b), scene.countdown)} />
                   </div>
                 </div>
               </div>

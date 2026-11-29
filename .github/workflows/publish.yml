@@ -28,21 +28,24 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Get the video from the run that made it
+      - name: Get the videos (a two-parter brings every part)
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
         run: |
           [[ "$RUN_ID" =~ ^vid_[0-9]+$ ]] || { echo "run_id must look like vid_0009"; exit 1; }
-          SRC=$(jq -r '.actionsRunId // empty' "runs/$RUN_ID/report.json")
-          CANDIDATES="$SRC"
-          [ -n "$SRC" ] || CANDIDATES=$(for w in kobi.yml kobi-edit.yml; do gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 15 --json databaseId -q '.[].databaseId' 2>/dev/null; done)
-          for R in $CANDIDATES; do
-            rm -rf /tmp/art && gh run download "$R" -R "$GITHUB_REPOSITORY" -D /tmp/art 2>/dev/null || continue
-            V=$(find /tmp/art -path "*$RUN_ID/video.mp4" | head -1)
-            if [ -n "$V" ]; then echo "VIDEO=$V" >> "$GITHUB_ENV"; echo "video from run $R"; break; fi
+          mkdir -p /tmp/art
+          for ID in $(npx tsx src/harness/cli.ts publish-plan --run "$RUN_ID"); do
+            [[ "$ID" =~ ^vid_[0-9]+$ ]] || continue
+            SRC=$(jq -r '.actionsRunId // empty' "runs/$ID/report.json")
+            CANDIDATES="$SRC"
+            [ -n "$SRC" ] || CANDIDATES=$(for w in kobi.yml kobi-edit.yml; do gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 15 --json databaseId -q '.[].databaseId' 2>/dev/null; done)
+            for R in $CANDIDATES; do
+              [ -n "$(find /tmp/art -path "*$ID/video.mp4" | head -1)" ] && break
+              gh run download "$R" -R "$GITHUB_REPOSITORY" -D "/tmp/art/$R" 2>/dev/null || continue
+            done
+            [ -n "$(find /tmp/art -path "*$ID/video.mp4" | head -1)" ] && echo "video for $ID found" || echo "no video.mp4 for $ID (artifacts expire after 90 days)"
           done
-          [ -n "$(grep '^VIDEO=' "$GITHUB_ENV" || true)" ] || { echo "no video.mp4 for $RUN_ID in its artifact (artifacts expire after 90 days)"; exit 1; }
       - name: Queue on Buffer
         env:
           RUN_ID: ${{ inputs.run_id }}
@@ -50,7 +53,7 @@ jobs:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
-        run: npx tsx src/harness/cli.ts publish --run "$RUN_ID" --video "$VIDEO"
+        run: npx tsx src/harness/cli.ts publish --run "$RUN_ID" --video-dir /tmp/art
       - name: Save (what was queued, so nothing is ever posted twice)
         if: always()
         env:

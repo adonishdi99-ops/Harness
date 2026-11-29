@@ -350,3 +350,31 @@ test("no unjudged videos: if no model can judge, the run fails instead of shippi
   assert.equal(r.status, "failed");
   assert.match(r.failure!, /judge unavailable.*not shipping an unjudged video/);
 });
+
+test("topic flags: | countdown and | parts", () => {
+  const t = parseEvergreen("- a | A | angle | https://e.com/a | countdown\n- b | B | angle | https://e.com/b | parts\n- c | C | angle | https://e.com/c | sequel");
+  assert.deepEqual(t.map((x) => [x.id, x.format]), [["a", "countdown"], ["b", "parts"]]);
+});
+
+test("a 'parts' topic makes Part 1 and Part 2 in one run: linked, Part 2's writer sees Part 1, both badged", async () => {
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: ship-safe\n- key-leak | Your API key is public | angle | https://docs.example.com/keys | parts\n");
+  const p1 = structuredClone(good), p2 = structuredClone(good);
+  const last = p1.beats[p1.beats.length - 1];
+  last.say = "That's the leak. In part two, I'll show you how to move the key to a server route.";
+  last.card = { kind: "cta", action: "follow", text: "Part 2: the fix. Follow!" }; last.keys = [];
+  p2.beats[0].say = "In part one, we saw your API key sitting in the browser. " + p2.beats[0].say;
+  const prompts: string[] = [];
+  const llm = fakeFetch({ worker: [p1, p2], judge: [verdict(5), verdict(5)] });
+  const spy = (async (u: unknown, init?: RequestInit) => { if (init?.body) prompts.push(String(init.body)); return llm(u as string, init); }) as typeof fetch;
+  const r2 = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW }))!;
+  assert.equal(r2.status, "awaiting-review", r2.failure);
+  const r1 = JSON.parse(readFileSync(join(root, "runs/vid_0001/report.json"), "utf8"));
+  assert.equal(r1.status, "awaiting-review");
+  assert.deepEqual([r1.series.part, r2.series!.part, r1.series.group === r2.series!.group], [1, 2, true]);
+  const writerPrompts = prompts.filter((b) => /FORMAT: PART/.test(b));
+  assert.match(writerPrompts[0], /FORMAT: PART 1 OF 2/);
+  assert.match(writerPrompts.at(-1)!, /FORMAT: PART 2 OF 2[\s\S]*PART 1 SAID[\s\S]*In part two, I'll show you/);
+  const scene2 = JSON.parse(readFileSync(join(root, `runs/${r2.id}/scene.json`), "utf8"));
+  assert.deepEqual(scene2.part, { n: 2, of: 2 });
+});

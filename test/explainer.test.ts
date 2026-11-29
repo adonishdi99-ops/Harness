@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { checkDraft, checkTiming, explainerScript, namedInSource, previewVoice, timeBeats } from "../src/harness/explainer.ts";
+import { checkDraft, checkHashtags, checkTiming, explainerScript, namedInSource, parseHashtagRules, previewVoice, timeBeats } from "../src/harness/explainer.ts";
 import { parseFacts } from "../src/validate_scene.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -123,4 +123,21 @@ test("E3 + picks: the list's own count and item numbers may be digits; other num
   assert.match(checkDraft(d, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E3")!.details.join(), /number "9"/);
   const n = list(); n.beats[2].say = "Number one. " + n.beats[2].say.slice("First. ".length);
   assert.match(checkDraft(n, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E3")!.details.join(), /banned phrase "number one"/);
+});
+
+test("E8 hashtags: your rules in knowledge/hashtags.md — 3–5 specific tags, a community tag, nothing generic", () => {
+  const rules = parseHashtagRules(readFileSync(`${repo}knowledge/hashtags.md`, "utf8"));
+  assert.ok(rules.community.has("claudecode") && rules.community.has("vibecoding"));
+  assert.ok(rules.banned.has("fyp") && rules.banned.has("viral") && rules.banned.has("ai"));
+  const e8 = (posts: Record<string, string>) => { const d = list(); d.posts = { ...d.posts, ...posts }; return checkHashtags(d, rules).join("\n"); };
+  assert.equal(e8({}), "", "the sample list draft follows the rules");
+  assert.match(e8({ tiktok: "Stop wasting Claude tokens\n#fyp #viral #claudecode" }), /"#fyp" is banned[\s\S]*"#viral" is banned/);
+  assert.match(e8({ tiktok: "Stop wasting Claude tokens\n#claudecode" }), /posts\.tiktok: use 3–5 hashtags \(found 1\)/);
+  assert.match(e8({ instagram: "Claude tokens\n#a1 #b2 #c3 #d4 #e5 #f6" }), /posts\.instagram: use 3–5 hashtags \(found 6\)/);
+  assert.match(e8({ tiktok: "Claude tokens\n#Claude #tokens #promptengineering" }), /"#Claude" must be lowercase[\s\S]*include at least one community tag/);
+  assert.match(e8({ x: "Claude tokens #claudecode #vibecoding #webdev" }), /posts\.x: use 0–2 hashtags \(found 3\)/);
+  assert.match(e8({ tiktok: "Claude tokens\n#claudecode #tokens #claudecode" }), /repeated/);
+  // and it's part of checkDraft (the writer gets these errors back and fixes them)
+  const d = list(); d.posts.tiktok = "Claude tokens going fast?\n#fyp #foryou #viral";
+  assert.match(checkDraft(d, { facts, root: repo, topic: listTopic }).checks.find((c) => c.id === "E8")!.details.join(), /banned/);
 });

@@ -10,3 +10,6 @@ Written from Adonis's review decisions (redo/kill reasons). Workers read the mos
 
 ## 2026-11-28 · vid_0008 · pillar=trending · status=kill
 - reason: made before the overhaul
+
+## 2026-11-29 · vid_0011 · pillar=evergreen · status=kill
+- reason: superseded by vid_0012.

@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-11-29T21:50:35.477Z",
-  "status": "awaiting-review",
+  "status": "killed",
   "topic": {
     "id": "claude-tokens",
     "title": "Stop wasting Claude tokens",
@@ -200,5 +200,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjlGMzZFNjBFNUM4MjYxNzkxMAA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjNCMzRFODVEQTAxQ0Y3MTMxMAA="
-  ]
+  ],
+  "decision": {
+    "decision": "kill",
+    "reason": "superseded by vid_0012.",
+    "at": "2026-11-29T23:41:31.529Z"
+  }
 }

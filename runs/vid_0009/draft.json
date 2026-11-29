@@ -1,0 +1,158 @@
+{
+  "topic": "Stop wasting Claude tokens",
+  "keyword": "tokens",
+  "beats": [
+    {
+      "say": "Ever notice your Claude session eating tokens even when you’re idle?",
+      "card": {
+        "kind": "hook",
+        "title": "Wasting Claude tokens?",
+        "kicker": "Stop the bleed"
+      },
+      "kobi": "auto",
+      "keys": [
+        "tokens",
+        "idle"
+      ]
+    },
+    {
+      "say": "You can see exactly how many tokens you’ve used with `/usage`.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /usage"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "tokens",
+        "used"
+      ]
+    },
+    {
+      "say": "Long sessions keep growing, and each request re‑processes the whole history, inflating token use.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "TOKEN LEAK",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "sessions",
+        "token",
+        "use"
+      ]
+    },
+    {
+      "say": "Clear between unrelated tasks with `/clear` so old context doesn’t add to every new request, and you’ll see a drop in per‑message cost.",
+      "card": {
+        "kind": "pick",
+        "name": "/clear",
+        "does": "starts fresh, removes stale context",
+        "icon": "trash"
+      },
+      "kobi": "auto",
+      "keys": [
+        "clear",
+        "context",
+        "cost"
+      ]
+    },
+    {
+      "say": "Add focus instructions via `/compact` to keep only code and API snippets when Claude summarizes, this stops Claude from summarizing irrelevant logs.",
+      "card": {
+        "kind": "pick",
+        "name": "/compact",
+        "does": "keeps only essential parts during summarization",
+        "icon": "refresh"
+      },
+      "kobi": "auto",
+      "keys": [
+        "compact",
+        "code",
+        "API"
+      ]
+    },
+    {
+      "say": "Use plan mode for complex jobs; Claude outlines a plan first, preventing costly re‑writes, and it also gives you a chance to approve before any code changes.",
+      "card": {
+        "kind": "pick",
+        "name": "plan mode",
+        "does": "shows a plan before editing",
+        "icon": "brain"
+      },
+      "kobi": "auto",
+      "keys": [
+        "plan",
+        "mode",
+        "outlines"
+      ]
+    },
+    {
+      "say": "Move detailed workflow notes out of `CLAUDE.md` into skills so they load only when needed, shrinking the base session and saving tokens on every edit.",
+      "card": {
+        "kind": "pick",
+        "name": "CLAUDE.md",
+        "does": "stores instructions in on‑demand skills",
+        "icon": "file"
+      },
+      "kobi": "auto",
+      "keys": [
+        "CLAUDE.md",
+        "skills",
+        "base",
+        "tokens"
+      ]
+    },
+    {
+      "say": "Delegate heavy tasks to subagents and pick a smaller model for them, keeping the main session lean; summaries from subagents cost far fewer tokens than full logs.",
+      "card": {
+        "kind": "pick",
+        "name": "subagents",
+        "does": "runs verbose work in separate, smaller models",
+        "icon": "bot"
+      },
+      "kobi": "auto",
+      "keys": [
+        "subagents",
+        "smaller",
+        "model",
+        "tokens"
+      ]
+    },
+    {
+      "say": "These habits keep your context tight and slash token waste.",
+      "card": {
+        "kind": "concept",
+        "icon": "check",
+        "word": "TOKEN SAVER",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "habits",
+        "context",
+        "waste"
+      ]
+    },
+    {
+      "say": "Which habit will you try first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which habit will you try first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "habit",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop wasting Claude tokens with these five quick habits.\nHere is how to keep context small and cut costs.\nWhich habit will you try first? 👇\n#Claude #AI #coding #devtips",
+    "instagram": "Stop wasting Claude tokens with these five simple context habits.\nHow to clear context, compact history, use plan mode, offload to skills, and run subagents.\nWhich habit will you try first?",
+    "x": "Stop wasting Claude tokens with these five context habits:\n1. /clear\n2. /compact\n3. plan mode\n4. CLAUDE.md to skills\n5. subagents"
+  }
+}

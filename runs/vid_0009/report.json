@@ -1,0 +1,244 @@
+{
+  "id": "vid_0009",
+  "briefId": "claude-tokens",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-28T23:53:17.981Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-tokens",
+    "title": "Stop wasting Claude tokens",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "format": "list",
+    "source": {
+      "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+      "title": "Stop wasting Claude tokens",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/costs.md#reduce-token-usage",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 12,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46203666441",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "/usage",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/usage\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "`/usage` shows exactly how many tokens you’ve used",
+        "verdict": "supported",
+        "why": "Source docs list `/usage` as the command to check current token usage."
+      },
+      {
+        "claim": "`/clear` starts fresh and removes stale context, reducing per‑message cost",
+        "verdict": "supported",
+        "why": "Source states \"Use `/clear` to start fresh when switching to unrelated work\"."
+      },
+      {
+        "claim": "`/compact` keeps only essential parts (code, API snippets) during summarization",
+        "verdict": "supported",
+        "why": "Source describes `/compact Focus on code samples and API usage` as a way to tell Claude what to preserve during summarization."
+      },
+      {
+        "claim": "Plan mode shows a plan before editing, preventing costly rewrites",
+        "verdict": "supported",
+        "why": "Source recommends using plan mode for complex tasks, noting Claude outlines a plan first for approval."
+      },
+      {
+        "claim": "`CLAUDE.md` stores instructions at session start; moving them to skills loads on‑demand and shrinks base session context",
+        "verdict": "supported",
+        "why": "Source explains that CLAUDE.md is loaded into context at session start, while skills load only when invoked, reducing base context size."
+      },
+      {
+        "claim": "Subagents run verbose work in separate, smaller models and their summaries cost far fewer tokens than full logs",
+        "verdict": "supported",
+        "why": "Source advises delegating heavy tasks to subagents and choosing a smaller model for them, noting that only a summary returns to the main conversation, saving tokens."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "errors": [
+          "E2: beat 6: key \"outline\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"context\" is not a word in its \"say\" line",
+          "E4: posts.x: first line is missing the keyword \"tokens\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Hook is good but could be tighter by mentioning token waste directly",
+      "Consider adding a brief visual for `/usage` as a pick to keep consistency"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 66.69,
+    "transcriptMatch": 0.994,
+    "transcript": "Ever notice your Claude session eating tokens even when you're idle? You can see exactly how many tokens you've used with slash usage. Long sessions keep growing, and each request reprocesses the whole history, inflating token use. Clear between unrelated tasks with slash clear, so old context doesn't add to every new request. And you'll see a drop in per-message cost. Add focus instructions via slash compact to keep only code and API snippets when Claude summarizes. This stops Claude from summarizing irrelevant logs. Use plan mode for complex jobs. Claude outlines a plan first, preventing costly rewrites, and it also gives you a chance to approve before any code changes. Move detailed workflow nodes out of Claude.md into skills so they load only when needed, shrinking the base session and saving tokens on every edit. Delegate heavy tasks to sub-agents and pick a smaller model for them, keeping the main session lean. Summaries from subagents cost far fewer tokens than full logs. These habits keep your context tight and slash token waste. Which habit will you try first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0009/video.mp4",
+    "runs/vid_0009/preview.mp4",
+    "runs/vid_0009/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjlBQjNEQkFFN0NFNEU4NUIzMAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkJGREQ5NTRDNDZEOEU1RUM3RgA="
+  ]
+}

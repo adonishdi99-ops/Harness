@@ -10,7 +10,7 @@ import React from "react";
 import { spring } from "remotion";
 import { applyTheme, mascotSvg, EYE_CENTER, SL, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
-export type PoseName = "wave" | "neutral" | "pointAt" | "pointAtL" | "thinking" | "shocked";
+export type PoseName = "wave" | "neutral" | "smile" | "pointAt" | "pointAtL" | "thinking" | "shocked";
 export type PoseKey = [number, PoseName, Pt?];
 export type LookKey = [number, Pt];
 export type Placement = { left: number; top: number; width: number };
@@ -21,6 +21,8 @@ const DOWN_R: ArmPose = { e: [278, 452], w: [282, 530] };
 const POSES: Record<PoseName, Pose> = {
   wave: { L: DOWN_L, R: { e: [306, 446], w: [316, 364], hand: { type: "palm", twist: 2 } }, brow: [3, 3], tilt: -3, expr: "grin", wave: true },
   neutral: { L: DOWN_L, R: DOWN_R, brow: [0, 0], tilt: 0 },
+  /** Arms down, open grin (profile picture, friendly beats). */
+  smile: { L: DOWN_L, R: DOWN_R, brow: [2, 2], tilt: -2, expr: "grin" },
   pointAt: { L: DOWN_L, R: { e: [310, 446], w: [316, 362], hand: { type: "point" } }, brow: [0, 6], tilt: -2, lean: 2.5 },
   /** Mirror of pointAt: points with the left arm (used when the target is on his left). */
   pointAtL: { L: { e: [90, 446], w: [84, 362], hand: { type: "point", flip: -1 } }, R: DOWN_R, brow: [6, 0], tilt: 2, lean: -2.5 },

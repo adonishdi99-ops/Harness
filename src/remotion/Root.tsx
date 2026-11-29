@@ -4,7 +4,8 @@
  * (Policy checks H4–H12 still run before this, in validate_scene.)
  */
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { Pfp } from "./Pfp.tsx";
 import example from "../../fixtures/good.scene.json";
 import { FPS, HEIGHT, SceneSchema, WIDTH, type Scene } from "../scene.schema.ts";
 import "./fonts.ts";
@@ -51,5 +52,6 @@ export const Root: React.FC = () => (
     defaultProps={explainerFixture as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(explainerSeconds(props as unknown as ExplainerScene) * FPS) })}
   />
+  <Still id="Pfp" component={Pfp} width={1080} height={1080} />
   </>
 );

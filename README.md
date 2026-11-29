@@ -132,7 +132,9 @@ every 6 h: publish-status ──► live links, failures, metrics (30 days) ─�
 ```
 - Secrets: `BUFFER_API_KEY` (Buffer → Settings → API) and `BLOB_READ_WRITE_TOKEN` (Vercel → project `harness` →
   Storage → `kobi-videos`). Check both: Actions → **buffer-check** (posts nothing).
-- Queue times live in Buffer (each channel's posting schedule): US audience, so channels on the New York timezone with 19:00 + 21:00 slots to start. `config/harness.json → publish`
+- Times are set by the harness, not Buffer's queue: each video gets the next free `publish.slots` time (19:00 / 21:00
+  New York, `publish.audienceTimezone`), all platforms at once, never two videos in one slot. Buffer's own default slots
+  were random times in Lagos time (e.g. 00:51 New York), and its API can't change them. `config/harness.json → publish`
   lists the platforms; `enabled: false` stops all publishing.
 - Never twice: each platform's Buffer post id is saved the moment Buffer accepts it. If a platform failed or wasn't
   connected, fix it in Buffer and send `post vid_NNNN` again: only the missing ones are sent.

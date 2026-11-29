@@ -79,7 +79,8 @@ test("approved: video uploaded once, queued on TikTok, Instagram and YouTube (ne
   assert.deepEqual(yt.metadata.youtube, { title: "Stop wasting Claude tokens", categoryId: "27", type: "short", privacy: "public", madeForKids: false, isAiGenerated: true });
   assert.equal(yt.assets[0].video.metadata, undefined, "YouTube takes no thumbnail offset");
   assert.deepEqual(report(dir).publish.posts.map((p: any) => [p.service, p.postId, p.status]), [["tiktok", "p1", "scheduled"], ["instagram", "p2", "scheduled"], ["youtube", "p3", "scheduled"]]);
-  assert.match(r.summary, /TikTok: queued for Mon 30 Nov, 19:00 London/);
+  // 19:00 UTC = 14:00 New York (winter, UTC-5) = 20:00 Lagos
+  assert.match(r.summary, /TikTok: queued for Mon 30 Nov, 14:00 New York \(20:00 Lagos\)/);
   // sending "post" again changes nothing
   const again = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f });
   assert.match(again.summary, /already queued everywhere/);

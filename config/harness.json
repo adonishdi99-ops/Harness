@@ -102,12 +102,13 @@
     "apiVersion": "v24.0"
   },
   "publish": {
-    "_comment": "After Adonis says post: queue on these Buffer channels (adds to each channel's Buffer queue; set the times in Buffer). X is never auto-posted. enabled=false stops all publishing.",
+    "_comment": "After Adonis says post: queue on these Buffer channels (adds to each channel's Buffer queue; set the times in Buffer). X is never auto-posted. enabled=false stops all publishing. audienceTimezone: whose clock the WhatsApp confirmations show (Adonis targets a US audience); his own Lagos time is shown next to it.",
     "enabled": true,
     "services": [
       "tiktok",
       "instagram",
       "youtube"
-    ]
+    ],
+    "audienceTimezone": "America/New_York"
   }
 }

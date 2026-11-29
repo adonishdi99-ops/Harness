@@ -94,8 +94,8 @@ says "ask" → answerQuestion() with snapshot() (code-counted TOTALS: a live tes
 as videos). Answers never act. Adonis's decisions: X is NOT an auto-post target (he uses X for promo/personal brand;
 drafts keep posts.x for that); posting = Buffer to TikTok/YouTube/Instagram after he creates the accounts; analytics
 dashboard = he builds it (suggested: daily Action pulls YouTube Analytics / IG Graph / TikTok stats → Neon Postgres →
-Next.js on Vercel; a committed summary feeds the topic picker + scout). He wants a foreign (UK/US) audience: English,
-global topics, UK/US evening posting times; no VPN tricks.
+Next.js on Vercel; a committed summary feeds the topic picker + scout). He wants a US audience (decided 2026-11-29): English,
+global topics, US Eastern evening slots; confirmations show New York + Lagos time; no VPN tricks.
 
 ## Buffer posting (built 2026-11-29; unit-tested with a faked Buffer + Blob, NOT run live yet)
 `src/harness/buffer.ts` (GraphQL at api.buffer.com, written from docs/vendor/buffer-api.txt), `src/harness/publish.ts`,
@@ -105,7 +105,7 @@ Gate: report.decision.decision === "post". WhatsApp `post` → CommandResult.pub
 publish AFTER its Save step (dispatching from the handler raced the approval commit). Buffer fetches media at publish
 time, so the blob is deleted only when every platform is sent/failed. Post metrics (Buffer refreshes daily) are stored
 per platform for 30 days → the analytics phase can start from report.publish.posts[].metrics.
-Adonis to do: Buffer account + connect TikTok/Instagram (Creator/Business)/YouTube, set queue times (UK evening),
+Adonis to do: Buffer account + connect TikTok/Instagram (Creator/Business)/YouTube, set queue times (US Eastern evening: 19:00 + 21:00 New York),
 secrets BUFFER_API_KEY + BLOB_READ_WRITE_TOKEN, then Actions → buffer-check.
 
 Next: buffer-check → first real `kobi` run → `post` → analytics dashboard (then: scout pillars that perform more often; comments as a source).

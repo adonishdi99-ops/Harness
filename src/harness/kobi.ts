@@ -14,7 +14,7 @@ import { z } from "zod";
 import { LENGTHS, type ExplainerDraft, type VideoLength } from "../explainer.schema.ts";
 import { NUMBER_RE, normNumber, parseFacts, type CheckResult, type Facts } from "../validate_scene.ts";
 import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type ExplainerScene } from "./explainer.ts";
-import { AllProvidersFailedError, extractJson, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
+import { AllProvidersFailedError, extractJson, fitBySource, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
 import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
 import { fetchSourceText, Topics, type Topic } from "./topics.ts";
@@ -126,6 +126,7 @@ export async function writeExplainer(opts: {
   /** Edit mode: revise this exact draft as Adonis's note says, keep everything else. */
   edit?: { draft: ExplainerDraft; note: string };
 }): Promise<{ draft: ExplainerDraft; provider: string; model: string; attempts: WriteAttempt[] }> {
+  const exampleBlock = `EXAMPLE DRAFT (a different topic; copy the shape and the quality, not the words or the topic):\n${JSON.stringify(opts.example)}`;
   const messages: ChatMessage[] = [
     { role: "system", content: opts.system },
     { role: "user", content: [
@@ -137,13 +138,18 @@ export async function writeExplainer(opts: {
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",
       opts.edit
         ? `CURRENT DRAFT (Adonis reviewed this video):\n${JSON.stringify(opts.edit.draft, null, 2)}\n\nADONIS'S EDIT NOTE (in his own words; do exactly what it asks, and change NOTHING else: keep every other beat's words, cards and order identical):\n${opts.edit.note}`
-        : `EXAMPLE DRAFT (a different topic; copy the shape and the quality, not the words or the topic):\n${JSON.stringify(opts.example, null, 2)}`,
+        : exampleBlock,
       opts.edit ? `Return the full revised draft JSON now.` : `Return the draft JSON for this topic now.`,
     ].filter(Boolean).join("\n\n") },
   ];
   const attempts: WriteAttempt[] = [];
   for (let n = 1; n <= opts.maxAttempts; n++) {
-    const ask = () => opts.llm.complete({ role: "worker", messages, temperature: n === 1 ? 0.8 : 0.4 });
+    // fit: Groq's free tier takes ~8k prompt tokens. There, a retry drops the example draft (the model's own draft
+    // shows the shape) and older rejected drafts (only the latest + its errors matter), then cuts the source to fit.
+    // maxTokens 8192: Gemini's thinking counts against it, and 4000 cut every draft off (vid_0016); small free
+    // tiers cap it lower in config (maxOutputTokens)
+    const ask = () => opts.llm.complete({ role: "worker", messages, temperature: n === 1 ? 0.8 : 0.4, maxTokens: 8192,
+      fit: fitBySource(messages, opts.topic.source?.text, { drop: n > 1 ? [exampleBlock, ...messages.slice(2, -2).map((m) => m.content)] : [] }) });
     let c;
     try { c = await ask(); }
     catch (e) {
@@ -276,7 +282,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       return " · preview video sent";
     } catch (e) { return ` · preview video not sent (${(e as Error).message.slice(0, 120)})`; }
   };
-  const llm = new LlmClient(cfg, env, c.fetchImpl ?? fetch);
+  const llm = new LlmClient(cfg, env, c.fetchImpl ?? fetch, c.sleep);
   const factsMd = store.readText("knowledge/facts.md"), facts = factsFor(parseFacts(factsMd), topic);
   const system = store.readText("prompts/explainer.md"), judgeSystem = store.readText("prompts/explainer-judge.md");
   const factSystem = store.readText("prompts/fact-check.md");

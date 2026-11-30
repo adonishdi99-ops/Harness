@@ -52,6 +52,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           DRAFT: ${{ inputs.draft }} # through env, never pasted into the script (prevents injection)
         run: npx tsx src/harness/cli.ts explainer --draft "$DRAFT" --out runs/explainer --render
       - name: Upload

@@ -3,6 +3,11 @@
 name: llm-check
 on:
   workflow_dispatch:
+    inputs:
+      models:
+        description: "Extra models to try, provider:model, comma-separated (e.g. gemini:gemma-4-31b-it)"
+        required: false
+        default: ""
 permissions:
   contents: read
   models: read # GitHub Models via the Actions token
@@ -17,10 +22,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx src/harness/cli.ts llm-check
+      - run: npx tsx src/harness/cli.ts llm-check "--models=${MODELS}"
         env:
+          MODELS: ${{ inputs.models }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GITHUB_MODELS_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

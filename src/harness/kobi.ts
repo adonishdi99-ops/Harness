@@ -121,6 +121,8 @@ export type WriteAttempt = { n: number; provider: string; model: string; errors:
 export async function writeExplainer(opts: {
   llm: LlmClient; store: Store; system: string; topic: Topic; facts: Facts; factsMd: string; example: unknown;
   maxAttempts: number; feedback?: string;
+  /** Waiting before the one retry after a temporary overload (tests pass a no-op). */
+  sleep?: (ms: number) => Promise<void>;
   /** Edit mode: revise this exact draft as Adonis's note says, keep everything else. */
   edit?: { draft: ExplainerDraft; note: string };
 }): Promise<{ draft: ExplainerDraft; provider: string; model: string; attempts: WriteAttempt[] }> {
@@ -141,7 +143,17 @@ export async function writeExplainer(opts: {
   ];
   const attempts: WriteAttempt[] = [];
   for (let n = 1; n <= opts.maxAttempts; n++) {
-    const c = await opts.llm.complete({ role: "worker", messages, temperature: n === 1 ? 0.8 : 0.4 });
+    const ask = () => opts.llm.complete({ role: "worker", messages, temperature: n === 1 ? 0.8 : 0.4 });
+    let c;
+    try { c = await ask(); }
+    catch (e) {
+      // 30 Nov: Gemini "high demand" 503 + timeout while the others refused → the whole video failed. A temporary
+      // overload passes: wait once and ask again before giving up.
+      if (!(e instanceof AllProvidersFailedError) || !/\b(503|429)\b|timeout|high demand|overloaded/i.test(e.message)) throw e;
+      console.warn("writer: every model busy or overloaded; waiting 90 s, then one more try");
+      await (opts.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms))))(90_000);
+      c = await ask();
+    }
     let errors: string[];
     let draft: ExplainerDraft | undefined;
     try {
@@ -280,7 +292,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     ...(o.series ? { series: o.series } : {}), ...(topic.length ? { length: topic.length } : {}),
   };
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
-  const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
+  const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback, sleep: c.sleep,
     edit: o.edit && { draft: o.edit.draft, note: o.edit.note } });
   // Free tiers limit per minute: if every judge was rate-limited, wait for the window and try once more.
   const judge = async (d: ExplainerDraft, avoid: string) => {

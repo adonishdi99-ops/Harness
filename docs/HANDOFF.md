@@ -1,4 +1,4 @@
-# Handoff: Kobi Explains harness (state on 2026-11-30, 18:15 Lagos)
+# Handoff: Kobi Explains harness (state on 2026-12-01, 00:45 Lagos)
 
 Read this first, then `CLAUDE.md` (the rules) and `README.md` (setup and files). The day-by-day reasoning behind
 decisions is in `docs/handoff-history-2026-11.md`.
@@ -63,9 +63,19 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   "dark version" re-renders with the same audio. House style: solid colours + one accent, no gradients, no Inter.
 
 ## Models and keys (GitHub Secrets unless noted)
-- Writer/judge order: gemini → groq (gpt-oss-120b/20b) → mistral → openrouter. GitHub Models is configured but out of
-  the roles (its endpoint answers a bare "OK"; probably Models isn't enabled on the account). Scout avoids Gemini
-  unless everything else fails. Actions → `llm-check` pings each provider.
+- Writer/judge order: gemini → groq (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → mistral →
+  openrouter. GitHub Models is configured but out of the roles (its endpoint answers a bare "OK"). Scout avoids Gemini
+  unless everything else fails. Actions → `llm-check` tests EVERY configured model and lists each key's models
+  (input `models` tries extra ones, e.g. `gemini:gemma-...`).
+- **Free-tier fitting (30 Nov, `src/harness/llm.ts`):** Groq free = 8,000 tokens/min per model (measured; a bigger
+  prompt is HTTP 413). `maxPromptTokens: 6500` in config: the writer's prompt is shrunk to fit (drops the example
+  draft and older rejected drafts on retries, then cuts the source text, min 3,000 chars, with a "page goes on"
+  note); the judge and fact-check never get a cut source (they'd mark true claims unsupported): Groq is skipped for
+  them if too big (their prompts fit so far). Groq's own size estimate is erratic (a 5.8k-token prompt was called
+  "9,104"), so the 3 Groq models + falling through matter. 429 "try again in ≤30 s" → wait and retry that model once.
+  Writer asks for 8,192 answer tokens (Gemini's thinking counts; 4,000 cut every draft off in vid_0016);
+  `maxOutputTokens: 4000` caps Groq/OpenRouter/NVIDIA. An answer with finish_reason "length" counts as a failed model.
+  Real test 30 Nov: Groq alone wrote a claude-tokens draft that passed E1–E10 in 11 s (2 attempts).
 - Voice: Gemini TTS (`gemini-3.8-flash-tts`, voice Mako), free tier **10 requests/day** (resets ~09:00 Lagos).
 - Secrets present: GEMINI, GROQ, OPENROUTER, MISTRAL, YOUTUBE_API_KEY, WHATSAPP_TOKEN, WHATSAPP_TO, BUFFER_API_KEY,
   BLOB_READ_WRITE_TOKEN. Vercel project `harness` (root `relay`, prj_IRYjKXwmJT713cSXEtNf11auYDCJ, team
@@ -84,38 +94,26 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - Commands: post · redo: why · kill: why · edit / plain words · lesson: rule · make · status · light/dark version ·
   add 1 3 / add all / skip / ideas · any question (answered from a read-only snapshot, never acts).
 
-## Where things stand (30 Nov, 18:15 Lagos)
-- **Published:** vid_0012 "Stop wasting Claude tokens" (~63 s) went out 2026-11-30 00:00Z on all 3. After ~10 h:
-  TikTok 0 views (Adonis's count). 0 = never distributed (a weak video stalls ~200). Suspects: brand-new account
-  (check in-app: under review / not eligible for For You / privacy), and a 01:00 Lagos post if TikTok tests new
-  videos on nearby viewers first. Adonis set up bio and profile before posting. Slots now 20:00 + 01:00 Lagos to test
-  both audiences. Buffer metrics refresh daily (the at-post zeros are not data).
-- **Today's runs:** 46469679665 → **vid_0013 FAILED**: (1) the trending scout (every 3rd video) picked an off-niche news
-  story ("Nvdriver: Rust Linux kernel driver for Nvidia GPUs"); (2) no writer answered: Gemini 503 "high demand" +
-  timeout, Groq 413 (writer prompt too big for Groq's free per-minute token limit), Mistral 402 "You need a
-  subscription" (Adonis's key isn't on the free Experiment plan yet), OpenRouter empty. Fixed in code: the writer waits
-  90 s and retries once on temporary overload (503/429/timeout). 46470566630 (scheduled=true) passed the due-gate and
-  was writing at 17:25Z; it may also be a trending pick (failed runs don't advance the trending count).
-- All older runs are killed, edited or failed; nothing else waits for review. No topic ideas waiting.
-- Tests: `npm test` 137 pass, `npm run typecheck` clean.
-- WhatsApp alerts for vid_0012/0013 report "sent (template)": the `video_ready` template may now be approved
-  (check Actions → whatsapp-setup).
+## Where things stand (1 Dec, 00:45 Lagos)
+- **Published:** vid_0012 "Stop wasting Claude tokens" (~63 s), 2026-11-30 00:00Z, all 3 channels. TikTok 0 views after
+  ~10 h; Adonis says his TikTok settings are fine. Read real numbers after Buffer's daily refresh.
+- **30 Nov: 4 runs failed, 0 videos** (vid_0013–0016), all on the same off-niche trending pick (Nvdriver):
+  Gemini 503 "high demand", Groq 413 (prompt too big for its free tier), Mistral 402, OpenRouter empty; vid_0016 got
+  Gemini answers but each was cut off mid-JSON (max_tokens). All fixed in code (see Models). `kobi.trendingEvery` = 0
+  now (news reaches Adonis as topic-scout ideas instead).
+- Tests: `npm test` 141 pass (2 skipped, as before), typecheck clean, `npm run e2e` (fake LLM + real render) passes.
 
 ## First things for the next chat
-1. **Did the Vercel Cron fire?** After 2026-12-01 09:23 Lagos:
+1. **Did the Vercel Cron fire?** First real run 2026-12-01 09:23 Lagos (08:23Z):
    `gh api "repos/adonishdi99-ops/Harness/actions/workflows/kobi.yml/runs?per_page=3"` should show a
-   `workflow_dispatch` run around 08:23Z (also publish-status and topic-scout). If not: Vercel dashboard → Cron Jobs,
-   or the Vercel connector (`list_deployments`, runtime logs; Hobby keeps logs 1 h).
-2. **Did today's two runs succeed and reach WhatsApp?** If he got no alert, it's the 24 h window (see WhatsApp).
-3. **TikTok 0 views:** ask what the in-app checks showed. Read real numbers after Buffer's daily refresh
-   (Buffer connector `list_posts includeMetrics`, or `report.publish.posts[].metrics`).
-4. Open decisions for Adonis: **trending picks** (kobi.trendingEvery = 3 picks HN/dev.to news, e.g. an Nvidia kernel
-   driver: off the practical niche; recommend 0 and let the topic scout bring news as ideas he approves);
-   **Mistral**: activate the free Experiment plan in console.mistral.ai (402 "need a subscription"), then Actions →
-   llm-check; 4/day (public repo vs paid minutes vs stay at 2); Reddit API application; GitHub Models.
-5. Writer fallbacks are thin: only Gemini can take the full writer prompt (Groq's free tier rejects its size). If
-   Gemini keeps failing, consider trimming the brief (source text 12,000 → ~6,000 chars for Groq) or a provider with
-   a bigger free window.
+   `workflow_dispatch` run around 08:23Z. If not: Vercel connector (`list_deployments`, runtime logs; Hobby keeps 1 h).
+2. **Did the run write a video?** `runs/vid_00NN/report.json` → `llmLog` shows which provider wrote it.
+3. **Provider sign-ups waiting on Adonis:** NVIDIA key (build.nvidia.com → API key → secret `NVIDIA_API_KEY`, then
+   llm-check and set the models it lists); Mistral Experiment plan (admin.mistral.ai → Subscription / La Plateforme →
+   "Experiment for free"; he couldn't find it: it needs a verified phone number); OpenRouter: a one-time $10 top-up
+   lifts its free models from 50 to 1,000 requests/day (his call). Gemma via the existing Gemini key: try names with
+   llm-check `models` input before adding to config.
+4. Open decisions: 4/day (public repo vs paid minutes vs stay at 2); Reddit API application; GitHub Models.
 
 ## Next phases (each needs Adonis's go)
 - Analytics dashboard (Adonis builds it): daily job → Neon Postgres → Next.js on Vercel; a summary committed to the
@@ -128,6 +126,6 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   can't be set; many hosts are blocked (GitHub HTML, Hugging Face, Buffer docs, vercel.app); use Actions or
   connectors (Buffer, Vercel MCP). `NODE_USE_ENV_PROXY=1` makes Node fetch use the proxy (Groq works that way).
 - Workflows commit run state to main: always `git pull --rebase` before pushing. Development branch:
-  `ccr-bf126d5b-o4243d`; Adonis allows merging to main when all tests pass.
+  `ccr-01d51fb9-w8woue` (each chat gets its own); Adonis allows merging to main when all tests pass.
 - Local render: `CHROME=/usr/bin/google-chrome`; drafts must go through `ExplainerDraftSchema.parse` first.
 - Don't weaken checks; fix the writer prompt, topic, compiler or template. No invented numbers, tools or claims.

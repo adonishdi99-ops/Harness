@@ -257,13 +257,13 @@ test("a new batch keeps the ideas Adonis hasn't answered yet (first, renumbered)
 
 test("Gemini is the scout's last resort: only after Groq still fails after the wait (its daily limit, run 3)", async () => {
   const dir = sandbox(), urls: string[] = [];
-  const llm = fakeFetch({ failFirst: [429, 429, 429, 429], worker: [{ ideas: [
+  const llm = fakeFetch({ failFirst: [429, 429, 429, 429, 429, 429], worker: [{ ideas: [
     { candidate: 1, pillar: "skills-plugins", id: "skills-from-mcp", title: "Claude Code runs skills from MCP servers now", angle: "New in 2.1.332: skills from MCP servers show up in the slash menu; how to find them.", save: 5 },
   ] }], judge: [] });
   const spy = (async (u: unknown, init?: RequestInit) => { urls.push(String(u)); return llm(u as string, init); }) as typeof fetch;
   const r = await new Scout(dir).run({ env: { GROQ_API_KEY: "k", GEMINI_API_KEY: "k" }, fetchImpl: feeds(spy), now: NOW, sleep: async () => {} });
   assert.equal(r.ideas.length, 1);
-  assert.equal(urls.filter((u) => u.includes("api.groq.com")).length, 4, "Groq tried twice (both models), before and after the wait");
+  assert.equal(urls.filter((u) => u.includes("api.groq.com")).length, 6, "Groq tried twice (all 3 models), before and after the wait");
   assert.equal(urls.filter((u) => u.includes("generativelanguage")).length, 1, "then Gemini exactly once");
   assert.ok(urls.findIndex((u) => u.includes("generativelanguage")) > urls.length - 1 - [...urls].reverse().findIndex((u) => u.includes("api.groq.com")));
 });

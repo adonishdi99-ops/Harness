@@ -425,8 +425,8 @@ test("writer: when every model is temporarily overloaded (503), wait once and as
   const root = sandbox(0);
   writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1\n");
   const waits: number[] = [];
-  // every provider answers 503 once (gemini x2, groq x2, openrouter), then the scripted replies
-  const llm = fakeFetch({ failFirst: [503, 503, 503, 503, 503], worker: [good], judge: [verdict(5)] });
+  // every model answers 503 once (gemini x2, groq x3, openrouter), then the scripted replies
+  const llm = fakeFetch({ failFirst: [503, 503, 503, 503, 503, 503], worker: [good], judge: [verdict(5)] });
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW, sleep: async (ms) => { waits.push(ms); } }))!;
   assert.equal(r.status, "awaiting-review", r.failure);
   assert.ok(waits.includes(90_000));

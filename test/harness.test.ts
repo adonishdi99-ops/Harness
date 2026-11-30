@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compileDraft, CompileError } from "../src/harness/compile.ts";
 import { DRAFT_EXAMPLE, BriefSchema, DraftSchema } from "../src/harness/draft.ts";
-import { extractJson, LlmClient, AllProvidersFailedError, type HarnessConfig } from "../src/harness/llm.ts";
+import { extractJson, fitBySource, LlmClient, AllProvidersFailedError, type ChatMessage, type HarnessConfig } from "../src/harness/llm.ts";
 import { fakeFetch } from "../src/harness/fake.ts";
 import { produce, review, type RunReport } from "../src/harness/pipeline.ts";
 import { parseFacts, parseLicenses, validateScene } from "../src/validate_scene.ts";
@@ -55,6 +55,98 @@ test("LLM client skips providers without keys and errors clearly with none", asy
   assert.deepEqual(only.available("worker"), ["gemini"]);
   const none = new LlmClient(cfg, {}, fakeFetch({ worker: [], judge: [] }));
   await assert.rejects(none.complete({ role: "worker", messages: [] }), AllProvidersFailedError);
+});
+
+test("Groq's small free window: a too-big writer prompt gets a shorter source, never a wasted 413", async () => {
+  const sent: { model: string; chars: number }[] = [];
+  const f = (async (_url: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    sent.push({ model: body.model, chars: (body.messages as ChatMessage[]).reduce((n, m) => n + m.content.length, 0) });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const groqOnly = { ...cfg, roles: { worker: ["groq"], judge: ["groq"] } } as HarnessConfig;
+  const limit = cfg.providers.groq.maxPromptTokens!;
+  const source = "fact. ".repeat(6000); // 36,000 chars: far over Groq's ~7k tokens
+  const messages: ChatMessage[] = [{ role: "system", content: "rules ".repeat(1500) }, { role: "user", content: `TOPIC: x\n"""${source}"""\nReturn JSON.` }];
+  const llm = new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, f);
+  await llm.complete({ role: "worker", messages, fit: fitBySource(messages, source) });
+  assert.equal(sent.length, 1);
+  assert.ok(sent[0].chars <= limit * 3.2, `sent ${sent[0].chars} chars`);
+  assert.ok(sent[0].chars > limit * 3.2 - 500, "keeps as much source as fits");
+  assert.equal(messages[1].content.includes(source), true, "the caller's messages are not changed");
+  // without a way to shrink (or with too little source left), the provider is skipped without a request
+  const llm2 = new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, f);
+  await assert.rejects(llm2.complete({ role: "worker", messages }), /skipped: prompt ~\d+ tokens, this free tier takes 6500/);
+  const tiny: ChatMessage[] = [{ role: "system", content: "rules ".repeat(4000) }, { role: "user", content: source.slice(0, 4000) }];
+  await assert.rejects(new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, f).complete({ role: "worker", messages: tiny, fit: fitBySource(tiny, source.slice(0, 4000)) }), /skipped/);
+  assert.equal(sent.length, 1, "no request was spent on a prompt Groq would refuse");
+  // small prompts go through untouched
+  const small: ChatMessage[] = [{ role: "user", content: "hi" }];
+  await new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, f).complete({ role: "worker", messages: small, fit: fitBySource(small, "zzz") });
+  assert.equal(sent.at(-1)!.chars, 2);
+});
+
+test("Groq says 'try again in 14s': wait that long and retry the same model once (no longer than 30 s)", async () => {
+  const groqOnly = { ...cfg, roles: { worker: ["groq"], judge: ["groq"] } } as HarnessConfig;
+  const models: string[] = [], waits: number[] = [];
+  let n = 0;
+  const f = (async (_u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    models.push(body.model);
+    if (n++ === 0) return new Response(JSON.stringify({ error: { message: "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4324, Requested 5550. Please try again in 14.055s. Need more tokens?" } }), { status: 429 });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const c = await new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, f, async (ms) => { waits.push(ms); }).complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
+  assert.equal(c.model, "openai/gpt-oss-120b");
+  assert.deepEqual(models, ["openai/gpt-oss-120b", "openai/gpt-oss-120b"]);
+  assert.deepEqual(waits, [15055]); // 14.055 s + 1 s margin
+  // a long wait (a daily limit) is not waited for: next model instead
+  const models2: string[] = [], waits2: number[] = [];
+  let m = 0;
+  const g = (async (_u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    models2.push(body.model);
+    if (m++ === 0) return new Response(JSON.stringify({ error: { message: "Rate limit reached on requests per day (RPD). Please try again in 3m12.5s." } }), { status: 429 });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  await new LlmClient(groqOnly, { GROQ_API_KEY: "k" }, g, async (ms) => { waits2.push(ms); }).complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
+  assert.deepEqual(models2, ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+  assert.deepEqual(waits2, []);
+});
+
+test("fitBySource drops what the model can do without before cutting the source", () => {
+  const source = "s".repeat(10000), example = "EXAMPLE ".repeat(500), old = "OLD DRAFT ".repeat(400);
+  const msgs: ChatMessage[] = [{ role: "system", content: "sys" }, { role: "user", content: `brief """${source}"""\n${example}` },
+    { role: "assistant", content: old }, { role: "user", content: "fix 1" }, { role: "assistant", content: "new draft" }, { role: "user", content: "fix 2" }];
+  const total = msgs.reduce((n, m) => n + m.content.length, 0);
+  // room for everything but the example: only the example goes, the source stays whole
+  const a = fitBySource(msgs, source, { drop: [example, old] })(total - example.length + 10)!;
+  assert.ok(a[1].content.includes(source) && !a[1].content.includes(example));
+  assert.equal(a[2].content, old);
+  // less room: the old draft goes too (as a short note), then the source is cut
+  const b = fitBySource(msgs, source, { drop: [example, old] })(8000)!;
+  assert.equal(b[2].content, "(an earlier version, left out to save space)");
+  assert.equal(b[4].content, "new draft");
+  assert.ok(b.reduce((n, m) => n + m.content.length, 0) <= 8000);
+  assert.match(b[1].content, /\[… the page goes on; only the part above was given to you\]/);
+});
+
+test("a cut-off answer (finish_reason length) moves on to the next model; small tiers get a capped max_tokens", async () => {
+  const seen: { model: string; max: number }[] = [];
+  const f = (async (u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    seen.push({ model: body.model, max: body.max_tokens });
+    const cut = String(u).includes("generativelanguage") && seen.length === 1;
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: cut ? '{"beats":[{"say":"half' : '{"ok":1}' }, finish_reason: cut ? "length" : "stop" }] }));
+  }) as typeof fetch;
+  const llm = new LlmClient(cfg, { GEMINI_API_KEY: "k", GROQ_API_KEY: "k" }, f);
+  const c = await llm.complete({ role: "worker", maxTokens: 8192, messages: [{ role: "user", content: "y" }] });
+  assert.match(llm.log[0].status, /answer cut off at max_tokens \(8192\)/);
+  assert.equal(c.model, cfg.providers.gemini.models[1]);
+  // Groq's free window is small: the same call asks it for at most 4000
+  const g = new LlmClient({ ...cfg, roles: { worker: ["groq"], judge: ["groq"] } } as HarnessConfig, { GROQ_API_KEY: "k" }, f);
+  await g.complete({ role: "worker", maxTokens: 8192, messages: [{ role: "user", content: "y" }] });
+  assert.equal(seen.at(-1)!.max, 4000);
 });
 
 test("Mistral and GitHub Models: after Groq, before OpenRouter; right URLs and keys", async () => {

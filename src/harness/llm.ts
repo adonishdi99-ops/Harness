@@ -9,7 +9,19 @@
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-export type ProviderConfig = { baseUrl: string; keyEnv: string; models: string[]; /** extra request headers (GitHub Models wants its API headers) */ headers?: Record<string, string> };
+export type ProviderConfig = {
+  baseUrl: string; keyEnv: string; models: string[];
+  /** extra request headers (GitHub Models wants its API headers) */
+  headers?: Record<string, string>;
+  /**
+   * Biggest prompt this provider's free tier accepts, in tokens (Groq free: 8,000 per minute, and a bigger prompt
+   * is refused with HTTP 413). A bigger prompt is shrunk with the caller's `fit` (a shorter source text), or the
+   * provider is skipped without spending a call.
+   */
+  maxPromptTokens?: number;
+  /** Cap on the answer length asked of this provider (small free windows count it too); the caller's maxTokens otherwise. */
+  maxOutputTokens?: number;
+};
 export type HarnessConfig = {
   providers: Record<string, ProviderConfig>;
   roles: Record<"worker" | "judge", string[]>;
@@ -40,6 +52,8 @@ export class LlmClient {
     private cfg: HarnessConfig,
     private env: Record<string, string | undefined> = process.env,
     private fetchImpl: FetchLike = fetch,
+    /** waits before a retry after "try again in N s" (tests pass a no-op) */
+    private sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
   ) {}
 
   /** Providers usable right now for a role (key present). */
@@ -54,6 +68,11 @@ export class LlmClient {
     maxTokens?: number;
     /** Providers to skip (e.g. the judge must not be the worker's provider). */
     avoid?: string[];
+    /**
+     * For providers with a small `maxPromptTokens`: return a smaller version of the messages that fits in
+     * `maxChars` (e.g. the same prompt with a shorter source), or undefined when it can't shrink that far.
+     */
+    fit?: (maxChars: number) => ChatMessage[] | undefined;
   }): Promise<Completion> {
     const attempts: Attempt[] = [];
     let order = this.available(opts.role).filter((p) => !(opts.avoid ?? []).includes(p));
@@ -63,11 +82,32 @@ export class LlmClient {
 
     for (const name of order) {
       const p = this.cfg.providers[name];
+      let messages = opts.messages;
+      if (p.maxPromptTokens) {
+        const maxChars = Math.floor(p.maxPromptTokens * CHARS_PER_TOKEN);
+        if (promptChars(messages) > maxChars) messages = opts.fit?.(maxChars) ?? [];
+        if (!messages.length || promptChars(messages) > maxChars) {
+          const a = { provider: name, model: "-", status: `skipped: prompt ~${Math.round(promptChars(opts.messages) / CHARS_PER_TOKEN)} tokens, this free tier takes ${p.maxPromptTokens}` };
+          attempts.push(a);
+          this.log.push(a);
+          continue;
+        }
+      }
       for (const model of p.models) {
         if (this.calls >= this.cfg.limits.maxLlmCallsPerRun)
           throw new LlmBudgetError(`LLM call budget (${this.cfg.limits.maxLlmCallsPerRun}) used up for this run`);
         this.calls++;
-        const status = await this.tryOnce(name, p, model, opts).catch((e: Error) => ({ error: e.message }));
+        let status = await this.tryOnce(name, p, model, { ...opts, messages }).catch((e: Error) => ({ error: e.message }));
+        // Groq's per-minute window: "Please try again in 14.05s". A short wait beats losing the model for this call.
+        const wait = "error" in status && /^HTTP 429/.test(status.error) ? /try again in (\d+(?:\.\d+)?)s/i.exec(status.error) : null;
+        if (wait && "error" in status && Number(wait[1]) <= 30 && this.calls < this.cfg.limits.maxLlmCallsPerRun) {
+          const a = { provider: name, model, status: `${status.error.slice(0, 60)}… waited ${Math.ceil(Number(wait[1]))} s` };
+          attempts.push(a);
+          this.log.push(a);
+          await this.sleep(Math.ceil(Number(wait[1]) * 1000) + 1000);
+          this.calls++;
+          status = await this.tryOnce(name, p, model, { ...opts, messages }).catch((e: Error) => ({ error: e.message }));
+        }
         if ("text" in status) {
           const a = { provider: name, model: status.model, status: "ok" };
           attempts.push(a);
@@ -92,7 +132,7 @@ export class LlmClient {
       model,
       messages: opts.messages,
       temperature: opts.temperature ?? 0.7,
-      max_tokens: opts.maxTokens ?? 4000,
+      max_tokens: Math.min(opts.maxTokens ?? 4000, p.maxOutputTokens ?? Infinity),
       response_format: { type: "json_object" },
     };
     let res = await this.post(p, body);
@@ -101,8 +141,12 @@ export class LlmClient {
       delete body.response_format;
       res = await this.post(p, body);
     }
-    if (res.status !== 200) return { error: `HTTP ${res.status}${res.text ? ` ${res.text.slice(0, 120)}` : ""}` };
-    let json: { model?: string; choices?: { message?: { content?: string | null } }[]; error?: { message?: string } };
+    if (res.status !== 200) {
+      // a 429 says when to try again ("Please try again in 14.05s"); keep that part of the message
+      const again = res.status === 429 ? / Please try again in [\d.]+s/i.exec(res.text)?.[0] ?? "" : "";
+      return { error: `HTTP ${res.status}${res.text ? ` ${res.text.slice(0, 120)}${again}` : ""}` };
+    }
+    let json: { model?: string; choices?: { message?: { content?: string | null }; finish_reason?: string }[]; error?: { message?: string } };
     try {
       json = JSON.parse(res.text);
     } catch {
@@ -111,6 +155,9 @@ export class LlmClient {
     if (json.error) return { error: `provider error: ${json.error.message ?? "unknown"}` };
     const text = json.choices?.[0]?.message?.content;
     if (!text || !text.trim()) return { error: "empty completion" };
+    // 30 Nov (vid_0016): Gemini's thinking used up max_tokens and every draft ended mid-JSON. A cut-off answer is
+    // useless, so try the next model instead of spending a writer attempt on it.
+    if (json.choices?.[0]?.finish_reason === "length") return { error: `answer cut off at max_tokens (${body.max_tokens})` };
     return { text, model: json.model ?? model };
   }
 
@@ -138,6 +185,43 @@ export class LlmClient {
       clearTimeout(timer);
     }
   }
+}
+
+/**
+ * Prompt size → tokens. Measured on Groq 30 Nov: our prompt files are 2.9–3.8 characters per token (the hashtag
+ * list is densest). 3.2 errs on the safe side, so an estimate under the limit really is under it.
+ */
+export const CHARS_PER_TOKEN = 3.2;
+export const promptChars = (m: ChatMessage[]) => m.reduce((n, x) => n + x.content.length, 0);
+
+/**
+ * A `fit` for prompts that quote one long source text: first drop the `drop` texts (parts the model can do
+ * without, e.g. the example draft once it has its own draft to fix), then cut the source so the whole prompt fits,
+ * ending with a note so the model knows the page went on. Below `minChars` of source the video would be written
+ * from too little, so it gives up (undefined) and the provider is skipped. Shorter source = fewer facts available,
+ * never wrong ones; the fact-check still compares every claim with the FULL source.
+ */
+export function fitBySource(messages: ChatMessage[], source: string | undefined, opts: { minChars?: number; drop?: string[] } = {}): (maxChars: number) => ChatMessage[] | undefined {
+  return (maxChars) => {
+    if (!source) return undefined;
+    let out = messages;
+    for (const d of opts.drop ?? []) {
+      if (promptChars(out) <= maxChars) break;
+      out = out.map((m) => (!d || !m.content.includes(d) ? m
+        : m.content === d ? { ...m, content: "(an earlier version, left out to save space)" } : { ...m, content: m.content.replace(d, () => "") }));
+    }
+    if (promptChars(out) <= maxChars) return out;
+    const keep = source.length - (promptChars(out) - maxChars) - 80;
+    if (keep < (opts.minChars ?? 3000)) return undefined;
+    const short = `${source.slice(0, keep)}\n[… the page goes on; only the part above was given to you]`;
+    let done = false;
+    out = out.map((m) => {
+      if (done || !m.content.includes(source)) return m;
+      done = true;
+      return { ...m, content: m.content.replace(source, () => short) };
+    });
+    return done ? out : undefined;
+  };
 }
 
 /** Pull the first JSON object out of a model reply (handles ```json fences and chatter around it). */

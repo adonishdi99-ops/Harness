@@ -1,19 +1,33 @@
 {
-  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed. Free providers (2026-11-28): Gemini, Groq, Mistral (Experiment plan: requests may be used for training), GitHub Models (the Actions token, models: read), OpenRouter free pool. GitHub Models is configured but NOT in the roles: on 2026-11-28 its endpoint answered a bare 'OK' to the Actions token (Models probably not enabled for the account/repo). Add \"github\" back to the roles once Actions → llm-check says OK.",
+  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed; Actions → llm-check tests every model and lists what each key can use. maxPromptTokens: biggest prompt a provider's free tier takes (Groq: 8,000 tokens a minute per model; the writer's source text is cut to fit, the judge and fact-check skip it instead). maxOutputTokens: answer cap for small free windows. Providers (2026-11-30): Gemini, Groq (3 models, each its own per-minute window), NVIDIA (free with a phone-verified build.nvidia.com account; set the NVIDIA_API_KEY secret), Mistral (needs the free Experiment plan activated; requests may be used for training), OpenRouter free pool. GitHub Models is configured but NOT in the roles: on 2026-11-28 its endpoint answered a bare 'OK' to the Actions token. Add \"github\" back to the roles once Actions → llm-check says OK.",
   "providers": {
     "openrouter": {
       "baseUrl": "https://openrouter.ai/api/v1",
       "keyEnv": "OPENROUTER_API_KEY",
+      "maxOutputTokens": 4000,
       "models": [
         "openrouter/free"
       ]
     },
     "groq": {
       "baseUrl": "https://api.groq.com/openai/v1",
+      "maxPromptTokens": 6500,
+      "maxOutputTokens": 4000,
       "keyEnv": "GROQ_API_KEY",
       "models": [
         "openai/gpt-oss-120b",
-        "openai/gpt-oss-20b"
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b"
+      ]
+    },
+    "nvidia": {
+      "_comment": "NVIDIA build.nvidia.com free API (~40 requests/min, phone-verified account, no card). Skipped until the NVIDIA_API_KEY secret exists; Actions → llm-check then lists the models the key can use.",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "keyEnv": "NVIDIA_API_KEY",
+      "maxOutputTokens": 4000,
+      "models": [
+        "openai/gpt-oss-120b",
+        "deepseek-ai/deepseek-v3.1"
       ]
     },
     "gemini": {
@@ -49,12 +63,14 @@
     "worker": [
       "gemini",
       "groq",
+      "nvidia",
       "mistral",
       "openrouter"
     ],
     "judge": [
       "gemini",
       "groq",
+      "nvidia",
       "mistral",
       "openrouter"
     ]
@@ -90,8 +106,8 @@
     "direction": "Kobi is a young dev explaining tech to a friend: relaxed, casual and warm, never a news-reader or ad voice. Statements land flat or go down at the end; only real questions go up. Keep the energy steady and natural, small pauses where a person would breathe."
   },
   "kobi": {
-    "_comment": "Kobi Explains: every Nth video is a trending topic (when a fresh story fits), the rest come from knowledge/topics/evergreen.md in order.",
-    "trendingEvery": 3,
+    "_comment": "Kobi Explains: every Nth video is a trending topic (when a fresh story fits), the rest come from knowledge/topics/evergreen.md in order. 0 = never (since 30 Nov: the auto-pick chose off-niche news twice; news now reaches Adonis as topic-scout ideas he approves).",
+    "trendingEvery": 0,
     "minAccuracy": 4,
     "requireSource": true,
     "schedule": {

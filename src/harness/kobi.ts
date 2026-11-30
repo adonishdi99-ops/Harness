@@ -8,7 +8,7 @@
  * Nothing is posted from here. Adonis's "post" decision comes first (review step).
  */
 import { LOOKS, lookForRun } from "../brand.ts";
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { ExplainerDraft } from "../explainer.schema.ts";
@@ -377,6 +377,26 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     summary(`### ❌ ${label} failed (${topic.title})\n${report.failure}`);
     return report;
   }
+}
+
+/** Is a scheduled video due? (config kobi.schedule: enabled + perDay, counted in its timezone; edits/restyles and
+ *  failed runs don't count, so a later wake-up retries). Manual runs ("make", Run workflow) don't ask this. */
+export function scheduleDue(root: string, now = new Date()): { due: boolean; why: string } {
+  const store = new Store(root);
+  const s = store.readJson<{ kobi: { schedule?: { enabled?: boolean; perDay?: number; timezone?: string } } }>("config/harness.json").kobi.schedule;
+  if (!s?.enabled) return { due: false, why: "schedule is off (config/harness.json → kobi.schedule.enabled)" };
+  const tz = s.timezone ?? "Africa/Lagos", day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: tz });
+  const today = day(now);
+  let made = 0;
+  const dir = store.p("runs");
+  for (const n of existsSync(dir) ? readdirSync(dir) : []) {
+    if (!/^vid_\d+$/.test(n) || !existsSync(store.p(`runs/${n}/report.json`))) continue;
+    const r = store.readJson<KobiReport>(`runs/${n}/report.json`);
+    if (r.project !== "kobi" || r.editOf || r.restyleOf || r.status === "failed" || !r.createdAt) continue;
+    if (day(new Date(r.createdAt)) === today) made++;
+  }
+  const per = s.perDay ?? 1;
+  return made < per ? { due: true, why: `${made} of ${per} videos made today` } : { due: false, why: `today's ${per} video${per > 1 ? "s are" : " is"} made` };
 }
 
 export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void> }): Promise<KobiReport | null> {

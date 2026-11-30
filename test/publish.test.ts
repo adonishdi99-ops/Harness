@@ -15,6 +15,9 @@ const NOW = new Date("2026-11-30T10:00:00Z");
 function sandbox(decision: "post" | "redo" | null = "post"): string {
   const dir = mkdtempSync(join(tmpdir(), "pub-"));
   cpSync(join(repo, "config"), join(dir, "config"), { recursive: true });
+  // fixed slots for the tests (the live config's slots are tuned from analytics)
+  const cfg = JSON.parse(readFileSync(join(dir, "config/harness.json"), "utf8")); cfg.publish.slots = ["19:00", "21:00"];
+  writeFileSync(join(dir, "config/harness.json"), JSON.stringify(cfg));
   mkdirSync(join(dir, "runs/vid_0009"), { recursive: true });
   writeFileSync(join(dir, "runs/vid_0009/draft.json"), JSON.stringify(draft));
   writeFileSync(join(dir, "runs/vid_0009/report.json"), JSON.stringify({ id: "vid_0009", project: "kobi", status: decision === "post" ? "approved" : "awaiting-review",

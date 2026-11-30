@@ -10,7 +10,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
+import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LENGTHS, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
 import { DEFAULT_BANNED, NUMBER_RE, normNumber, type CheckResult, type Facts } from "../validate_scene.ts";
 import { norm, pcm16ToWav, stripTags, type VoiceData } from "./voice.ts";
 
@@ -108,7 +108,7 @@ export function checkHashtags(d: ExplainerDraft, rules: HashtagRules): string[] 
 }
 
 /** What checkDraft needs to know about the topic: its format and the source text picks must come from. */
-export type DraftTopic = { format?: "list" | "countdown" | "parts"; source?: { text: string }; part?: { n: number; of: number } };
+export type DraftTopic = { format?: "list" | "countdown" | "parts"; source?: { text: string }; part?: { n: number; of: number }; length?: keyof typeof LENGTHS };
 
 /** E1–E5 and E7: checks that need no audio. `root` is the repo (screenshots are looked up in public/). */
 export function checkDraft(input: unknown, opts: { facts: Facts; root: string; topic?: DraftTopic }): { draft?: ExplainerDraft; checks: CheckResult[] } {
@@ -210,6 +210,13 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
     checks.push({ id: "E9", pass: !e9.length, details: e9 });
   }
 
+  // E10 length: the script fits its slot (the day's ~1 min video or the 30–45 s one). Counted before any voice request.
+  if (opts.topic?.length) {
+    const L = LENGTHS[opts.topic.length], words = d.beats.reduce((n, b) => n + wordsOf(b.say).length, 0);
+    checks.push({ id: "E10", pass: words >= L.words.min && words <= L.words.max,
+      details: words >= L.words.min && words <= L.words.max ? [] : [`this is the ${opts.topic.length} video: ${L.say}; the script has ${words} spoken words (allowed ${L.words.min}–${L.words.max})`] });
+  }
+
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");
   if (existsSync(tagFile)) {
@@ -235,7 +242,7 @@ export function timeBeats(d: ExplainerDraft, voice: VoiceData): TimedBeat[] {
 }
 
 /** E6 pacing, once real timings exist. */
-export function checkTiming(beats: TimedBeat[], voice: VoiceData): { check: CheckResult; warnings: string[] } {
+export function checkTiming(beats: TimedBeat[], voice: VoiceData, target: { min: number; max: number } = EXPLAINER_TARGET): { check: CheckResult; warnings: string[] } {
   const details: string[] = [], warnings: string[] = [];
   beats.forEach((b, i) => {
     const s = b.t1 - b.t0;
@@ -243,8 +250,8 @@ export function checkTiming(beats: TimedBeat[], voice: VoiceData): { check: Chec
     if (s > BEAT_SECONDS.max) details.push(`beat ${i + 1} holds one card for ${s.toFixed(1)} s (max ${BEAT_SECONDS.max} s: split it)`);
   });
   if (voice.duration > EXPLAINER_MAX_SECONDS) details.push(`voice is ${voice.duration.toFixed(0)} s (max ${EXPLAINER_MAX_SECONDS})`);
-  if (voice.duration < EXPLAINER_TARGET.min || voice.duration > EXPLAINER_TARGET.max)
-    warnings.push(`voice is ${voice.duration.toFixed(0)} s; target is ${EXPLAINER_TARGET.min}–${EXPLAINER_TARGET.max} s`);
+  if (voice.duration < target.min || voice.duration > target.max)
+    warnings.push(`voice is ${voice.duration.toFixed(0)} s; target is ${target.min}–${target.max} s`);
   return { check: { id: "E6", pass: !details.length, details }, warnings };
 }
 

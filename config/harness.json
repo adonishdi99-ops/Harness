@@ -95,10 +95,14 @@
     "minAccuracy": 4,
     "requireSource": true,
     "schedule": {
-      "_comment": "Automatic videos: the kobi workflow wakes 4x a day (09:23, 12:23, 15:23, 18:23 Lagos) and makes a video only while today's count (new videos, not edits; failed runs don't count) is under perDay. Each video ~20 Actions minutes: on a PRIVATE repo (2,000 free min/month) perDay 2 fits; 4 needs a public repo or paid minutes. enabled=false stops it.",
+      "_comment": "Automatic videos: the kobi workflow wakes 4x a day (09:23, 12:23, 15:23, 18:23 Lagos) and makes a video only while today's count (new videos, not edits; failed runs don't count) is under perDay. Each video ~20 Actions minutes: on a PRIVATE repo (2,000 free min/month) perDay 2 fits; 4 needs a public repo or paid minutes. enabled=false stops it. lengths: the day's 1st video is long (~1 min), the 2nd short (30–45 s); two-parters are always long.",
       "enabled": true,
       "perDay": 2,
-      "timezone": "Africa/Lagos"
+      "timezone": "Africa/Lagos",
+      "lengths": [
+        "long",
+        "short"
+      ]
     }
   },
   "whatsapp": {

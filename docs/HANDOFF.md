@@ -149,7 +149,7 @@ Next: `post` vid_0010 → watch publish + publish-status live → analytics dash
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (132 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (134 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.
@@ -163,4 +163,5 @@ Changes: schedule switch moved from the repo variable (this session can't set va
 kobi.schedule {enabled, perDay 2, timezone}; kobi.yml wakes 4x/day, `kobi-due` gate skips cheaply. perDay 2 because
 the repo is private (2,000 free Actions min/month; ~20 min/video; 4/day ≈ 3,000 min with everything else).
 publish.slots → 14:00 + 19:00 New York (= 20:00 Lagos and 01:00 Lagos) to test both audiences.
-Open decisions for Adonis: 4/day needs a public repo or paid minutes; shorter videos (30–45 s) for completion.
+Decided: perDay 2 with lengths [long, short] (1st ~1 min, 2nd 30–45 s; LENGTHS in explainer.schema.ts, E10 word budget,
+E6 timing target per length). Open: 4/day needs a public repo or paid minutes. Adonis had set up bio/profile before posting.

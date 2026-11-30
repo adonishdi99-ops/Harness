@@ -399,3 +399,24 @@ test("schedule: a video is due while today's count (Lagos day; no edits, no fail
   run("vid_0005", "2026-11-30T11:30:00Z");
   assert.deepEqual(scheduleDue(root, now), { due: false, why: "today's 2 videos are made" });
 });
+
+test("the day's 1st video is ~1 min, the 2nd is 30–45 s (kobi.schedule.lengths); the writer is told which", async () => {
+  const root = sandbox(0), prompts: string[] = [];
+  // two plain topics (the real list's next topic may be a countdown, which needs pick cards)
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1\n## pillar: b\n- two | Two | angle | https://docs.example.com/2\n");
+  const shortDraft = structuredClone(good);
+  // trim to a short script: drop the middle beats but keep hook + CTA
+  shortDraft.beats = [shortDraft.beats[0], shortDraft.beats[1], shortDraft.beats[2], shortDraft.beats[shortDraft.beats.length - 1]];
+  const llm = fakeFetch({ worker: [good, shortDraft], judge: [verdict(5), verdict(5)] });
+  const spy = (async (u: unknown, init?: RequestInit) => { if (init?.body) prompts.push(String(init.body)); return llm(u as string, init); }) as typeof fetch;
+  const first = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW }))!;
+  assert.equal(first.status, "awaiting-review", first.failure);
+  assert.equal(first.length, "long");
+  assert.ok(prompts.some((b) => /LENGTH: the ~1 minute video of the day: 145–200 words/.test(b)));
+  prompts.length = 0;
+  const second = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW }))!;
+  assert.equal(second.length, "short");
+  assert.ok(prompts.some((b) => /LENGTH: the SHORT 30–45 second video of the day: 85–115 words/.test(b)));
+  assert.equal(second.status, "awaiting-review", second.failure); // 83 spoken words: inside the short budget (E10)
+  assert.ok(second.voice!.duration < 45, `short video is ${second.voice!.duration} s`);
+});

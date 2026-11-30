@@ -420,3 +420,14 @@ test("the day's 1st video is ~1 min, the 2nd is 30–45 s (kobi.schedule.lengths
   assert.equal(second.status, "awaiting-review", second.failure); // 83 spoken words: inside the short budget (E10)
   assert.ok(second.voice!.duration < 45, `short video is ${second.voice!.duration} s`);
 });
+
+test("writer: when every model is temporarily overloaded (503), wait once and ask again instead of failing the video", async () => {
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1\n");
+  const waits: number[] = [];
+  // every provider answers 503 once (gemini x2, groq x2, openrouter), then the scripted replies
+  const llm = fakeFetch({ failFirst: [503, 503, 503, 503, 503], worker: [good], judge: [verdict(5)] });
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW, sleep: async (ms) => { waits.push(ms); } }))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.ok(waits.includes(90_000));
+});

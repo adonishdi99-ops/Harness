@@ -131,6 +131,15 @@
       "runId": "vid_0016",
       "at": "2026-11-30T21:30:21.960Z",
       "status": "failed"
+    },
+    {
+      "id": "ai-slop-tells",
+      "title": "Your site looks AI-made. Here's why",
+      "kind": "evergreen",
+      "runId": "vid_0017",
+      "at": "2026-11-30T23:47:04.092Z",
+      "status": "awaiting-review",
+      "pillar": "design"
     }
   ]
 }

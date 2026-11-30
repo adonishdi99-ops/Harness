@@ -1,0 +1,70 @@
+{
+  "id": "vid_0013",
+  "briefId": "trend-nvdriver-is-a-clean-room-open-source-rust-linux-",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-30T17:08:32.558Z",
+  "status": "failed",
+  "topic": {
+    "id": "trend-nvdriver-is-a-clean-room-open-source-rust-linux-",
+    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+    "kind": "trending",
+    "source": {
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "site": "Hacker News"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/QuixiAI/nvdriver",
+        "site": "Hacker News"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` s"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    }
+  ],
+  "actionsRunId": "46469679665",
+  "length": "long",
+  "failure": "all providers failed: gemini/gemini-3.6-flash=HTTP 0 timeout, gemini/gemini-3.5-flash=HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are , groq/openai/gpt-oss-120b=HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` , groq/openai/gpt-oss-20b=HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` s, mistral/mistral-medium-latest=HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par, mistral/mistral-small-latest=HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par, openrouter/openrouter/free=empty completion",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_6bdd4b1cf8e297ccc3e52447"
+  ]
+}

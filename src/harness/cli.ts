@@ -280,8 +280,8 @@ async function main(): Promise<number> {
         }
         // what else this key can use (most providers answer GET /models)
         const r = await fetch(`${p.baseUrl.replace(/\/$/, "")}/models`, { headers: { authorization: `Bearer ${process.env[p.keyEnv]}`, accept: "application/json", ...(p.headers ?? {}) } }).catch(() => null);
-        const list = r?.ok ? ((await r.json().catch(() => ({}))) as { data?: { id: string }[] }).data?.map((m) => m.id) : undefined;
-        console.log(`${"".padEnd(11)} models this key lists: ${list ? `${list.length}: ${list.join(", ").slice(0, 1500)}` : `none (HTTP ${r?.status ?? "error"})`}`);
+        const list = r?.ok ? ((await r.json().catch(() => ({}))) as { data?: { id: string }[] }).data?.map((m) => m.id).sort((a, b) => Number(b.endsWith(":free")) - Number(a.endsWith(":free"))) : undefined; // free ones first (OpenRouter)
+        console.log(`${"".padEnd(11)} models this key lists: ${list ? `${list.length}: ${list.join(", ").slice(0, 3000)}` : `none (HTTP ${r?.status ?? "error"})`}`);
       }
       return ok ? 0 : 1;
     }

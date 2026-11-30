@@ -1,6 +1,6 @@
 # Working in this repo
 
-Read `README.md` first. This is Adonis's promo-video harness: free LLMs write drafts, code checks and
+Read `docs/HANDOFF.md` first (current state, what's running, open decisions), then `README.md`. This is Adonis's promo-video harness: free LLMs write drafts, code checks and
 renders, Adonis approves. He learns from this code, so explain what you change and why.
 
 ## Rules

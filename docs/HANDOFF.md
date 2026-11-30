@@ -104,6 +104,10 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   Gemini 503 "high demand", Groq 413 (prompt too big for its free tier), Mistral 402, OpenRouter empty; vid_0016 got
   Gemini answers but each was cut off mid-JSON (max_tokens). All fixed in code (see Models). `kobi.trendingEvery` = 0
   now (news reaches Adonis as topic-scout ideas instead).
+- **Fix verified for real (run 46539519832, 23:46Z 30 Nov):** vid_0017 "Your site looks AI-made. Here's why" (long,
+  64 s) is **awaiting Adonis's review**: writer fell through 3.6-flash (429) → gemma-4 → 3.5-flash-lite (passed E1–E10
+  on the rewrite), judge on Groq 4.43, fact-check pass, Gemini voice Mako, WhatsApp template + preview sent. It counts
+  as 1 Dec's first video (the 09:23 Vercel Cron run then makes the short one).
 - Tests: `npm test` 141 pass (2 skipped, as before), typecheck clean, `npm run e2e` (fake LLM + real render) passes.
 
 ## First things for the next chat

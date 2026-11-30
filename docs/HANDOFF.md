@@ -90,10 +90,16 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   (check in-app: under review / not eligible for For You / privacy), and a 01:00 Lagos post if TikTok tests new
   videos on nearby viewers first. Adonis set up bio and profile before posting. Slots now 20:00 + 01:00 Lagos to test
   both audiences. Buffer metrics refresh daily (the at-post zeros are not data).
-- **In progress:** two kobi runs dispatched by hand at 17:07Z and 17:11Z (46469679665 = today's ~1 min video,
-  46470566630 = scheduled=true, should make the 30–45 s one). Their videos await Adonis's `post`.
+- **Today's runs:** 46469679665 → **vid_0013 FAILED**: (1) the trending scout (every 3rd video) picked an off-niche news
+  story ("Nvdriver: Rust Linux kernel driver for Nvidia GPUs"); (2) no writer answered: Gemini 503 "high demand" +
+  timeout, Groq 413 (writer prompt too big for Groq's free per-minute token limit), Mistral 402 "You need a
+  subscription" (Adonis's key isn't on the free Experiment plan yet), OpenRouter empty. Fixed in code: the writer waits
+  90 s and retries once on temporary overload (503/429/timeout). 46470566630 (scheduled=true) passed the due-gate and
+  was writing at 17:25Z; it may also be a trending pick (failed runs don't advance the trending count).
 - All older runs are killed, edited or failed; nothing else waits for review. No topic ideas waiting.
-- Tests: `npm test` 136 pass, `npm run typecheck` clean.
+- Tests: `npm test` 137 pass, `npm run typecheck` clean.
+- WhatsApp alerts for vid_0012/0013 report "sent (template)": the `video_ready` template may now be approved
+  (check Actions → whatsapp-setup).
 
 ## First things for the next chat
 1. **Did the Vercel Cron fire?** After 2026-12-01 09:23 Lagos:
@@ -103,8 +109,13 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 2. **Did today's two runs succeed and reach WhatsApp?** If he got no alert, it's the 24 h window (see WhatsApp).
 3. **TikTok 0 views:** ask what the in-app checks showed. Read real numbers after Buffer's daily refresh
    (Buffer connector `list_posts includeMetrics`, or `report.publish.posts[].metrics`).
-4. Open decisions for Adonis: 4/day (public repo vs paid minutes vs stay at 2); Reddit API application; GitHub
-   Models (enable Models on the account, then add "github" back to the roles).
+4. Open decisions for Adonis: **trending picks** (kobi.trendingEvery = 3 picks HN/dev.to news, e.g. an Nvidia kernel
+   driver: off the practical niche; recommend 0 and let the topic scout bring news as ideas he approves);
+   **Mistral**: activate the free Experiment plan in console.mistral.ai (402 "need a subscription"), then Actions →
+   llm-check; 4/day (public repo vs paid minutes vs stay at 2); Reddit API application; GitHub Models.
+5. Writer fallbacks are thin: only Gemini can take the full writer prompt (Groq's free tier rejects its size). If
+   Gemini keeps failing, consider trimming the brief (source text 12,000 → ~6,000 chars for Groq) or a provider with
+   a bigger free window.
 
 ## Next phases (each needs Adonis's go)
 - Analytics dashboard (Adonis builds it): daily job → Neon Postgres → Next.js on Vercel; a summary committed to the

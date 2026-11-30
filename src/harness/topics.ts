@@ -24,6 +24,8 @@ export type Topic = {
   /** "list" = a "save this" video: 3–5 named tools/steps, each on its own "pick" card (check E7).
    *  "countdown" = the same, counted down 5 → 1, the strongest last. "parts" = one topic, two videos (Part 1, Part 2). */
   format?: "list" | "countdown" | "parts";
+  /** Set by the run: "long" (~1 min) or "short" (30–45 s); the day's slot decides (kobi.schedule.lengths). */
+  length?: import("../explainer.schema.ts").VideoLength;
   /** Set by the run for a "parts" topic: which part this video is, and (for Part 2) what Part 1 said. */
   part?: { n: number; of: number; previous?: string[] };
   /** All source text the writer, judge and fact-check see. With several pages, each is headed "=== SOURCE n: url ===". */

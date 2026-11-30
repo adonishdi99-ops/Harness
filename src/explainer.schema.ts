@@ -13,6 +13,13 @@ import { z } from "zod";
 
 export const EXPLAINER_MAX_SECONDS = 100; // voice length cap (target 55–75 s); the outro adds ~2 s
 export const EXPLAINER_TARGET = { min: 55, max: 75 } as const; // Adonis: aim for ~1 minute
+/** Adonis 2026-11-30: of the day's videos, one ~1 min ("long") and one 30–45 s ("short"). Words ≈ 2.7 per second.
+ *  words = what check E10 accepts (a little slack around the target), seconds = the E6 timing target. */
+export const LENGTHS = {
+  long: { seconds: { min: 55, max: 75 }, words: { min: 135, max: 210 }, say: "145–200 words (about 55–75 seconds; aim for ~1 minute)" },
+  short: { seconds: { min: 30, max: 45 }, words: { min: 75, max: 125 }, say: "85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat" },
+} as const;
+export type VideoLength = keyof typeof LENGTHS;
 /** "save this" list videos: how many pick cards (check E7). */
 export const LIST_PICKS = { min: 3, max: 5 } as const;
 export const BEAT_SECONDS = { min: 1.5, max: 14 } as const;

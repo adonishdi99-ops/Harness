@@ -179,3 +179,14 @@ test("countdown topics are lists too: 3–5 picks named in the sources (E7)", ()
   const e7 = checkDraft(d, { facts, root: repo, topic: { format: "countdown", source: { text: COSTS } } }).checks.find((c) => c.id === "E7")!;
   assert.match(e7.details.join(), /use 3–5 "pick" cards/);
 });
+
+test("E10 length: the day's ~1 min video and the 30–45 s one each get a word budget, checked before any voice", () => {
+  const words = (d: { beats: { say: string }[] }) => d.beats.reduce((n, b) => n + b.say.split(/\s+/).filter(Boolean).length, 0);
+  const d = sample(), w = words(d);
+  const e10 = (len: "long" | "short", draft: unknown = d) => checkDraft(draft, { facts, root: repo, topic: { length: len } }).checks.find((c) => c.id === "E10")!;
+  assert.ok(w >= 135 && w <= 210, `sample is a long script (${w} words)`);
+  assert.equal(e10("long").pass, true);
+  assert.match(e10("short").details.join(), new RegExp(`short video: 85–115 words .* has ${w} spoken words \\(allowed 75–125\\)`));
+  // no length given (older runs, CLI previews) → no E10
+  assert.equal(checkDraft(d, { facts, root: repo }).checks.some((c) => c.id === "E10"), false);
+});

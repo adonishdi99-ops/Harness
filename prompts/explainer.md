@@ -11,7 +11,8 @@ VOICE (this is read aloud, so write how a person talks):
   fewest steps that work, no stacked jargon, no side details. If a sentence needs re-reading, cut it.
 - Statements end with a full stop. Only real questions get a question mark.
 - Contractions are good ("it's", "don't"). No slang that dates fast, no hype words.
-- Total 145–200 words across all "say" lines (about 55–75 seconds; aim for ~1 minute).
+- Length: the topic's LENGTH line says how many words in total across all "say" lines (the ~1 minute video or the
+  30–45 second one; checked by code as E10). A short video teaches one sharp point: fewer beats, same quality.
 - Each beat's "say" is one or two sentences, at least 4 words, and is what Kobi says WHILE that card is
   on screen. Change cards every 3–10 seconds of speech.
 

@@ -124,7 +124,9 @@ npm run studio      # preview templates in the browser
   a scout uses ~400) and `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (Reddit must approve API access first).
 - **Run:** automatic. The kobi workflow wakes 4x a day (09:23, 12:23, 15:23, 18:23 Lagos) and makes a video while
   today's count is under `config/harness.json → kobi.schedule.perDay` (2: what a private repo's 2,000 free Actions
-  minutes allow; ~20 min per video). `kobi.schedule.enabled: false` stops it. By hand: WhatsApp `make` or Run workflow. Worker → E1–E5, E7 (retries) → judge + fact-check (rewrites) → Mako → render → H1–H3.
+  minutes allow; ~20 min per video). `kobi.schedule.enabled: false` stops it. By hand: WhatsApp `make` or Run workflow.
+  Lengths (`kobi.schedule.lengths`): the day's 1st video ~1 min (145–200 words), the 2nd 30–45 s (85–115 words),
+  checked before any voice request (E10). Two-parters are always ~1 min. Worker → E1–E5, E7 (retries) → judge + fact-check (rewrites) → Mako → render → H1–H3.
 - **Review:** download the `kobi-N` artifact → Actions → **review** with the run id. `redo` frees the topic and
   your reason becomes a lesson the workers read next time.
 - **Edit:** Actions → **kobi-edit** → run id + what to change in plain words. The worker revises that exact draft

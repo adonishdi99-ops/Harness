@@ -11,7 +11,7 @@ import { LOOKS, lookForRun } from "../brand.ts";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import type { ExplainerDraft } from "../explainer.schema.ts";
+import { LENGTHS, type ExplainerDraft, type VideoLength } from "../explainer.schema.ts";
 import { NUMBER_RE, normNumber, parseFacts, type CheckResult, type Facts } from "../validate_scene.ts";
 import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type ExplainerScene } from "./explainer.ts";
 import { AllProvidersFailedError, extractJson, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
@@ -35,7 +35,7 @@ export async function buildExplainer(opts: {
   env?: Record<string, string | undefined>; fetchImpl?: typeof fetch;
   /** Reuse a recording whose words match this script exactly (no new Gemini request). */
   reuse?: { voice: VoiceData; wavPath: string };
-  part?: { n: number; of: number }; countdown?: boolean;
+  part?: { n: number; of: number }; countdown?: boolean; length?: import("../explainer.schema.ts").VideoLength;
 }): Promise<BuiltVideo> {
   const { root, draft, out } = opts, script = explainerScript(draft);
   mkdirSync(join(root, out), { recursive: true });
@@ -54,7 +54,7 @@ export async function buildExplainer(opts: {
     const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
     voice = await makeVoice({ root, text: script, outDir: out, cfg: cfg.voice, env: opts.env, fetchImpl: opts.fetchImpl });
   }
-  const beats = timeBeats(draft, voice), timing = checkTiming(beats, voice);
+  const beats = timeBeats(draft, voice), timing = checkTiming(beats, voice, opts.length ? LENGTHS[opts.length].seconds : undefined);
   mkdirSync(join(root, "public/_voice"), { recursive: true });
   copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/explainer.wav"));
   const scene: ExplainerScene = { version: 1, id: opts.id, topic: draft.topic, look: opts.look, audio: "_voice/explainer.wav", voice,
@@ -84,6 +84,7 @@ export function factsFor(base: Facts, topic: Topic): Facts {
 
 export function topicBrief(t: Topic): string {
   const lines = [`TOPIC: ${t.title}`, `ANGLE: ${t.angle}`, `KIND: ${t.kind}${t.pillar ? ` (pillar: ${t.pillar})` : ""}`];
+  if (t.length) lines.push(`LENGTH: the ${t.length === "long" ? "~1 minute" : "SHORT 30–45 second"} video of the day: ${LENGTHS[t.length].say}.`);
   if (t.format === "list") lines.push(
     `FORMAT: "save this" list. Use 3–5 "pick" cards, one per tool or step, in the order you talk about them. Every pick's ` +
     `"name" must be written exactly as a source page names it (checked by code). Only tag "free"/"open source"/"built in"/"paid" when a source says so.`);
@@ -217,6 +218,8 @@ export type KobiReport = {
   look?: string;
   /** V2.3: a same-audio re-render of another run in a different look (no rewrite, no new voice). */
   restyleOf?: string;
+  /** "long" (~1 min) or "short" (30–45 s): the day's slot decided it; edits and restyles keep it. */
+  length?: import("../explainer.schema.ts").VideoLength;
   /** Two-part videos: which group and part this is (edits keep it; series.ts finds the current run of each part). */
   series?: import("./series.ts").SeriesInfo;
   /** After "post": what was queued on Buffer per platform, status, links, metrics (publish.ts). */
@@ -274,7 +277,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       source: topic.source && { url: topic.source.url, title: topic.source.title, site: topic.source.site }, ...(topic.sources ? { sources: topic.sources } : {}) },
     rewrites: 0, llmCalls: 0, llmLog: [], actionsRunId: env.GITHUB_RUN_ID,
     editOf: o.edit && { runId: o.edit.runId, note: o.edit.note, voiceReused: false },
-    ...(o.series ? { series: o.series } : {}),
+    ...(o.series ? { series: o.series } : {}), ...(topic.length ? { length: topic.length } : {}),
   };
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
   const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback,
@@ -336,7 +339,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     if (report.editOf) report.editOf.voiceReused = !!reuse;
     report.look = o.restyle?.look ?? lookForRun(id).name;
     const built = await buildExplainer({ root: c.root, draft: w.draft, out, id, preview: c.preview && !reuse, render: c.render, env, fetchImpl: c.fetchImpl, reuse, look: report.look,
-      part: topic.part && { n: topic.part.n, of: topic.part.of }, countdown: topic.format === "countdown" });
+      part: topic.part && { n: topic.part.n, of: topic.part.of }, countdown: topic.format === "countdown", length: topic.length });
     const v = built.voice;
     report.voice = { provider: v.provider, voice: v.voice, fallbackReason: v.fallbackReason, duration: v.duration, transcriptMatch: v.transcriptMatch, transcript: v.transcript };
     report.checks = built.checks; report.warnings = built.warnings; report.files = built.files;
@@ -379,13 +382,11 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   }
 }
 
-/** Is a scheduled video due? (config kobi.schedule: enabled + perDay, counted in its timezone; edits/restyles and
- *  failed runs don't count, so a later wake-up retries). Manual runs ("make", Run workflow) don't ask this. */
-export function scheduleDue(root: string, now = new Date()): { due: boolean; why: string } {
+/** New videos made today in the schedule's timezone (edits, restyles and failed runs don't count). */
+export function madeToday(root: string, now = new Date()): { made: number } {
   const store = new Store(root);
-  const s = store.readJson<{ kobi: { schedule?: { enabled?: boolean; perDay?: number; timezone?: string } } }>("config/harness.json").kobi.schedule;
-  if (!s?.enabled) return { due: false, why: "schedule is off (config/harness.json → kobi.schedule.enabled)" };
-  const tz = s.timezone ?? "Africa/Lagos", day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: tz });
+  const s = store.readJson<{ kobi: { schedule?: { timezone?: string } } }>("config/harness.json").kobi.schedule;
+  const tz = s?.timezone ?? "Africa/Lagos", day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: tz });
   const today = day(now);
   let made = 0;
   const dir = store.p("runs");
@@ -395,6 +396,16 @@ export function scheduleDue(root: string, now = new Date()): { due: boolean; why
     if (r.project !== "kobi" || r.editOf || r.restyleOf || r.status === "failed" || !r.createdAt) continue;
     if (day(new Date(r.createdAt)) === today) made++;
   }
+  return { made };
+}
+
+/** Is a scheduled video due? (config kobi.schedule: enabled + perDay, counted in its timezone; edits/restyles and
+ *  failed runs don't count, so a later wake-up retries). Manual runs ("make", Run workflow) don't ask this. */
+export function scheduleDue(root: string, now = new Date()): { due: boolean; why: string } {
+  const store = new Store(root);
+  const s = store.readJson<{ kobi: { schedule?: { enabled?: boolean; perDay?: number; timezone?: string } } }>("config/harness.json").kobi.schedule;
+  if (!s?.enabled) return { due: false, why: "schedule is off (config/harness.json → kobi.schedule.enabled)" };
+  const { made } = madeToday(root, now);
   const per = s.perDay ?? 1;
   return made < per ? { due: true, why: `${made} of ${per} videos made today` } : { due: false, why: `today's ${per} video${per > 1 ? "s are" : " is"} made` };
 }
@@ -406,10 +417,14 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
     return null;
   }
-  if (topic.format !== "parts") return runVideo(c, topic, {});
+  // the day's Nth video gets kobi.schedule.lengths[N] (default: 1st ~1 min, 2nd 30–45 s); two-parters are always ~1 min
+  const lengths = (c.cfg.kobi as { schedule?: { lengths?: VideoLength[] } }).schedule?.lengths ?? ["long", "short"];
+  const nth = madeToday(c.root, c.now).made;
+  if (topic.format !== "parts") return runVideo(c, { ...topic, length: lengths[nth % lengths.length] ?? "long" }, {});
+  topic.length = "long";
   // One topic, two videos, made in one run: Part 2's writer sees what Part 1 said. Nothing posts until both are approved.
   const group = `${topic.id}@${c.now.toISOString()}`;
-  const r1 = await runVideo(c, { ...topic, part: { n: 1, of: 2 } }, { series: { group, part: 1, of: 2 } });
+  const r1 = await runVideo(c, { ...topic, part: { n: 1, of: 2 } }, { series: { group, part: 1, of: 2 } }); // length "long" set above
   if (r1.status !== "awaiting-review") return r1;
   const previous = c.store.readJson<ExplainerDraft>(`runs/${r1.id}/draft.json`).beats.map((b) => b.say);
   return runVideo(c, { ...topic, part: { n: 2, of: 2, previous } }, { series: { group, part: 2, of: 2 } });
@@ -441,7 +456,7 @@ export async function restyleKobiVideo(opts: { root: string; runId: string; look
     try { voice = { voice: JSON.parse(readFileSync(join(opts.voiceDir, "voice.json"), "utf8")) as VoiceData, wavPath: join(opts.voiceDir, "voice.wav") }; readFileSync(voice.wavPath); }
     catch { voice = undefined; }
   }
-  const topic = withPart(c, old, await topicOf(c, old));
+  const topic = { ...withPart(c, old, await topicOf(c, old)), ...(old.length ? { length: old.length } : {}) };
   const r = await runVideo(c, topic, { series: old.series, edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: `restyle: ${opts.look}`, voice },
     restyle: { look: opts.look, from: old } });
   r.restyleOf = opts.runId;
@@ -493,7 +508,7 @@ export async function editKobiVideo(opts: { root: string; runId: string; note: s
     const vj = join(opts.voiceDir, "voice.json"), vw = join(opts.voiceDir, "voice.wav");
     try { voice = { voice: JSON.parse(readFileSync(vj, "utf8")) as VoiceData, wavPath: vw }; readFileSync(vw); } catch { voice = undefined; }
   }
-  const topic = withPart(c, old, await topicOf(c, old));
+  const topic = { ...withPart(c, old, await topicOf(c, old)), ...(old.length ? { length: old.length } : {}) };
   const r = await runVideo(c, topic, { series: old.series, edit: { runId: opts.runId, draft: c.store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`), note: edit || "(no changes to this video; lessons only)", voice } });
   if (r.status === "awaiting-review") {
     old.status = "edited";

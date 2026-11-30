@@ -116,6 +116,14 @@ async function main(): Promise<number> {
       console.log(JSON.stringify({ checks: built.checks, warnings: built.warnings }, null, 2));
       return built.pass ? 0 : 1;
     }
+    case "kobi-due": {
+      // scheduled wake-up: make a video now? (writes due=true|false for the workflow; manual runs skip this)
+      const { scheduleDue } = await import("./kobi.ts");
+      const d = scheduleDue(root);
+      console.log(`kobi-due: ${d.due} (${d.why})`);
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${d.due}\n`);
+      return 0;
+    }
     case "kobi": {
       // one fully automatic Kobi Explains video: topic → worker → checks → judge → voice → render → review
       const r = await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview") });

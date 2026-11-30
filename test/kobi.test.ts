@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
-import { factsFor, makeKobiVideo } from "../src/harness/kobi.ts";
+import { factsFor, makeKobiVideo, scheduleDue } from "../src/harness/kobi.ts";
 import { fetchSourceText, parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
 import { review } from "../src/harness/pipeline.ts";
 import { parseFacts } from "../src/validate_scene.ts";
@@ -377,4 +377,25 @@ test("a 'parts' topic makes Part 1 and Part 2 in one run: linked, Part 2's write
   assert.match(writerPrompts.at(-1)!, /FORMAT: PART 2 OF 2[\s\S]*PART 1 SAID[\s\S]*In part two, I'll show you/);
   const scene2 = JSON.parse(readFileSync(join(root, `runs/${r2.id}/scene.json`), "utf8"));
   assert.deepEqual(scene2.part, { n: 2, of: 2 });
+});
+
+test("schedule: a video is due while today's count (Lagos day; no edits, no failed runs) is under perDay", () => {
+  const root = sandbox(0);
+  const cfgPath = join(root, "config/harness.json"), cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
+  const now = new Date("2026-11-30T14:00:00Z"); // 15:00 Lagos
+  const run = (id: string, createdAt: string, extra: object = {}) => {
+    mkdirSync(join(root, "runs", id), { recursive: true });
+    writeFileSync(join(root, "runs", id, "report.json"), JSON.stringify({ id, project: "kobi", status: "awaiting-review", createdAt, topic: { id: "t", title: "t", kind: "evergreen" }, ...extra }));
+  };
+  cfg.kobi.schedule = { enabled: false, perDay: 2, timezone: "Africa/Lagos" }; writeFileSync(cfgPath, JSON.stringify(cfg));
+  assert.match(scheduleDue(root, now).why, /schedule is off/);
+  cfg.kobi.schedule.enabled = true; writeFileSync(cfgPath, JSON.stringify(cfg));
+  assert.deepEqual(scheduleDue(root, now), { due: true, why: "0 of 2 videos made today" });
+  run("vid_0001", "2026-11-29T23:30:00Z");                   // 00:30 Lagos on the 30th: today
+  run("vid_0002", "2026-11-30T09:00:00Z", { status: "failed" }); // failed: doesn't count
+  run("vid_0003", "2026-11-30T10:00:00Z", { editOf: { runId: "vid_0001", note: "", voiceReused: true } }); // an edit: doesn't count
+  run("vid_0004", "2026-11-29T22:00:00Z");                   // 23:00 Lagos on the 29th: yesterday
+  assert.deepEqual(scheduleDue(root, now), { due: true, why: "1 of 2 videos made today" });
+  run("vid_0005", "2026-11-30T11:30:00Z");
+  assert.deepEqual(scheduleDue(root, now), { due: false, why: "today's 2 videos are made" });
 });

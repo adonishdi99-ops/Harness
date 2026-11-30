@@ -149,7 +149,18 @@ Next: `post` vid_0010 → watch publish + publish-status live → analytics dash
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (131 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (132 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.
+
+## 2026-11-30: first results + automation
+vid_0012 went out on all 3 at 00:00Z. Adonis: TikTok 0 views after ~10 h (only like: his own second account).
+Buffer metrics were still the at-post snapshot (refreshes daily). 0 views = never distributed (not "phase-1 death",
+which stalls ~200): likely new-account/eligibility (check in-app: under review / ineligible for For You / privacy),
+plus the test audience may be local (account region from sign-up SIM = Nigeria) at 01:00 Lagos.
+Changes: schedule switch moved from the repo variable (this session can't set variables) to config
+kobi.schedule {enabled, perDay 2, timezone}; kobi.yml wakes 4x/day, `kobi-due` gate skips cheaply. perDay 2 because
+the repo is private (2,000 free Actions min/month; ~20 min/video; 4/day ≈ 3,000 min with everything else).
+publish.slots → 14:00 + 19:00 New York (= 20:00 Lagos and 01:00 Lagos) to test both audiences.
+Open decisions for Adonis: 4/day needs a public repo or paid minutes; shorter videos (30–45 s) for completion.

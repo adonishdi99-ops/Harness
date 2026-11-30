@@ -122,7 +122,8 @@ npm run studio      # preview templates in the browser
   Popular questions with no official source come under "People are also asking" as hints only.
   Keys (GitHub Secrets, both optional): `YOUTUBE_API_KEY` (Google Cloud → YouTube Data API v3, free 10,000 units/day;
   a scout uses ~400) and `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (Reddit must approve API access first).
-- **Run:** automatic. The kobi workflow wakes 4x a day (09:23, 12:23, 15:23, 18:23 Lagos) and makes a video while
+- **Run:** automatic. **Vercel Cron** (`relay/api/cron.ts`, `relay/vercel.json`) starts it at 09:23 and 14:23 Lagos (GitHub's own
+  schedules were hours late or skipped on this repo and stay only as a backup). It makes a video while
   today's count is under `config/harness.json → kobi.schedule.perDay` (2: what a private repo's 2,000 free Actions
   minutes allow; ~20 min per video). `kobi.schedule.enabled: false` stops it. By hand: WhatsApp `make` or Run workflow.
   Lengths (`kobi.schedule.lengths`): the day's 1st video ~1 min (145–200 words), the 2nd 30–45 s (85–115 words),

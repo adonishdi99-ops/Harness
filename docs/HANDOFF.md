@@ -149,7 +149,7 @@ Next: `post` vid_0010 → watch publish + publish-status live → analytics dash
 5. Handles `kobiexplains` not created yet.
 
 ## Gotchas
-- Tests: `npm test` (134 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
+- Tests: `npm test` (136 pass), `npm run typecheck`. Local renders: `--browser-executable=/usr/bin/google-chrome`.
 - Commit → `git pull --rebase origin main` → push (workflows commit run state). Artifacts can't be downloaded
   from the sandbox; Adonis downloads them. `gh` REST works; GitHub variables/secrets can't be set from here.
 - Don't weaken checks; fix drafts/compiler. Nothing posts without Adonis's `post`.
@@ -165,3 +165,10 @@ the repo is private (2,000 free Actions min/month; ~20 min/video; 4/day ≈ 3,00
 publish.slots → 14:00 + 19:00 New York (= 20:00 Lagos and 01:00 Lagos) to test both audiences.
 Decided: perDay 2 with lengths [long, short] (1st ~1 min, 2nd 30–45 s; LENGTHS in explainer.schema.ts, E10 word budget,
 E6 timing target per length). Open: 4/day needs a public repo or paid minutes. Adonis had set up bio/profile before posting.
+
+## 2026-11-30 evening: GitHub cron unreliable → Vercel Cron
+No kobi run fired at 12:23/15:23 Lagos; GitHub had been firing this repo's schedules 8–9 h late (kobi 08:23 cron ran
+~17:00) or not at all (publish-status 2x/day instead of 4). Now relay/api/cron.ts (Vercel Cron, relay/vercel.json:
+"23 8 * * *" + "23 13 * * *" UTC = 09:23 + 14:23 Lagos) dispatches kobi.yml with scheduled=true (gated by kobi-due),
+publish-status, and topic-scout (morning, force=false). Auth: CRON_SECRET (sensitive env on Vercel project harness,
+set via the Vercel connector). GitHub crons kept as gated backup. Manual kobi run dispatched 17:07Z that day.

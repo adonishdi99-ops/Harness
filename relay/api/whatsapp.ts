@@ -17,6 +17,7 @@
  *   ALLOWED_FROM           your WhatsApp number, digits only with country code (e.g. 2348012345678)
  *   GITHUB_TOKEN           fine-grained token: only repo Harness, permission Actions = Read and write
  *   GITHUB_REPO            adonishdi99-ops/Harness
+ *   CRON_SECRET            random; Vercel Cron sends it to /api/cron (relay/api/cron.ts), which refuses anyone else
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
 

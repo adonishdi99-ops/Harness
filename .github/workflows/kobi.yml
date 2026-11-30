@@ -1,7 +1,9 @@
 # Kobi Explains, fully automatic: next topic (evergreen list, or a trending story every Nth video) →
 # free worker model writes the draft → checks E1–E5 (errors go back, retries) → judge (one rewrite if
 # weak) → Mako voice (1 Gemini request) → render + H1–H3 → waits for YOUR review. Never posts.
-# Automatic: wakes 4x a day and makes a video only while today's count is under config/harness.json →
+# Automatic: the Vercel cron (relay/api/cron.ts, 09:23 + 14:23 Lagos) starts it with scheduled=true; GitHub's own
+# schedules below are only a backup (they were hours late or skipped on this repo). Either way it makes a video only
+# while today's count is under config/harness.json →
 # kobi.schedule.perDay (a wake-up with nothing due stops after ~30 s). On/off: kobi.schedule.enabled.
 # By hand (always runs): WhatsApp "make", or Actions → kobi → Run workflow.
 name: kobi
@@ -12,6 +14,11 @@ on:
     - cron: "23 14 * * *" # 15:23 Lagos
     - cron: "23 17 * * *" # 18:23 Lagos
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: "Set by the Vercel cron: only make a video if one is due today (WhatsApp 'make' and this button always make one)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,7 +44,7 @@ jobs:
       - name: Is a video due? (scheduled wake-ups only)
         id: due
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "manual run: always"; else npx tsx src/harness/cli.ts kobi-due; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "manual run: always"; else npx tsx src/harness/cli.ts kobi-due; fi
       - name: Install ffmpeg + Kokoro (fallback voice)
         if: steps.due.outputs.due == 'true'
         run: |

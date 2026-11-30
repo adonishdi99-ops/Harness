@@ -1,0 +1,286 @@
+{
+  "id": "vid_0017",
+  "briefId": "ai-slop-tells",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-11-30T23:47:04.092Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "ai-slop-tells",
+    "title": "Your site looks AI-made. Here's why",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "countdown",
+    "source": {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+      "title": "Your site looks AI-made. Here's why",
+      "site": "raw.githubusercontent.com"
+    },
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 20,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 3 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 4.62s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 6 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 5.377499999s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46539519832",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "warm cream background with terracotta accent",
+        "verdict": "supported",
+        "why": "Source lists warm cream background (#F4F1EA) and terracotta accent (#D97757) as common defaults."
+      },
+      {
+        "claim": "SaaS-card kit: identical rounded cards with same soft shadow",
+        "verdict": "supported",
+        "why": "Source describes SaaS-card kit with identical rounded cards and same soft grey shadow (rgba(0,0,0,.1))."
+      },
+      {
+        "claim": "template chrome: tracked-out eyebrow labels above headings",
+        "verdict": "supported",
+        "why": "Source states template chrome includes tracked-out ALL-CAPS eyebrow labels above every heading."
+      },
+      {
+        "claim": "fade-and-slide-up entrances on every section",
+        "verdict": "supported",
+        "why": "Source lists fade-and-slide-up entrances on every section as a generic default."
+      },
+      {
+        "claim": "numbered markers used when content is not a real sequence",
+        "verdict": "supported",
+        "why": "Source says numbered markers are added when content isn't a sequence."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E1: beats.1.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\"",
+          "E1: beats.1.card.tag: Invalid option: expected one of \"free\"|\"open source\"|\"built in\"|\"paid\"",
+          "E1: beats.2.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\"",
+          "E1: beats.2.card.tag: Invalid option: expected one of \"free\"|\"open source\"|\"built in\"|\"paid\"",
+          "E1: beats.3.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\"",
+          "E1: beats.3.card.tag: Invalid option: expected one of \"free\"|\"open source\"|\"built in\"|\"paid\"",
+          "E1: beats.4.card.tag: Invalid option: expected one of \"free\"|\"open source\"|\"built in\"|\"paid\"",
+          "E1: beats.5.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\"",
+          "E1: beats.5.card.tag: Invalid option: expected one of \"free\"|\"open source\"|\"built in\"|\"paid\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": [
+          "E2: beat 1: key \"last one\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"rounded cards\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"eyebrow labels\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"every section\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"last one\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"numbered markers\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"subject matter\" is not a word in its \"say\" line",
+          "E2: beat 8: key \"token system\" is not a word in its \"say\" line",
+          "E2: beat 8: key \"before writing\" is not a word in its \"say\" line",
+          "E2: beat 9: key \"design defaults\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 3,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Pick cards are mostly text‑only and repeat the spoken line – add simple visuals (e.g., a screenshot of a warm‑cream background vs a custom palette) to illustrate each default",
+      "Consider ordering the picks so the most surprising/default‑missed item (e.g., numbered markers) truly feels like the biggest eye‑opener for viewers"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 64.36,
+    "transcriptMatch": 0.958,
+    "transcript": "If your new site feels a bit generic, it might look AI-made. I'm counting down five design defaults that give it away, and the last one is what most people miss. Five, a warm cream background with a terracotta accent. It's one of the commonest tells of an AI-generated page. Four, the SaaS card kit. Content chopped into identical rounded cards with the same soft shadow everywhere. Three, template chrome. Adding tracked-out eyebrow labels above headings, regardless of subject matter. Two, fade and slide up entrances on every section. Scattered effects are the generic default for AI UI. And the final one is numbered markers, adding numbers like 01 and 02 when the content isn't even a sequence. To fix this, ground your design in your brief's real subject matter. Make deliberate choices for palette and typography. Start by building a compact design token system for colors, type, and layout before writing any code. Stop defaulting and start choosing intentionally. Which of these design defaults do you see the most?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0017/video.mp4",
+    "runs/vid_0017/preview.mp4",
+    "runs/vid_0017/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkE3OUVDNEIwODU3NEVBQzY5MAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkZFNUYwMkEwMjcwQzk3MjBEMAA="
+  ]
+}

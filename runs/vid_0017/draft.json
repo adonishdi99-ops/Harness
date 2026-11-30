@@ -1,0 +1,142 @@
+{
+  "topic": "Your site looks AI-made. Here's why",
+  "keyword": "AI-made",
+  "beats": [
+    {
+      "say": "If your new site feels a bit generic, it might look AI-made. I'm counting down five design defaults that give it away, and the last one is what most people miss.",
+      "card": {
+        "kind": "hook",
+        "title": "Does your site look AI-made?",
+        "kicker": "Avoid these defaults"
+      },
+      "kobi": "auto",
+      "keys": [
+        "AI-made",
+        "defaults"
+      ]
+    },
+    {
+      "say": "Five. A warm cream background with a terracotta accent. It's one of the commonest tells of an AI-generated page.",
+      "card": {
+        "kind": "pick",
+        "name": "warm cream background",
+        "does": "Terracotta accent makes it look AI-generated",
+        "icon": "sparkles"
+      },
+      "kobi": "auto",
+      "keys": [
+        "cream",
+        "terracotta"
+      ],
+      "chapter": "THE GIVEAWAYS"
+    },
+    {
+      "say": "Four. The SaaS-card kit. Content chopped into identical rounded cards with the same soft shadow everywhere.",
+      "card": {
+        "kind": "pick",
+        "name": "SaaS-card kit",
+        "does": "Chopping content into identical rounded cards",
+        "icon": "package"
+      },
+      "kobi": "auto",
+      "keys": [
+        "SaaS-card",
+        "identical"
+      ]
+    },
+    {
+      "say": "Three. Template chrome. Adding tracked-out eyebrow labels above headings regardless of subject matter.",
+      "card": {
+        "kind": "pick",
+        "name": "template chrome",
+        "does": "Tracked-out eyebrow labels above headings",
+        "icon": "laptop"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Template",
+        "chrome"
+      ]
+    },
+    {
+      "say": "Two. Fade-and-slide-up entrances on every section. Scattered effects are the generic default for AI UI.",
+      "card": {
+        "kind": "pick",
+        "name": "fade-and-slide-up",
+        "does": "Generic default motion on every section",
+        "icon": "bolt"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Fade-and-slide-up",
+        "section"
+      ]
+    },
+    {
+      "say": "And the final one is numbered markers. Adding numbers like zero one and zero two when the content isn't even a sequence.",
+      "card": {
+        "kind": "pick",
+        "name": "numbered markers",
+        "does": "Used when content is not a real sequence",
+        "icon": "code"
+      },
+      "kobi": "auto",
+      "keys": [
+        "final",
+        "numbered"
+      ]
+    },
+    {
+      "say": "To fix this, ground your design in your brief's real subject matter. Make deliberate choices for palette and typography.",
+      "card": {
+        "kind": "compare",
+        "bad": "Using default palettes and template chrome",
+        "good": "Designing specifically for your subject matter",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "ground",
+        "deliberate"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Start by building a compact design token system for colors, type, and layout before writing any code.",
+      "card": {
+        "kind": "steps",
+        "title": "Better design process",
+        "items": [
+          "Define core color palette",
+          "Set intentional type scale",
+          "Plan layout via wireframes",
+          "Review against brief"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "compact",
+        "code"
+      ]
+    },
+    {
+      "say": "Stop defaulting and start choosing intentionally. Which of these design defaults do you see the most?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which design default is worst?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "defaulting",
+        "intentionally"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Is your site secretly looking AI-made? Here are 5 design defaults giving it away.\nWhich design default is the worst? Tell me below 👇\n#uidesign #frontend #webdev #codingtips",
+    "instagram": "Is your site secretly looking AI-made? Here are 5 design defaults giving it away.\nWhich design default is the worst? Tell me in the comments!\n#uidesign #frontend #webdev #codingtips",
+    "x": "Is your site looking AI-made? Here are 5 design defaults to stop using:"
+  }
+}

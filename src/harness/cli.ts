@@ -268,7 +268,8 @@ async function main(): Promise<number> {
       for (const [name, p] of Object.entries(cfg.providers)) {
         if (!process.env[p.keyEnv]) { console.log(`${name.padEnd(11)} no key (${p.keyEnv})`); continue; }
         for (const model of [...p.models, ...extra.filter(([prov]) => prov === name).map(([, ...m]) => m.join(":"))].filter((m, i, all) => all.indexOf(m) === i)) {
-          const one = new LlmClient({ ...cfg, providers: { [name]: { ...p, models: [model] } }, roles: { worker: [name], judge: [name] } }, process.env);
+          // 60 s per model (a hung model would otherwise eat the whole check)
+          const one = new LlmClient({ ...cfg, limits: { ...cfg.limits, requestTimeoutMs: 60_000 }, providers: { [name]: { ...p, models: [model] } }, roles: { worker: [name], judge: [name] } }, process.env);
           try {
             const c = await one.complete({ role: "worker", maxTokens: 400, temperature: 0, messages: [
               { role: "system", content: "You answer with JSON only." }, { role: "user", content: 'Reply with exactly {"ok":true}' }] });

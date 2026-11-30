@@ -123,6 +123,14 @@
       "runId": "vid_0015",
       "at": "2026-11-30T19:00:59.535Z",
       "status": "failed"
+    },
+    {
+      "id": "trend-nvdriver-is-a-clean-room-open-source-rust-linux-",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "kind": "trending",
+      "runId": "vid_0016",
+      "at": "2026-11-30T21:30:21.960Z",
+      "status": "failed"
     }
   ]
 }

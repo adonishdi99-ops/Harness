@@ -1,0 +1,90 @@
+{
+  "id": "vid_0016",
+  "briefId": "trend-nvdriver-is-a-clean-room-open-source-rust-linux-",
+  "project": "kobi",
+  "pillar": "trending",
+  "createdAt": "2026-11-30T21:30:21.960Z",
+  "status": "failed",
+  "topic": {
+    "id": "trend-nvdriver-is-a-clean-room-open-source-rust-linux-",
+    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+    "kind": "trending",
+    "source": {
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "site": "Hacker News"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/QuixiAI/nvdriver",
+        "site": "Hacker News"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 11,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` s"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-medium-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "status": "HTTP 402 {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"par"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46517298225",
+  "length": "long",
+  "failure": "worker failed after 4 attempts; last errors: json: unterminated JSON object in reply",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFCQjhBMUY2OTZGNTFDMjQyRAA="
+  ]
+}

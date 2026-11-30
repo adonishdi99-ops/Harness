@@ -63,8 +63,11 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   "dark version" re-renders with the same audio. House style: solid colours + one accent, no gradients, no Inter.
 
 ## Models and keys (GitHub Secrets unless noted)
-- Writer/judge order: gemini → groq (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → mistral →
-  openrouter. GitHub Models is configured but out of the roles (its endpoint answers a bare "OK"). Scout avoids Gemini
+- Writer/judge order: gemini (3.6-flash, 3.5-flash, gemma-4-26b-a4b-it, 3.5-flash-lite) → groq (gpt-oss-120b,
+  gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → mistral (402 until the Experiment plan) → openrouter
+  (nemotron-3-ultra-550b-a55b:free, openrouter/free; free = 50 requests/day). Each Gemini model has its own free
+  quota; all verified answering by llm-check on 1 Dec. Seen but busy (503): gemini-3.7-flash, gemini-3.8-flash
+  (hung 3 min), gemma-4-31b-it. GitHub Models is configured but out of the roles (its endpoint answers a bare "OK"). Scout avoids Gemini
   unless everything else fails. Actions → `llm-check` tests EVERY configured model and lists each key's models
   (input `models` tries extra ones, e.g. `gemini:gemma-...`).
 - **Free-tier fitting (30 Nov, `src/harness/llm.ts`):** Groq free = 8,000 tokens/min per model (measured; a bigger
@@ -74,7 +77,7 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   them if too big (their prompts fit so far). Groq's own size estimate is erratic (a 5.8k-token prompt was called
   "9,104"), so the 3 Groq models + falling through matter. 429 "try again in ≤30 s" → wait and retry that model once.
   Writer asks for 8,192 answer tokens (Gemini's thinking counts; 4,000 cut every draft off in vid_0016);
-  `maxOutputTokens: 4000` caps Groq/OpenRouter/NVIDIA. An answer with finish_reason "length" counts as a failed model.
+  `maxOutputTokens: 4000` caps Groq and NVIDIA. An answer with finish_reason "length" counts as a failed model.
   Real test 30 Nov: Groq alone wrote a claude-tokens draft that passed E1–E10 in 11 s (2 attempts).
 - Voice: Gemini TTS (`gemini-3.8-flash-tts`, voice Mako), free tier **10 requests/day** (resets ~09:00 Lagos).
 - Secrets present: GEMINI, GROQ, OPENROUTER, MISTRAL, YOUTUBE_API_KEY, WHATSAPP_TOKEN, WHATSAPP_TO, BUFFER_API_KEY,

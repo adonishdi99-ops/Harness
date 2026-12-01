@@ -10,7 +10,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LENGTHS, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
+import { BEAT_MAX_WORDS, BEAT_SECONDS, EXPLAINER_MAX_SECONDS, EXPLAINER_TARGET, ExplainerDraftSchema, LENGTHS, LIST_PICKS, type Card, type ExplainerDraft, type TimedBeat } from "../explainer.schema.ts";
 import { DEFAULT_BANNED, NUMBER_RE, normNumber, type CheckResult, type Facts } from "../validate_scene.ts";
 import { norm, pcm16ToWav, stripTags, type VoiceData } from "./voice.ts";
 
@@ -210,12 +210,18 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
     checks.push({ id: "E9", pass: !e9.length, details: e9 });
   }
 
-  // E10 length: the script fits its slot (the day's ~1 min video or the 30–45 s one). Counted before any voice request.
+  // E10 length, counted before any voice request: the script fits its slot (the day's ~1 min video or the 30–45 s
+  // one), and no beat says so much that its card would stay up longer than E6 allows once voiced.
+  const e10: string[] = [];
   if (opts.topic?.length) {
     const L = LENGTHS[opts.topic.length], words = d.beats.reduce((n, b) => n + wordsOf(b.say).length, 0);
-    checks.push({ id: "E10", pass: words >= L.words.min && words <= L.words.max,
-      details: words >= L.words.min && words <= L.words.max ? [] : [`this is the ${opts.topic.length} video: ${L.say}; the script has ${words} spoken words (allowed ${L.words.min}–${L.words.max})`] });
+    if (words < L.words.min || words > L.words.max) e10.push(`this is the ${opts.topic.length} video: ${L.say}; the script has ${words} spoken words (allowed ${L.words.min}–${L.words.max})`);
   }
+  d.beats.forEach((b, i) => {
+    const n = wordsOf(b.say).length;
+    if (n > BEAT_MAX_WORDS) e10.push(`beat ${i + 1} says ${n} words (max ${BEAT_MAX_WORDS} per beat, or its card stays up over ${BEAT_SECONDS.max} s): split it into two beats with two different cards`);
+  });
+  checks.push({ id: "E10", pass: !e10.length, details: e10 });
 
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");

@@ -23,6 +23,12 @@ export type VideoLength = keyof typeof LENGTHS;
 /** "save this" list videos: how many pick cards (check E7). */
 export const LIST_PICKS = { min: 3, max: 5 } as const;
 export const BEAT_SECONDS = { min: 1.5, max: 14 } as const;
+/**
+ * Most words one beat (one card) may say, checked BEFORE the voice is made (E10). Kobi's voice averages ~2.6 words/s,
+ * but punchy lines with pauses run ~2.2 words/s: 33 words held one card 15 s and failed E6 after the voice was
+ * already spent, twice (vid_0020, vid_0021). 28 × 1/2.2 ≈ 12.7 s stays under BEAT_SECONDS.max.
+ */
+export const BEAT_MAX_WORDS = 28;
 
 const S = (max: number) => z.string().trim().min(1).max(max);
 

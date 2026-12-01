@@ -64,7 +64,7 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 
 ## Models and keys (GitHub Secrets unless noted)
 - Writer/judge order: gemini (3.6-flash, 3.5-flash, gemma-4-26b-a4b-it, 3.5-flash-lite) → groq (gpt-oss-120b,
-  gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → mistral (402 until the Experiment plan) → openrouter
+  gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → openrouter
   (nemotron-3-ultra-550b-a55b:free, openrouter/free; free = 50 requests/day). Each Gemini model has its own free
   quota; all verified answering by llm-check on 1 Dec. Seen but busy (503): gemini-3.7-flash, gemini-3.8-flash
   (hung 3 min), gemma-4-31b-it. GitHub Models is configured but out of the roles (its endpoint answers a bare "OK"). Scout avoids Gemini
@@ -116,8 +116,8 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
    `workflow_dispatch` run around 08:23Z. If not: Vercel connector (`list_deployments`, runtime logs; Hobby keeps 1 h).
 2. **Did the run write a video?** `runs/vid_00NN/report.json` → `llmLog` shows which provider wrote it.
 3. **Provider sign-ups waiting on Adonis:** NVIDIA key (build.nvidia.com → API key → secret `NVIDIA_API_KEY`, then
-   llm-check and set the models it lists); Mistral Experiment plan (admin.mistral.ai → Subscription / La Plateforme →
-   "Experiment for free"; he couldn't find it: it needs a verified phone number); OpenRouter: a one-time $10 top-up
+   llm-check and set the models it lists); Mistral: out of the roles (Adonis, 1 Dec: no free plan any
+   more, pay-as-you-go only); OpenRouter: a one-time $10 top-up
    lifts its free models from 50 to 1,000 requests/day (his call). Gemma via the existing Gemini key: try names with
    llm-check `models` input before adding to config.
 4. Open decisions: 4/day (public repo vs paid minutes vs stay at 2); Reddit API application; GitHub Models.

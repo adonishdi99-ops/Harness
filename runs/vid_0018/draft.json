@@ -1,0 +1,105 @@
+{
+  "topic": "Free voice tools that run on your own machine",
+  "keyword": "ElevenLabs",
+  "beats": [
+    {
+      "say": "Need free voice tools that run on your own machine instead of paying for ElevenLabs? Check these three out.",
+      "card": {
+        "kind": "hook",
+        "title": "Free ElevenLabs alternatives",
+        "kicker": "Local speech tools"
+      },
+      "kobi": "auto",
+      "keys": [
+        "free",
+        "machine"
+      ]
+    },
+    {
+      "say": "First, VoiceStudio is an open-source local app for voice cloning under the AGPL licence.",
+      "card": {
+        "kind": "pick",
+        "name": "VoiceStudio",
+        "does": "Open-source local app for voice cloning",
+        "icon": "laptop",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "VoiceStudio",
+        "open-source"
+      ],
+      "chapter": "THE TOOLS"
+    },
+    {
+      "say": "Remember that VoiceStudio default weights are non-commercial, so check licences before client work.",
+      "card": {
+        "kind": "verdict",
+        "title": "VoiceStudio check",
+        "items": [
+          {
+            "text": "App is AGPL",
+            "ok": true
+          },
+          {
+            "text": "Weights are non-commercial",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "weights",
+        "non-commercial"
+      ]
+    },
+    {
+      "say": "Two, Kokoro is a lightweight, open-weight text-to-speech model with Apache-licensed weights for production use.",
+      "card": {
+        "kind": "pick",
+        "name": "Kokoro",
+        "does": "Lightweight open-weight text-to-speech model",
+        "icon": "bot",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Kokoro",
+        "open-weight"
+      ]
+    },
+    {
+      "say": "Three, Piper is a fast and local neural text-to-speech engine licensed under the GPL-3.0 licence.",
+      "card": {
+        "kind": "pick",
+        "name": "Piper",
+        "does": "Fast and local neural text-to-speech engine",
+        "icon": "terminal",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Piper",
+        "neural"
+      ]
+    },
+    {
+      "say": "Save this list for your next self-hosted voice project, and tell me which tool you will try first in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which tool are you trying first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Free voice tools that run on your own machine instead of ElevenLabs.\nCheck out VoiceStudio, Kokoro, and Piper for local speech.\nWhich tool are you trying first? 👇\n#opensource #selfhosted #texttospeech",
+    "instagram": "Free ElevenLabs alternatives that run on your own machine.\nCompare VoiceStudio, Kokoro, and Piper for local speech generation.\nWhich tool are you trying first? Let me know.\n#selfhosted #opensource #devtools #texttospeech",
+    "x": "Three free voice tools that run on your own machine instead of ElevenLabs:"
+  }
+}

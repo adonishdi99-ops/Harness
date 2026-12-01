@@ -1,0 +1,291 @@
+{
+  "id": "vid_0018",
+  "briefId": "free-voice-ai",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-01T00:10:50.660Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "free-voice-ai",
+    "title": "Free alternatives to ElevenLabs",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "title": "Free alternatives to ElevenLabs",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "site": "github.com"
+      },
+      {
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md",
+        "site": "huggingface.co"
+      },
+      {
+        "url": "https://github.com/OHF-Voice/piper1-gpl",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 19,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 30.6s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 22 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 32.167499999s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46542899337",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "VoiceStudio is an open-source local app for voice cloning",
+        "verdict": "supported",
+        "why": "Source 1 describes VoiceStudio as an 'open-source, fully-local ElevenLabs alternative' with 'voice cloning' capabilities."
+      },
+      {
+        "claim": "VoiceStudio is under the AGPL licence",
+        "verdict": "supported",
+        "why": "Source 1 states the GitHub repo licence is 'AGPL-3.0' and the README notes 'The AGPL-3.0 app stays free'."
+      },
+      {
+        "claim": "VoiceStudio default weights are non-commercial",
+        "verdict": "supported",
+        "why": "Source 1 explicitly states: 'the default OmniVoice weights are non-commercial (CC-BY-NC)'."
+      },
+      {
+        "claim": "Kokoro is a lightweight, open-weight text-to-speech model",
+        "verdict": "supported",
+        "why": "Source 2 describes Kokoro as an 'open-weight TTS model with 82 million parameters' and notes its 'lightweight architecture'."
+      },
+      {
+        "claim": "Kokoro has Apache-licensed weights for production use",
+        "verdict": "supported",
+        "why": "Source 2 states 'With Apache-licensed weights, Kokoro can be deployed anywhere from production environments to personal projects' and lists the license as 'apache-2.0'."
+      },
+      {
+        "claim": "Piper is a fast and local neural text-to-speech engine",
+        "verdict": "supported",
+        "why": "Source 3 describes Piper as a 'Fast and local neural text-to-speech engine'."
+      },
+      {
+        "claim": "Piper is licensed under the GPL-3.0 licence",
+        "verdict": "supported",
+        "why": "Source 3 states the GitHub repo licence is 'GPL-3.0'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E1: beats.1.card.does: Too big: expected string to have <=48 characters",
+          "E1: beats.1.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\"",
+          "E1: beats.2.card.items.1.text: Too big: expected string to have <=26 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E1: beats.1.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\"|\"terminal\"|\"branch\"|\"commit\"|\"bot\"|\"eye\"|\"hidden\"|\"clock\"|\"money\"|\"bolt\"|\"globe\"|\"phone\"|\"laptop\"|\"code\"|\"package\"|\"mail\"|\"search\"|\"bell\"|\"refresh\"|\"trash\"|\"upload\"|\"download\"|\"sparkles\"|\"brain\"|\"chat\"|\"wrench\"|\"gauge\"|\"fire\"|\"blocked\"|\"link\""
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": [
+          "E4: posts.instagram: first line is missing the keyword \"ElevenLabs\""
+        ]
+      },
+      {
+        "n": 4,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Pick name for Piper should match source page name 'piper1-gpl'"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 36.8,
+    "transcriptMatch": 0.917,
+    "transcript": "Need free voice tools that run on your own machine instead of paying for 11 labs? Check these three out. First, Voice Studio is an open-source local app for voice cloning under the AGPL license. Remember that Voice Studio default weights are non-commercial, so check licenses before client work. Two, Kokoro is a lightweight, open-weight text-to-speech model with Apache-licensed weights for production use. Three, Piper is a fast and local neural text-to-speech engine licensed under the GPL 3.0 license. Save this list for your next self-hosted voice project and tell me which tool you will try first in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0018/video.mp4",
+    "runs/vid_0018/preview.mp4",
+    "runs/vid_0018/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjFENDlBNUI4NjY4MURBN0YxNgA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjQ5RUREOTk5MTNGNUUwNzIxOAA="
+  ]
+}

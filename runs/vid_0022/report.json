@@ -1,0 +1,296 @@
+{
+  "id": "vid_0022",
+  "briefId": "free-voice-ai",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-01T15:21:24.497Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "free-voice-ai",
+    "title": "Free alternatives to ElevenLabs",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "title": "Free alternatives to ElevenLabs",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "site": "github.com"
+      },
+      {
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md",
+        "site": "huggingface.co"
+      },
+      {
+        "url": "https://github.com/OHF-Voice/piper1-gpl",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 16,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46677004654",
+  "editOf": {
+    "runId": "vid_0018",
+    "note": "Replace the whole script with this, 6 beats. Talk like a friend, short sentences.\n[HOOK] \"You don't need to pay ElevenLabs for good AI voices. These three run free on your own computer, and the last one is safe for client work.\" Card: hook \"Free ElevenLabs alternatives\", kicker \"One is client-safe\".\n[VOICESTUDIO] \"VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video.\" Card: pick VoiceStudio, \"Clone, design, dub, all local\".\n[THE CATCH] \"The catch? Its default voice weights are non-commercial. Fun projects, yes. Client work, no.\" Card: verdict \"VoiceStudio for clients?\": \"App is AGPL\" ok, \"Default weights non-commercial\" not ok.\n[PIPER] \"Piper is the fast one. A neural voice engine that runs locally, no cloud needed.\" Card: pick Piper, \"Fast neural voice, fully local · GPL-3.0\".\n[KOKORO] \"And Kokoro. It's tiny, 82 million parameters, but it sounds surprisingly natural. Its weights are Apache-licensed, so you can ship it in a real product.\" Card: pick Kokoro, \"Tiny, natural · Apache weights, OK for products\".\n[CTA] \"Save this for your next project. Which one are you trying first?\" Card: cta comment \"Which one are you trying first?\".\nCaptions line 1: \"Free ElevenLabs alternatives that run on your own computer (one is safe for client work)\"",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "These three run free on your own computer",
+        "verdict": "supported",
+        "why": "Source 1, 2 and 3 describe VoiceStudio, Kokoro and Piper as free/open‑source tools that run locally without cloud services."
+      },
+      {
+        "claim": "The last one is safe for client work",
+        "verdict": "supported",
+        "why": "Source 2 states Kokoro’s weights are Apache‑2.0 licensed, which permits commercial use, making it safe for client projects."
+      },
+      {
+        "claim": "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video",
+        "verdict": "supported",
+        "why": "Source 1 lists voice cloning, voice design and video dubbing as core features of VoiceStudio."
+      },
+      {
+        "claim": "VoiceStudio runs on laptop, desktop, servers, phone and tablets",
+        "verdict": "supported",
+        "why": "Source 1’s description says VoiceStudio runs on your laptop, desktop, servers, phone, tablets and more."
+      },
+      {
+        "claim": "VoiceStudio app is AGPL",
+        "verdict": "supported",
+        "why": "Source 1 lists the repository licence as AGPL‑3.0."
+      },
+      {
+        "claim": "VoiceStudio default voice weights are non‑commercial",
+        "verdict": "supported",
+        "why": "Source 1 notes the default OmniVoice weights are CC‑BY‑NC, i.e., non‑commercial."
+      },
+      {
+        "claim": "VoiceStudio tag \"open source\"",
+        "verdict": "supported",
+        "why": "AGPL‑3.0 is an OSI‑approved open‑source licence (Source 1)."
+      },
+      {
+        "claim": "Piper is the fast one. A neural voice engine that runs locally, no cloud needed",
+        "verdict": "supported",
+        "why": "Source 3 describes Piper as a \"fast and local neural text‑to‑speech engine\" and emphasizes it runs locally."
+      },
+      {
+        "claim": "Piper is GPL‑3.0",
+        "verdict": "supported",
+        "why": "Source 3 lists the repository licence as GPL‑3.0."
+      },
+      {
+        "claim": "Piper tag \"open source\"",
+        "verdict": "supported",
+        "why": "GPL‑3.0 is an OSI‑approved open‑source licence (Source 3)."
+      },
+      {
+        "claim": "Kokoro has 82 million parameters",
+        "verdict": "supported",
+        "why": "Source 2 calls Kokoro an \"82 million parameter\" model."
+      },
+      {
+        "claim": "Kokoro weights are Apache‑licensed",
+        "verdict": "supported",
+        "why": "Source 2’s header shows \"license: apache-2.0\" for the model weights."
+      },
+      {
+        "claim": "Kokoro can be shipped in a real product",
+        "verdict": "supported",
+        "why": "Apache‑2.0 permits commercial use and deployment, as noted in Source 2."
+      },
+      {
+        "claim": "Kokoro tag \"open source\"",
+        "verdict": "supported",
+        "why": "Apache‑2.0 is an OSI‑approved open‑source licence (Source 2)."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E1: beats.2.card.items.1.text: Too big: expected string to have <=26 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 41.51,
+    "transcriptMatch": 0.982,
+    "transcript": "You don't need to pay 11 labs for good AI voices. These three run free on your own computer. And the last one is safe for client work. Voice Studio is a whole voice studio on your laptop. Clone a voice, design a new one, dub a video. The catch? Its default voice weights are non-commercial. Fun projects, yes. Client work, no. Piper is the fast one. A neural voice engine that runs locally. No cloud needed. And Kokoro. It's tiny, 82 million parameters, but it sounds surprisingly natural. Its weights are Apache licensed, so you can ship it in a real product. Save this for your next project. Which one are you trying first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0022/video.mp4",
+    "runs/vid_0022/preview.mp4",
+    "runs/vid_0022/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_da74472aec766a4e0bc48126",
+    "wa_533fb968e8f7c6bce99b011a"
+  ]
+}

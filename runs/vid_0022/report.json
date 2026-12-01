@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-01T15:21:24.497Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "free-voice-ai",
     "title": "Free alternatives to ElevenLabs",
@@ -292,5 +292,10 @@
   "whatsappMessageIds": [
     "wa_da74472aec766a4e0bc48126",
     "wa_533fb968e8f7c6bce99b011a"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-01T15:43:06.842Z"
+  }
 }

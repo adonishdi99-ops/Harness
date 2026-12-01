@@ -348,7 +348,12 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     if (r.fc.status === "checked" && !r.fc.pass) throw new Error(`fact-check after rewrite: ${r.fc.problems.join("; ")}`);
     if (j.status === "scored" && cfg.kobi.minAccuracy && j.scores.accuracy < cfg.kobi.minAccuracy)
       throw new Error(`judge: accuracy ${j.scores.accuracy}/5 after rewrite: ${j.issues.join("; ")}`);
-    if (j.status === "scored" && !j.pass) throw new Error(`judge: ${j.average}/5 is under the ${cfg.judge.minAverage} bar after rewrite: ${j.issues.join("; ")}`);
+    if (j.status === "scored" && !j.pass) {
+      // say which bar failed: an average over the bar with one low score read as "4.29 is under the 4 bar" (vid_0019)
+      const low = Object.entries(j.scores).filter(([, v]) => v < cfg.judge.minEach).map(([k, v]) => `${k} ${v}`);
+      const why = j.average < cfg.judge.minAverage ? `average ${j.average}/5 is under the ${cfg.judge.minAverage} bar` : `${low.join(", ")} under the minimum ${cfg.judge.minEach} (average ${j.average})`;
+      throw new Error(`judge after rewrite: ${why}: ${j.issues.join("; ")}`);
+    }
     report.worker = { provider: w.provider, model: w.model, attempts: w.attempts };
     report.judge = j;
     store.writeJson(`${out}/draft.json`, w.draft);

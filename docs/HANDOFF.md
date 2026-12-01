@@ -64,8 +64,9 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   "dark version" re-renders with the same audio. House style: solid colours + one accent, no gradients, no Inter.
 
 ## Models and keys (GitHub Secrets unless noted)
-- Writer/judge order: gemini (3.6-flash, 3.5-flash, gemma-4-26b-a4b-it, 3.5-flash-lite) → groq (gpt-oss-120b,
-  gpt-oss-20b, qwen3.8-27b) → nvidia (no key yet) → openrouter
+- Writer/judge order: gemini (3.6-flash, 3.5-flash, gemma-4-26b-a4b-it, 3.5-flash-lite) → nvidia (kimi-k3.1-pro,
+  mistral-large-4-1t-a52b, nemotron-3-ultra-550b-a55b; key added 1 Dec, ~40 req/min, no small prompt limit) → groq (gpt-oss-120b,
+  gpt-oss-20b, qwen3.8-27b) → openrouter
   (nemotron-3-ultra-550b-a55b:free, openrouter/free; free = 50 requests/day). Each Gemini model has its own free
   quota; all verified answering by llm-check on 1 Dec. Seen but busy (503): gemini-3.7-flash, gemini-3.8-flash
   (hung 3 min), gemma-4-31b-it. GitHub Models is configured but out of the roles (its endpoint answers a bare "OK"). Scout avoids Gemini
@@ -114,8 +115,7 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 ## First things for the next chat
 1. **Afternoon cron** (13:23Z, fires within that hour): first day with a video actually due from it is 2 Dec.
 2. **Did the run write a video?** `runs/vid_00NN/report.json` → `llmLog` shows which provider wrote it.
-3. **Provider sign-ups waiting on Adonis:** NVIDIA key (build.nvidia.com → API key → secret `NVIDIA_API_KEY`, then
-   llm-check and set the models it lists); Mistral: out of the roles (Adonis, 1 Dec: no free plan any
+3. **Provider sign-ups waiting on Adonis:** Mistral: out of the roles (Adonis, 1 Dec: no free plan any
    more, pay-as-you-go only); OpenRouter: a one-time $10 top-up
    lifts its free models from 50 to 1,000 requests/day (his call). Gemma via the existing Gemini key: try names with
    llm-check `models` input before adding to config.

@@ -1,5 +1,5 @@
 {
-  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed; Actions → llm-check tests every model and lists what each key can use. maxPromptTokens: biggest prompt a provider's free tier takes (Groq: 8,000 tokens a minute per model; the writer's source text is cut to fit, the judge and fact-check skip it instead). maxOutputTokens: answer cap for small free windows. Providers (2026-11-30): Gemini, Groq (3 models, each its own per-minute window), NVIDIA (free with a phone-verified build.nvidia.com account; set the NVIDIA_API_KEY secret), Mistral (configured but out of the roles: since Dec 2026 its API is pay-as-you-go only, no free plan), OpenRouter free pool. GitHub Models is configured but NOT in the roles: on 2026-11-28 its endpoint answered a bare 'OK' to the Actions token. Add \"github\" back to the roles once Actions → llm-check says OK.",
+  "_comment": "Free-model routing. Model IDs change often: if a model 404s the client just moves to the next one. Edit this file from the GitHub web editor, no code changes needed; Actions → llm-check tests every model and lists what each key can use. maxPromptTokens: biggest prompt a provider's free tier takes (Groq: 8,000 tokens a minute per model; the writer's source text is cut to fit, the judge and fact-check skip it instead). maxOutputTokens: answer cap for small free windows. Providers (2026-11-30): Gemini, Groq (3 models, each its own per-minute window), NVIDIA (free, ~40 requests/min; key added 1 Dec; Kimi K3.1 Pro, Mistral Large 4, Nemotron Ultra verified), Mistral (configured but out of the roles: since Dec 2026 its API is pay-as-you-go only, no free plan), OpenRouter free pool. GitHub Models is configured but NOT in the roles: on 2026-11-28 its endpoint answered a bare 'OK' to the Actions token. Add \"github\" back to the roles once Actions → llm-check says OK.",
   "providers": {
     "openrouter": {
       "baseUrl": "https://openrouter.ai/api/v1",
@@ -26,8 +26,9 @@
       "keyEnv": "NVIDIA_API_KEY",
       "maxOutputTokens": 4000,
       "models": [
-        "openai/gpt-oss-120b",
-        "deepseek-ai/deepseek-v3.1"
+        "moonshotai/kimi-k3.1-pro",
+        "mistralai/mistral-large-4-1t-a52b",
+        "nvidia/nemotron-3-ultra-550b-a55b"
       ]
     },
     "gemini": {
@@ -64,14 +65,14 @@
   "roles": {
     "worker": [
       "gemini",
-      "groq",
       "nvidia",
+      "groq",
       "openrouter"
     ],
     "judge": [
       "gemini",
-      "groq",
       "nvidia",
+      "groq",
       "openrouter"
     ]
   },

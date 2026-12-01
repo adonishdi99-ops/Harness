@@ -1,0 +1,216 @@
+{
+  "id": "vid_0020",
+  "briefId": "free-voice-ai",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-01T14:23:23.329Z",
+  "status": "failed",
+  "topic": {
+    "id": "free-voice-ai",
+    "title": "Free alternatives to ElevenLabs",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "title": "Free alternatives to ElevenLabs",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "site": "github.com"
+      },
+      {
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md",
+        "site": "huggingface.co"
+      },
+      {
+        "url": "https://github.com/OHF-Voice/piper1-gpl",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 9,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 529 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":529}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46666645474",
+  "editOf": {
+    "runId": "vid_0018",
+    "note": "Replace the whole script with this. Talk like a friend, short sentences.\n[HOOK] \"You don't need to pay ElevenLabs for good AI voices. These three run free on your own computer, and the last one is safe for client work.\"\nCard: hook \"Free ElevenLabs alternatives\", kicker \"One is client-safe\"\n[VOICESTUDIO] \"VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video. The catch? Its default voice weights are non-commercial. Fun projects, yes. Client work, no.\"\nCard: pick VoiceStudio, \"Clone, design, dub · weights non-commercial\"\n[PIPER] \"Piper is the fast one. A neural voice engine that runs locally, no cloud needed.\"\nCard: pick Piper, \"Fast neural voice, fully local · GPL-3.0\"\n[KOKORO] \"And Kokoro. It's tiny, 82 million parameters, but it sounds surprisingly natural. Its weights are Apache-licensed, so you can ship it in a real product.\"\nCard: pick Kokoro, \"Tiny, natural · Apache weights, OK for products\"\n[CTA] \"Save this for your next project. Which one are you trying first?\"\nCard: cta comment \"Which one are you trying first?\"\nCaptions line 1: \"Free ElevenLabs alternatives that run on your own computer (one is safe for client work)\"",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video",
+        "verdict": "supported",
+        "why": "Source 1 lists voice cloning, voice design, and video dubbing as core features of VoiceStudio."
+      },
+      {
+        "claim": "VoiceStudio's default voice weights are non‑commercial",
+        "verdict": "supported",
+        "why": "Source 1 states the default OmniVoice weights are licensed CC‑BY‑NC, i.e., non‑commercial."
+      },
+      {
+        "claim": "VoiceStudio is open source (AGPL‑3.0)",
+        "verdict": "supported",
+        "why": "Source 1 gives the repository licence as AGPL‑3.0, an open‑source licence."
+      },
+      {
+        "claim": "Piper is a fast neural voice engine that runs fully locally, no cloud needed",
+        "verdict": "supported",
+        "why": "Source 3 describes Piper as a fast, local neural TTS engine and mentions no cloud requirement."
+      },
+      {
+        "claim": "Piper is open source (GPL‑3.0)",
+        "verdict": "supported",
+        "why": "Source 3 lists the repository licence as GPL‑3.0, an open‑source licence."
+      },
+      {
+        "claim": "Kokoro is tiny, 82 million parameters",
+        "verdict": "supported",
+        "why": "Source 2 describes Kokoro as an 82 M‑parameter model."
+      },
+      {
+        "claim": "Kokoro's weights are Apache‑licensed, so you can ship it in a real product",
+        "verdict": "supported",
+        "why": "Source 2 states the weights are Apache‑2.0 licensed and can be deployed in production or personal projects."
+      },
+      {
+        "claim": "Kokoro is open source (Apache‑2.0)",
+        "verdict": "supported",
+        "why": "Source 2’s licence field is apache‑2.0, which is an open‑source licence."
+      },
+      {
+        "claim": "One of the three tools is safe for client work (Kokoro)",
+        "verdict": "supported",
+        "why": "Because Kokoro’s weights are Apache‑licensed, allowing commercial use, unlike VoiceStudio’s default non‑commercial weights."
+      },
+      {
+        "claim": "All three tools run free on your own computer",
+        "verdict": "supported",
+        "why": "Source 1, 2 and 3 all describe the tools as free to use locally without required paid services."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.57,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 43.18,
+    "transcriptMatch": 0.982,
+    "transcript": "You don't need to pay 11 labs for good AI voices. These three run free on your own computer, and the last one is safe for client work. Voice Studio is a whole voice studio on your laptop. Clone a voice, design a new one, dub a video. The catch? Its default voice weights are non-commercial. Fun projects? Yes. Client work? No. Piper is the fast one. A neural voice engine that runs locally, no cloud needed. And Kokoro, it's tiny, 82 million parameters, but it sounds surprisingly natural. Its weights are Apache licensed, so you can ship it in a real product. Save this for your next project. Which one are you trying first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 2 holds one card for 15.1 s (max 14 s: split it)"
+      ]
+    }
+  ],
+  "warnings": [],
+  "files": [],
+  "failure": "checks failed: E6 beat 2 holds one card for 15.1 s (max 14 s: split it)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_5b5438096a9917c29458fb96"
+  ]
+}

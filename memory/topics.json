@@ -183,7 +183,7 @@
       "kind": "evergreen",
       "runId": "vid_0022",
       "at": "2026-12-01T15:21:24.497Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "free-tools"
     }
   ]

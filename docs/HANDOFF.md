@@ -110,7 +110,10 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   64 s) is **awaiting Adonis's review**: writer fell through 3.6-flash (429) → gemma-4 → 3.5-flash-lite (passed E1–E10
   on the rewrite), judge on Groq 4.43, fact-check pass, Gemini voice Mako, WhatsApp template + preview sent. It counts
   as 1 Dec's first video (the 09:23 Vercel Cron run then makes the short one).
-- Tests: `npm test` 141 pass (2 skipped, as before), typecheck clean, `npm run e2e` (fake LLM + real render) passes.
+- **1 Dec:** vid_0018 (ElevenLabs alternatives, short) edited 3x: vid_0019 judge (one score < 3), vid_0020/0021 E6
+  (a 33-word beat held a card 15 s; now caught before the voice: E10 max 28 words a beat). **vid_0022** (Claude's
+  rewrite: payoff-last hook, licences as advice) passed: judge 4.86, fact-check pass, 41.5 s; awaiting Adonis's post.
+- Tests: `npm test` 142 pass (2 skipped, as before), typecheck clean, `npm run e2e` (fake LLM + real render) passes.
 
 ## First things for the next chat
 1. **Afternoon cron** (13:23Z, fires within that hour): first day with a video actually due from it is 2 Dec.

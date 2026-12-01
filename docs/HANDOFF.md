@@ -34,7 +34,8 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - **Why Vercel Cron:** GitHub's scheduler fired this repo's crons 8–9 h late or not at all (30 Nov: the 12:23 and
   15:23 runs never ran). `relay/api/cron.ts` + `relay/vercel.json` dispatch the workflows (auth: `CRON_SECRET`,
   a sensitive env var on the Vercel project). GitHub crons in kobi.yml stay as a gated backup.
-  **NOT YET SEEN FIRING**: the first real Vercel Cron run is 2026-12-01 09:23 Lagos. Check it (see "First things").
+  **Confirmed firing 1 Dec**: the 08:23Z cron ran at 08:41Z (Hobby plan: any minute within the hour), dispatched
+  kobi + publish-status + topic-scout; kobi-due said "today's 2 videos are made" and stopped in 22 s.
 - **Why perDay 2:** each video ≈ 20 Actions minutes; private repo = 2,000 free min/month. 4/day ≈ 3,000 with
   everything else. Adonis wanted 4/day: needs the repo public (unlimited minutes; but code, drafts and his WhatsApp
   command history become public) or paid minutes. His decision is pending.
@@ -111,9 +112,7 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - Tests: `npm test` 141 pass (2 skipped, as before), typecheck clean, `npm run e2e` (fake LLM + real render) passes.
 
 ## First things for the next chat
-1. **Did the Vercel Cron fire?** First real run 2026-12-01 09:23 Lagos (08:23Z):
-   `gh api "repos/adonishdi99-ops/Harness/actions/workflows/kobi.yml/runs?per_page=3"` should show a
-   `workflow_dispatch` run around 08:23Z. If not: Vercel connector (`list_deployments`, runtime logs; Hobby keeps 1 h).
+1. **Afternoon cron** (13:23Z, fires within that hour): first day with a video actually due from it is 2 Dec.
 2. **Did the run write a video?** `runs/vid_00NN/report.json` → `llmLog` shows which provider wrote it.
 3. **Provider sign-ups waiting on Adonis:** NVIDIA key (build.nvidia.com → API key → secret `NVIDIA_API_KEY`, then
    llm-check and set the models it lists); Mistral: out of the roles (Adonis, 1 Dec: no free plan any

@@ -1,10 +1,10 @@
 {
   "other": {
-    "count": 41,
-    "last": "E4: posts.instagram: first line is missing the keyword \"ElevenLabs\""
+    "count": 52,
+    "last": "E1: draft: Unrecognized keys: \"kind\", \"title\", \"items\""
   },
   "json": {
-    "count": 13,
-    "last": "json: unterminated JSON object in reply"
+    "count": 14,
+    "last": "json: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
   }
 }

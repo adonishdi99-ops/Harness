@@ -363,7 +363,7 @@ test("a 'parts' topic makes Part 1 and Part 2 in one run: linked, Part 2's write
   const last = p1.beats[p1.beats.length - 1];
   last.say = "That's the leak. In part two, I'll show you how to move the key to a server route.";
   last.card = { kind: "cta", action: "follow", text: "Part 2: the fix. Follow!" }; last.keys = [];
-  p2.beats[0].say = "In part one, we saw your API key sitting in the browser. " + p2.beats[0].say;
+  p2.beats[0].say = "In part one, we saw your API key sitting in the browser. Today, let's move it somewhere safe."; // recap replaces the hook (≤ 28 words a beat, E10)
   const prompts: string[] = [];
   const llm = fakeFetch({ worker: [p1, p2], judge: [verdict(5), verdict(5)] });
   const spy = (async (u: unknown, init?: RequestInit) => { if (init?.body) prompts.push(String(init.body)); return llm(u as string, init); }) as typeof fetch;

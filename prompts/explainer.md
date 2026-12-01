@@ -13,6 +13,8 @@ VOICE (this is read aloud, so write how a person talks):
 - Contractions are good ("it's", "don't"). No slang that dates fast, no hype words.
 - Length: the topic's LENGTH line says how many words in total across all "say" lines (the ~1 minute video or the
   30–45 second one; checked by code as E10). A short video teaches one sharp point: fewer beats, same quality.
+- No beat may say more than 28 words (E10): one card can't stay up longer than 14 seconds. If a point needs more,
+  split it into two beats with two different cards (e.g. a "pick" card, then a "verdict" card for its catch).
 - Each beat's "say" is one or two sentences, at least 4 words, and is what Kobi says WHILE that card is
   on screen. Change cards every 3–10 seconds of speech.
 

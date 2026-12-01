@@ -153,7 +153,7 @@ const part1 = () => {
 };
 const part2 = () => {
   const d = sample();
-  d.beats[0].say = "In part one, we saw your API key sitting in the browser. " + d.beats[0].say;
+  d.beats[0].say = "In part one, we saw your API key sitting in the browser. Today, let's move it somewhere safe."; // recap replaces the hook (≤ 28 words a beat, E10)
   return d;
 };
 
@@ -187,6 +187,16 @@ test("E10 length: the day's ~1 min video and the 30–45 s one each get a word b
   assert.ok(w >= 135 && w <= 210, `sample is a long script (${w} words)`);
   assert.equal(e10("long").pass, true);
   assert.match(e10("short").details.join(), new RegExp(`short video: 85–115 words .* has ${w} spoken words \\(allowed 75–125\\)`));
-  // no length given (older runs, CLI previews) → no E10
-  assert.equal(checkDraft(d, { facts, root: repo }).checks.some((c) => c.id === "E10"), false);
+  // no length given (older runs, CLI previews) → no word budget, but the per-beat limit still applies
+  assert.equal(checkDraft(d, { facts, root: repo }).checks.find((c) => c.id === "E10")!.pass, true);
+});
+
+test("E10 per beat: a beat over 28 words is sent back to the writer BEFORE the voice is made (vid_0020/0021 held a card 15 s)", () => {
+  const d = sample();
+  d.beats[1].say = "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video. The catch? Its default voice weights are non-commercial. Fun projects, yes. Client work, no.";
+  const e10 = checkDraft(d, { facts, root: repo, topic: {} }).checks.find((c) => c.id === "E10")!;
+  assert.equal(e10.pass, false);
+  assert.match(e10.details.join(), /beat 2 says 33 words \(max 28 per beat, or its card stays up over 14 s\): split it into two beats with two different cards/);
+  d.beats[1].say = "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video.";
+  assert.equal(checkDraft(d, { facts, root: repo, topic: {} }).checks.find((c) => c.id === "E10")!.pass, true);
 });

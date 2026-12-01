@@ -149,6 +149,15 @@
       "at": "2026-12-01T00:10:50.660Z",
       "status": "awaiting-review",
       "pillar": "free-tools"
+    },
+    {
+      "id": "free-voice-ai",
+      "title": "Free alternatives to ElevenLabs",
+      "kind": "evergreen",
+      "runId": "vid_0019",
+      "at": "2026-12-01T10:56:20.233Z",
+      "status": "failed",
+      "pillar": "free-tools"
     }
   ]
 }

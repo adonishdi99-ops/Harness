@@ -1,0 +1,273 @@
+{
+  "id": "vid_0019",
+  "briefId": "free-voice-ai",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-01T10:56:20.233Z",
+  "status": "failed",
+  "topic": {
+    "id": "free-voice-ai",
+    "title": "Free alternatives to ElevenLabs",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "title": "Free alternatives to ElevenLabs",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "site": "github.com"
+      },
+      {
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md",
+        "site": "huggingface.co"
+      },
+      {
+        "url": "https://github.com/OHF-Voice/piper1-gpl",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 18 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 4.9575s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 26 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    }
+  ],
+  "actionsRunId": "46631410497",
+  "editOf": {
+    "runId": "vid_0018",
+    "note": "[HOOK]\nElevenLabs is great, but what if I told you that you don't need to pay for premium AI voices to get some seriously impressive results?\nHere are three alternatives worth checking out.\n[1. VOICESTUDIO]\nFirst up, VoiceStudio.\nThink of it as your own AI voice studio. You can clone voices, design completely new ones, and even dub videos, all locally on your device. No subscription required for its free version.\n[2. KOKORO]\nNext is Kokoro.\nDon't let its relatively small size fool you. This lightweight AI model produces surprisingly natural-sounding speech, making it a great option for developers and creators who want quality without unnecessarily heavy hardware requirements.\n[3. PIPER]\nAnd finally, Piper.\nIf speed, privacy, and offline functionality are your priorities, Piper is worth a look. It runs locally, generates speech efficiently, and is particularly useful for AI assistants and applications that need a reliable voice without depending on cloud services.\n[OUTRO]\nNow, a quick heads-up: free and open-source doesn't automatically mean every voice model is commercially unrestricted. Always check the individual licences.\nSo, which one are you trying first?",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "VoiceStudio can clone voices locally",
+        "verdict": "supported",
+        "why": "Source 1 describes VoiceStudio as a fully‑local ElevenLabs alternative with voice cloning."
+      },
+      {
+        "claim": "VoiceStudio can design new voices locally",
+        "verdict": "supported",
+        "why": "Source 1 lists \"voice design\" among its local capabilities."
+      },
+      {
+        "claim": "VoiceStudio can dub videos locally",
+        "verdict": "supported",
+        "why": "Source 1 includes video dubbing as a feature that runs on your device."
+      },
+      {
+        "claim": "VoiceStudio is open source",
+        "verdict": "supported",
+        "why": "Source 1 states the licence is AGPL‑3.0, an open‑source licence."
+      },
+      {
+        "claim": "Kokoro is a lightweight model",
+        "verdict": "supported",
+        "why": "Source 2 calls Kokoro an \"open‑weight TTS model with 82 million parameters\" and highlights its small size."
+      },
+      {
+        "claim": "Kokoro produces natural‑sounding speech",
+        "verdict": "supported",
+        "why": "Source 2 says Kokoro delivers comparable quality to larger models and is \"surprisingly natural\"."
+      },
+      {
+        "claim": "Kokoro is open source",
+        "verdict": "supported",
+        "why": "Source 2 lists the licence as Apache‑2.0, an open‑source licence."
+      },
+      {
+        "claim": "Piper is fast",
+        "verdict": "supported",
+        "why": "Source 3 describes Piper as a \"fast and local neural text‑to‑speech engine\"."
+      },
+      {
+        "claim": "Piper runs locally",
+        "verdict": "supported",
+        "why": "Source 3 repeatedly emphasizes that Piper is a local engine."
+      },
+      {
+        "claim": "Piper is suitable for offline applications",
+        "verdict": "supported",
+        "why": "Source 3’s focus on local execution implies it can be used offline."
+      },
+      {
+        "claim": "Piper is open source",
+        "verdict": "supported",
+        "why": "Source 3 states the licence is GPL‑3.0, an open‑source licence."
+      },
+      {
+        "claim": "Not all models have unrestricted weights (some are non‑commercial)",
+        "verdict": "supported",
+        "why": "Source 1 notes the default OmniVoice weights are CC‑BY‑NC (non‑commercial); Source 2’s weights are Apache‑licensed (commercial); thus unrestricted weights are not guaranteed for every tool."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge: 4.29/5 is under the 4 bar after rewrite: Hook is generic and could be more attention‑grabbing; Missing explicit note that VoiceStudio's default model weights are non‑commercial (CC‑BY‑NC), as required by the brief; Pick cards do not display the specific licences (AGPL‑3.0, Apache‑2.0, GPL‑3.0) which the source pages provide",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_7c594395906307527361441d"
+  ]
+}

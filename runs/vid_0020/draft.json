@@ -1,0 +1,83 @@
+{
+  "topic": "Free voice tools that run on your own machine",
+  "keyword": "ElevenLabs",
+  "beats": [
+    {
+      "say": "You don't need to pay ElevenLabs for good AI voices. These three run free on your own computer, and the last one is safe for client work.",
+      "card": {
+        "kind": "hook",
+        "title": "Free ElevenLabs alternatives",
+        "kicker": "One is client-safe"
+      },
+      "kobi": "auto",
+      "keys": [
+        "ElevenLabs",
+        "free"
+      ]
+    },
+    {
+      "say": "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video. The catch? Its default voice weights are non-commercial. Fun projects, yes. Client work, no.",
+      "card": {
+        "kind": "pick",
+        "name": "VoiceStudio",
+        "does": "Clone, design, dub · weights non-commercial",
+        "icon": "laptop",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "VoiceStudio",
+        "non-commercial"
+      ],
+      "chapter": "THE TOOLS"
+    },
+    {
+      "say": "Piper is the fast one. A neural voice engine that runs locally, no cloud needed.",
+      "card": {
+        "kind": "pick",
+        "name": "Piper",
+        "does": "Fast neural voice, fully local · GPL-3.0",
+        "icon": "terminal",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Piper",
+        "locally"
+      ]
+    },
+    {
+      "say": "And Kokoro. It's tiny, 82 million parameters, but it sounds surprisingly natural. Its weights are Apache-licensed, so you can ship it in a real product.",
+      "card": {
+        "kind": "pick",
+        "name": "Kokoro",
+        "does": "Tiny, natural · Apache weights, OK for products",
+        "icon": "bot",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Kokoro",
+        "Apache-licensed"
+      ]
+    },
+    {
+      "say": "Save this for your next project. Which one are you trying first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which one are you trying first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Free ElevenLabs alternatives that run on your own computer (one is safe for client work).\nCompare VoiceStudio, Piper, and Kokoro for local speech.\nWhich one are you trying first? 👇\n#opensource #selfhosted #texttospeech #devtools",
+    "instagram": "Free ElevenLabs alternatives that run on your own computer (one is safe for client work).\nCompare VoiceStudio, Piper, and Kokoro for local speech generation.\nWhich one are you trying first?\n#selfhosted #opensource #texttospeech #devtools",
+    "x": "Free ElevenLabs alternatives that run on your own computer (one is safe for client work):\n#opensource #texttospeech"
+  }
+}

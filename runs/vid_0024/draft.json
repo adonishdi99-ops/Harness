@@ -1,0 +1,133 @@
+{
+  "topic": "What to include in your privacy policy",
+  "keyword": "privacy policy",
+  "beats": [
+    {
+      "say": "So you shipped your app, but you skipped writing a privacy policy. App stores ask for one, so here is what your privacy policy actually needs.",
+      "card": {
+        "kind": "hook",
+        "title": "Shipped without a privacy policy?",
+        "kicker": "App launch checklist"
+      },
+      "kobi": "auto",
+      "keys": [
+        "privacy",
+        "policy"
+      ]
+    },
+    {
+      "say": "Google Play requires a valid privacy policy in both your store listing and inside your app whenever you handle user data.",
+      "card": {
+        "kind": "compare",
+        "bad": "No privacy policy link",
+        "good": "Privacy policy in store listing & app",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Google",
+        "Play"
+      ],
+      "chapter": "STORE REQUIREMENT"
+    },
+    {
+      "say": "First, you must explain what personal data you collect and clear reasons why you use it, like order processing or account creation.",
+      "card": {
+        "kind": "concept",
+        "icon": "user",
+        "word": "DATA & PURPOSES",
+        "sub": "What data you collect and why",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "personal",
+        "data"
+      ],
+      "chapter": "WHAT TO INCLUDE"
+    },
+    {
+      "say": "Second, you need to tell people who you share their personal data with, including any third party that processes data for you.",
+      "card": {
+        "kind": "flow",
+        "title": "Sharing data",
+        "nodes": [
+          {
+            "icon": "user",
+            "label": "user data"
+          },
+          {
+            "icon": "server",
+            "label": "your app"
+          },
+          {
+            "icon": "users",
+            "label": "recipients"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "share",
+        "data"
+      ]
+    },
+    {
+      "say": "Third, disclose how long you will keep their personal data, or the specific criteria you use to set that time frame.",
+      "card": {
+        "kind": "concept",
+        "icon": "clock",
+        "word": "RETENTION",
+        "sub": "How long you keep data or criteria",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "how",
+        "long"
+      ],
+      "chapter": "RETENTION & RIGHTS"
+    },
+    {
+      "say": "Finally, list user rights like data access or erasure, and explain their right to lodge a complaint with a supervisory authority.",
+      "card": {
+        "kind": "verdict",
+        "title": "Rights & complaints",
+        "items": [
+          {
+            "text": "Access & erasure rights",
+            "ok": true
+          },
+          {
+            "text": "Right to complain",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "user",
+        "rights"
+      ]
+    },
+    {
+      "say": "Save this checklist for your next launch so you don't forget these key details.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next launch"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "checklist"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "What to include in your privacy policy when launching an app\nLearn what app stores require and what details your privacy notice must disclose to users.\nNot legal advice.\n#webdev #indiehackers #privacypolicy #buildinpublic",
+    "instagram": "What to include in your privacy policy when launching an app\nLearn what app stores require and what details your privacy notice must disclose to users.\nNot legal advice.\n#webdev #indiehackers #privacypolicy #buildinpublic",
+    "x": "What to include in your privacy policy when launching an app\nLearn what app stores require and what details your privacy notice must disclose to users.\nNot legal advice.\n#webdev #privacypolicy"
+  }
+}

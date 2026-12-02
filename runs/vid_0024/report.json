@@ -1,0 +1,289 @@
+{
+  "id": "vid_0024",
+  "briefId": "privacy-policy",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-02T08:42:52.201Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "privacy-policy",
+    "title": "You shipped without a privacy policy",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/",
+      "title": "You shipped without a privacy policy",
+      "site": "ico.org.uk"
+    },
+    "sources": [
+      {
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/",
+        "site": "ico.org.uk"
+      },
+      {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311",
+        "site": "support.google.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 25,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 529 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":529}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=30001, limit=30000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46843675758",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "App stores ask for a privacy policy",
+        "verdict": "supported",
+        "why": "Source 2 (Google Play) states you must have a valid privacy policy in the store listing, confirming that at least one app store requires it."
+      },
+      {
+        "claim": "Google Play requires a valid privacy policy in both your store listing and inside your app whenever you handle user data",
+        "verdict": "supported",
+        "why": "Source 2 explicitly says you must have a privacy policy in both the store listing and within the app when handling user data."
+      },
+      {
+        "claim": "You must explain what personal data you collect and clear reasons why you use it",
+        "verdict": "supported",
+        "why": "Source 1 lists that you must provide the purposes of processing and what personal data is collected."
+      },
+      {
+        "claim": "You need to tell people who you share their personal data with, including any third party that processes data for you",
+        "verdict": "supported",
+        "why": "Source 1 requires you to disclose the recipients or categories of recipients of the personal data."
+      },
+      {
+        "claim": "Disclose how long you will keep their personal data, or the criteria you use to set that time frame",
+        "verdict": "supported",
+        "why": "Source 1 mandates providing the retention periods for personal data."
+      },
+      {
+        "claim": "List user rights like data access or erasure, and explain their right to lodge a complaint with a supervisory authority",
+        "verdict": "supported",
+        "why": "Source 1 specifies you must inform individuals of their rights (access, erasure, etc.) and the right to complain to a supervisory authority."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Clarity could be improved by briefly defining \"personal data\" for absolute beginners",
+      "The \"chapter\" labels (e.g., STORE REQUIREMENT) read like slide titles rather than natural spoken transitions",
+      "CTA is a save prompt but could be stronger with a question (e.g., \"Which item will you add first?\") to boost engagement"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 48.55,
+    "transcriptMatch": 1,
+    "transcript": "So you shipped your app, but you skipped writing a privacy policy. App stores ask for one, so here is what your privacy policy actually needs. Google Play requires a valid privacy policy in both your store listing and inside your app whenever you handle user data. First, you must explain what personal data you collect and clear reasons why you use it, like order processing or account creation. Second, you need to tell people who you share their personal data with, including any third party that processes data for you. Third, disclose how long you will keep their personal data with, or the specific criteria you use to set that time frame. Finally, list user rights, like data access or erasure, and explain their right to lodge a complaint with a supervisory authority. Save this checklist for your next launch so you don't forget these key details."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 49 s; target is 55–75 s"
+  ],
+  "files": [
+    "runs/vid_0024/video.mp4",
+    "runs/vid_0024/preview.mp4",
+    "runs/vid_0024/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_7ab93cee6731a2bb666376c2",
+    "wa_0628c486255235d340958d9e"
+  ]
+}

@@ -106,6 +106,8 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   Actions → screenshot-test runs it on `fixtures/screenshots/*` or a WhatsApp `media_id` (from the whatsapp-command
   log; Meta keeps media 30 days) without saving or messaging. First real WhatsApp screenshot (2 Dec, a checklist post)
   downloaded and read fine but found no pages: steps got no docs link (fixed in prompts/screenshot-read.md).
+  Every candidate page goes through a same-tool check (prompts/screenshot-match.md, fails closed): GitHub search
+  had matched "Coconut UI" to an unrelated Haxe library. WhatsApp `queue` shows the next 6 videos in picker order.
 - Commands: post · redo: why · kill: why · edit / plain words · lesson: rule · make · status · light/dark version ·
   add 1 3 / add all / skip / ideas · any question (answered from a read-only snapshot, never acts).
 

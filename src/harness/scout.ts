@@ -31,7 +31,7 @@ export type Candidate = { url: string; what: string; from: "changelog" | "skills
 export type Signal = { title: string; where: string; engagement: string; url: string; score: number };
 /** A popular question with no official source yet: shown to Adonis as a hint, never auto-added. */
 export type Asked = { title: string; where: string; engagement: string; url: string; note: string };
-export type Idea = { n: number; id: string; title: string; angle: string; pillar: string; list: boolean; save: number; why: string; url: string };
+export type Idea = { n: number; id: string; title: string; angle: string; pillar: string; list: boolean; save: number; why: string; url: string; countdown?: boolean };
 export type IdeaLog = {
   lastScoutAt?: string;
   lastChangelogVersion?: string;
@@ -321,6 +321,16 @@ export class Scout {
     return { ideas: all8, message: ideasMessage(all8, asked), why: `${ideas.length} ideas from ${ok.length} candidates, ${signals.length} demand signals (${c.provider}/${c.model})` };
   }
 
+  /** Ideas from elsewhere (a WhatsApp screenshot) join the waiting list, renumbered; the full list comes back. */
+  propose(ideas: Omit<Idea, "n">[], now = new Date()): Idea[] {
+    const l = this.log();
+    for (const i of ideas) l.history.push({ url: i.url, id: i.id, status: "proposed", at: now.toISOString() });
+    const all = [...(l.batch?.ideas ?? []), ...ideas].slice(-8).map((x, k) => ({ ...x, n: k + 1 }));
+    l.batch = { at: now.toISOString(), ideas: all, ...(l.batch?.asked?.length ? { asked: l.batch.asked } : {}) };
+    this.save(l);
+    return all;
+  }
+
   /**
    * Adonis's answer: "add 1 3", "add all" or "skip". Added ideas go to the END of their pillar (existing
    * topics keep priority), as normal topic lines the picker loads like any other.
@@ -348,7 +358,7 @@ export class Scout {
 }
 
 export function topicLine(i: Idea): string {
-  return `- ${i.id} | ${i.title} | ${i.angle} | ${i.url}${i.list ? " | list" : ""}`;
+  return `- ${i.id} | ${i.title} | ${i.angle} | ${i.url}${i.countdown ? " | countdown" : i.list ? " | list" : ""}`;
 }
 
 /** Puts the line after the last topic of its pillar (or a new pillar section at the end). */
@@ -357,6 +367,7 @@ export function insertTopic(md: string, i: Idea): string {
   const head = lines.findIndex((l) => new RegExp(`^\\s*##\\s*pillar:\\s*${i.pillar}\\s*$`, "i").test(l));
   if (head < 0) return `${lines.join("\n")}\n\n## pillar: ${i.pillar}\n${topicLine(i)}\n`;
   let end = head;
+  while (/^\s*>/.test(lines[end + 1] ?? "")) end++; // after the pillar's "> what" line, never above it
   for (let k = head + 1; k < lines.length && !/^\s*##\s/.test(lines[k]); k++) if (/^\s*-\s/.test(lines[k])) end = k;
   lines.splice(end + 1, 0, topicLine(i));
   return lines.join("\n") + "\n";
@@ -365,7 +376,7 @@ export function insertTopic(md: string, i: Idea): string {
 export function ideasMessage(ideas: Idea[], asked: Asked[] = []): string {
   return [
     `${ideas.length} new topic idea${ideas.length > 1 ? "s" : ""} for Kobi:`,
-    ...ideas.map((i) => `${i.n}) ${i.title} (${i.pillar}${i.list ? ", save-this list" : ""})\n   ${i.why || i.angle}\n   ${i.url}`),
+    ...ideas.map((i) => `${i.n}) ${i.title} (${i.pillar}${i.countdown ? ", countdown" : i.list ? ", save-this list" : ""})\n   ${i.why || i.angle}\n   ${i.url.split(" ").join("\n   ")}`),
     "", `Reply "add ${ideas.length > 1 ? `1 ${ideas.length}` : "1"}" (the numbers you want), "add all" or "skip".`,
     ...(asked.length ? ["", "People are also asking (no official source found yet, so not a topic; add one by hand if you know a good page):",
       ...asked.map((a) => `• ${a.title} (${a.where}, ${a.engagement})${a.note ? `\n   ${a.note}` : ""}\n   ${a.url}`)] : []),

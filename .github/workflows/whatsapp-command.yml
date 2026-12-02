@@ -18,6 +18,10 @@ on:
         description: "(set by the relay) this message's id, to ignore Meta's duplicate deliveries"
         required: false
         type: string
+      media_id:
+        description: "(set by the relay) a picture you sent: read as a topic idea"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   command:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10 # a screenshot reads the picture and checks every official page
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +53,8 @@ jobs:
           WA_TEXT: ${{ inputs.text }}
           WA_CONTEXT_ID: ${{ inputs.context_id }}
           WA_MESSAGE_ID: ${{ inputs.message_id }}
+          WA_MEDIA_ID: ${{ inputs.media_id }}
+          GITHUB_TOKEN: ${{ github.token }} # GitHub API: finding a tool's repo and reading it (screenshot topics)
           GH_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

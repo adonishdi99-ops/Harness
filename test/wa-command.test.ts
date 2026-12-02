@@ -177,6 +177,13 @@ test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command"
   assert.deepEqual(sent[0].body.inputs, { text: "post", context_id: "wamid.A", message_id: "wamid.1" });
   assert.equal(sent[1].body.inputs.text, "(unsupported: audio)");
 
+  // a screenshot: the picture's media id goes to the workflow, the caption becomes the text
+  const img = hook([{ id: "wamid.4", from: "2348012345678", type: "image", image: { id: "MEDIA123", caption: "make this one" } }]);
+  const sentImg: { body: { inputs: Record<string, string> } }[] = [];
+  const gh2 = (async (_u: unknown, init?: RequestInit) => { sentImg.push({ body: JSON.parse(String(init?.body)) }); return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
+  assert.equal((await handlePost(img, sign(img), ENV, gh2)).status, 200);
+  assert.deepEqual(sentImg[0].body.inputs, { text: "(image) make this one", context_id: "", message_id: "wamid.4", media_id: "MEDIA123" });
+
   const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
   assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 500, "GitHub down → 500 so Meta retries");
 });
@@ -280,4 +287,60 @@ test("a FAILED video: redo / retry / edit remake the same topic, kill drops it (
   const again = await handleCommand({ root: k, text: "redo", contextId: "wamid.FAIL", env: {}, fetchImpl: noModel, now: NOW, dispatch: async (...a) => { kcalls.push(a); } });
   assert.equal(kcalls.length, 0);
   assert.match(again.reply!, /was dropped with kill, so I won't make it again/);
+});
+
+test("a SCREENSHOT becomes a topic idea: tools read from the picture, official pages checked, 'add 1' queues it", async () => {
+  const dir = sandbox([]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n> Making sites look designed.\n- old | Old | angle | https://old.example.com\n\n## pillar: skills-plugins\n> Claude skills and plugins.\n");
+  const page = `<html><body><main>${"Hallmark is an open-source design skill with 22 themes for Claude Code. ".repeat(30)}</main></body></html>`;
+  const seen: { image: boolean; system: string }[] = [];
+  const f = (async (u: unknown, init?: RequestInit) => {
+    const url = String(u);
+    if (url.includes("generativelanguage") || url.includes("openrouter")) {
+      const body = JSON.parse(String(init?.body));
+      const system = String(body.messages[0].content), last = body.messages[body.messages.length - 1].content;
+      seen.push({ image: Array.isArray(last) && last.some((p: { type: string }) => p.type === "image_url"), system });
+      const reply = /social media post/.test(system)
+        ? { about: "5 plugins that make Claude design better", tools: [
+            { name: "Hallmark", what: "design themes", url: "hallmark.example.com", guess: "" },
+            { name: "Unslop", what: "fixes AI design", url: "unslop.example.com", guess: "" },
+            { name: "Astryx", what: "design system", url: "", guess: "astryx.example.com" },
+            { name: "Ghostkit", what: "mystery", url: "", guess: "" }] }
+        : { pillar: "skills-plugins", id: "claude-design-plugins", title: "Make Claude design like a designer", angle: "Claude's UI looks generic; Hallmark, Unslop and Astryx, the moment you'd reach for each, Astryx last.", countdown: false };
+      return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
+    }
+    if (url.includes("api.github.com/search")) return new Response(JSON.stringify({ items: [] }));
+    if (/hallmark|unslop|astryx/.test(url)) return new Response(page, { headers: { "content-type": "text/html" } });
+    return new Response("not found", { status: 404 });
+  }) as typeof fetch;
+  const r = await handleCommand({ root: dir, text: "(image)", mediaId: "MEDIA123", env: { GEMINI_API_KEY: "k" }, fetchImpl: f, now: NOW,
+    loadImage: async (id) => { assert.equal(id, "MEDIA123"); return { mime: "image/jpeg", base64: "AAAA" }; } });
+  assert.equal(seen[0].image, true, "the picture went to a vision model");
+  assert.equal(seen[1].image, false, "the topic writer gets text only");
+  assert.match(r.reply!, /From your screenshot I found: Hallmark, Unslop, Astryx\./);
+  assert.match(r.reply!, /Left out \(no official page I can fact-check from\): Ghostkit/);
+  assert.match(r.reply!, /1\) Make Claude design like a designer \(skills-plugins, save-this list\)/);
+  assert.match(r.reply!, /https:\/\/astryx\.example\.com/);
+  // nothing is queued until he says so
+  assert.doesNotMatch(readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8"), /claude-design-plugins/);
+  const add = await handleCommand({ root: dir, text: "add 1", env: {}, fetchImpl: noModel, now: NOW });
+  assert.match(add.reply!, /Added 1 topic/);
+  assert.match(readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8"),
+    /## pillar: skills-plugins\n> Claude skills and plugins\.\n- claude-design-plugins \| Make Claude design like a designer \| .* \| https:\/\/hallmark\.example\.com https:\/\/unslop\.example\.com https:\/\/astryx\.example\.com \| list/);
+});
+
+test("'topic: …' typed works the same; nothing found → says so, adds nothing", async () => {
+  const dir = sandbox([]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n> Making sites look designed.\n");
+  const f = (async (u: unknown) => String(u).includes("api.groq.com")
+    ? new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify({ about: "x", tools: [{ name: "Nothingburger", what: "?", url: "", guess: "nothing.example.com" }] }) }, finish_reason: "stop" }] }))
+    : String(u).includes("api.github.com/search") ? new Response(JSON.stringify({ items: [] })) : new Response("gone", { status: 404 })) as typeof fetch;
+  const r = await handleCommand({ root: dir, text: "topic: Nothingburger is the best tool", env: KEYS, fetchImpl: f, now: NOW });
+  assert.match(r.reply!, /I read: Nothingburger\. But I couldn't find an official page/);
+  assert.equal(r.did, "message: no sources");
+  // and a picture that can't be downloaded explains itself
+  const bad = await handleCommand({ root: dir, text: "(image)", mediaId: "M", env: {}, fetchImpl: f, now: NOW, loadImage: async () => { throw new Error("not a picture (video/mp4)"); } });
+  assert.match(bad.reply!, /I couldn't open that picture \(not a picture \(video\/mp4\)\)/);
 });

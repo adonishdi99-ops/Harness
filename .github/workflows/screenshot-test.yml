@@ -1,0 +1,35 @@
+# Try the WhatsApp "screenshot → topic idea" flow on a picture in the repo, with real models, WITHOUT saving
+# anything (no idea is added to the list). For checking the feature after changes. Actions → screenshot-test.
+name: screenshot-test
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Picture in the repo, e.g. fixtures/screenshots/threads-design-plugins.jpg"
+        required: true
+        default: fixtures/screenshots/threads-design-plugins.jpg
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Read the picture → official pages → topic idea (nothing saved)
+        env:
+          FILE: ${{ inputs.file }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$FILE" =~ ^fixtures/screenshots/[A-Za-z0-9._-]+$ ]] || { echo "file must be in fixtures/screenshots/"; exit 1; }
+          npx tsx src/harness/cli.ts screenshot --file "$FILE"

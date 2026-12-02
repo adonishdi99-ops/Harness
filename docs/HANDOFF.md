@@ -28,6 +28,13 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
            one post per channel at the next free slot (14:00 or 19:00 New York) ─► "queued for …" on WhatsApp
 ```
 
+- **Length by topic (2 Dec):** `lengthOf` in topics.ts: `| long` / `| short` on a topic line wins (after the
+  format, e.g. `| countdown short`); else countdowns, two-parters and 4+-source lists ~1 min, the rest 30–45 s.
+  The day's slots (1st long, 2nd short) are only a preference: the picker lets one of the 3 closest pillars jump
+  the rotation for a topic of the right length. `queue` shows each video's length.
+- **Style (2 Dec):** writer prompt VOICE has Kobi's personality (relatable moments, one or two dry jokes, no
+  chatbot tone); judge "voice" rewards it; E11 rejects chatbot phrases. The writer prompt is now too big for
+  Groq's free window (skipped, no wasted call); Gemini → NVIDIA write.
 - **Schedule:** `config/harness.json → kobi.schedule` = `{enabled: true, perDay: 2, lengths: ["long","short"],
   timezone: Africa/Lagos}`. The day's 1st video is ~1 min (145–200 words), the 2nd 30–45 s (85–115 words). Edits,
   restyles and failed runs don't count toward perDay. Two-parters are always long.
@@ -54,7 +61,7 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - **Checks (code, before any voice request):** E1 schema/lengths, E2 structure + one CTA last, E3 numbers only from
   `knowledge/facts.md` (or the sources), E4 keyword in the hook + caption line 1, E5 assets, E7 picks named in sources,
   E8 hashtags (`knowledge/hashtags.md`: TikTok/IG 3–5 incl. a community tag, X 0–2, banned generic tags), E9
-  two-parters, E10 word budget for the slot. After the voice: V1/V2, E6 pacing; after render: H1–H3.
+  two-parters, E10 word budget + max 28 words a beat, E11 no chatbot phrases ("let's dive in", "game-changer"…). After the voice: V1/V2, E6 pacing; after render: H1–H3.
 - **Judge** (`prompts/explainer-judge.md`): hook, clarity, accuracy, voice, visuals, cta, save. Fails closed.
   **Fact-check** (`prompts/fact-check.md`, `src/harness/factcheck.ts`): fails closed.
 - **Topic scout** (`src/harness/scout.ts`): Claude Code changelog, Anthropic skills repo, GitHub search, Show HN,

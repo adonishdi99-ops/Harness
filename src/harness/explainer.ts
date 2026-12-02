@@ -223,6 +223,15 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   });
   checks.push({ id: "E10", pass: !e10.length, details: e10 });
 
+  // E11 no chatbot voice (Adonis, 2 Dec: "let it not be as if old ChatGPT is trying to explain a concept"): the
+  // phrases that give it away, in what Kobi says or on screen. Plain code, no model.
+  const e11: string[] = [];
+  d.beats.forEach((b, i) => {
+    const text = `${b.say} ${JSON.stringify(b.card)}`;
+    for (const [re, name] of CHATBOT) if (re.test(text)) e11.push(`beat ${i + 1}: "${name}" sounds like a chatbot; say it the way a friend would`);
+  });
+  checks.push({ id: "E11", pass: !e11.length, details: e11 });
+
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");
   if (existsSync(tagFile)) {
@@ -246,6 +255,17 @@ export function timeBeats(d: ExplainerDraft, voice: VoiceData): TimedBeat[] {
     return { ...b, w0, w1, t0: +t0.toFixed(3), t1: +t1.toFixed(3) };
   });
 }
+
+/** E11: phrases that make a script sound like a chatbot explaining a concept (prompts/explainer.md lists them). */
+const CHATBOT: [RegExp, string][] = [
+  [/\blet'?s dive in\b|\bdive (right )?into\b/i, "let's dive in"], [/\bdelv(e|es|ing)\b/i, "delve"],
+  [/\bin today'?s (video|fast[- ]paced|digital|world)\b/i, "in today's…"], [/\bit'?s (important|worth) not(e|ing)\b/i, "it's important to note"],
+  [/\bin conclusion\b/i, "in conclusion"], [/\bgame[- ]?changer\b/i, "game-changer"], [/\bseamless(ly)?\b/i, "seamless"],
+  [/\bleverag(e|es|ing)\b/i, "leverage"], [/\b(unlock|harness) the power\b/i, "unlock the power"], [/\belevate your\b/i, "elevate your"],
+  [/\blevel up\b/i, "level up"], [/\bsupercharg(e|es|ed|ing)\b/i, "supercharge"], [/\bwhether you'?re an? .{1,40} or an? /i, "whether you're a… or a…"],
+  [/\blook no further\b/i, "look no further"], [/\bwithout further ado\b/i, "without further ado"], [/\b(first|next) up\b/i, "first up / next up"],
+  [/\bcheck (these|this|them) out\b/i, "check these out"], [/\bworth checking out\b/i, "worth checking out"],
+];
 
 /** E6 pacing, once real timings exist. */
 export function checkTiming(beats: TimedBeat[], voice: VoiceData, target: { min: number; max: number } = EXPLAINER_TARGET): { check: CheckResult; warnings: string[] } {

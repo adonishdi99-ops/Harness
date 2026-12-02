@@ -11,9 +11,30 @@
       "id": "agent-autoloop-background",
       "status": "added",
       "at": "2026-11-28T23:32:21.657Z"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap https://developers.google.com/analytics",
+      "id": "before-publishing-website-checklist",
+      "status": "proposed",
+      "at": "2026-12-02T18:18:51.998Z"
     }
   ],
   "lastScoutAt": "2026-11-28T22:50:52.912Z",
   "lastChangelogVersion": "2.1.332",
-  "batch": null
+  "batch": {
+    "at": "2026-12-02T18:18:51.998Z",
+    "ideas": [
+      {
+        "id": "before-publishing-website-checklist",
+        "pillar": "after-launch",
+        "list": true,
+        "title": "Your new site is invisible. Fix this before publishing.",
+        "angle": "Vibe coders often deploy sites that search engines ignore and cannot measure. Use title and description tags when defining browser labels and search previews, a sitemap when guiding search engine crawlers through your pages, and analytics when you need to see real visitor behavior. Save analytics for last to show how visitors interact with your site once it goes live.",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap https://developers.google.com/analytics",
+        "why": "From your post: Add your title and description, Add a sitemap, Set up analytics",
+        "save": 4,
+        "n": 1
+      }
+    ]
+  }
 }

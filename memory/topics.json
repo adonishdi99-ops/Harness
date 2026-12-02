@@ -203,6 +203,15 @@
       "at": "2026-12-02T08:42:52.201Z",
       "status": "approved",
       "pillar": "after-launch"
+    },
+    {
+      "id": "google-business-profile",
+      "title": "Let local clients find you",
+      "kind": "evergreen",
+      "runId": "vid_0025",
+      "at": "2026-12-02T12:34:20.852Z",
+      "status": "awaiting-review",
+      "pillar": "clients"
     }
   ]
 }

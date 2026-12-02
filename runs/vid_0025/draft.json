@@ -1,0 +1,113 @@
+{
+  "topic": "Let local clients find you",
+  "keyword": "Google Business Profile",
+  "beats": [
+    {
+      "say": "Want local clients to find you? Setting up a free Google Business Profile puts your business on Google Search and Maps.",
+      "card": {
+        "kind": "hook",
+        "title": "Free Google Business Profile",
+        "kicker": "Get local clients"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Google",
+        "Business",
+        "Profile",
+        "Search"
+      ]
+    },
+    {
+      "say": "First, see if you're already on Google. If your profile doesn't exist yet, go to business.google.com/add to create one.",
+      "card": {
+        "kind": "steps",
+        "title": "Create a new profile",
+        "items": [
+          "Go to business.google.com/add",
+          "Click Add your business",
+          "Follow on-screen steps"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "profile",
+        "create"
+      ],
+      "chapter": "CREATE"
+    },
+    {
+      "say": "If an unverified profile is already there, open Google Maps, search for your business name, and select Claim this business.",
+      "card": {
+        "kind": "flow",
+        "title": "Claim on Google Maps",
+        "nodes": [
+          {
+            "icon": "search",
+            "label": "search Maps"
+          },
+          {
+            "icon": "globe",
+            "label": "select listing"
+          },
+          {
+            "icon": "check",
+            "label": "Claim & Manage"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Google",
+        "Maps",
+        "Claim"
+      ],
+      "chapter": "CLAIM MAPS"
+    },
+    {
+      "say": "Next, select a verification option and follow the on-screen steps. Once verified, you control how your info shows up.",
+      "card": {
+        "kind": "verdict",
+        "title": "After verification",
+        "items": [
+          {
+            "text": "Findable on Search & Maps",
+            "ok": true
+          },
+          {
+            "text": "Control your business info",
+            "ok": true
+          },
+          {
+            "text": "Zero cost to claim",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "verification",
+        "verified",
+        "control"
+      ],
+      "chapter": "VERIFY"
+    },
+    {
+      "say": "Have you claimed your local business profile yet? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Have you claimed your profile?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "claimed",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to set up a Google Business Profile for local clients.\nGet found on Google Search and Maps for free. Have you claimed your profile yet? Tell me below 👇\n#webdev #googlebusinessprofile #localseo #googlemaps",
+    "instagram": "How to set up a Google Business Profile for local clients.\nGet found on Search and Maps at no charge. Have you claimed your local profile yet? Tell me in the comments.\n#webdev #googlebusinessprofile #localseo #googlemaps",
+    "x": "How to set up a Google Business Profile for local clients:\nGet found on Google Search and Maps for free. Have you claimed yours?\n#webdev #googlebusinessprofile"
+  }
+}

@@ -200,3 +200,17 @@ test("E10 per beat: a beat over 28 words is sent back to the writer BEFORE the v
   d.beats[1].say = "VoiceStudio is a whole voice studio on your laptop: clone a voice, design a new one, dub a video.";
   assert.equal(checkDraft(d, { facts, root: repo, topic: {} }).checks.find((c) => c.id === "E10")!.pass, true);
 });
+
+test("E11: chatbot phrases ('let's dive in', 'game-changer', 'first up'…) are sent back before the voice is made", () => {
+  const d = sample();
+  assert.equal(checkDraft(d, { facts, root: repo }).checks.find((c) => c.id === "E11")!.pass, true, "the sample sounds like a person");
+  d.beats[0].say = "In today's video, let's dive in to a real game-changer for your API keys.";
+  d.beats[2].card = { kind: "pick", name: "First up", does: "a seamless way to hide keys", icon: "lock" };
+  const e11 = checkDraft(d, { facts, root: repo }).checks.find((c) => c.id === "E11")!;
+  assert.equal(e11.pass, false);
+  assert.match(e11.details.join(" | "), /beat 1: "let's dive in".*beat 1: "in today's…".*beat 1: "game-changer".*beat 3: "seamless".*beat 3: "first up \/ next up"/);
+  // ordinary words that only look similar are fine
+  d.beats[0].say = "You asked Claude for one button. It rewrote your whole app, and now the key is in the browser.";
+  d.beats[2] = sample().beats[2];
+  assert.equal(checkDraft(d, { facts, root: repo }).checks.find((c) => c.id === "E11")!.pass, true);
+});

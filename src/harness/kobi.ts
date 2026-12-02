@@ -17,7 +17,7 @@ import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type
 import { AllProvidersFailedError, extractJson, fitBySource, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
 import { renderScene } from "./render.ts";
 import { Store } from "./store.ts";
-import { fetchSourceText, Topics, type Topic } from "./topics.ts";
+import { fetchSourceText, lengthOf, Topics, type Topic } from "./topics.ts";
 import { seriesMembers } from "./series.ts";
 import { makeVoice, type VoiceData } from "./voice.ts";
 import { notify, sendVideo, messageId, type WaConfig } from "./whatsapp.ts";
@@ -441,15 +441,17 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     summary(`### Nothing to do\nTopic \`${opts.topicId}\` already has a video (made, waiting for review or killed); not making a duplicate.`);
     return null;
   }
-  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource, topicId: opts.topicId });
+  // the day's slots (default: 1st ~1 min, 2nd 30–45 s) are a PREFERENCE now: the picker looks for a topic of that
+  // length, and each topic keeps its own length (lengthOf: countdowns ~1 min, one-point topics short, | long/| short)
+  const lengths = (c.cfg.kobi as { schedule?: { lengths?: VideoLength[] } }).schedule?.lengths ?? ["long", "short"];
+  const nth = madeToday(c.root, c.now).made, slotLength = lengths[nth % lengths.length] ?? "long";
+  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource, topicId: opts.topicId, wantLength: slotLength });
   if (!topic) {
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
     return null;
   }
-  // the day's Nth video gets kobi.schedule.lengths[N] (default: 1st ~1 min, 2nd 30–45 s); two-parters are always ~1 min
-  const lengths = (c.cfg.kobi as { schedule?: { lengths?: VideoLength[] } }).schedule?.lengths ?? ["long", "short"];
-  const nth = madeToday(c.root, c.now).made;
-  if (topic.format !== "parts") return runVideo(c, { ...topic, length: lengths[nth % lengths.length] ?? "long" }, {});
+  const length = topic.kind === "evergreen" ? lengthOf({ ...topic, sourceUrls: topic.sources?.map((x) => x.url) }) : slotLength;
+  if (topic.format !== "parts") return runVideo(c, { ...topic, length }, {});
   topic.length = "long";
   // One topic, two videos, made in one run: Part 2's writer sees what Part 1 said. Nothing posts until both are approved.
   const group = `${topic.id}@${c.now.toISOString()}`;

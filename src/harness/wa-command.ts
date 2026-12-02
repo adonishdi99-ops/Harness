@@ -27,7 +27,7 @@ import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 import { ideasMessage, Scout } from "./scout.ts";
-import { Topics, type Topic } from "./topics.ts";
+import { lengthOf, Topics, type EvergreenTopic, type Topic } from "./topics.ts";
 import { publishPlan } from "./series.ts";
 
 export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "queue" | "drop" | "move-up" | "move-down" | "next" | "undo" | "ask";
@@ -345,12 +345,16 @@ type QueueMemo = { at: string; ids: string[]; lastDrop?: { line: string; at: num
 export function queueText(store: Store, runs: KobiReport[] = listRuns(store), head = "Next videos, in order (2 a day):"): string {
   const T = new Topics(store.root);
   let next, all;
-  try { all = T.evergreen(); next = T.upcoming(8); } catch { return "I can't read the topic list (knowledge/topics/evergreen.md) right now."; }
+  // today's slots, as the run sees them (kobi.ts madeToday): the 1st video of the day prefers ~1 min, the 2nd short
+  const sched = store.readJson<{ kobi: { schedule?: { lengths?: ("long" | "short")[]; timezone?: string } } }>("config/harness.json").kobi.schedule;
+  const day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: sched?.timezone ?? "Africa/Lagos" }), today = day(new Date());
+  const made = runs.filter((r) => !r.editOf && !(r as { restyleOf?: unknown }).restyleOf && r.status !== "failed" && r.createdAt && day(new Date(r.createdAt)) === today).length;
+  try { all = T.evergreen(); next = T.upcoming(8, { lengths: sched?.lengths ?? ["long", "short"], made }); } catch { return "I can't read the topic list (knowledge/topics/evergreen.md) right now."; }
   if (!next.length) return "The topic queue is empty. Send a screenshot or \"topic: …\" to add one.";
   const used = T.usedIds(), pins = new Set(T.pinned(all));
   const memo = readOr<QueueMemo | null>(store, QUEUE, null);
   store.writeJson(QUEUE, { ...(memo ?? {}), at: new Date().toISOString(), ids: next.map((t) => t.id) });
-  const tag = (t: { format?: string }) => (t.format === "countdown" ? " (countdown)" : t.format === "list" ? " (list)" : t.format === "parts" ? " (2 parts)" : "");
+  const tag = (t: EvergreenTopic) => ` (${t.format === "parts" ? "2 parts, ~1 min each" : `${t.format ? `${t.format}, ` : ""}${lengthOf(t) === "long" ? "~1 min" : "30–45 s"}`})`;
   const pillars = [...new Set(all.map((t) => t.pillar ?? "general"))].map((p) => [p, all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id)).length] as const).filter(([, n]) => n);
   const waiting = runs.filter((r) => r.status === "awaiting-review");
   const ideas = new Scout(store.root).log().batch?.ideas.length ?? 0;

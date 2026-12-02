@@ -22,6 +22,14 @@ function sandbox(trendingEvery = 3): string {
   for (const p of ["config", "prompts", "assets", "knowledge"]) cpSync(join(repo, p), join(dir, p), { recursive: true });
   mkdirSync(join(dir, "fixtures/explainer"), { recursive: true });
   cpSync(join(repo, "fixtures/explainer/api-key.draft.json"), join(dir, "fixtures/explainer/api-key.draft.json"));
+  // a fixed topic list (not Adonis's real queue, which changes daily); "| long" because the sample draft is ~1 min
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), [
+    "## pillar: ai-workflow", "> AI coding habits.",
+    "- plan-first | Make Claude plan before it codes | Plan mode first. | https://docs.example.com/plan | long",
+    "- git-before-ai | Commit before you let AI edit | Commit first. | https://docs.example.com/git | long",
+    "## pillar: ship-safe", "> Security basics.",
+    "- env-files-in-git | Your .env file is on GitHub | Rotate leaked keys. | https://docs.example.com/env | long",
+  ].join("\n") + "\n");
   const cfg = JSON.parse(readFileSync(join(dir, "config/harness.json"), "utf8"));
   cfg.kobi.trendingEvery = trendingEvery;
   writeFileSync(join(dir, "config/harness.json"), JSON.stringify(cfg));
@@ -163,9 +171,8 @@ test("makeKobiVideo: rejected draft gets fixed, judged, voiced (preview) and que
   const llm = fakeFetch({ worker: [bad, good], judge: [verdict(4)] });
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
   assert.equal(r.status, "awaiting-review", r.failure);
-  // first pillar (ai-workflow): the first topic's GitHub repos and the #section topics can't load from the fake
-  // pages, so they wait; the first one whose plain pages load is made
-  assert.equal(r.topic.id, "be-ambitious-prompt");
+  // first pillar (ai-workflow), first topic in it
+  assert.equal(r.topic.id, "plan-first");
   assert.equal(r.topic.pillar, "ai-workflow");
   assert.equal(r.worker!.attempts.length, 2);
   assert.match(r.worker!.attempts[0].errors.join(), /E2/);
@@ -401,10 +408,10 @@ test("schedule: a video is due while today's count (Lagos day; no edits, no fail
   assert.deepEqual(scheduleDue(root, now), { due: false, why: "today's 2 videos are made" });
 });
 
-test("the day's 1st video is ~1 min, the 2nd is 30–45 s (kobi.schedule.lengths); the writer is told which", async () => {
+test("each topic has its own length; the day's slot (1st ~1 min, 2nd 30–45 s) picks a topic that fits; the writer is told which", async () => {
   const root = sandbox(0), prompts: string[] = [];
-  // two plain topics (the real list's next topic may be a countdown, which needs pick cards)
-  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1\n## pillar: b\n- two | Two | angle | https://docs.example.com/2\n");
+  // pillar a would go first, but its topic is short; the day's 1st slot prefers ~1 min, so b's long topic goes first
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1 | short\n## pillar: b\n- two | Two | angle | https://docs.example.com/2 | long\n");
   const shortDraft = structuredClone(good);
   // trim to a short script: drop the middle beats but keep hook + CTA
   shortDraft.beats = [shortDraft.beats[0], shortDraft.beats[1], shortDraft.beats[2], shortDraft.beats[shortDraft.beats.length - 1]];
@@ -412,10 +419,12 @@ test("the day's 1st video is ~1 min, the 2nd is 30–45 s (kobi.schedule.lengths
   const spy = (async (u: unknown, init?: RequestInit) => { if (init?.body) prompts.push(String(init.body)); return llm(u as string, init); }) as typeof fetch;
   const first = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW }))!;
   assert.equal(first.status, "awaiting-review", first.failure);
+  assert.equal(first.topic.id, "two");
   assert.equal(first.length, "long");
   assert.ok(prompts.some((b) => /LENGTH: the ~1 minute video of the day: 145–200 words/.test(b)));
   prompts.length = 0;
   const second = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW }))!;
+  assert.equal(second.topic.id, "one");
   assert.equal(second.length, "short");
   assert.ok(prompts.some((b) => /LENGTH: the SHORT 30–45 second video of the day: 85–115 words/.test(b)));
   assert.equal(second.status, "awaiting-review", second.failure); // 83 spoken words: inside the short budget (E10)
@@ -424,7 +433,7 @@ test("the day's 1st video is ~1 min, the 2nd is 30–45 s (kobi.schedule.lengths
 
 test("writer: when every model is temporarily overloaded (503), wait once and ask again instead of failing the video", async () => {
   const root = sandbox(0);
-  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1\n");
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- one | One | angle | https://docs.example.com/1 | long\n");
   const waits: number[] = [];
   // every configured worker model answers 503 once, then the scripted replies
   const workerModels = ["gemini", "groq", "openrouter"].reduce((n, p) => n + (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")).providers[p].models.length), 0);
@@ -436,10 +445,20 @@ test("writer: when every model is temporarily overloaded (503), wait once and as
 
 test("WhatsApp 'redo' on a failed video: the run remakes exactly that topic, not the next one in line", async () => {
   const root = sandbox(0);
-  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- first | First | angle | https://docs.example.com/1\n- second | Second | angle | https://docs.example.com/2\n");
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- first | First | angle | https://docs.example.com/1 | long\n- second | Second | angle | https://docs.example.com/2 | long\n");
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW, topicId: "second" }))!;
   assert.equal(r.topic.id, "second");
   // made meanwhile → nothing to do (no duplicate, not an error)
   assert.equal(await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW, topicId: "second" }), null);
   await assert.rejects(makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW, topicId: "nope" }), /isn't in knowledge\/topics\/evergreen.md/);
+});
+
+test("lengthOf: | long / | short win; countdowns and two-parters ~1 min; one-point topics and 3-item lists short", async () => {
+  const { lengthOf } = await import("../src/harness/topics.ts");
+  const t = parseEvergreen([
+    "- a | A | x | https://e.com/a | countdown", "- b | B | x | https://e.com/b | parts", "- c | C | x | https://e.com/c",
+    "- d | D | x | https://e.com/1 https://e.com/2 https://e.com/3 | list", "- e | E | x | https://e.com/1 https://e.com/2 https://e.com/3 https://e.com/4 | list",
+    "- f | F | x | https://e.com/f | countdown short", "- g | G | x | https://e.com/g | long", "- h | H | x | https://e.com/h | bogus",
+  ].join("\n"));
+  assert.deepEqual(t.map((x) => [x.id, lengthOf(x)]), [["a", "long"], ["b", "long"], ["c", "short"], ["d", "short"], ["e", "long"], ["f", "short"], ["g", "long"]]);
 });

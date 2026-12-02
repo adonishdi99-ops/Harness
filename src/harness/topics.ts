@@ -24,7 +24,7 @@ export type Topic = {
   /** "list" = a "save this" video: 3–5 named tools/steps, each on its own "pick" card (check E7).
    *  "countdown" = the same, counted down 5 → 1, the strongest last. "parts" = one topic, two videos (Part 1, Part 2). */
   format?: "list" | "countdown" | "parts";
-  /** Set by the run: "long" (~1 min) or "short" (30–45 s); the day's slot decides (kobi.schedule.lengths). */
+  /** "long" (~1 min) or "short" (30–45 s): from the topic (lengthOf), or the day's slot for trending ones. */
   length?: import("../explainer.schema.ts").VideoLength;
   /** Set by the run for a "parts" topic: which part this video is, and (for Part 2) what Part 1 said. */
   part?: { n: number; of: number; previous?: string[] };
@@ -39,6 +39,21 @@ export type TopicLog = { done: { id: string; title: string; kind: Topic["kind"];
   next?: string[] };
 type FetchLike = typeof fetch;
 
+/**
+ * How long a topic's video should be (Adonis, 2 Dec: by topic, not by time of day). A "| long" / "| short" flag
+ * wins; else two-parters and countdowns are ~1 min, a list with 4+ sources too; one-point topics and 3-item lists
+ * are 30–45 s (watch time is 7–17 s on average so far: short and sharp where the topic allows).
+ */
+/** How many pillars (closest turn first) may jump the rotation to fill a slot with a topic of the right length. */
+const LOOKAHEAD = 3;
+
+export function lengthOf(t: { format?: Topic["format"]; length?: Topic["length"]; sourceUrls?: string[] }): "long" | "short" {
+  if (t.length) return t.length;
+  if (t.format === "parts" || t.format === "countdown") return "long";
+  if (t.format === "list" && (t.sourceUrls?.length ?? 0) >= 4) return "long";
+  return "short";
+}
+
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
 /**
@@ -52,16 +67,19 @@ export function parseEvergreen(md: string): EvergreenTopic[] {
     if (h) { pillar = h[1].toLowerCase(); return []; }
     if (!/^\s*-\s*[a-z0-9-]+\s*\|/.test(l)) return [];
     const f = l.replace(/^\s*-\s*/, "").split("|").map((x) => x.trim());
-    const fmt = f.length === 5 && ["list", "countdown", "parts"].includes(f[4]) ? (f[4] as "list" | "countdown" | "parts") : undefined;
+    // 5th field: a format and/or a length, e.g. "countdown", "short", "list long"
+    const flags = f.length === 5 ? f[4].toLowerCase().split(/\s+/) : [];
+    const fmt = flags.find((x) => ["list", "countdown", "parts"].includes(x)) as "list" | "countdown" | "parts" | undefined;
+    const len = flags.find((x) => x === "long" || x === "short") as "long" | "short" | undefined;
     const list = fmt === "list" || fmt === "countdown";
-    if (f.length < 3 || f.length > 5 || (f.length === 5 && !fmt) || f.some((x) => !x)) return [];
+    if (f.length < 3 || f.length > 5 || (f.length === 5 && (!flags.length || flags.some((x) => x !== fmt && x !== len))) || f.some((x) => !x)) return [];
     const urls = f[3] ? f[3].split(/\s+/) : [];
     if (urls.length && !urls.every((u) => /^https:\/\/\S+$/.test(u))) {
       if (list) return []; // a list topic with a bad link would be written from memory: drop it
       urls.length = 0;
     }
     if (list && !urls.length) return [];
-    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, pillar, ...(fmt ? { format: fmt } : {}),
+    return [{ id: f[0], title: f[1], angle: f[2], kind: "evergreen" as const, pillar, ...(fmt ? { format: fmt } : {}), ...(len ? { length: len } : {}),
       ...(urls.length ? { sourceUrl: urls[0], sourceUrls: urls } : {}) }];
   });
 }
@@ -250,17 +268,41 @@ export class Topics {
     return other;
   }
 
+  /** pillarOrder, but pillars whose next topic has the wanted length come first (order kept within each group). */
+  pillarsFor(all: EvergreenTopic[], want?: "long" | "short", used = this.usedIds()): string[] {
+    const order = this.pillarOrder(all);
+    if (!want) return order;
+    const head = (p: string) => all.find((t) => (t.pillar ?? "general") === p && !used.has(t.id));
+    // only the LOOKAHEAD pillars whose turn is closest may jump the line, so one pillar full of long topics can't
+    // starve the others (seen in the queue: design 3 times in 8)
+    const near = order.filter((p) => head(p)).slice(0, LOOKAHEAD);
+    const pick = near.find((p) => lengthOf(head(p)!) === want);
+    return pick ? [pick, ...order.filter((p) => p !== pick)] : order;
+  }
+
   /**
    * The order the next videos will come in (what WhatsApp "queue" shows): pinned topics first, then one per pillar
    * in turn, pillars in pillarOrder. pick() follows the same order (topics whose page won't load are skipped then).
    */
-  upcoming(n = 8): EvergreenTopic[] {
-    const all = this.evergreen(), used = this.usedIds(), pins = this.pinned(all);
-    const out = pins.map((id) => all.find((t) => t.id === id)!);
-    const left = (p: string) => all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id) && !pins.includes(t.id));
+  upcoming(n = 8, slots?: { lengths: ("long" | "short")[]; made: number }): EvergreenTopic[] {
+    const all = this.evergreen(), pins = this.pinned(all), used = new Set(this.usedIds());
+    const out: EvergreenTopic[] = [];
+    let slot = slots?.made ?? 0;
+    const take = (t: EvergreenTopic) => { out.push(t); used.add(t.id); slot += t.format === "parts" ? 2 : 1; };
+    for (const id of pins) if (out.length < n) take(all.find((t) => t.id === id)!);
+    // then what pick() would choose, slot by slot: the pillar used longest ago, preferring one whose next topic fits
+    // the slot's length; a pillar just used moves to the back
     const order = this.pillarOrder(all);
-    for (let round = 0; out.length < n && order.some((p) => left(p)[round]); round++)
-      for (const p of order) { const t = left(p)[round]; if (t && out.length < n) out.push(t); }
+    while (out.length < n) {
+      const want = slots?.lengths.length ? slots.lengths[slot % slots.lengths.length] : undefined;
+      const head = (p: string) => all.find((t) => (t.pillar ?? "general") === p && !used.has(t.id));
+      const ready = order.filter((p) => head(p));
+      if (!ready.length) break;
+      const p = (want && ready.slice(0, LOOKAHEAD).find((x) => lengthOf(head(x)!) === want)) || ready[0];
+      take(head(p)!);
+      order.splice(order.indexOf(p), 1);
+      order.push(p);
+    }
     return out.slice(0, n);
   }
 
@@ -297,7 +339,8 @@ export class Topics {
    * Next topic. Every `trendingEvery`-th video is a trending one when a fresh story fits;
    * otherwise the next unused evergreen topic from the pillar whose turn it is.
    */
-  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean; /** remake exactly this evergreen topic (WhatsApp "redo" on a failed video) */ topicId?: string }): Promise<Topic | undefined> {
+  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean; /** remake exactly this evergreen topic (WhatsApp "redo" on a failed video) */ topicId?: string;
+    /** the length today's slot would like (1st long, 2nd short): a pillar whose next topic fits goes first */ wantLength?: "long" | "short" }): Promise<Topic | undefined> {
     const used = this.usedIds(), made = this.log().done.filter((d) => d.status !== "failed").length;
     if (opts.topicId) {
       const t = this.evergreen().find((x) => x.id === opts.topicId);
@@ -329,7 +372,7 @@ export class Topics {
         return topic;
       } catch (e) { console.warn(`topics: pinned ${id} waits (${(e as Error).message})`); }
     }
-    for (const pillar of this.pillarOrder(all)) {
+    for (const pillar of this.pillarsFor(all, opts.wantLength)) {
       for (const t of all.filter((x) => (x.pillar ?? "general") === pillar && !used.has(x.id))) {
         if (!t.sourceUrl) {
           // No source = the writer would be working from memory. Skip until the topic gets an official docs link.

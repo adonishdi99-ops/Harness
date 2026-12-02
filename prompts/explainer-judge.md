@@ -12,7 +12,10 @@ Score each 1–5 (5 = excellent, 3 = acceptable, 1 = unusable):
 - accuracy: is every technical statement correct and, when there are sources, supported by them?
   Anything invented, exaggerated or outdated makes this ≤ 2.
 - voice: does "say" sound like a relaxed person talking to a friend (short sentences, natural rhythm),
-  not an ad, a news reader or a textbook?
+  not an ad, a news reader or a textbook? Is it RELATABLE (opens in a moment the viewer has lived) with a
+  light, dry line or two that would make a dev smile? 5 = you'd send it to a friend for the tone alone;
+  3 = correct but bland, like a chatbot explaining a concept; ≤ 2 = ad copy, textbook, cringe slang, or a
+  joke that gets in the way of the lesson.
 - visuals: does each card SHOW what is being said at that moment, as a picture where possible (flow,
   concept, verdict, real-looking code)? Several text-list cards, or cards that repeat the spoken sentence,
   score ≤ 3. Chapter names should read naturally for a viewer (never "hook"/"intro").

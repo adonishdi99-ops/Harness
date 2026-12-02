@@ -121,6 +121,11 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
   const named = read.tools.map((t) => t.name).join(", ");
   if (!found.length) return { reply: `I read: ${named}. But I couldn't find an official page for any of them that I can fact-check from (site, docs or an active GitHub repo), so I didn't make a topic. If you know the links, send: topic: <the links>`, did: `${what}: no sources` };
 
+  // already in the queue? (e.g. the same post sent twice, or a topic added by hand): say so, he decides
+  const queued = new Topics(opts.root).evergreen().map((t) => {
+    const hay = norm(`${t.title} ${t.angle}`);
+    return { id: t.id, has: found.filter((x) => norm(x.name).length >= 3 && hay.includes(norm(x.name))).map((x) => x.name) };
+  }).filter((q) => q.has.length && q.has.length * 2 >= found.length).sort((a, b) => b.has.length - a.has.length)[0];
   const scout = new Scout(opts.root);
   const taken = new Set([...new Topics(opts.root).evergreen().map((t) => t.id), ...scout.log().history.map((h) => h.id)]);
   let idea;
@@ -134,10 +139,11 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
     reply: [
       `From your ${what} I found: ${found.map((t) => t.name).join(", ")}.`,
       missing.length ? `Left out (no official page I can fact-check from): ${missing.join(", ")}.` : "",
+      queued ? `Heads up: ${queued.has.join(", ")} ${queued.has.length > 1 ? "are" : "is"} already in your queue as "${queued.id}"${found.length > queued.has.length ? `; new here: ${found.filter((x) => !queued.has.includes(x.name)).map((x) => x.name).join(", ")}` : ""}. Reply "skip" if it's a repeat.` : "",
       `The video only uses facts from those pages, so wrong numbers in the post won't be repeated.`,
       "",
       ideasMessage(batch).replace(/^.*\n/, `Topic ideas waiting (yours is ${mine.n}):\n`),
     ].filter((l, i) => l || i > 2).join("\n"),
-    did: `${what} → idea ${mine.n} "${idea.title}" (${found.length} sources${missing.length ? `, ${missing.length} dropped` : ""})`,
+    did: `${what} → idea ${mine.n} "${idea.title}" (${found.length} sources${missing.length ? `, ${missing.length} dropped` : ""}${queued ? `, overlaps ${queued.id}` : ""})`,
   };
 }

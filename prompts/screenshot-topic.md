@@ -11,5 +11,7 @@ Reply with ONLY a JSON object:
   ("Your site looks flat. Fix the background"), not a catalogue ("5 design tools"). No | character.
 - angle: 1–3 sentences for the writer: the viewer's problem, the tools by name (only the ones given), and for
   each "the moment you'd reach for it", not a product description. Say which one should come last (the most
-  useful or surprising) and that the hook promises it. No numbers, prices or claims of your own. No | character.
+  useful or surprising) and that the hook promises it. No numbers, prices or claims of your own, and none of the
+  post's selling words ("premium", "built by Meta", "10K components"): the writer checks facts against the official
+  pages, so say what each tool is FOR in plain words. No | character.
 - countdown: true when there are 4–5 tools and one is clearly the strongest (counted down, best last); else false.

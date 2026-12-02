@@ -42,6 +42,13 @@ export async function readPost(llm: LlmClient, root: string, input: { image?: Im
   return { about: clean(raw.about, 200), tools };
 }
 
+/** A checklist step ("Add a sitemap") is already covered when every meaningful word of it is in the topic's text. */
+const STOP = new Set(["add", "your", "the", "and", "set", "with", "for", "use", "every", "make", "check", "before", "after", "into", "from", "that", "this"]);
+function sameStep(name: string, hay: string): boolean {
+  const words = name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
+  return words.length > 0 && words.every((w) => hay.includes(w));
+}
+
 const asUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}`).replace(/[).,]+$/, "");
 
 /** GitHub repos whose name matches the tool's name, most-starred first (needs no key; GITHUB_TOKEN raises the limit). */
@@ -128,7 +135,7 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
   const queued = new Topics(opts.root).evergreen().map((t) => {
     // the same tool by name, or the same official page (checklist steps have no product name to match)
     const hay = norm(`${t.title} ${t.angle}`), urls = new Set([t.sourceUrl, ...(t.sourceUrls ?? [])].filter((u): u is string => !!u).map(page));
-    return { id: t.id, has: found.filter((x) => (norm(x.name).length >= 3 && hay.includes(norm(x.name))) || urls.has(page(x.source))).map((x) => x.name) };
+    return { id: t.id, has: found.filter((x) => (norm(x.name).length >= 3 && hay.includes(norm(x.name))) || urls.has(page(x.source)) || sameStep(x.name, hay)).map((x) => x.name) };
   }).filter((q) => q.has.length).sort((a, b) => b.has.length - a.has.length)[0];
   const scout = new Scout(opts.root);
   const taken = new Set([...new Topics(opts.root).evergreen().map((t) => t.id), ...scout.log().history.map((h) => h.id)]);

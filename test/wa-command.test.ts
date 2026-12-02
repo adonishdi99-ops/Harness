@@ -390,7 +390,41 @@ test("'queue' shows the next topics in the order they'll be made (one per pillar
   assert.equal(r.did, "queue");
   // design was used last, so clients goes first; d1 is made already
   assert.match(r.reply!, /Next videos, in order \(2 a day\):\n1\. Clients one \(list\) \[clients\]\n2\. Design two \[design\]/);
-  assert.match(r.reply!, /2 topics left: clients 1, design 1\./);
+  assert.match(r.reply!, /2 topics left: design 1, clients 1\./);
   assert.match(r.reply!, /Waiting for your review: vid_0002\./);
   assert.equal((await handleCommand({ root: dir, text: "what's next?", env: {}, fetchImpl: noModel, now: NOW })).did, "queue");
+});
+
+test("queue edits: drop / undo / move up / next, by the numbers of the last 'queue' list", async () => {
+  const dir = sandbox([]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  const md = "## pillar: design\n> D.\n- d1 | Design one | a | https://a.example.com\n- d2 | Design two | a | https://a.example.com\n- d3 | Design three | a | https://a.example.com\n\n## pillar: clients\n> C.\n- c1 | Clients one | a | https://a.example.com\n";
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), md);
+  writeFileSync(join(dir, "memory/topics.json"), JSON.stringify({ done: [] }));
+  const say = async (text: string) => (await handleCommand({ root: dir, text, env: {}, fetchImpl: noModel, now: NOW })).reply!;
+  const file = () => readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8");
+  assert.match(await say("queue"), /1\. Design one \[design\]\n2\. Clients one \[clients\]\n3\. Design two \[design\]\n4\. Design three \[design\]/);
+  // drop 3 = "Design two" from the list he saw
+  const dropped = await say("drop 3");
+  assert.match(dropped, /^Dropped "Design two"\. \(Changed your mind\? Send "undo"\.\)/);
+  assert.doesNotMatch(file(), /d2 \|/);
+  assert.match(dropped, /3\. Design three \[design\]/, "the reply is the new numbered list");
+  assert.match(await say("undo"), /^Brought back "Design two"/);
+  assert.equal(file(), md, "undo puts the line back exactly where it was");
+  // move: within its group
+  await say("queue");
+  assert.match(await say("move 4 up"), /^Moved "Design three" ahead of "Design two" \(both design\)/);
+  assert.ok(file().indexOf("- d3 |") < file().indexOf("- d2 |"));
+  assert.match(await say("move 1 up"), /already first in its group \(design\)\. To make it the very next video, send "next 1"/);
+  // next: pinned before the rotation, and the picker takes it first
+  await say("queue");
+  const pinned = await say("next 2");
+  assert.match(pinned, /^"Clients one" is now the very next video\.[\s\S]*1\. Clients one \[clients\] \(pinned\)/);
+  const { Topics } = await import("../src/harness/topics.ts");
+  const page = `<html><body>${"Real docs text. ".repeat(100)}</body></html>`;
+  const t = await new Topics(dir).pick({ trendingEvery: 0, fetchImpl: (async () => new Response(page, { headers: { "content-type": "text/html" } })) as typeof fetch });
+  assert.equal(t?.id, "c1");
+  assert.doesNotMatch(await say("queue"), /pinned/, "the pin is used up once picked");
+  assert.match(await say("drop 9"), /There's no 9 in the queue list/);
+  assert.equal(parseRules("next video"), null);
 });

@@ -34,7 +34,9 @@ export type Topic = {
   sources?: { url: string; site: string }[];
 };
 export type EvergreenTopic = Topic & { sourceUrl?: string; sourceUrls?: string[] };
-export type TopicLog = { done: { id: string; title: string; kind: Topic["kind"]; runId: string; at: string; status: string; pillar?: string }[] };
+export type TopicLog = { done: { id: string; title: string; kind: Topic["kind"]; runId: string; at: string; status: string; pillar?: string }[];
+  /** Topics Adonis pinned with WhatsApp "next N": made before the normal pillar rotation, in this order. */
+  next?: string[] };
 type FetchLike = typeof fetch;
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
@@ -199,6 +201,69 @@ export class Topics {
     d.status = status;
     this.save(l);
   }
+  /** Pinned topic ids ("next N" on WhatsApp), still unmade and still in the file. */
+  pinned(all = this.evergreen()): string[] {
+    const used = this.usedIds(), ids = new Set(all.map((t) => t.id));
+    return (this.log().next ?? []).filter((id) => ids.has(id) && !used.has(id));
+  }
+  setPinned(ids: string[]) {
+    const l = this.log();
+    l.next = [...new Set(ids)];
+    if (!l.next.length) delete l.next;
+    this.save(l);
+  }
+
+  private md = () => join(this.root, "knowledge/topics/evergreen.md");
+  private lineOf(lines: string[], id: string) { return lines.findIndex((l) => new RegExp(`^\\s*-\\s*${id.replace(/[-]/g, "\\-")}\\s*\\|`).test(l)); }
+
+  /** WhatsApp "drop N": the topic's line leaves the file. Returns the line and where it was, for "undo". */
+  drop(id: string): { line: string; at: number } | undefined {
+    const lines = readFileSync(this.md(), "utf8").split("\n"), i = this.lineOf(lines, id);
+    if (i < 0) return undefined;
+    const [line] = lines.splice(i, 1);
+    writeFileSync(this.md(), lines.join("\n"));
+    this.setPinned((this.log().next ?? []).filter((x) => x !== id));
+    return { line, at: i };
+  }
+  /** "undo" after a drop: the line goes back where it was. */
+  restore(d: { line: string; at: number }): boolean {
+    const lines = readFileSync(this.md(), "utf8").split("\n");
+    const id = /^\s*-\s*([a-z0-9-]+)\s*\|/.exec(d.line)?.[1];
+    if (!id || this.lineOf(lines, id) >= 0) return false;
+    lines.splice(Math.min(d.at, lines.length), 0, d.line);
+    writeFileSync(this.md(), lines.join("\n"));
+    return true;
+  }
+  /**
+   * WhatsApp "move N up/down": swap with the neighbouring UNMADE topic of the same pillar (order inside a pillar is
+   * priority; made topics keep their lines but don't count). Returns the topic it passed, or undefined at the edge.
+   */
+  move(id: string, dir: "up" | "down"): EvergreenTopic | undefined {
+    const all = this.evergreen(), used = this.usedIds(), me = all.find((t) => t.id === id);
+    if (!me) return undefined;
+    const mates = all.filter((t) => (t.pillar ?? "general") === (me.pillar ?? "general") && !used.has(t.id));
+    const k = mates.findIndex((t) => t.id === id), other = mates[dir === "up" ? k - 1 : k + 1];
+    if (!other) return undefined;
+    const lines = readFileSync(this.md(), "utf8").split("\n"), a = this.lineOf(lines, id), b = this.lineOf(lines, other.id);
+    [lines[a], lines[b]] = [lines[b], lines[a]];
+    writeFileSync(this.md(), lines.join("\n"));
+    return other;
+  }
+
+  /**
+   * The order the next videos will come in (what WhatsApp "queue" shows): pinned topics first, then one per pillar
+   * in turn, pillars in pillarOrder. pick() follows the same order (topics whose page won't load are skipped then).
+   */
+  upcoming(n = 8): EvergreenTopic[] {
+    const all = this.evergreen(), used = this.usedIds(), pins = this.pinned(all);
+    const out = pins.map((id) => all.find((t) => t.id === id)!);
+    const left = (p: string) => all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id) && !pins.includes(t.id));
+    const order = this.pillarOrder(all);
+    for (let round = 0; out.length < n && order.some((p) => left(p)[round]); round++)
+      for (const p of order) { const t = left(p)[round]; if (t && out.length < n) out.push(t); }
+    return out.slice(0, n);
+  }
+
   evergreen(): EvergreenTopic[] {
     return parseEvergreen(readFileSync(join(this.root, "knowledge/topics/evergreen.md"), "utf8"));
   }
@@ -255,6 +320,15 @@ export class Topics {
     }
     // Sourced evergreen topics (AI tools change fast): facts come only from the official pages.
     const all = this.evergreen();
+    // pinned first ("next N" on WhatsApp); the pin is used up once the topic is picked
+    for (const id of this.pinned(all)) {
+      if (opts.requireSource && !all.find((t) => t.id === id)!.sourceUrl) continue;
+      try {
+        const topic = await this.load(all.find((t) => t.id === id)!, opts.fetchImpl, opts.now);
+        this.setPinned((this.log().next ?? []).filter((x) => x !== id));
+        return topic;
+      } catch (e) { console.warn(`topics: pinned ${id} waits (${(e as Error).message})`); }
+    }
     for (const pillar of this.pillarOrder(all)) {
       for (const t of all.filter((x) => (x.pillar ?? "general") === pillar && !used.has(x.id))) {
         if (!t.sourceUrl) {

@@ -56,6 +56,15 @@ SAVE-WORTHY (Adonis, 2026-11-28: people should save these and come back, and wan
   Claude wasting tokens"); one "pick" card per item, each with its own beat; a quick recap; then the CTA.
   The count and the item numbers may be written as digits (they're counted from your pick cards). Start items
   with "First.", "Two.", "Three." (never "number one": banned, it reads as "#1").
+- ENGAGING, NOT A CATALOGUE (Adonis, 2 Dec: "it was just listing names and licences"): for every pick, say the
+  moment you'd reach for it or what it lets you do that you couldn't before ("when your site looks like every
+  template"), not a description of the product. A licence or price is said as advice ("fine for client work",
+  "fun projects only"), never as "it's under the AGPL licence". Save the most useful pick for last and let the
+  hook promise it ("…and the last one is the one you'll actually use"). Talk to one person: "you", contractions,
+  short sentences, a little attitude. Banned stock phrases: "First up", "Next up", "Check these out", "worth
+  checking out", "game-changer", "level up", "Let's dive in".
+- When people online repeat a wrong number about a tool, the source's real number is a hook in itself
+  ("Everyone says 50 themes. It's 22, and that's the good news").
 - Legal, privacy or money topics: general info only. End every post with "Not legal advice." on its own line
   (TikTok and Instagram before the hashtags), and never say what the law requires where the viewer lives.
 

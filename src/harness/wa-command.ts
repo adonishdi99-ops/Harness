@@ -25,7 +25,7 @@ import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 import { ideasMessage, Scout } from "./scout.ts";
-import { Topics } from "./topics.ts";
+import { Topics, type Topic } from "./topics.ts";
 import { publishPlan } from "./series.ts";
 
 export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "ask";
@@ -64,6 +64,8 @@ export function parseRules(raw: string): Intent | null {
   // "post" alone or with a run id; "post it", "post vid_0003". Not "post … but change X" (that has more words).
   if ((m = /^(post|approve|approved|ship it)\b/i.exec(text)) && /^(it|this|that|now)?[.!\s]*$/i.test(rest(m))) return r("post");
   if ((m = /^(redo|kill|edit)\b/i.exec(text))) return r(m[1].toLowerCase() as Action, rest(m));
+  // "retry" / "remake" / "try again": same as redo (on a failed video: make that topic again)
+  if ((m = /^(retry|remake|try again)\b/i.exec(text))) return r("redo", rest(m));
   return null;
 }
 
@@ -116,6 +118,7 @@ export const HELP = [
   "• post: approve it as it is",
   "• anything you'd change, in your own words (\"make the hook punchier\"): I edit that video, keeping the rest",
   "• redo: why: throw the script away, write a fresh one on the same topic",
+  "• a video FAILED? reply redo (or retry): I make that topic again from scratch; kill drops it",
   "• kill: why: drop the video and the topic for good",
   "• lesson: a rule for every future video",
   "• status: what's waiting · make: a new video now",
@@ -190,7 +193,10 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   // post / redo / kill / edit need a video.
   const byContext = d.contextId ? runs.find((r) => r.whatsappMessageIds?.includes(d.contextId!)) : undefined;
   const waiting = runs.filter((r) => r.status === "awaiting-review");
-  const runId = byContext?.id ?? intent.runId ?? (waiting.length === 1 ? waiting[0].id : undefined);
+  // nothing waiting + "redo"/"edit"/"kill" typed without replying to an alert: he means the video that just failed
+  const latest = runs[runs.length - 1];
+  const lastFailed = !waiting.length && intent.action !== "post" && latest?.status === "failed" ? latest.id : undefined;
+  const runId = byContext?.id ?? intent.runId ?? (waiting.length === 1 ? waiting[0].id : lastFailed);
   if (!runId) {
     if (!waiting.length) return { reply: "No video is waiting for review right now.", did: "no video" };
     writePending(store, { intent, needs: "video", at: now.toISOString() });
@@ -224,9 +230,9 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
       await dispatch("kobi-edit.yml", { run_id: runId!, look });
       return { reply: `Making a ${text} version of ${runId} with the same audio (${look} look). It comes back here in about 10 min.`, did: `dispatched restyle ${runId} → ${look}` };
     }
+    if (run.status === "failed" && (action === "redo" || action === "edit" || action === "kill")) return failedRun(store, run, action, text, dispatch, now);
     if (action === "edit") {
       if (!text) return { reply: `What should I change in ${runId}? Just describe it.`, did: "empty edit" };
-      if (run.status === "failed") return { reply: `${runId} failed, so there's no video to edit. Send "redo: why" instead.`, did: "edit refused (failed run)" };
       await dispatch("kobi-edit.yml", { run_id: runId!, note: text });
       return { reply: `Editing ${runId} ("${text.slice(0, 120)}"). The new version comes back here in about 10 min.`, did: `dispatched kobi-edit ${runId}` };
     }
@@ -234,7 +240,10 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
       // already approved: retry publishing (only platforms that weren't queued are sent; never twice)
       return { reply: `${runId} is already approved. Retrying the platforms that weren't queued yet; nothing is posted twice.`, did: `publish retry ${runId}`, publish: runId };
     }
-    if (run.status !== "awaiting-review") return { reply: `${runId} is already "${run.status}", so I left it alone.`, did: "not awaiting review" };
+    if (run.status !== "awaiting-review") {
+      const next = run.status === "edited" ? ` It was replaced by its edit: reply to that version instead.` : ` Send "make" for a new video, or "status" to see what's waiting.`;
+      return { reply: `${runId} is already ${run.status === "redo" ? "scrapped (redo)" : run.status}, so there's nothing to ${action} there.${next}`, did: "not awaiting review" };
+    }
     if ((action === "redo" || action === "kill") && !text) {
       return { reply: `${action} needs a reason: it becomes a lesson the writers read. e.g. ${action}: the hook is boring`, did: "missing reason" };
     }
@@ -255,6 +264,26 @@ async function execute(store: Store, intent: Intent, runs: KobiReport[], dispatc
   } catch (e) {
     return { reply: `That didn't work: ${(e as Error).message.slice(0, 200)}`, did: `error: ${(e as Error).message}` };
   }
+}
+
+/**
+ * A failed video has no video to approve or edit, but Adonis still wants it fixed (2 Dec: "redo" said "left it
+ * alone", "edit" said "send redo": a loop). redo/edit/retry → write the SAME topic again from scratch now (his words
+ * become a lesson the writer reads); kill → never make that topic again.
+ */
+async function failedRun(store: Store, run: KobiReport, action: string, text: string | undefined, dispatch: NonNullable<CommandDeps["dispatch"]>, now: Date): Promise<CommandResult> {
+  const t = run.topic, why = run.failure ? ` (it failed: ${run.failure.replace(/\s+/g, " ").slice(0, 140)})` : "";
+  const lesson = text?.trim() ? (store.appendLesson({ date: now.toISOString().slice(0, 10), runId: run.id, pillar: "kobi", status: "lesson", reason: text.trim() }), ` Lesson saved: "${text.trim()}".`) : "";
+  const topics = new Topics(store.root);
+  if (action === "kill") {
+    topics.record({ id: t.id, title: t.title, kind: t.kind, ...(t.pillar ? { pillar: t.pillar } : {}) } as Topic, run.id, "killed", now);
+    return { reply: `Dropped "${t.title}" for good: it won't be made again.${lesson}`, did: `failed ${run.id} → topic killed` };
+  }
+  if (t.kind !== "evergreen") return { reply: `${run.id} was a news topic, and news can't be remade later. Send "make" for a new video.${lesson}`, did: `failed ${run.id}: trending, not remade` };
+  if (topics.log().done.some((d) => d.id === t.id && d.status === "killed")) return { reply: `"${t.title}" was dropped with kill, so I won't make it again. Send "make" for a new video.`, did: `failed ${run.id}: topic killed` };
+  if (topics.usedIds().has(t.id)) return { reply: `"${t.title}" already has a newer video, so I won't make it again. Send "status" to see what's waiting.`, did: `failed ${run.id}: topic already made` };
+  await dispatch("kobi.yml", { topic: t.id });
+  return { reply: `Remaking "${t.title}" from a fresh script now${why}.${lesson} It comes back here in about 15 min.`, did: `failed ${run.id} → remake topic ${t.id}` };
 }
 
 function describe(i: Intent, runs: KobiReport[]): string {

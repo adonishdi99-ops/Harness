@@ -92,19 +92,26 @@ const ICON: Record<(typeof ICONS)[number], LucideIcon> = {
 
 type C<K extends Card["kind"]> = Props & { c: Extract<Card, { kind: K }> };
 
+/**
+ * The hook as an OBJECT, not a second headline (Phase 1, 2 Dec: the old 118 px title repeated the caption for
+ * 8 s). A card with the title at card size, the kicker slapped on as a tilted stamp: a thing to look at while
+ * the caption carries the words.
+ */
 const Hook: React.FC<C<"hook">> = ({ c, P, t, fps }) => {
-  const words = c.title.split(/\s+/);
+  const words = c.title.split(/\s+/), stamp = springAt(t, 0.55, fps, 260);
   return (
-    <div style={{ position: "absolute", left: AREA.left, top: AREA.top + 40, width: AREA.width }}>
-      {c.kicker && <div style={{ display: "inline-block", fontFamily: MONO, fontWeight: 700, fontSize: 34, background: P.accent, color: P.onAccent, padding: "10px 22px", borderRadius: 12,
-        transform: `scale(${springAt(t, 0.05, fps)})`, transformOrigin: "left center" }}>{c.kicker}</div>}
-      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 118, lineHeight: 1.02, letterSpacing: -3, color: P.ink, marginTop: 34 }}>
+    <Frame P={P} style={{ top: AREA.top + 60, padding: "46px 48px 52px", boxSizing: "border-box", overflow: "visible" }}>
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 3, color: P.muted, textTransform: "uppercase" }}>kobi explains</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, lineHeight: 1.04, letterSpacing: -2, color: P.ink, marginTop: 18 }}>
         {words.map((w, i) => {
-          const s = springAt(t, 0.15 + i * 0.09, fps, 200);
-          return <span key={i} style={{ display: "inline-block", marginRight: 26, opacity: clamp(s * 1.5), transform: `translateY(${(1 - s) * 40}px)` }}>{w}</span>;
+          const s2 = springAt(t, 0.1 + i * 0.07, fps, 200);
+          return <span key={i} style={{ display: "inline-block", marginRight: 18, opacity: clamp(s2 * 1.5), transform: `translateY(${(1 - s2) * 30}px)` }}>{w}</span>;
         })}
       </div>
-    </div>
+      {c.kicker && <div style={{ position: "absolute", right: 34, bottom: -26, fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 1, textTransform: "uppercase",
+        background: P.accent, color: P.onAccent, padding: "10px 20px", border: `4px solid ${P.ink}`, borderRadius: 10,
+        opacity: clamp(stamp * 2), transform: `rotate(${-6 + (1 - stamp) * -8}deg) scale(${1.6 - 0.6 * stamp})`, transformOrigin: "center" }}>{c.kicker}</div>}
+    </Frame>
   );
 };
 

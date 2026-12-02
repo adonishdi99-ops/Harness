@@ -3,8 +3,9 @@
  * src/harness/explainer.ts): every beat's t0/t1 comes from the real word timestamps, so each card
  * lands on the words that introduce it. Ends with the signature ultra-wide "Kobi here." outro.
  *
- * Layout (1080×1920): chapter tracker y≈150 · captions y≈250–470 · card y≈560–1200 · Kobi along the
- * bottom, stepping between three spots (left / centre / centre-right) when the card changes.
+ * Layout (1080×1920), three fixed zones (Phase 1, 2 Dec, from Adonis's reference videos): "// 02 · chapter" + dots
+ * y≈150 · caption y≈228–478 (left-aligned, ≤ 2 lines, building word by word) · card y≈560–1200 · Kobi big along
+ * the bottom, stepping between three spots (left / centre / centre-right) when the card changes, always fully in frame.
  *
  * V2 (after Adonis's reference reel): fewer, bigger caption words with ONE italic-serif accent word;
  * a chapter tracker; a "camera" that pushes in on every card and punches in on the important line
@@ -28,7 +29,8 @@ export const explainerSeconds = (s: ExplainerScene) => s.voice.duration + CUT_AF
 const KOBI_W = 620, KOBI_TOP = 1920 - 356 * (KOBI_W / 320), KOBI_S = KOBI_W / 320;
 /** Where Kobi can stand (Placement.left). RIGHT stops short of TikTok/Reels' like–comment–share
  *  column, so his face never sits under the buttons. */
-const STATION = { left: -20, center: 230, right: 380 } as const;
+// Phase 1 (2 Dec): he stays full size now, so the side spots keep his whole body (and a pointing arm) in frame
+const STATION = { left: 40, center: 230, right: 340 } as const;
 type Station = keyof typeof STATION;
 /** His eyes on screen when standing at `left`: looking here = looking at the viewer. */
 const viewer = (left: number): [number, number] => [left + (200 - 40) * KOBI_S, KOBI_TOP + (253 - 128) * KOBI_S];
@@ -88,7 +90,8 @@ function stage(moves: [number, number][], t: number, fps: number): { left: numbe
   return { left, bounce, lean };
 }
 
-/** Caption phrases: ≤ 4 words (big type reads in one glance), broken at punctuation, never across beats. */
+/** Caption phrases: a clause of up to 8 words (two lines), building word by word; broken at a sentence end or a
+ *  pause once it has 4+ words, never across beats (Phase 1: the references build a sentence, not 4-word flashes). */
 function phrases(scene: ExplainerScene): { i0: number; i1: number; keys: Set<string> }[] {
   const out: { i0: number; i1: number; keys: Set<string> }[] = [], W = scene.voice.words;
   for (const b of scene.beats) {
@@ -99,7 +102,9 @@ function phrases(scene: ExplainerScene): { i0: number; i1: number; keys: Set<str
       cur.i1 = i;
       // break at a sentence end, at a comma once there are 2+ words, or at 4 words; never leave 1 word alone at a beat's end
       const n = cur.i1 - cur.i0 + 1, left = b.w1 - i;
-      if ((/[.?!]$/.test(W[i].w) || (/[,;:]$/.test(W[i].w) && n >= 2) || n >= 4) && left !== 1) cur = null;
+      // two lines at 76 px hold ~40 characters (32 leaves room for wrapping): count letters too, not just words ("business.google.com/add")
+      const chars = W.slice(cur.i0, i + 2).map((x) => x.w).join(" ").length;
+      if ((/[.?!]$/.test(W[i].w) || (/[,;:]$/.test(W[i].w) && n >= 4) || n >= 8 || chars > 32) && left > 1) cur = null;
     }
   }
   return out;
@@ -109,19 +114,17 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
   const W = scene.voice.words, all = phrases(scene), cur = all.filter((p) => W[p.i0].start <= t + 0.05).pop();
   if (!cur || t > W[cur.i1].end + 0.4) return null;
   // the phrase's accent word: a "key" if it has one, else none (accent stays rare, so it means something)
+  // left-aligned, two lines at most, unspoken words faint; key words in the accent colour (one style only:
+  // no font switching, so the eye reads one sentence)
   return (
-    <div style={{ position: "absolute", top: 262, left: 70, right: 70, height: 230, display: "flex", flexWrap: "wrap", alignContent: "center", justifyContent: "center",
-      textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 94, lineHeight: 1.08, color: P.ink, letterSpacing: -2 }}>
+    <div style={{ position: "absolute", top: 228, left: 64, right: 64, height: 250, display: "flex", flexWrap: "wrap", alignContent: "flex-start",
+      fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, lineHeight: 1.12, color: P.ink, letterSpacing: -1.5 }}>
       {W.slice(cur.i0, cur.i1 + 1).map((w, i) => {
         const on = t >= w.start - 0.03, key = cur.keys.has(bare(w.w));
-        const k = spring({ frame: Math.round((t - w.start + 0.03) * fps), fps, config: { damping: 13, stiffness: 210 } });
+        const k = spring({ frame: Math.round((t - w.start + 0.03) * fps), fps, config: { damping: 14, stiffness: 220 } });
         return (
-          <span key={i} style={{ display: "inline-block", margin: "0 14px", opacity: on ? clamp(k * 1.5) : 0.14,
-            transform: `translateY(${on ? (1 - k) * 26 : 10}px) scale(${on ? 0.9 + 0.1 * k : 0.96})`,
-            ...(key ? (ACCENT_GLYPHS.test(w.w)
-              // Voltage Cut is a single thin weight: a stroke in the same colour thickens it for phone screens
-              ? { fontFamily: ACCENT, fontWeight: 400, fontSize: "1.12em", letterSpacing: 1, textTransform: "uppercase" as const, color: on ? P.accent : P.ink, WebkitTextStroke: `3px ${on ? P.accent : P.ink}` }
-              : { color: on ? P.accent : P.ink }) : {}) }}>
+          <span key={i} style={{ display: "inline-block", marginRight: 20, opacity: on ? 0.22 + 0.78 * clamp(k * 1.5) : 0.22,
+            transform: `translateY(${on ? (1 - k) * 10 : 0}px)`, color: key && on ? P.accent : P.ink }}>
             {w.w}
           </span>
         );
@@ -144,14 +147,16 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
   const startedAt = beats.slice(0, i + 1).reduce((acc, b, j) => (j === 0 || b.chapter || !usesChapters ? b.t0 : acc), beats[0].t0);
   const k = spring({ frame: Math.round((t - startedAt) * fps), fps, config: { damping: 16, stiffness: 200 } });
   return (
-    <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
+    <div style={{ position: "absolute", top: 150, left: 64, right: 64, display: "flex", justifyContent: "flex-start", alignItems: "center", gap: 12 }}>
       {part && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.accent, color: P.onAccent, padding: "9px 18px", borderRadius: 999 }}>
         PART {part.n} OF {part.of}
       </div>}
-      {label && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, background: P.ink, color: P.bg, padding: "9px 18px", borderRadius: 999,
-        transform: `translateY(${(1 - k) * -14}px)`, opacity: clamp(k * 1.4) }}>
-        {label}
-      </div>}
+      {/* "// 02 · create": a quiet label, like a code comment, not a pill */}
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 28, letterSpacing: 1, color: P.muted, textTransform: "lowercase",
+        transform: `translateY(${(1 - k) * -10}px)`, opacity: clamp(k * 1.4), whiteSpace: "nowrap" }}>
+        {`// ${String(i + 1).padStart(2, "0")}${label ? ` · ${label}` : ""}`}
+      </div>
+      <div style={{ flex: 1 }} />
       {beats.map((_, j) => (
         <div key={j} style={{ width: j === i ? 34 : 12, height: 12, borderRadius: 6, background: j <= i ? (j === i ? P.accent : P.ink) : "transparent",
           border: `3px solid ${j === i ? P.accent : P.muted}`, opacity: j < i ? 0.45 : 1 }} />
@@ -268,7 +273,8 @@ function kobiScale(beats: TimedBeat[], t: number, fps: number): number {
   beats.forEach((b, i) => {
     if (t < b.t0) return;
     const big = (i === 0 && b.card.kind === "hook") || b.card.kind === "cta";
-    const want = big ? 1 : 0.74;
+    // Phase 1 (2 Dec): he stays big; shrinking him to 74% under every card made him a small figure in an empty band
+    const want = big ? 1 : 0.96;
     if (want !== to) { from = to; to = want; at = b.t0; }
   });
   const k = spring({ frame: Math.round((t - at) * fps), fps, config: { damping: 18, stiffness: 140 } });

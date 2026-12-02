@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-02T08:42:52.201Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "privacy-policy",
     "title": "You shipped without a privacy policy",
@@ -285,5 +285,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjVCNzY2RURCMDcwODkyNUUyNwA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjNCMEM3REM2OUM3NDVGREEzNAA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-02T12:40:07.312Z"
+  }
 }

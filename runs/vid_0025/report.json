@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-02T12:34:20.852Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "google-business-profile",
     "title": "Let local clients find you",
@@ -293,5 +293,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjUyMzgxM0U0QTA2MkUzNjhDQgA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjRGRUU3MDE3MDBFQjIzNzVCNQA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-02T13:05:58.483Z"
+  }
 }

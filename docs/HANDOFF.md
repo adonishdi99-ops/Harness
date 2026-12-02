@@ -134,6 +134,10 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - Series (EP badges), once analytics show what people binge.
 
 ## Gotchas
+- **Actions queue (2 Dec):** GitHub keeps ONE waiting run per concurrency group; a newer waiting run cancels the older
+  one silently. kobi.yml now has a `due` job outside the queue (wake-ups with nothing to do, or with an older kobi run
+  still going, never queue) and only the `kobi` job is in the "harness" group. Still true: two manual runs waiting at
+  once (e.g. an edit and a redo while a video renders) → the older waiting one is cancelled.
 - This sandbox: `gh` works only as `gh api` REST on this repo; workflow dispatch works; repo variables/secrets
   can't be set; many hosts are blocked (GitHub HTML, Hugging Face, Buffer docs, vercel.app); use Actions or
   connectors (Buffer, Vercel MCP). `NODE_USE_ENV_PROXY=1` makes Node fetch use the proxy (Groq works that way).

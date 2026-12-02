@@ -28,15 +28,51 @@ on:
 permissions:
   contents: write
   models: read # GitHub Models (free LLM fallback) via the Actions token
+  actions: read # the due check looks for other kobi runs
 
-concurrency:
-  group: harness
-  cancel-in-progress: false
-
+# Why two jobs (2 Dec): GitHub keeps ONE waiting run per concurrency group, and a newer waiting run cancels the older
+# one. When the whole workflow sat in the "harness" group, a late GitHub wake-up with nothing to do queued behind the
+# morning video and cancelled Adonis's "redo". Now only a run that will really make a video joins the queue.
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule' || inputs.scheduled
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: github.event_name == 'schedule' || inputs.scheduled
+      - name: Is a video due? (wake-ups only; WhatsApp "make"/"redo" and the button always make one)
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"; echo "manual run: always"; exit 0
+          fi
+          # an OLDER kobi run still running or waiting (Vercel + GitHub wake-ups overlap, or a "make"/"redo") goes
+          # first; this wake-up steps aside instead of queuing a duplicate. Older only, so two can't both step aside.
+          older=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/kobi.yml/runs?per_page=30" \
+            --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID and (.status == \"in_progress\" or .status == \"queued\" or .status == \"waiting\" or .status == \"pending\"))] | length")
+          if [ "$older" != "0" ]; then echo "due=false" >> "$GITHUB_OUTPUT"; echo "kobi-due: false ($older older kobi run(s) still going)"; exit 0; fi
+          npx tsx src/harness/cli.ts kobi-due
+
   kobi:
+    needs: due
+    if: needs.due.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    concurrency:
+      group: harness
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,26 +82,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Is a video due? (scheduled wake-ups only)
-        id: due
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "manual run: always"; else npx tsx src/harness/cli.ts kobi-due; fi
       - name: Install ffmpeg + Kokoro (fallback voice)
-        if: steps.due.outputs.due == 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q kokoro-onnx soundfile
       # the fact-check command lab really runs git commands; filter-repo is the usual way to scrub history
       - run: pip install --quiet git-filter-repo
-        if: steps.due.outputs.due == 'true'
       - name: Cache voice tools
-        if: steps.due.outputs.due == 'true'
         uses: actions/cache@v4
         with:
           path: .cache
           key: voice-tools-kokoro-1.0-rhubarb-1.14.0
       - name: Download voice tools (first run only)
-        if: steps.due.outputs.due == 'true'
         run: |
           mkdir -p .cache/kokoro .cache/rhubarb
           K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
@@ -76,7 +104,6 @@ jobs:
             unzip -q -o /tmp/rhubarb.zip -d /tmp/rb && cp -r /tmp/rb/Rhubarb-Lip-Sync-1.14.0-Linux/* .cache/rhubarb/
           fi
       - name: Make one video (real model calls)
-        if: steps.due.outputs.due == 'true'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -96,7 +123,7 @@ jobs:
             npx tsx src/harness/cli.ts kobi
           fi
       - name: Upload video
-        if: always() && steps.due.outputs.due == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kobi-${{ github.run_number }}
@@ -111,7 +138,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Save run state (reports, topics, usage, lessons)
-        if: always() && steps.due.outputs.due == 'true'
+        if: always()
         run: |
           git config user.name "harness-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

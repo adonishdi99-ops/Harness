@@ -103,7 +103,9 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   → vision model (roles.vision: Gemini, OpenRouter VL) lists the tools named → code finds each official page (visible
   link, GitHub search ≥ 20 stars with a matching name, model's guess) and checks it like a topic source → a model
   writes one topic line → joins the topic-idea list ("add 1"/"skip"). Warns when the tools are already queued.
-  Actions → screenshot-test runs it on `fixtures/screenshots/*` without saving. Verified live on 2 of his screenshots.
+  Actions → screenshot-test runs it on `fixtures/screenshots/*` or a WhatsApp `media_id` (from the whatsapp-command
+  log; Meta keeps media 30 days) without saving or messaging. First real WhatsApp screenshot (2 Dec, a checklist post)
+  downloaded and read fine but found no pages: steps got no docs link (fixed in prompts/screenshot-read.md).
 - Commands: post · redo: why · kill: why · edit / plain words · lesson: rule · make · status · light/dark version ·
   add 1 3 / add all / skip / ideas · any question (answered from a read-only snapshot, never acts).
 

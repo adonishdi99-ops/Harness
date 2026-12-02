@@ -59,6 +59,9 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     // a pick's name is checked against the sources by E7 (names like "Kokoro-82M" carry digits), its line is a claim
     if (c.kind === "pick") { add(`${w} pick name`, c.name, false); add(`${w} pick`, c.does); }
     add(`${w} chapter`, b.chapter);
+    // Phase 2: the stamp / chips are on-screen claims like any card text (numbers, banned phrases)
+    if (b.then && "stamp" in b.then) add(`${w} stamp`, b.then.stamp);
+    if (b.then && "chips" in b.then) b.then.chips.forEach((x) => add(`${w} chip`, x));
   });
   Object.entries(d.posts).forEach(([k, v]) => add(`posts.${k}`, v));
   return out;
@@ -134,6 +137,7 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
     if (b.chapter && i === 0) e2.push(`beat 1: no chapter on the hook (the tracker shows only dots there)`);
     if (b.chapter && /\b(hook|intro|cta|outro|call to action)\b/i.test(b.chapter)) e2.push(`beat ${i + 1}: chapter "${b.chapter}" is production jargon; name it for the viewer ("THE FIX")`);
     for (const k of b.keys) if (!sayWords.has(norm(k))) e2.push(`beat ${i + 1}: key "${k}" is not a word in its "say" line`);
+    if (b.then && (c.kind === "hook" || c.kind === "cta")) e2.push(`beat ${i + 1}: no "then" on a ${c.kind} card (the hook has its own stamp, the CTA is the last word)`);
     if (wordsOf(b.say).length < 3) e2.push(`beat ${i + 1}: "say" needs at least 3 words (a card needs time on screen)`);
   });
   checks.push({ id: "E2", pass: !e2.length, details: e2 });
@@ -227,7 +231,7 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   // phrases that give it away, in what Kobi says or on screen. Plain code, no model.
   const e11: string[] = [];
   d.beats.forEach((b, i) => {
-    const text = `${b.say} ${JSON.stringify(b.card)}`;
+    const text = `${b.say} ${JSON.stringify(b.card)} ${JSON.stringify(b.then ?? "")}`;
     for (const [re, name] of CHATBOT) if (re.test(text)) e11.push(`beat ${i + 1}: "${name}" sounds like a chatbot; say it the way a friend would`);
   });
   checks.push({ id: "E11", pass: !e11.length, details: e11 });

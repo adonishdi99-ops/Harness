@@ -214,3 +214,38 @@ test("E11: chatbot phrases ('let's dive in', 'game-changer', 'first up'…) are 
   d.beats[2] = sample().beats[2];
   assert.equal(checkDraft(d, { facts, root: repo }).checks.find((c) => c.id === "E11")!.pass, true);
 });
+
+// ---------------------------------------------------------------- Phase 2: "then" (stamp / chips)
+
+test("then: a stamp or 1–3 chips, short; checked like card text (E2 placement, E3 numbers, E11 chatbot)", () => {
+  assert.deepEqual(failing(sample()), [], "the sample uses a stamp and chips");
+  const long = sample(); long.beats[3].then = { stamp: "THIS IS FAR TOO LONG" };
+  assert.equal(failing(long)[0].id, "E1");
+  const both = sample(); both.beats[3].then = { stamp: "OK", chips: ["x"] };
+  assert.equal(failing(both)[0].id, "E1", "one or the other, not both");
+  const hook = sample(); hook.beats[0].then = { stamp: "WAIT" };
+  assert.match(failing(hook).find((c) => c.id === "E2")!.details.join(), /no "then" on a hook/);
+  const num = sample(); num.beats[5].then = { chips: ["saves 4000 dollars"] };
+  assert.match(failing(num).find((c) => c.id === "E3")!.details.join(), /chip: number "4000"/);
+  const bot = sample(); bot.beats[3].then = { stamp: "GAME-CHANGER" };
+  const det = failing(bot).map((c) => c.details.join()).join();
+  assert.match(det, /game-changer/);
+});
+
+test("thenTimes: the stamp lands on the second sentence, chips on their words, never before the card lands", async () => {
+  const { thenTimes } = await import("../src/remotion/explainer/timing.ts");
+  const words = "Now they use your account. Every request goes on your bill.".split(" ");
+  const W = words.map((w, i) => ({ w, start: i * 0.4, end: i * 0.4 + 0.35 }));
+  const beat = { say: words.join(" "), card: { kind: "concept", icon: "money", word: "BILL", tone: "bad" }, kobi: "auto", keys: ["bill"], t0: 0, t1: 5, w0: 0, w1: words.length - 1 } as never;
+  const [stamp] = thenTimes({ ...(beat as object), then: { stamp: "ON YOUR BILL" } } as never, W as never);
+  assert.ok(Math.abs(stamp - (5 * 0.4 - 0.05)) < 1e-9, `stamp at "Every" (got ${stamp})`);
+  const chips = thenTimes({ ...(beat as object), then: { chips: ["every request", "your bill"] } } as never, W as never);
+  assert.equal(chips[0], stamp);
+  assert.ok(Math.abs(chips[1] - (10 * 0.4 - 0.05)) < 1e-9, `second chip when "bill." is said (got ${chips[1]})`);
+  const one = "Your server holds the key and the browser never sees it at all".split(" ").map((w, i) => ({ w, start: i * 0.3, end: i * 0.3 + 0.25 }));
+  const t1 = thenTimes({ say: "", card: { kind: "concept" }, keys: [], t0: 0, t1: 4, w0: 0, w1: one.length - 1, then: { stamp: "SERVER ONLY" } } as never, one as never);
+  assert.equal(t1[0], 2, "one sentence, no key: halfway");
+  const early = thenTimes({ say: "", card: { kind: "concept" }, keys: [], t0: 0, t1: 4, w0: 0, w1: 2, then: { stamp: "X" } } as never,
+    [{ w: "Yes.", start: 0, end: 0.2 }, { w: "Really", start: 0.25, end: 0.5 }, { w: "true", start: 0.5, end: 0.7 }] as never);
+  assert.equal(early[0], 0.8, "never before the card has landed");
+});

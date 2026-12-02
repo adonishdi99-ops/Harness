@@ -27,7 +27,7 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
 - **Check-ins already scheduled in the previous chat** (they fire into that chat, not a new one): 3 Dec 10:50 and
   15:50 Lagos, to review the first videos made with the new voice (E11 + humour) and the Phase 1 visuals.
   If you're a new chat, do those checks yourself (see section 8).
-- Tests: `npm test` 151 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- Tests: `npm test` 153 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 
@@ -94,7 +94,9 @@ previous chat's scratchpad (gone); re-make with ffmpeg contact sheets if needed.
 | Phase | Status | What |
 |---|---|---|
 | 1 Layout + Kobi | **DONE, live** | Kobi as a Remotion `<Img>` (inline SVG was captured half-painted: arms-only frames, jumps; 23 flickers in 6 s → 0); caption left-aligned ≤ 2 lines building word by word (≤ 8 words / 32 chars), accent colour only; `// 02 · chapter` + dots; Kobi stays ~full size, side spots keep him in frame; hook = card + tilted stamp |
-| 2 Cards that build | **next, approved to plan** | every beat adds/changes one element: count-up numbers, stamps, highlighter circle/underline, chips piling up, toggles, pie/progress; real-looking objects (browser/PR, receipt, document, settings); writer picks per sentence. Known gap: a flow card sits nearly empty ~2 s before its first box |
+| 2a Cards build on the words | **DONE (3 Dec)** | template only: flow steps show as dashed outlines from frame 0 (no empty card); pick "does"/tag, concept word/sub, chat bubbles and the stat count-up land when Kobi says them; highlighter = accent hand-drawn underline on the card word matching a caption key, drawn when said; compare reserves its 2nd row (no height jump); fixed: words at a sentence end ("bill.") never matched their item |
+| 2b `then` per beat | **DONE (3 Dec)**, first real use in the next writer run | optional `then: {stamp}` (≤ 16) or `{chips: [≤ 18 × 1–3]}` on middle beats, landing on the 2nd sentence (`timing.ts thenTimes`); hung on the card's measured bottom edge (`cards.tsx ThenLayer`; concept: on the icon badge). E1 lengths, E2 not on hook/cta, E3 numbers, E11 chatbot; fact-check + judge see it (full draft JSON); judge "visuals" rewards cards that change |
+| 2c Real-looking objects | todo (Adonis chose 2a+2b first) | browser/PR, settings toggles, document; receipt + pie/progress left out (numbers) |
 | 3 Corner counter | todo | writer gives a running label + value per beat ("TOPICS LEFT 3"), top right |
 | 4 Kobi acting | todo | more poses (shock, shrug, hands on head, thumbs up) chosen per beat |
 | 5 Transitions + outro | todo | ~0.3 s chapter transition, one accent flash at the payoff, calmer outro (last 3 s are the most chaotic part now) |
@@ -139,7 +141,8 @@ Flicker check: frame-difference of Kobi's zone (`tblend=difference,signalstats`)
 2. Look at the frames of a real Phase 1 video (artifact `kobi-N` on the run, or the Blob URL in Buffer before it
    posts; both hosts are blocked from this sandbox, so render the draft locally as in section 5).
 3. The afternoon wake-up on a two-parter day should say "today's 2 videos are made": confirm, not a failure.
-4. Then Phase 2 (after his go).
+4. Phase 2a+2b is live (3 Dec): in the first real video, check the writer used `then` (draft.json) and look at the
+   frames (stamp/chips placement, underlines). Then ask Adonis about 2c or Phase 3.
 
 ## Gotchas
 

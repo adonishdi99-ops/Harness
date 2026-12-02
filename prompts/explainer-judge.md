@@ -18,7 +18,8 @@ Score each 1–5 (5 = excellent, 3 = acceptable, 1 = unusable):
   joke that gets in the way of the lesson.
 - visuals: does each card SHOW what is being said at that moment, as a picture where possible (flow,
   concept, verdict, real-looking code)? Several text-list cards, or cards that repeat the spoken sentence,
-  score ≤ 3. Chapter names should read naturally for a viewer (never "hook"/"intro").
+  score ≤ 3. A card that changes while Kobi talks (items landing on their words, a "then" stamp or chips on the
+  second sentence) beats one that sits still for a long beat. Chapter names should read naturally for a viewer (never "hook"/"intro").
 - cta: one natural ask at the end (a real question, save, or share) that fits the topic? A question people
   want to answer from their own experience ("Which one would you add?") beats a generic ask.
 - save: would a viewer SAVE this to come back to? 5 = concrete, named things to type/install/check that they

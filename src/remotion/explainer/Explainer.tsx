@@ -20,7 +20,8 @@ import type { TimedBeat } from "../../explainer.schema.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
-import { AREA, CardView, cardAnchor, itemAt, type Pal } from "./cards.tsx";
+import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
+import { bare, thenTimes, toks } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -36,7 +37,6 @@ type Station = keyof typeof STATION;
 const viewer = (left: number): [number, number] => [left + (200 - 40) * KOBI_S, KOBI_TOP + (253 - 128) * KOBI_S];
 const MOVE_S = 0.55; // seconds to step from one spot to another
 const DISPLAY = fontFamily("display"), ACCENT = fontFamily("accent"), MONO = fontFamily("mono");
-const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 
 /** Kobi's spots, poses and gaze for the whole video. He moves only when the card changes: hook and
@@ -167,16 +167,21 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
 
 // ---------------------------------------------------------------- V2.2b: motion that follows the words
 
-const STOP = new Set(["the", "a", "an", "and", "or", "to", "of", "in", "on", "it", "is", "your", "you", "for", "with", "this", "that", "just", "its", "it's", "are", "be"]);
 const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
-const toks = (s: string) => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
 
 /** Local times when each item of a card should land: the moment Kobi first says one of its words (in order).
  *  An item whose words he never says falls back to even timing inside the card. */
 function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number | undefined)[] | undefined {
   const c = b.card;
+  if (c.kind === "stat") { // the count-up starts when Kobi says the number
+    const want = bare(c.value);
+    for (let i = b.w0; i <= b.w1; i++) if (want && bare(W[i].w) === want) return [Math.max(0, W[i].start - b.t0 - 0.12)];
+    return undefined;
+  }
+  // Phase 2: pick / concept / chat parts land on their words too (cards.tsx caps how late)
   const items = c.kind === "checklist" || c.kind === "steps" ? c.items : c.kind === "verdict" ? c.items.map((x) => x.text)
-    : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good] : null;
+    : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good]
+    : c.kind === "pick" ? [c.does, c.tag ?? ""] : c.kind === "concept" ? [c.word, c.sub ?? ""] : c.kind === "chat" ? c.messages.map((m) => m.text) : null;
   if (!items) return undefined;
   let from = b.w0;
   return items.map((it) => {
@@ -186,6 +191,15 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
     }
     return undefined;
   });
+}
+
+/** Highlighter (Phase 2): each caption key with the local time Kobi first says it in this beat. */
+function marksFor(b: TimedBeat, W: ExplainerScene["voice"]["words"]): { w: string; at: number }[] {
+  const out: { w: string; at: number }[] = [];
+  for (const k of b.keys) {
+    for (let i = b.w0; i <= b.w1; i++) if (bare(W[i].w) === bare(k)) { out.push({ w: k, at: Math.max(0, W[i].start - b.t0 - 0.05) }); break; }
+  }
+  return out;
 }
 
 /** A pick card's place in its list: "2 of 4", counted over the whole video. A countdown counts down: 4, 3, 2, 1. */
@@ -249,6 +263,8 @@ function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"]): { at: num
     if (c.kind === "pick") { at(b.t0 + 0.1, "sfx/stamp.wav", 0.18); if (c.tag) at(b.t0 + 0.85, "sfx/blip0.wav", 0.1); }
     if (c.kind === "code" && c.highlight) at(b.t0 + (key ?? Math.min(1.1, dur * 0.35)), "sfx/scan.wav", 0.1);
     if (c.kind === "cta") at(b.t0 + 0.1, "sfx/pop.wav", 0.14);
+    // Phase 2: the stamp thuds, chips blip, on the same frame they land
+    thenTimes(b, W).forEach((x, k) => at(b.t0 + x, b.then && "stamp" in b.then ? "sfx/stamp.wav" : `sfx/blip${Math.min(k, 3)}.wav`, b.then && "stamp" in b.then ? 0.18 : 0.12));
   });
   return out;
 }
@@ -322,7 +338,10 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
               <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
                 <div style={{ position: "absolute", inset: 0, transform: drift }}>
                   <div style={{ position: "absolute", inset: 0, ...firstAndLast(b) }}>
-                    <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)} pick={pickPlace(scene.beats, scene.beats.indexOf(b), scene.countdown)} />
+                    <ThenLayer then={b.then} P={P} t={t - b.t0} fps={fps} at={thenTimes(b, scene.voice.words)} kind={b.card.kind}>
+                      <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)}
+                        pick={pickPlace(scene.beats, scene.beats.indexOf(b), scene.countdown)} marks={marksFor(b, scene.voice.words)} />
+                    </ThenLayer>
                   </div>
                 </div>
               </div>

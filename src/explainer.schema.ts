@@ -163,6 +163,19 @@ export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, Term
 export type Card = z.infer<typeof CardSchema>;
 export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick"] as const;
 
+/**
+ * Phase 2 (3 Dec): one thing that CHANGES on the card when the beat's second sentence starts, so a card never
+ * sits still for the whole beat. Pick one:
+ *  - stamp: a tilted stamp slapped on the card's corner, e.g. "NOT FOR CLIENTS" (the catch, the verdict).
+ *  - chips: 1–3 small tags that pile up under the card one by one, e.g. ["AGPL app", "weights: non-commercial"].
+ * The template decides when (the second sentence, or the words it names) and where; never on the hook or the CTA (E2).
+ */
+export const ThenSchema = z.union([
+  z.object({ stamp: S(16) }).strict(),
+  z.object({ chips: z.array(S(18)).min(1).max(3) }).strict(),
+]);
+export type Then = z.infer<typeof ThenSchema>;
+
 /** What Kobi does during a beat. "auto" = picked from the card kind. */
 export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;
 
@@ -175,6 +188,8 @@ export const BeatSchema = z.object({
   keys: z.array(z.string().trim().min(1)).max(4).default([]),
   /** V2.2: starts a new section, shown in the top tracker, e.g. "THE LEAK", "WHY IT MATTERS", "THE FIX". */
   chapter: S(18).optional(),
+  /** Phase 2: optional second move on the card (stamp or chips), landing on the second sentence. */
+  then: ThenSchema.optional(),
 }).strict();
 export type Beat = z.infer<typeof BeatSchema>;
 

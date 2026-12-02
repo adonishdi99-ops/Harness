@@ -96,6 +96,9 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - Alerts use the template `video_ready` (still PENDING at Meta, re-filed as MARKETING) or plain text, which only
   works within 24 h of Adonis's last message to the bot. **If alerts don't arrive, he must message the bot**
   (e.g. `status`). Actions → `whatsapp-setup` shows the template status.
+- **Failed videos (2 Dec):** reply `redo` / `retry` / `edit: …` → the same topic is made again from scratch now
+  (kobi.yml input `topic`; his words become a lesson); `kill` → topic dropped. Before this the bot looped
+  ("send redo" ↔ "left it alone").
 - Commands: post · redo: why · kill: why · edit / plain words · lesson: rule · make · status · light/dark version ·
   add 1 3 / add all / skip / ideas · any question (answered from a read-only snapshot, never acts).
 

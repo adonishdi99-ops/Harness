@@ -248,3 +248,36 @@ test("'post' on a part waits for the other part; approving the last part publish
   assert.match(r2.reply!, /Every part is approved: queuing Part 1 \(vid_0030\), then Part 2 \(vid_0031\)/);
   assert.equal(r2.publish, "vid_0031");
 });
+
+test("a FAILED video: redo / retry / edit remake the same topic, kill drops it (2 Dec: the bot looped 'send redo' ↔ 'left it alone')", async () => {
+  const mk = () => {
+    const dir = sandbox([{ id: "vid_0022", status: "approved" }, { id: "vid_0023", status: "failed", title: "You shipped without a privacy policy", wamids: ["wamid.FAIL"] }]);
+    const rep = join(dir, "runs/vid_0023/report.json"), r = JSON.parse(readFileSync(rep, "utf8"));
+    r.failure = "fact-check after rewrite: not in the source"; r.topic.id = "privacy-policy";
+    writeFileSync(rep, JSON.stringify(r));
+    writeFileSync(join(dir, "memory/topics.json"), JSON.stringify({ done: [{ id: "privacy-policy", title: r.topic.title, kind: "evergreen", runId: "vid_0023", status: "failed" }] }));
+    return dir;
+  };
+  for (const [text, ctx] of [["redo", "wamid.FAIL"], ["retry", undefined], ["Redo", undefined]] as const) {
+    const dir = mk(), calls: [string, Record<string, string>][] = [];
+    const r = await handleCommand({ root: dir, text, contextId: ctx, env: {}, fetchImpl: noModel, now: NOW, dispatch: async (w, i) => { calls.push([w, i]); } });
+    assert.deepEqual(calls, [["kobi.yml", { topic: "privacy-policy" }]], text);
+    assert.match(r.reply!, /Remaking "You shipped without a privacy policy" from a fresh script now \(it failed: fact-check/);
+  }
+  // an edit note on a failed video: remade, and the note becomes a lesson the writer reads
+  const dir = mk(), calls: [string, Record<string, string>][] = [];
+  const e = await handleCommand({ root: dir, text: "edit: don't say app stores pull apps", contextId: "wamid.FAIL", env: {}, fetchImpl: noModel, now: NOW, dispatch: async (w, i) => { calls.push([w, i]); } });
+  assert.deepEqual(calls, [["kobi.yml", { topic: "privacy-policy" }]]);
+  assert.match(e.reply!, /Lesson saved: "don't say app stores pull apps"/);
+  assert.match(readFileSync(join(dir, "memory/lessons-learned.md"), "utf8"), /don't say app stores pull apps/);
+  // kill: the topic is never picked again; nothing is made
+  const k = mk(), kcalls: unknown[] = [];
+  const kr = await handleCommand({ root: k, text: "kill: off brand", contextId: "wamid.FAIL", env: {}, fetchImpl: noModel, now: NOW, dispatch: async (...a) => { kcalls.push(a); } });
+  assert.equal(kcalls.length, 0);
+  assert.match(kr.reply!, /Dropped "You shipped without a privacy policy" for good/);
+  assert.equal(JSON.parse(readFileSync(join(k, "memory/topics.json"), "utf8")).done.find((d: { id: string }) => d.id === "privacy-policy").status, "killed");
+  // a later "redo" on it now explains instead of remaking
+  const again = await handleCommand({ root: k, text: "redo", contextId: "wamid.FAIL", env: {}, fetchImpl: noModel, now: NOW, dispatch: async (...a) => { kcalls.push(a); } });
+  assert.equal(kcalls.length, 0);
+  assert.match(again.reply!, /was dropped with kill, so I won't make it again/);
+});

@@ -21,26 +21,11 @@
     {
       "url": "https://github.com/ibelick/motion-primitives https://github.com/MVCoconut/coconut.ui",
       "id": "vibe-coder-ui-components",
-      "status": "proposed",
-      "at": "2026-12-02T18:30:23.496Z"
+      "status": "skipped",
+      "at": "2026-12-02T18:41:45.976Z"
     }
   ],
   "lastScoutAt": "2026-11-28T22:50:52.912Z",
   "lastChangelogVersion": "2.1.332",
-  "batch": {
-    "at": "2026-12-02T18:30:23.496Z",
-    "ideas": [
-      {
-        "id": "vibe-coder-ui-components",
-        "pillar": "design",
-        "list": false,
-        "title": "Your app looks static. Fix your frontend fast",
-        "angle": "Vibe-coded web apps often look generic and static right out of the box. Reach for Coconut UI when you need structured cards and buttons ready to hand straight to Claude. Turn to Motion Primitives last when you want smooth, copy-paste animated components to make your interface pop, which the hook promises.",
-        "url": "https://github.com/ibelick/motion-primitives https://github.com/MVCoconut/coconut.ui",
-        "why": "From your post: Motion Primitives, Coconut UI",
-        "save": 4,
-        "n": 1
-      }
-    ]
-  }
+  "batch": null
 }

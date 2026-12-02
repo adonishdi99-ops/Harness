@@ -7,7 +7,7 @@
  *   npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
  *   npx tsx src/harness/cli.ts explainer --draft fixtures/explainer/api-key.draft.json --out runs/explainer [--render] [--preview]
  *     (Kobi explainer: checks E1–E5 → one voice request → beat timing → E6 → render; --preview = silent fake voice, layout only)
- *   npx tsx src/harness/cli.ts kobi [--no-render] [--preview]   (one automatic Kobi Explains video, for review)
+ *   npx tsx src/harness/cli.ts kobi [--topic id] [--no-render] [--preview]   (one automatic Kobi Explains video, for review)
  *   npx tsx src/harness/cli.ts kobi-edit --run vid_0002 --note "..." [--voice-dir dir]   (your edit → new version)
  *   npx tsx src/harness/cli.ts outro --wav <chosen take.wav> --text "Kobi here." [--provider gemini]
  *     (installs the signature outro line used at the end of every video)
@@ -126,7 +126,8 @@ async function main(): Promise<number> {
     }
     case "kobi": {
       // one fully automatic Kobi Explains video: topic → worker → checks → judge → voice → render → review
-      const r = await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview") });
+      // --topic <id>: remake that evergreen topic (WhatsApp "redo" on a failed video) instead of the next one
+      const r = await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview"), topicId: flag("--topic") || undefined });
       if (!r) return 0;
       console.log(JSON.stringify({ id: r.id, status: r.status, topic: r.topic, worker: r.worker && { provider: r.worker.provider, model: r.worker.model, drafts: r.worker.attempts.length },
         judge: r.judge, voice: r.voice, failure: r.failure }, null, 2));

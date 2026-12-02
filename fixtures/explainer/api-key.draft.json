@@ -81,7 +81,10 @@
       "keys": [
         "your",
         "bill"
-      ]
+      ],
+      "then": {
+        "stamp": "ON YOUR BILL"
+      }
     },
     {
       "say": "So here's the fix. Your frontend should never hold a secret key. Keep it on a server, in an environment variable.",
@@ -113,7 +116,13 @@
       },
       "keys": [
         "never"
-      ]
+      ],
+      "then": {
+        "chips": [
+          "key on the server",
+          "browser never sees"
+        ]
+      }
     },
     {
       "say": "If an AI is writing your code, just ask it to move the key for you.",

@@ -129,6 +129,12 @@ CARDS (hard limits; longer text is rejected):
   bug, shield, shield-ok, user, users, database, terminal, branch, commit, bot, eye, hidden, clock, money,
   bolt, globe, phone, laptop, code, package, mail, search, bell, refresh, trash, upload, download,
   sparkles, brain, chat, wrench, gauge, fire, blocked, link. Nothing else (no logos).
+- then (optional, on a beat; never on the hook or the cta): the card's SECOND MOVE, so it never sits still while
+  Kobi talks. It lands when the beat's second sentence starts. Pick one:
+  {"stamp": "≤ 16 chars"}: the catch or verdict in 1–3 words, slapped on the card ("NOT FOR CLIENTS", "ON YOUR BILL").
+  {"chips": ["≤ 18 chars", …]}: 1–3 short tags that pile up under the card as you name them ("AGPL app", "local only").
+  Use it on most middle beats that have two sentences, when the second one adds a catch, a consequence or a detail.
+  Never repeat the card's own text, same truth rules as cards (no numbers unless allowed, no claims the source lacks).
 - chapter (optional, on a beat, ≤ 18 chars, CAPS): starts a section in the top tracker. Give 2–4 per video
   on the beat where a new part starts, named for the viewer ("THE LEAK", "WHY IT MATTERS", "THE FIX").
   Never on beat 1 and never words like HOOK, INTRO or CTA.

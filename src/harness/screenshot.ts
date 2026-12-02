@@ -31,7 +31,7 @@ export async function readPost(llm: LlmClient, root: string, input: { image?: Im
   const user = input.image
     ? `Read this screenshot.${input.text ? ` Adonis's note with it: "${input.text}"` : ""}`
     : `Adonis typed this topic idea: "${input.text}"`;
-  const c = await llm.complete({ role: input.image ? "vision" : "judge", temperature: 0, maxTokens: 1500, images: input.image ? [input.image] : undefined,
+  const c = await llm.complete({ role: input.image ? "vision" : "judge", temperature: 0, maxTokens: 4000, images: input.image ? [input.image] : undefined,
     messages: [{ role: "system", content: system }, { role: "user", content: user }] });
   const raw = extractJson(c.text) as { about?: unknown; tools?: unknown };
   const tools = (Array.isArray(raw.tools) ? raw.tools : []).map((t) => {
@@ -85,7 +85,7 @@ export async function writeIdea(llm: LlmClient, root: string, about: string, fou
     `PILLARS:`, ...pillars.map((p) => `- ${p.name}: ${p.what}`),
     `Return the JSON.`,
   ].join("\n");
-  const c = await llm.complete({ role: "judge", temperature: 0.4, maxTokens: 1500, messages: [{ role: "system", content: system }, { role: "user", content: user }] });
+  const c = await llm.complete({ role: "judge", temperature: 0.4, maxTokens: 4000, messages: [{ role: "system", content: system }, { role: "user", content: user }] });
   const raw = extractJson(c.text) as Record<string, unknown>;
   const pillar = pillars.some((p) => p.name === raw.pillar) ? String(raw.pillar) : pillars[0]?.name ?? "general";
   let id = slug(clean(raw.id, 48) || clean(raw.title, 48)) || "screenshot-topic";

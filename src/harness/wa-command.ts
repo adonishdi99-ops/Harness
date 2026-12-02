@@ -30,7 +30,7 @@ import { ideasMessage, Scout } from "./scout.ts";
 import { Topics, type Topic } from "./topics.ts";
 import { publishPlan } from "./series.ts";
 
-export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "queue" | "ask";
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "queue" | "drop" | "move-up" | "move-down" | "next" | "undo" | "ask";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
 
 /** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
@@ -48,10 +48,17 @@ export function parseRules(raw: string): Intent | null {
   const rest = (m: RegExpExecArray) => text.slice(m[0].length).replace(RUN_RE, "").replace(/^[\s:,.\-–—]+/, "").trim();
   const r = (action: Action, t = "") => ({ action, runId, text: t, understoodBy: "rules" as const });
 
+  let m: RegExpExecArray | null;
   if (/^(y|yes|yeah|yep|yh|ok|okay|go|do it|confirm)[.!\s]*$/i.test(text)) return r("yes");
   if (/^(n|no|nope|cancel|stop|nvm|never ?mind)[.!\s]*$/i.test(text)) return r("no");
   if (/^(vid_)?\d{4,}$/i.test(text)) return { action: "pick", runId: `vid_${text.replace(/\D/g, "")}`, text: "", understoodBy: "rules" };
   if (/^(status|what'?s waiting|list)\??$/i.test(text)) return r("status");
+  // queue edits, by the numbers in the last "queue" list (or a topic id): drop 3 · move 3 up/down · next 3 · undo
+  if ((m = /^(?:drop|remove|delete)\s+(\d+|[a-z0-9]+-[a-z0-9-]+)[.!\s]*$/i.exec(text))) return r("drop", m[1].toLowerCase());
+  if ((m = /^move\s+(\d+|[a-z0-9]+-[a-z0-9-]+)\s+(up|down|earlier|later|to (?:the )?(?:top|front)|first|next)[.!\s]*$/i.exec(text)))
+    return r(/up|earlier/i.test(m[2]) ? "move-up" : /down|later/i.test(m[2]) ? "move-down" : "next", m[1].toLowerCase());
+  if ((m = /^(?:next\s+(\d+|[a-z0-9]+-[a-z0-9-]+)|make\s+(\d+|[a-z0-9]+-[a-z0-9-]+)\s+next)[.!\s]*$/i.exec(text))) return r("next", (m[1] ?? m[2]).toLowerCase());
+  if (/^undo[.!\s]*$/i.test(text)) return r("undo");
   // the topic queue: what gets made next (Adonis, 2 Dec: "I want to be able to see what's on the queue")
   if (/^(queue|the queue|topics|topic queue|what'?s next|whats next|upcoming|next topics?)[.!?\s]*$/i.test(text)) return r("queue");
   if (/^(make|new video|make one|make a video)[.!\s]*$/i.test(text)) return r("make");
@@ -61,7 +68,6 @@ export function parseRules(raw: string): Intent | null {
   if (/^add\s+\d+(?:\s*(?:,|and|&|\s)\s*\d+)*[.!\s]*$/i.test(text)) return r("add-topics", (text.match(/\d+/g) ?? []).join(" "));
   if (/^skip(\s+(all|them|ideas|those))?[.!\s]*$/i.test(text)) return r("skip-topics");
   if (/^(topic\s+)?ideas\??$/i.test(text)) return r("ideas");
-  let m: RegExpExecArray | null;
   if ((m = /^lesson\s*:/i.exec(text))) return r("lesson", text.slice(m[0].length).trim());
   // "light version", "dark look vid_0007": same audio, other look (V2.3)
   if ((m = /^(light|dark)\s+(version|look|mode)\b/i.exec(text))) return r("restyle", m[1].toLowerCase());
@@ -129,7 +135,8 @@ export const HELP = [
   "• a video FAILED? reply redo (or retry): I make that topic again from scratch; kill drops it",
   "• kill: why: drop the video and the topic for good",
   "• lesson: a rule for every future video",
-  "• status: videos waiting for you · queue: the next topics, in order · make: a new video now",
+  "• status: videos waiting for you · make: a new video now",
+  "• queue: the next topics, in order · then drop 3 · move 3 up/down · next 3 (make it next) · undo",
   "• light version / dark version: same video and audio in the other look",
   "• topic ideas: add 1 3 · add all · skip · ideas (show them again)",
   "• new topic: send a SCREENSHOT of a post (or type topic: names or links): I find the official pages and suggest it",
@@ -200,6 +207,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   if (intent.action === "help") return { reply: HELP, did: "help" };
   if (intent.action === "status") return { reply: statusText(runs), did: "status" };
   if (intent.action === "queue") return { reply: queueText(store, runs), did: "queue" };
+  if (["drop", "move-up", "move-down", "next", "undo"].includes(intent.action)) return queueEdit(store, runs, intent, now);
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
   if (intent.action === "ideas") {
     const b = new Scout(store.root).log().batch;
@@ -326,33 +334,63 @@ function statusText(runs: KobiReport[], only?: string): string {
   return (only ? "" : "Waiting for you:\n") + show.map((r) => `• ${r.id}: ${r.topic.title} (${r.status}${r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : ""})`).join("\n");
 }
 
+/** The numbering of the last "queue" list (so "drop 3" means the 3 he saw), and the last drop (for "undo"). */
+const QUEUE = "memory/wa-queue.json";
+type QueueMemo = { at: string; ids: string[]; lastDrop?: { line: string; at: number; title: string } };
+
 /**
- * The topic queue in the order videos will be made: the picker takes the pillar used longest ago, then its first
- * topic not made yet (topics.ts). Shown as "next up" + the next few per pillar, so he can reorder or drop on GitHub.
+ * The topic queue in the order videos will be made (Topics.upcoming: pinned topics, then one per pillar in turn,
+ * the same order pick() uses). Numbered, and the numbering is saved for drop/move/next.
  */
-export function queueText(store: Store, runs: KobiReport[] = listRuns(store)): string {
+export function queueText(store: Store, runs: KobiReport[] = listRuns(store), head = "Next videos, in order (2 a day):"): string {
   const T = new Topics(store.root);
-  let all;
-  try { all = T.evergreen(); } catch { return "I can't read the topic list (knowledge/topics/evergreen.md) right now."; }
-  const used = T.usedIds();
-  const left = (p: string) => all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id));
-  const order = T.pillarOrder(all).filter((p) => left(p).length);
-  if (!order.length) return "The topic queue is empty. Send a screenshot or \"topic: …\" to add one.";
+  let next, all;
+  try { all = T.evergreen(); next = T.upcoming(8); } catch { return "I can't read the topic list (knowledge/topics/evergreen.md) right now."; }
+  if (!next.length) return "The topic queue is empty. Send a screenshot or \"topic: …\" to add one.";
+  const used = T.usedIds(), pins = new Set(T.pinned(all));
+  const memo = readOr<QueueMemo | null>(store, QUEUE, null);
+  store.writeJson(QUEUE, { ...(memo ?? {}), at: new Date().toISOString(), ids: next.map((t) => t.id) });
   const tag = (t: { format?: string }) => (t.format === "countdown" ? " (countdown)" : t.format === "list" ? " (list)" : t.format === "parts" ? " (2 parts)" : "");
-  // the next videos: one per pillar, in turn
-  const next: string[] = [];
-  for (let round = 0; next.length < 6 && order.some((p) => left(p)[round]); round++)
-    for (const p of order) { const t = left(p)[round]; if (t && next.length < 6) next.push(`${next.length + 1}. ${t.title}${tag(t)} [${p}]`); }
-  const total = order.reduce((n, p) => n + left(p).length, 0);
+  const pillars = [...new Set(all.map((t) => t.pillar ?? "general"))].map((p) => [p, all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id)).length] as const).filter(([, n]) => n);
   const waiting = runs.filter((r) => r.status === "awaiting-review");
   const ideas = new Scout(store.root).log().batch?.ideas.length ?? 0;
   return [
-    `Next videos, in order (2 a day):`, ...next, "",
-    `${total} topics left: ${order.map((p) => `${p} ${left(p).length}`).join(", ")}.`,
+    head, ...next.map((t, i) => `${i + 1}. ${t.title}${tag(t)} [${t.pillar ?? "general"}]${pins.has(t.id) ? " (pinned)" : ""}`), "",
+    `${pillars.reduce((n, [, k]) => n + k, 0)} topics left: ${pillars.map(([p, n]) => `${p} ${n}`).join(", ")}.`,
     waiting.length ? `Waiting for your review: ${waiting.map((r) => r.id).join(", ")}.` : "",
     ideas ? `${ideas} topic idea${ideas > 1 ? "s" : ""} waiting for "add"/"skip" (send "ideas").` : "",
-    `To reorder or drop a topic: knowledge/topics/evergreen.md on GitHub (higher in a pillar = sooner).`,
+    `Change it: drop 3 · move 3 up · move 3 down · next 3 (make it the very next video) · undo`,
   ].filter(Boolean).join("\n");
+}
+
+/** drop / move up / move down / next / undo, on the numbers of the last "queue" list (or a topic id). */
+function queueEdit(store: Store, runs: KobiReport[], intent: Intent, now: Date): CommandResult {
+  const T = new Topics(store.root), memo = readOr<QueueMemo | null>(store, QUEUE, null);
+  if (intent.action === "undo") {
+    if (!memo?.lastDrop) return { reply: "There's no dropped topic to bring back.", did: "undo: nothing" };
+    if (!T.restore(memo.lastDrop)) return { reply: `"${memo.lastDrop.title}" is already back in the queue.`, did: "undo: already there" };
+    store.writeJson(QUEUE, { ...memo, lastDrop: undefined });
+    return { reply: queueText(store, runs, `Brought back "${memo.lastDrop.title}".\n\nNext videos, in order:`), did: `undo drop ${memo.lastDrop.title}` };
+  }
+  const ref = intent.text;
+  // numbers mean the last list he saw (if it's under a day old), else today's order
+  const fresh = memo && now.getTime() - Date.parse(memo.at) < 24 * 3600_000 ? memo.ids : T.upcoming(8).map((t) => t.id);
+  const id = /^\d+$/.test(ref) ? fresh[Number(ref) - 1] : ref;
+  const t = id ? T.evergreen().find((x) => x.id === id) : undefined;
+  if (!t) return { reply: /^\d+$/.test(ref) ? `There's no ${ref} in the queue list. Send "queue" to see the numbers.` : `I can't find a topic called "${ref}". Send "queue" to see the numbers.`, did: `queue edit: unknown ${ref}` };
+  if (T.usedIds().has(t.id)) return { reply: `"${t.title}" already has a video, so it's not in the queue any more.`, did: "queue edit: already made" };
+  if (intent.action === "drop") {
+    const d = T.drop(t.id)!;
+    store.writeJson(QUEUE, { ...(memo ?? { ids: [] }), at: now.toISOString(), lastDrop: { ...d, title: t.title } });
+    return { reply: queueText(store, runs, `Dropped "${t.title}". (Changed your mind? Send "undo".)\n\nNext videos, in order:`), did: `drop ${t.id}` };
+  }
+  if (intent.action === "next") {
+    T.setPinned([t.id, ...T.pinned().filter((x) => x !== t.id)]);
+    return { reply: queueText(store, runs, `"${t.title}" is now the very next video.\n\nNext videos, in order:`), did: `pin ${t.id}` };
+  }
+  const passed = T.move(t.id, intent.action === "move-up" ? "up" : "down");
+  if (!passed) return { reply: `"${t.title}" is already ${intent.action === "move-up" ? "first" : "last"} in its group (${t.pillar}). To make it the very next video, send "next ${ref}".`, did: "move: at the edge" };
+  return { reply: queueText(store, runs, `Moved "${t.title}" ${intent.action === "move-up" ? "ahead of" : "behind"} "${passed.title}" (both ${t.pillar}).\n\nNext videos, in order:`), did: `move ${t.id} ${intent.action}` };
 }
 
 export function listRuns(store: Store): KobiReport[] {

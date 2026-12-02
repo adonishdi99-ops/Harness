@@ -1,0 +1,250 @@
+{
+  "id": "vid_0023",
+  "briefId": "privacy-policy",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-02T05:54:35.744Z",
+  "status": "failed",
+  "topic": {
+    "id": "privacy-policy",
+    "title": "You shipped without a privacy policy",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/",
+      "title": "You shipped without a privacy policy",
+      "site": "ico.org.uk"
+    },
+    "sources": [
+      {
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/",
+        "site": "ico.org.uk"
+      },
+      {
+        "url": "https://support.google.com/googleplay/android-developer/answer/10144311",
+        "site": "support.google.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 529 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":529}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 529 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":529}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6567 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 503 {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"message\\\":\\\"Service temporarily overloade"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    }
+  ],
+  "actionsRunId": "46820469938",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "App stores like Google Play require a privacy policy",
+        "verdict": "supported",
+        "why": "Source 2 states you must have a valid privacy policy in the Play Console store listing and within the app."
+      },
+      {
+        "claim": "If you don't have a privacy policy, app stores might pull your app down",
+        "verdict": "unsupported",
+        "why": "Sources mention the requirement but do not explicitly state that missing a policy leads to removal; the claim is not directly supported."
+      },
+      {
+        "claim": "A privacy policy must include who you are and how people can contact you (always)",
+        "verdict": "supported",
+        "why": "Source 1 lists the name and contact details of the organisation as information that must always be provided."
+      },
+      {
+        "claim": "A privacy policy must explain the purposes of the processing (why you need the data)",
+        "verdict": "supported",
+        "why": "Source 1 states that the purposes of processing must always be provided."
+      },
+      {
+        "claim": "A privacy policy must say who you share the data with, including third parties or categories of recipients",
+        "verdict": "supported",
+        "why": "Source 1 requires the recipients or categories of recipients to be disclosed when applicable."
+      },
+      {
+        "claim": "A privacy policy must tell users the retention periods for the data or the criteria used to decide",
+        "verdict": "supported",
+        "why": "Source 1 says retention periods must always be provided."
+      },
+      {
+        "claim": "A privacy policy must list the rights available to individuals in respect of the processing",
+        "verdict": "supported",
+        "why": "Source 1 lists the rights (access, rectification, erasure, etc.) as information that must always be provided."
+      },
+      {
+        "claim": "The privacy policy must be present in the app store listing and inside the app itself",
+        "verdict": "supported",
+        "why": "Source 2 explicitly requires a valid privacy policy in both the store listing and within the app."
+      }
+    ],
+    "problems": [
+      "not in the source: \"If you don't have a privacy policy, app stores might pull your app down\" (Sources mention the requirement but do not explicitly state that missing a policy leads to removal; the claim is not directly supported.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"If you don't have a privacy policy, app stores might pull your app down\" (Sources mention the requirement but do not explicitly state that missing a policy leads to removal; the claim is not directly supported.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_0e6d1b937ea6b547512402fd"
+  ]
+}

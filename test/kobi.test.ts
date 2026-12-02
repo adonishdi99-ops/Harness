@@ -163,8 +163,9 @@ test("makeKobiVideo: rejected draft gets fixed, judged, voiced (preview) and que
   const llm = fakeFetch({ worker: [bad, good], judge: [verdict(4)] });
   const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(llm), now: () => NOW }))!;
   assert.equal(r.status, "awaiting-review", r.failure);
-  // first pillar (ai-workflow); its first three topics point at #sections the fake docs page doesn't have, so they wait
-  assert.equal(r.topic.id, "git-before-ai");
+  // first pillar (ai-workflow): the first topic's GitHub repos and the #section topics can't load from the fake
+  // pages, so they wait; the first one whose plain pages load is made
+  assert.equal(r.topic.id, "be-ambitious-prompt");
   assert.equal(r.topic.pillar, "ai-workflow");
   assert.equal(r.worker!.attempts.length, 2);
   assert.match(r.worker!.attempts[0].errors.join(), /E2/);

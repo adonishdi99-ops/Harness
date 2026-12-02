@@ -124,10 +124,12 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
   if (!found.length) return { reply: `I read: ${named}. But I couldn't find an official page for any of them that I can fact-check from (site, docs or an active GitHub repo), so I didn't make a topic. If you know the links, send: topic: <the links>`, did: `${what}: no sources` };
 
   // already in the queue? (e.g. the same post sent twice, or a topic added by hand): say so, he decides
+  const page = (u: string) => u.split("#")[0].replace(/\/+$/, "").toLowerCase();
   const queued = new Topics(opts.root).evergreen().map((t) => {
-    const hay = norm(`${t.title} ${t.angle}`);
-    return { id: t.id, has: found.filter((x) => norm(x.name).length >= 3 && hay.includes(norm(x.name))).map((x) => x.name) };
-  }).filter((q) => q.has.length && q.has.length * 2 >= found.length).sort((a, b) => b.has.length - a.has.length)[0];
+    // the same tool by name, or the same official page (checklist steps have no product name to match)
+    const hay = norm(`${t.title} ${t.angle}`), urls = new Set([t.sourceUrl, ...(t.sourceUrls ?? [])].filter((u): u is string => !!u).map(page));
+    return { id: t.id, has: found.filter((x) => (norm(x.name).length >= 3 && hay.includes(norm(x.name))) || urls.has(page(x.source))).map((x) => x.name) };
+  }).filter((q) => q.has.length).sort((a, b) => b.has.length - a.has.length)[0];
   const scout = new Scout(opts.root);
   const taken = new Set([...new Topics(opts.root).evergreen().map((t) => t.id), ...scout.log().history.map((h) => h.id)]);
   let idea;

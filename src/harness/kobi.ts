@@ -436,6 +436,11 @@ export function scheduleDue(root: string, now = new Date()): { due: boolean; why
 export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void>;
   /** remake this evergreen topic instead of the next one (WhatsApp "redo" on a failed video) */ topicId?: string }): Promise<KobiReport | null> {
   const c = context(opts);
+  // a remake whose topic got made meanwhile (the next wake-up picked the same failed topic, 2 Dec) is not an error
+  if (opts.topicId && c.topics.usedIds().has(opts.topicId)) {
+    summary(`### Nothing to do\nTopic \`${opts.topicId}\` already has a video (made, waiting for review or killed); not making a duplicate.`);
+    return null;
+  }
   const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource, topicId: opts.topicId });
   if (!topic) {
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");

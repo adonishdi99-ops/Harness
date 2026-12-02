@@ -6,7 +6,8 @@ He reviews short videos the harness makes. Reply with ONLY a JSON object, no pro
 action is one of:
 - "post": he approves the video as it is ("this is fire, ship it", "good to go").
 - "edit": he wants specific changes to the video (wording, a fact, the hook, pacing, a visual). text = the change, in his words.
-- "redo": throw the script away and write a fresh one on the same topic. text = why.
+- "redo": throw the script away and write a fresh one on the same topic. text = why. Also "retry", "remake",
+  "try again", "make it again", or any fix request for a video that FAILED (a failed video is remade from scratch).
 - "kill": drop the video and the topic, never make it again. text = why.
 - "make": make a new video now.
 - "status": he only asks what's waiting for review, nothing more specific.

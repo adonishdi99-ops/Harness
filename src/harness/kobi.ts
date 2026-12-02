@@ -433,9 +433,10 @@ export function scheduleDue(root: string, now = new Date()): { due: boolean; why
   return made < per ? { due: true, why: `${made} of ${per} videos made today` } : { due: false, why: `today's ${per} video${per > 1 ? "s are" : " is"} made` };
 }
 
-export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void> }): Promise<KobiReport | null> {
+export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void>;
+  /** remake this evergreen topic instead of the next one (WhatsApp "redo" on a failed video) */ topicId?: string }): Promise<KobiReport | null> {
   const c = context(opts);
-  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource });
+  const topic = await c.topics.pick({ trendingEvery: c.cfg.kobi.trendingEvery, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource, topicId: opts.topicId });
   if (!topic) {
     summary("### Nothing to do\nEvery evergreen topic has been made and no trending story fit. Add topics to `knowledge/topics/evergreen.md`.");
     return null;

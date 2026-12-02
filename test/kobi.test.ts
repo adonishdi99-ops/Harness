@@ -432,3 +432,12 @@ test("writer: when every model is temporarily overloaded (503), wait once and as
   assert.equal(r.status, "awaiting-review", r.failure);
   assert.ok(waits.includes(90_000));
 });
+
+test("WhatsApp 'redo' on a failed video: the run remakes exactly that topic, not the next one in line", async () => {
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: a\n- first | First | angle | https://docs.example.com/1\n- second | Second | angle | https://docs.example.com/2\n");
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW, topicId: "second" }))!;
+  assert.equal(r.topic.id, "second");
+  await assert.rejects(makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)] })), now: () => NOW, topicId: "second" }), /already has a video/);
+  await assert.rejects(makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW, topicId: "nope" }), /isn't in knowledge\/topics\/evergreen.md/);
+});

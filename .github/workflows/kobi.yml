@@ -19,6 +19,11 @@ on:
         description: "Set by the Vercel cron: only make a video if one is due today (WhatsApp 'make' and this button always make one)"
         type: boolean
         default: false
+      topic:
+        description: "Remake this evergreen topic id (WhatsApp 'redo' on a failed video); empty = the next topic"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -82,7 +87,14 @@ jobs:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
           GITHUB_TOKEN: ${{ github.token }} # read-only GitHub API calls for repo sources (licence, archived, last push)
-        run: npx tsx src/harness/cli.ts kobi
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          if [ -n "$TOPIC" ]; then
+            [[ "$TOPIC" =~ ^[a-z0-9-]+$ ]] || { echo "topic must be an evergreen id like privacy-policy"; exit 1; }
+            npx tsx src/harness/cli.ts kobi --topic "$TOPIC"
+          else
+            npx tsx src/harness/cli.ts kobi
+          fi
       - name: Upload video
         if: always() && steps.due.outputs.due == 'true'
         uses: actions/upload-artifact@v4

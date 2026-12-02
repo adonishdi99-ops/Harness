@@ -232,8 +232,14 @@ export class Topics {
    * Next topic. Every `trendingEvery`-th video is a trending one when a fresh story fits;
    * otherwise the next unused evergreen topic from the pillar whose turn it is.
    */
-  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean }): Promise<Topic | undefined> {
+  async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean; /** remake exactly this evergreen topic (WhatsApp "redo" on a failed video) */ topicId?: string }): Promise<Topic | undefined> {
     const used = this.usedIds(), made = this.log().done.filter((d) => d.status !== "failed").length;
+    if (opts.topicId) {
+      const t = this.evergreen().find((x) => x.id === opts.topicId);
+      if (!t) throw new Error(`topic "${opts.topicId}" isn't in knowledge/topics/evergreen.md`);
+      if (used.has(t.id)) throw new Error(`topic "${t.id}" already has a video (made, waiting or killed)`);
+      return this.load(t, opts.fetchImpl, opts.now); // a source that won't load fails the run with the reason
+    }
     if (opts.trendingEvery > 0 && (made + 1) % opts.trendingEvery === 0) {
       for (const c of (await scoutTrending(opts.fetchImpl, opts.now)).slice(0, 5)) {
         const id = `trend-${slug(c.title)}`;

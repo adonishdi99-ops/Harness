@@ -32,6 +32,11 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
   format, e.g. `| countdown short`); else countdowns, two-parters and 4+-source lists ~1 min, the rest 30–45 s.
   The day's slots (1st long, 2nd short) are only a preference: the picker lets one of the 3 closest pillars jump
   the rotation for a topic of the right length. `queue` shows each video's length.
+- **Visual phases (2 Dec, from 2 reference videos Adonis sent; plan: 1 layout+Kobi, 2 cards that build, 3 corner
+  counter, 4 Kobi acting, 5 transitions/outro). Phase 1 DONE:** Kobi drawn as a Remotion <Img> (inline SVG markup
+  was sometimes captured half-painted in parallel renders: single frames with only an arm, or Kobi at an old spot;
+  23 flickers in 6 s → 0); caption left-aligned ≤ 2 lines building word by word (≤ 8 words / ~32 chars), one accent
+  style; "// 02 · chapter" label + dots; Kobi stays ~full size and fully in frame; hook = a card with a stamp.
 - **Style (2 Dec):** writer prompt VOICE has Kobi's personality (relatable moments, one or two dry jokes, no
   chatbot tone); judge "voice" rewards it; E11 rejects chatbot phrases. The writer prompt is now too big for
   Groq's free window (skipped, no wasted call); Gemini → NVIDIA write.

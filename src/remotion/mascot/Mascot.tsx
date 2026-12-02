@@ -7,7 +7,7 @@
  * Plus "life": blinks, eye saccades, breathing, idle bob, anticipation squash, wrist follow-through.
  */
 import React from "react";
-import { spring } from "remotion";
+import { Img, spring } from "remotion";
 import { applyTheme, mascotSvg, EYE_CENTER, SL, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
 export type PoseName = "wave" | "neutral" | "smile" | "pointAt" | "pointAtL" | "thinking" | "shocked";
@@ -113,11 +113,22 @@ export function useMascotSvg(p: {
   return { svg: applyTheme(svg, p.theme), bob: Math.sin((t * Math.PI * 2) / 2.6) * 5 };
 }
 
+/** Margin (in rig units) around the rig's view box: a pointing arm can reach outside it. */
+const PAD = 160;
+
+/**
+ * Drawn as an image, not as inline SVG markup (2 Dec): with inline markup the renderer sometimes grabbed a
+ * frame before the browser had repainted it, so single frames showed only an arm or Kobi at an old spot.
+ * Remotion's <Img> holds the frame until the picture is decoded. The view box gets a margin so raised or
+ * pointing arms aren't clipped, and the image is shifted back by that margin so he stands where he did.
+ */
 export const Mascot: React.FC<Parameters<typeof useMascotSvg>[0]> = (props) => {
   const { svg, bob } = useMascotSvg(props);
-  const { place } = props;
+  const { place } = props, S = place.width / VIEW.w;
+  const padded = svg.replace(/viewBox="[^"]*"/, `viewBox="${VIEW.x - PAD} ${VIEW.y - PAD} ${VIEW.w + 2 * PAD} ${VIEW.h + 2 * PAD}"`)
+    .replace(/width="100%" height="100%"/, `width="${(VIEW.w + 2 * PAD) * S}" height="${(VIEW.h + 2 * PAD) * S}"`);
   return (
-    <div style={{ position: "absolute", left: place.left, top: place.top + bob, width: place.width, height: (VIEW.h * place.width) / VIEW.w, overflow: "visible" }}
-      dangerouslySetInnerHTML={{ __html: svg }} />
+    <Img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(padded)}`}
+      style={{ position: "absolute", left: place.left - PAD * S, top: place.top + bob - PAD * S, width: (VIEW.w + 2 * PAD) * S, height: (VIEW.h + 2 * PAD) * S }} />
   );
 };

@@ -132,3 +132,24 @@ export async function sendHelloWorld(cfg: WaConfig, env: Required<WaEnv>, fetchI
     messaging_product: "whatsapp", to: env.to, type: "template", template: { name: "hello_world", language: { code: "en_US" } },
   }, fetchImpl);
 }
+
+/**
+ * A picture Adonis sent (WhatsApp screenshot → topic idea). Meta's two steps: GET /{media-id} gives a short-lived
+ * URL, then that URL with the same token gives the bytes. Images only, at most 5 MB (WhatsApp's own image limit).
+ */
+export async function downloadMedia(cfg: WaConfig, token: string, mediaId: string, fetchImpl: FetchLike = fetch): Promise<{ mime: string; base64: string }> {
+  if (!/^[\w-]+$/.test(mediaId)) throw new Error("bad media id");
+  const auth = { authorization: `Bearer ${token}` };
+  const meta = await fetchImpl(api(cfg, mediaId), { headers: auth, signal: AbortSignal.timeout(15000) });
+  if (!meta.ok) throw new Error(`media lookup HTTP ${meta.status}`);
+  const m = (await meta.json()) as { url?: string; mime_type?: string; file_size?: number };
+  if (!m.url) throw new Error("media lookup gave no url");
+  const mime = (m.mime_type ?? "image/jpeg").split(";")[0].trim();
+  if (!/^image\/(jpeg|png|webp)$/.test(mime)) throw new Error(`not a picture (${mime})`);
+  if ((m.file_size ?? 0) > 5_000_000) throw new Error("picture is over 5 MB");
+  const r = await fetchImpl(m.url, { headers: auth, signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`media download HTTP ${r.status}`);
+  const bytes = Buffer.from(await r.arrayBuffer());
+  if (bytes.length > 5_000_000) throw new Error("picture is over 5 MB");
+  return { mime, base64: bytes.toString("base64") };
+}

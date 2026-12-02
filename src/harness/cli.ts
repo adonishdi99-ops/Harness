@@ -304,6 +304,19 @@ async function main(): Promise<number> {
       if (wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, r.message).then(() => "sent", (e: Error) => `failed (send "ideas" to see them): ${e.message.slice(0, 200)}`));
       return 0;
     }
+    case "screenshot": {
+      // try the WhatsApp screenshot → topic idea flow on a local picture, without saving (Actions → screenshot-test)
+      const file = flag("--file");
+      if (!file) { console.error("usage: screenshot --file picture.jpg [--note \"…\"]"); return 2; }
+      const { screenshotToIdea } = await import("./screenshot.ts");
+      const { LlmClient } = await import("./llm.ts");
+      const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
+      const mime = /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : "image/jpeg";
+      const llm = new LlmClient(cfg, process.env);
+      const r = await screenshotToIdea({ root, llm, image: { mime, base64: readFileSync(file).toString("base64") }, text: flag("--note"), save: false });
+      console.log(`did: ${r.did}\n\nWhatsApp reply would be:\n${r.reply}\n\nmodel calls: ${llm.log.map((a) => `${a.provider}/${a.model}=${a.status.slice(0, 40)}`).join(" | ")}`);
+      return 0;
+    }
     case "wa-command": {
       // one WhatsApp message from Adonis (via the Vercel relay → whatsapp-command workflow) → act → reply
       // Text comes through env (WA_TEXT), never the command line, so quotes/newlines in his message can't break anything.
@@ -311,7 +324,8 @@ async function main(): Promise<number> {
       const { sendText } = await import("./whatsapp.ts");
       const text = process.env.WA_TEXT ?? "";
       if (!text.trim()) { console.error("WA_TEXT is empty"); return 2; }
-      const r = await handleCommand({ root, text, contextId: process.env.WA_CONTEXT_ID || undefined, messageId: process.env.WA_MESSAGE_ID || undefined });
+      const r = await handleCommand({ root, text, contextId: process.env.WA_CONTEXT_ID || undefined, messageId: process.env.WA_MESSAGE_ID || undefined,
+        mediaId: process.env.WA_MEDIA_ID || undefined });
       console.log("did:", r.did);
       if (r.publish) {
         // the workflow starts the publish job after it has saved the approval (see whatsapp-command.yml)

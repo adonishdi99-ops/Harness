@@ -24,7 +24,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 type Env = Record<string, string | undefined>;
 type WaMessage = {
   id: string; from: string; type: string; context?: { id?: string };
-  text?: { body?: string }; button?: { text?: string }; interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
+  text?: { body?: string }; button?: { text?: string }; image?: { id?: string; caption?: string }; interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
 };
 
 export function verifySignature(raw: string, header: string | null, secret: string): boolean {
@@ -36,11 +36,13 @@ export function verifySignature(raw: string, header: string | null, secret: stri
 
 const digits = (s: string) => s.replace(/\D/g, "");
 
-/** The text to act on; unsupported kinds (voice notes, images…) become "(unsupported: audio)" so the bot can say so. */
+/** The text to act on; unsupported kinds (voice notes, videos…) become "(unsupported: audio)" so the bot can say so. */
 export function messageText(m: WaMessage): string {
   if (m.type === "text") return m.text?.body ?? "";
   if (m.type === "button") return m.button?.text ?? "";
   if (m.type === "interactive") return m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? "";
+  // a screenshot → a topic idea (src/harness/screenshot.ts); the media id goes separately, the caption is the note
+  if (m.type === "image" && m.image?.id) return `(image) ${m.image.caption ?? ""}`.trim();
   return `(unsupported: ${m.type})`;
 }
 
@@ -67,7 +69,8 @@ export async function handlePost(raw: string, signature: string | null, env: Env
     const r = await fetchImpl(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/whatsapp-command.yml/dispatches`, {
       method: "POST",
       headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "harness-relay" },
-      body: JSON.stringify({ ref: "main", inputs: { text: text.slice(0, 4000), context_id: m.context?.id ?? "", message_id: m.id } }),
+      body: JSON.stringify({ ref: "main", inputs: { text: text.slice(0, 4000), context_id: m.context?.id ?? "", message_id: m.id,
+        ...(m.type === "image" && m.image?.id ? { media_id: m.image.id } : {}) } }),
       signal: AbortSignal.timeout(8000),
     });
     // 500 makes Meta retry later; the workflow ignores a message id it has already handled.

@@ -20,7 +20,9 @@
  * Nothing here posts anywhere. "post" records his approval (pipeline.review), the same as the review workflow.
  */
 import { existsSync, readdirSync } from "node:fs";
-import { extractJson, LlmClient, type HarnessConfig } from "./llm.ts";
+import { extractJson, LlmClient, type HarnessConfig, type ImageInput } from "./llm.ts";
+import { screenshotToIdea } from "./screenshot.ts";
+import { downloadMedia, type WaConfig } from "./whatsapp.ts";
 import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
@@ -93,6 +95,10 @@ export type CommandDeps = {
   contextId?: string;
   /** This message's own id (dedupe: Meta can deliver a webhook twice). */
   messageId?: string;
+  /** A picture he sent (WhatsApp media id; its caption, if any, is `text`): read it as a topic idea. */
+  mediaId?: string;
+  /** Downloads the picture (tests pass a fake). Default: WhatsApp's media API with WHATSAPP_TOKEN. */
+  loadImage?: (mediaId: string) => Promise<ImageInput>;
   env?: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
   now?: () => Date;
@@ -124,6 +130,7 @@ export const HELP = [
   "• status: what's waiting · make: a new video now",
   "• light version / dark version: same video and audio in the other look",
   "• topic ideas: add 1 3 · add all · skip · ideas (show them again)",
+  "• new topic: send a SCREENSHOT of a post (or type topic: names or links): I find the official pages and suggest it",
 ].join("\n");
 
 export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
@@ -135,6 +142,24 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
     const seen = readOr<string[]>(store, SEEN, []);
     if (seen.includes(d.messageId)) return { reply: null, did: "duplicate (ignored)" };
     store.writeJson(SEEN, [...seen, d.messageId].slice(-200));
+  }
+
+  // A screenshot (or "topic: …") → a topic idea for the list (screenshot.ts). Nothing is queued until "add N".
+  const topicText = /^topic\s*:\s*([\s\S]+)/i.exec(d.text.trim())?.[1]?.trim();
+  if (d.mediaId || topicText) {
+    const cfg = store.readJson<HarnessConfig & { whatsapp?: WaConfig }>("config/harness.json");
+    const llm = new LlmClient(cfg, env, f);
+    let image: ImageInput | undefined;
+    if (d.mediaId) {
+      try {
+        image = await (d.loadImage ?? ((id: string) => {
+          if (!cfg.whatsapp || !env.WHATSAPP_TOKEN) throw new Error("WhatsApp isn't configured here");
+          return downloadMedia(cfg.whatsapp, env.WHATSAPP_TOKEN, id, f);
+        }))(d.mediaId);
+      } catch (e) { return { reply: `I couldn't open that picture (${(e as Error).message}). Send it again as a photo (not a file), or type: topic: the tool names.`, did: `image: download failed` }; }
+    }
+    const caption = d.mediaId ? d.text.replace(/^\(image\)\s*/, "").trim() : topicText;
+    return screenshotToIdea({ root: store.root, llm, image, text: caption || undefined, fetchImpl: f, now });
   }
 
   // The relay sends "(unsupported: audio)" etc. for things it can't pass on as text.

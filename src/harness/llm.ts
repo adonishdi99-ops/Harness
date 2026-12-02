@@ -21,10 +21,15 @@ export type ProviderConfig = {
   maxPromptTokens?: number;
   /** Cap on the answer length asked of this provider (small free windows count it too); the caller's maxTokens otherwise. */
   maxOutputTokens?: number;
+  /** Models that can read images (calls with `images`); without it the provider isn't used for those calls. */
+  visionModels?: string[];
 };
+/** A picture for a "vision" call (WhatsApp screenshots): sent as a data URL in the last user message. */
+export type ImageInput = { mime: string; base64: string };
+export type Role = "worker" | "judge" | "vision";
 export type HarnessConfig = {
   providers: Record<string, ProviderConfig>;
-  roles: Record<"worker" | "judge", string[]>;
+  roles: Record<"worker" | "judge", string[]> & { vision?: string[] };
   limits: { workerAttempts: number; judgeRewrites: number; maxLlmCallsPerRun: number; requestTimeoutMs: number };
   judge: { minAverage: number; minEach: number };
   render: { minSeconds: number; maxSeconds: number };
@@ -57,12 +62,14 @@ export class LlmClient {
   ) {}
 
   /** Providers usable right now for a role (key present). */
-  available(role: "worker" | "judge"): string[] {
-    return this.cfg.roles[role].filter((p) => this.cfg.providers[p] && this.env[this.cfg.providers[p].keyEnv]);
+  available(role: Role): string[] {
+    return (this.cfg.roles[role] ?? []).filter((p) => this.cfg.providers[p] && this.env[this.cfg.providers[p].keyEnv]);
   }
 
   async complete(opts: {
-    role: "worker" | "judge";
+    role: Role;
+    /** pictures for the model to look at (only providers with visionModels are asked) */
+    images?: ImageInput[];
     messages: ChatMessage[];
     temperature?: number;
     maxTokens?: number;
@@ -93,7 +100,8 @@ export class LlmClient {
           continue;
         }
       }
-      for (const model of p.models) {
+      const models = opts.images?.length ? p.visionModels ?? [] : p.models;
+      for (const model of models) {
         if (this.calls >= this.cfg.limits.maxLlmCallsPerRun)
           throw new LlmBudgetError(`LLM call budget (${this.cfg.limits.maxLlmCallsPerRun}) used up for this run`);
         this.calls++;
@@ -126,11 +134,11 @@ export class LlmClient {
     name: string,
     p: ProviderConfig,
     model: string,
-    opts: { messages: ChatMessage[]; temperature?: number; maxTokens?: number },
+    opts: { messages: ChatMessage[]; temperature?: number; maxTokens?: number; images?: ImageInput[] },
   ): Promise<{ text: string; model: string } | { error: string }> {
     const body: Record<string, unknown> = {
       model,
-      messages: opts.messages,
+      messages: withImages(opts.messages, opts.images),
       temperature: opts.temperature ?? 0.7,
       max_tokens: Math.min(opts.maxTokens ?? 4000, p.maxOutputTokens ?? Infinity),
       response_format: { type: "json_object" },
@@ -185,6 +193,16 @@ export class LlmClient {
       clearTimeout(timer);
     }
   }
+}
+
+/** OpenAI-style multimodal content: the last user message becomes [text, image, image…]. */
+function withImages(messages: ChatMessage[], images?: ImageInput[]): unknown[] {
+  if (!images?.length) return messages;
+  const last = messages.map((m) => m.role).lastIndexOf("user");
+  return messages.map((m, i) => i !== last ? m : { role: m.role, content: [
+    { type: "text", text: m.content },
+    ...images.map((im) => ({ type: "image_url", image_url: { url: `data:${im.mime};base64,${im.base64}` } })),
+  ] });
 }
 
 /**

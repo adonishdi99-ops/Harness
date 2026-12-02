@@ -238,7 +238,7 @@ test("'unknown' is answered too; no model for the answer → a clear fallback", 
   const r = await handleCommand({ root: dir, text: "how many videos have been posted?", env: KEYS, fetchImpl: llm, now: NOW });
   assert.match(r.reply!, /Nothing is published yet/);
   const once = fakeFetch({ worker: [{ action: "ask", runId: null, text: "" }], judge: [] }); // the answer call fails
-  const r2 = await handleCommand({ root: dir, text: "what's next?", env: KEYS, fetchImpl: once, now: NOW });
+  const r2 = await handleCommand({ root: dir, text: "which pillar does best?", env: KEYS, fetchImpl: once, now: NOW });
   assert.match(r2.reply!, /couldn't answer that right now/);
 });
 
@@ -301,6 +301,8 @@ test("a SCREENSHOT becomes a topic idea: tools read from the picture, official p
       const body = JSON.parse(String(init?.body));
       const system = String(body.messages[0].content), last = body.messages[body.messages.length - 1].content;
       seen.push({ image: Array.isArray(last) && last.some((p: { type: string }) => p.type === "image_url"), system });
+      // the same-tool check: the look-alike repo found for "Ghostkit" is a different project
+      if (/OFFICIAL page of the tool/.test(system)) return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(/ghostkit/.test(String(last)) ? { same: false, why: "a game engine" } : { same: true }) }, finish_reason: "stop" }] }));
       const reply = /social media post/.test(system)
         ? { about: "5 plugins that make Claude design better", tools: [
             { name: "Hallmark", what: "design themes", url: "hallmark.example.com", guess: "" },
@@ -310,14 +312,15 @@ test("a SCREENSHOT becomes a topic idea: tools read from the picture, official p
         : { pillar: "skills-plugins", id: "claude-design-plugins", title: "Make Claude design like a designer", angle: "Claude's UI looks generic; Hallmark, Unslop and Astryx, the moment you'd reach for each, Astryx last.", countdown: false };
       return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
     }
-    if (url.includes("api.github.com/search")) return new Response(JSON.stringify({ items: [] }));
-    if (/hallmark|unslop|astryx/.test(url)) return new Response(page, { headers: { "content-type": "text/html" } });
+    if (url.includes("api.github.com/search")) return new Response(JSON.stringify({ items: /Ghostkit/i.test(decodeURIComponent(url)) ? [{ html_url: "https://ghostkit-engine.example.com", name: "ghostkit", stargazers_count: 900 }] : [] }));
+    if (/hallmark|unslop|astryx|ghostkit-engine/.test(url)) return new Response(page, { headers: { "content-type": "text/html" } });
     return new Response("not found", { status: 404 });
   }) as typeof fetch;
   const r = await handleCommand({ root: dir, text: "(image)", mediaId: "MEDIA123", env: { GEMINI_API_KEY: "k" }, fetchImpl: f, now: NOW,
     loadImage: async (id) => { assert.equal(id, "MEDIA123"); return { mime: "image/jpeg", base64: "AAAA" }; } });
   assert.equal(seen[0].image, true, "the picture went to a vision model");
-  assert.equal(seen[1].image, false, "the topic writer gets text only");
+  assert.equal(seen.at(-1)!.image, false, "the topic writer gets text only");
+  assert.ok(seen.some((x) => /OFFICIAL page of the tool/.test(x.system)), "every page was checked against the post");
   assert.match(r.reply!, /From your screenshot I found: Hallmark, Unslop, Astryx\./);
   assert.match(r.reply!, /Left out \(no official page I can fact-check from\): Ghostkit/);
   assert.match(r.reply!, /1\) Make Claude design like a designer \(skills-plugins, save-this list\)/);
@@ -340,7 +343,7 @@ test("a screenshot of something already queued says so (he decides; 'skip' drops
     const url = String(u);
     if (url.includes("api.groq.com")) {
       const system = String(JSON.parse(String(init?.body)).messages[0].content);
-      const reply = /social media post/.test(system)
+      const reply = /OFFICIAL page of the tool/.test(system) ? { same: true } : /social media post/.test(system)
         ? { about: "plugins", tools: [{ name: "Hallmark", what: "", url: "hallmark.example.com" }, { name: "Unslop", what: "", url: "unslop.example.com" }, { name: "Hairline", what: "", url: "hairline.example.com" }] }
         : { pillar: "design", id: "design-plugins", title: "Design plugins", angle: "a", countdown: false };
       return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
@@ -354,7 +357,7 @@ test("a screenshot of something already queued says so (he decides; 'skip' drops
   const steps = (async (u: unknown, init?: RequestInit) => {
     if (!String(u).includes("api.groq.com")) return f(u as string, init);
     const system = String(JSON.parse(String(init?.body)).messages[0].content);
-    const reply = /social media post/.test(system)
+    const reply = /OFFICIAL page of the tool/.test(system) ? { same: true } : /social media post/.test(system)
       ? { about: "checklist", tools: [{ name: "Add a sitemap", what: "", url: "a.example.com" }, { name: "Add your title and description", what: "", url: "b.example.com" }, { name: "Set up analytics", what: "", url: "c.example.com" }] }
       : { pillar: "design", id: "launch-checklist", title: "Launch checklist", angle: "a", countdown: false };
     return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
@@ -376,4 +379,18 @@ test("'topic: …' typed works the same; nothing found → says so, adds nothing
   // and a picture that can't be downloaded explains itself
   const bad = await handleCommand({ root: dir, text: "(image)", mediaId: "M", env: {}, fetchImpl: f, now: NOW, loadImage: async () => { throw new Error("not a picture (video/mp4)"); } });
   assert.match(bad.reply!, /I couldn't open that picture \(not a picture \(video\/mp4\)\)/);
+});
+
+test("'queue' shows the next topics in the order they'll be made (one per pillar, in turn)", async () => {
+  const dir = sandbox([{ id: "vid_0002" }]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n> D.\n- d1 | Design one | a | https://a.example.com | countdown\n- d2 | Design two | a | https://a.example.com\n\n## pillar: clients\n> C.\n- c1 | Clients one | a | https://a.example.com | list\n");
+  writeFileSync(join(dir, "memory/topics.json"), JSON.stringify({ done: [{ id: "d1", title: "Design one", kind: "evergreen", runId: "vid_0001", status: "approved", pillar: "design", at: "2026-11-25T10:00:00Z" }] }));
+  const r = await handleCommand({ root: dir, text: "queue", env: {}, fetchImpl: noModel, now: NOW });
+  assert.equal(r.did, "queue");
+  // design was used last, so clients goes first; d1 is made already
+  assert.match(r.reply!, /Next videos, in order \(2 a day\):\n1\. Clients one \(list\) \[clients\]\n2\. Design two \[design\]/);
+  assert.match(r.reply!, /2 topics left: clients 1, design 1\./);
+  assert.match(r.reply!, /Waiting for your review: vid_0002\./);
+  assert.equal((await handleCommand({ root: dir, text: "what's next?", env: {}, fetchImpl: noModel, now: NOW })).did, "queue");
 });

@@ -56,17 +56,37 @@ async function githubCandidates(name: string, fetchImpl: FetchLike): Promise<str
   const headers: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "kobi-explains-harness" };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   try {
-    const r = await fetchImpl(`https://api.github.com/search/repositories?q=${encodeURIComponent(`${name} in:name`)}&sort=stars&per_page=5`, { headers, signal: AbortSignal.timeout(15000) });
+    const r = await fetchImpl(`https://api.github.com/search/repositories?q=${encodeURIComponent(`${name} in:name`)}&sort=stars&per_page=8`, { headers, signal: AbortSignal.timeout(15000) });
     if (!r.ok) return [];
     const j = (await r.json()) as { items?: { html_url: string; name: string; stargazers_count: number }[] };
     const want = norm(name);
-    return (j.items ?? []).filter((i) => want.length >= 3 && (norm(i.name) === want || norm(i.name).includes(want)) && i.stargazers_count >= 20)
-      .slice(0, 2).map((i) => i.html_url);
+    // "anime.js" → repo "anime": the name may drop a suffix; the same-tool check below weeds out look-alikes
+    const fits = (n: string) => n === want || n.includes(want) || (n.length >= 4 && want.startsWith(n));
+    return (j.items ?? []).filter((i) => want.length >= 3 && fits(norm(i.name)) && i.stargazers_count >= 20)
+      .slice(0, 3).map((i) => i.html_url);
   } catch { return []; }
 }
 
 /** Step 2: the official page for one tool, checked like any topic source. undefined = none found that loads. */
-export async function findSource(t: SeenTool, fetchImpl: FetchLike = fetch): Promise<FoundTool | undefined> {
+/**
+ * Is this page really the tool the post means? (2 Dec: a GitHub search for "Coconut UI" found an unrelated Haxe
+ * library called coconut.ui.) A model compares the post's description with the page's start; fails closed.
+ */
+export type SameCheck = (t: SeenTool, url: string, text: string) => Promise<boolean>;
+export function sameToolCheck(llm: LlmClient, root: string): SameCheck {
+  const system = readFileSync(join(root, "prompts/screenshot-match.md"), "utf8");
+  return async (t, url, text) => {
+    try {
+      const c = await llm.complete({ role: "judge", temperature: 0, maxTokens: 2000, messages: [{ role: "system", content: system },
+        { role: "user", content: `THE POST NAMES: ${t.name}\nTHE POST SAYS IT: ${t.what || "(no description)"}\nPAGE: ${url}\nPAGE TEXT (start):\n"""${text.slice(0, 2500)}"""\nReturn the JSON.` }] });
+      const r = extractJson(c.text) as { same?: unknown; why?: unknown };
+      if (r.same !== true) console.log(`screenshot: ${t.name}: ${url} is not it (${clean(r.why, 120)})`);
+      return r.same === true;
+    } catch (e) { console.log(`screenshot: ${t.name}: couldn't check ${url} (${(e as Error).message.slice(0, 80)})`); return false; }
+  };
+}
+
+export async function findSource(t: SeenTool, fetchImpl: FetchLike = fetch, isSame?: SameCheck): Promise<FoundTool | undefined> {
   const tried = new Set<string>();
   const candidates = [t.url && asUrl(t.url), ...(await githubCandidates(t.name, fetchImpl)), t.guess && asUrl(t.guess)].filter((u): u is string => !!u);
   if (!candidates.length) console.log(`screenshot: ${t.name}: no link seen, no matching GitHub repo, no guess`);
@@ -75,7 +95,10 @@ export async function findSource(t: SeenTool, fetchImpl: FetchLike = fetch): Pro
     tried.add(url);
     try {
       const text = await fetchSourceText(url, fetchImpl);
-      if (text.length >= MIN_SOURCE_CHARS) return { ...t, source: url, chars: text.length };
+      if (text.length >= MIN_SOURCE_CHARS) {
+        if (isSame && !(await isSame(t, url, text))) continue;
+        return { ...t, source: url, chars: text.length };
+      }
       console.log(`screenshot: ${t.name}: ${url} gave too little text (${text.length} chars)`);
     } catch (e) { console.log(`screenshot: ${t.name}: ${url} → ${(e as Error).message}`); }
   }
@@ -121,10 +144,10 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
   console.log(`screenshot: read "${read.about}": ${read.tools.map((t) => `${t.name}${t.url ? ` [seen ${t.url}]` : ""}${t.guess ? ` [guess ${t.guess}]` : ""}`).join("; ") || "(no tools)"}`);
   if (!read.tools.length) return { reply: `I didn't find any tool, site or product named in that ${what}, so there's nothing to look up. Type: topic: the names and what the video should say.`, did: `${what}: no tools` };
 
-  const found: FoundTool[] = [], missing: string[] = [];
+  const found: FoundTool[] = [], missing: string[] = [], same = sameToolCheck(opts.llm, opts.root);
   for (const t of read.tools) {
     if (found.length >= MAX_TOOLS) break;
-    const s = await findSource(t, f);
+    const s = await findSource(t, f, same);
     if (s) found.push(s); else missing.push(t.name);
   }
   const named = read.tools.map((t) => t.name).join(", ");

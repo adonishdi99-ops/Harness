@@ -30,7 +30,7 @@ import { ideasMessage, Scout } from "./scout.ts";
 import { Topics, type Topic } from "./topics.ts";
 import { publishPlan } from "./series.ts";
 
-export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "ask";
+export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "queue" | "ask";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
 
 /** A command waiting for "yes" (model-read) or for a video id (several were waiting). */
@@ -51,7 +51,9 @@ export function parseRules(raw: string): Intent | null {
   if (/^(y|yes|yeah|yep|yh|ok|okay|go|do it|confirm)[.!\s]*$/i.test(text)) return r("yes");
   if (/^(n|no|nope|cancel|stop|nvm|never ?mind)[.!\s]*$/i.test(text)) return r("no");
   if (/^(vid_)?\d{4,}$/i.test(text)) return { action: "pick", runId: `vid_${text.replace(/\D/g, "")}`, text: "", understoodBy: "rules" };
-  if (/^(status|what'?s waiting|list|queue)\??$/i.test(text)) return r("status");
+  if (/^(status|what'?s waiting|list)\??$/i.test(text)) return r("status");
+  // the topic queue: what gets made next (Adonis, 2 Dec: "I want to be able to see what's on the queue")
+  if (/^(queue|the queue|topics|topic queue|what'?s next|whats next|upcoming|next topics?)[.!?\s]*$/i.test(text)) return r("queue");
   if (/^(make|new video|make one|make a video)[.!\s]*$/i.test(text)) return r("make");
   if (/^(help|commands|\?)$/i.test(text)) return r("help");
   // topic ideas from the scout: "add 1 3", "add 2, 4 and 5", "add all", "skip", "ideas"
@@ -77,7 +79,7 @@ export async function parseWithModel(llm: LlmClient, system: string, text: strin
     const c = await llm.complete({ role: "worker", temperature: 0, maxTokens: 300, messages: [{ role: "system", content: system }, { role: "user", content: text }] });
     const j = extractJson(c.text) as { action?: string; runId?: string | null; text?: string };
     if (!j || typeof j !== "object") return null;
-    const allowed = ["post", "redo", "kill", "edit", "make", "status"];
+    const allowed = ["post", "redo", "kill", "edit", "make", "status", "queue"];
     // anything that isn't a clear command (a question, "unknown", chit-chat) gets answered instead of rejected
     if (!allowed.includes(String(j.action))) return { action: "ask", text: text.trim(), understoodBy: "model" };
     // The model may only repeat a run id that is really in the message.
@@ -127,7 +129,7 @@ export const HELP = [
   "• a video FAILED? reply redo (or retry): I make that topic again from scratch; kill drops it",
   "• kill: why: drop the video and the topic for good",
   "• lesson: a rule for every future video",
-  "• status: what's waiting · make: a new video now",
+  "• status: videos waiting for you · queue: the next topics, in order · make: a new video now",
   "• light version / dark version: same video and audio in the other look",
   "• topic ideas: add 1 3 · add all · skip · ideas (show them again)",
   "• new topic: send a SCREENSHOT of a post (or type topic: names or links): I find the official pages and suggest it",
@@ -197,6 +199,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
 
   if (intent.action === "help") return { reply: HELP, did: "help" };
   if (intent.action === "status") return { reply: statusText(runs), did: "status" };
+  if (intent.action === "queue") return { reply: queueText(store, runs), did: "queue" };
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
   if (intent.action === "ideas") {
     const b = new Scout(store.root).log().batch;
@@ -321,6 +324,35 @@ function statusText(runs: KobiReport[], only?: string): string {
   const show = only ? runs.filter((r) => r.id === only) : runs.filter((r) => r.status === "awaiting-review");
   if (!show.length) return only ? `I can't find ${only}.` : "Nothing is waiting for review.";
   return (only ? "" : "Waiting for you:\n") + show.map((r) => `• ${r.id}: ${r.topic.title} (${r.status}${r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : ""})`).join("\n");
+}
+
+/**
+ * The topic queue in the order videos will be made: the picker takes the pillar used longest ago, then its first
+ * topic not made yet (topics.ts). Shown as "next up" + the next few per pillar, so he can reorder or drop on GitHub.
+ */
+export function queueText(store: Store, runs: KobiReport[] = listRuns(store)): string {
+  const T = new Topics(store.root);
+  let all;
+  try { all = T.evergreen(); } catch { return "I can't read the topic list (knowledge/topics/evergreen.md) right now."; }
+  const used = T.usedIds();
+  const left = (p: string) => all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id));
+  const order = T.pillarOrder(all).filter((p) => left(p).length);
+  if (!order.length) return "The topic queue is empty. Send a screenshot or \"topic: …\" to add one.";
+  const tag = (t: { format?: string }) => (t.format === "countdown" ? " (countdown)" : t.format === "list" ? " (list)" : t.format === "parts" ? " (2 parts)" : "");
+  // the next videos: one per pillar, in turn
+  const next: string[] = [];
+  for (let round = 0; next.length < 6 && order.some((p) => left(p)[round]); round++)
+    for (const p of order) { const t = left(p)[round]; if (t && next.length < 6) next.push(`${next.length + 1}. ${t.title}${tag(t)} [${p}]`); }
+  const total = order.reduce((n, p) => n + left(p).length, 0);
+  const waiting = runs.filter((r) => r.status === "awaiting-review");
+  const ideas = new Scout(store.root).log().batch?.ideas.length ?? 0;
+  return [
+    `Next videos, in order (2 a day):`, ...next, "",
+    `${total} topics left: ${order.map((p) => `${p} ${left(p).length}`).join(", ")}.`,
+    waiting.length ? `Waiting for your review: ${waiting.map((r) => r.id).join(", ")}.` : "",
+    ideas ? `${ideas} topic idea${ideas > 1 ? "s" : ""} waiting for "add"/"skip" (send "ideas").` : "",
+    `To reorder or drop a topic: knowledge/topics/evergreen.md on GitHub (higher in a pillar = sooner).`,
+  ].filter(Boolean).join("\n");
 }
 
 export function listRuns(store: Store): KobiReport[] {

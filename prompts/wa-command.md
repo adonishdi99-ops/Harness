@@ -11,6 +11,8 @@ action is one of:
 - "kill": drop the video and the topic, never make it again. text = why.
 - "make": make a new video now.
 - "status": he only asks what's waiting for review, nothing more specific.
+- "queue": he wants to see the topic queue / what topics or videos come next ("what's in the queue?", "show me
+  the topics coming up").
 - "ask": a question or request for information or explanation ("explain idea 1", "what haven't I posted?",
   "how many videos so far?", "why did vid_0008 fail?"), or anything else that isn't clearly one of the above.
   When in doubt between an action and "ask", choose "ask": a question never changes anything.

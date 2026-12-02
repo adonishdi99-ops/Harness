@@ -185,6 +185,15 @@
       "at": "2026-12-01T15:21:24.497Z",
       "status": "approved",
       "pillar": "free-tools"
+    },
+    {
+      "id": "privacy-policy",
+      "title": "You shipped without a privacy policy",
+      "kind": "evergreen",
+      "runId": "vid_0023",
+      "at": "2026-12-02T05:54:35.744Z",
+      "status": "failed",
+      "pillar": "after-launch"
     }
   ]
 }

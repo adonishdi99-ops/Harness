@@ -349,6 +349,18 @@ test("a screenshot of something already queued says so (he decides; 'skip' drops
   }) as typeof fetch;
   const r = await handleCommand({ root: dir, text: "topic: Hallmark, Unslop, Hairline", env: KEYS, fetchImpl: f, now: NOW });
   assert.match(r.reply!, /Heads up: Hallmark, Unslop are already in your queue as "claude-design-plugins"; new here: Hairline\. Reply "skip" if it's a repeat\./);
+  // checklist steps: matched on their meaningful words ("Add a sitemap" ↔ a topic that mentions sitemaps)
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n> Design.\n- before-you-publish | Before you publish | favicon, title, meta description, sitemap | https://x.example.com\n");
+  const steps = (async (u: unknown, init?: RequestInit) => {
+    if (!String(u).includes("api.groq.com")) return f(u as string, init);
+    const system = String(JSON.parse(String(init?.body)).messages[0].content);
+    const reply = /social media post/.test(system)
+      ? { about: "checklist", tools: [{ name: "Add a sitemap", what: "", url: "a.example.com" }, { name: "Add your title and description", what: "", url: "b.example.com" }, { name: "Set up analytics", what: "", url: "c.example.com" }] }
+      : { pillar: "design", id: "launch-checklist", title: "Launch checklist", angle: "a", countdown: false };
+    return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
+  }) as typeof fetch;
+  const s2 = await handleCommand({ root: dir, text: "topic: launch checklist", env: KEYS, fetchImpl: steps, now: NOW });
+  assert.match(s2.reply!, /Heads up: Add a sitemap, Add your title and description are already in your queue as "before-you-publish"; new here: Set up analytics\./);
 });
 
 test("'topic: …' typed works the same; nothing found → says so, adds nothing", async () => {

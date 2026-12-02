@@ -62,6 +62,7 @@ async function githubCandidates(name: string, fetchImpl: FetchLike): Promise<str
 export async function findSource(t: SeenTool, fetchImpl: FetchLike = fetch): Promise<FoundTool | undefined> {
   const tried = new Set<string>();
   const candidates = [t.url && asUrl(t.url), ...(await githubCandidates(t.name, fetchImpl)), t.guess && asUrl(t.guess)].filter((u): u is string => !!u);
+  if (!candidates.length) console.log(`screenshot: ${t.name}: no link seen, no matching GitHub repo, no guess`);
   for (const url of candidates) {
     if (tried.has(url)) continue;
     tried.add(url);
@@ -110,6 +111,7 @@ export async function screenshotToIdea(opts: { root: string; llm: LlmClient; ima
     if (e instanceof AllProvidersFailedError) return { reply: `I couldn't read that ${what} right now (no ${opts.image ? "image-reading " : ""}model answered). Try again in a few minutes.`, did: `${what}: no model` };
     return { reply: `I couldn't make sense of that ${what}. Try a clearer screenshot, or type: topic: the tool names and what you want the video to say.`, did: `${what}: unreadable (${(e as Error).message.slice(0, 80)})` };
   }
+  console.log(`screenshot: read "${read.about}": ${read.tools.map((t) => `${t.name}${t.url ? ` [seen ${t.url}]` : ""}${t.guess ? ` [guess ${t.guess}]` : ""}`).join("; ") || "(no tools)"}`);
   if (!read.tools.length) return { reply: `I didn't find any tool, site or product named in that ${what}, so there's nothing to look up. Type: topic: the names and what the video should say.`, did: `${what}: no tools` };
 
   const found: FoundTool[] = [], missing: string[] = [];

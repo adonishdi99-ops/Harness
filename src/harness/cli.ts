@@ -306,14 +306,25 @@ async function main(): Promise<number> {
     }
     case "screenshot": {
       // try the WhatsApp screenshot → topic idea flow on a local picture, without saving (Actions → screenshot-test)
-      const file = flag("--file");
-      if (!file) { console.error("usage: screenshot --file picture.jpg [--note \"…\"]"); return 2; }
+      // --media <id>: a picture Adonis sent on WhatsApp (Meta keeps it 30 days), to see why it gave what it gave
+      const file = flag("--file"), media = flag("--media");
+      if (!file && !media) { console.error("usage: screenshot --file picture.jpg | --media <whatsapp media id> [--note \"…\"]"); return 2; }
       const { screenshotToIdea } = await import("./screenshot.ts");
       const { LlmClient } = await import("./llm.ts");
       const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
-      const mime = /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : "image/jpeg";
       const llm = new LlmClient(cfg, process.env);
-      const r = await screenshotToIdea({ root, llm, image: { mime, base64: readFileSync(file).toString("base64") }, text: flag("--note"), save: false });
+      let image;
+      if (media) {
+        const { downloadMedia } = await import("./whatsapp.ts");
+        const wa = (cfg as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
+        if (!wa || !process.env.WHATSAPP_TOKEN) { console.error("needs config whatsapp + WHATSAPP_TOKEN"); return 2; }
+        image = await downloadMedia(wa, process.env.WHATSAPP_TOKEN, media);
+        console.log(`downloaded ${image.mime}, ${Math.round(image.base64.length * 0.75 / 1024)} KB`);
+      } else {
+        const mime = /\.png$/i.test(file!) ? "image/png" : /\.webp$/i.test(file!) ? "image/webp" : "image/jpeg";
+        image = { mime, base64: readFileSync(file!).toString("base64") };
+      }
+      const r = await screenshotToIdea({ root, llm, image, text: flag("--note"), save: false });
       console.log(`did: ${r.did}\n\nWhatsApp reply would be:\n${r.reply}\n\nmodel calls: ${llm.log.map((a) => `${a.provider}/${a.model}=${a.status.slice(0, 40)}`).join(" | ")}`);
       return 0;
     }
@@ -327,6 +338,7 @@ async function main(): Promise<number> {
       const r = await handleCommand({ root, text, contextId: process.env.WA_CONTEXT_ID || undefined, messageId: process.env.WA_MESSAGE_ID || undefined,
         mediaId: process.env.WA_MEDIA_ID || undefined });
       console.log("did:", r.did);
+      if (r.reply) console.log(`reply text:\n${r.reply}`);
       if (r.publish) {
         // the workflow starts the publish job after it has saved the approval (see whatsapp-command.yml)
         if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `publish=${r.publish}\n`);

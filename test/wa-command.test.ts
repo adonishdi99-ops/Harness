@@ -322,12 +322,33 @@ test("a SCREENSHOT becomes a topic idea: tools read from the picture, official p
   assert.match(r.reply!, /Left out \(no official page I can fact-check from\): Ghostkit/);
   assert.match(r.reply!, /1\) Make Claude design like a designer \(skills-plugins, save-this list\)/);
   assert.match(r.reply!, /https:\/\/astryx\.example\.com/);
+  assert.doesNotMatch(r.reply!, /already in your queue/);
   // nothing is queued until he says so
   assert.doesNotMatch(readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8"), /claude-design-plugins/);
   const add = await handleCommand({ root: dir, text: "add 1", env: {}, fetchImpl: noModel, now: NOW });
   assert.match(add.reply!, /Added 1 topic/);
   assert.match(readFileSync(join(dir, "knowledge/topics/evergreen.md"), "utf8"),
     /## pillar: skills-plugins\n> Claude skills and plugins\.\n- claude-design-plugins \| Make Claude design like a designer \| .* \| https:\/\/hallmark\.example\.com https:\/\/unslop\.example\.com https:\/\/astryx\.example\.com \| list/);
+});
+
+test("a screenshot of something already queued says so (he decides; 'skip' drops it)", async () => {
+  const dir = sandbox([]);
+  mkdirSync(join(dir, "knowledge/topics"), { recursive: true });
+  writeFileSync(join(dir, "knowledge/topics/evergreen.md"), "## pillar: design\n> Design.\n- claude-design-plugins | Make Claude design | Hallmark, Unslop and Astryx | https://x.example.com\n");
+  const page = `<html><body>${"A real docs page with enough words to count as a source. ".repeat(30)}</body></html>`;
+  const f = (async (u: unknown, init?: RequestInit) => {
+    const url = String(u);
+    if (url.includes("api.groq.com")) {
+      const system = String(JSON.parse(String(init?.body)).messages[0].content);
+      const reply = /social media post/.test(system)
+        ? { about: "plugins", tools: [{ name: "Hallmark", what: "", url: "hallmark.example.com" }, { name: "Unslop", what: "", url: "unslop.example.com" }, { name: "Hairline", what: "", url: "hairline.example.com" }] }
+        : { pillar: "design", id: "design-plugins", title: "Design plugins", angle: "a", countdown: false };
+      return new Response(JSON.stringify({ model: "fake", choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }] }));
+    }
+    return url.includes("api.github.com/search") ? new Response(JSON.stringify({ items: [] })) : new Response(page, { headers: { "content-type": "text/html" } });
+  }) as typeof fetch;
+  const r = await handleCommand({ root: dir, text: "topic: Hallmark, Unslop, Hairline", env: KEYS, fetchImpl: f, now: NOW });
+  assert.match(r.reply!, /Heads up: Hallmark, Unslop are already in your queue as "claude-design-plugins"; new here: Hairline\. Reply "skip" if it's a repeat\./);
 });
 
 test("'topic: …' typed works the same; nothing found → says so, adds nothing", async () => {

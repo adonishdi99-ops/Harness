@@ -99,6 +99,11 @@ Adonis on WhatsApp: post / redo: why / kill: why / any change in plain words / q
 - **Failed videos (2 Dec):** reply `redo` / `retry` / `edit: …` → the same topic is made again from scratch now
   (kobi.yml input `topic`; his words become a lesson); `kill` → topic dropped. Before this the bot looped
   ("send redo" ↔ "left it alone").
+- **Screenshot → topic idea (2 Dec, `src/harness/screenshot.ts`):** a picture on WhatsApp (or `topic: names/links`)
+  → vision model (roles.vision: Gemini, OpenRouter VL) lists the tools named → code finds each official page (visible
+  link, GitHub search ≥ 20 stars with a matching name, model's guess) and checks it like a topic source → a model
+  writes one topic line → joins the topic-idea list ("add 1"/"skip"). Warns when the tools are already queued.
+  Actions → screenshot-test runs it on `fixtures/screenshots/*` without saving. Verified live on 2 of his screenshots.
 - Commands: post · redo: why · kill: why · edit / plain words · lesson: rule · make · status · light/dark version ·
   add 1 3 / add all / skip / ideas · any question (answered from a read-only snapshot, never acts).
 

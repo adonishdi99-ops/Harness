@@ -1,0 +1,138 @@
+{
+  "topic": "Your database might be wide open",
+  "keyword": "Row Level Security",
+  "beats": [
+    {
+      "say": "You just spun up a table, but without Row Level Security, anyone with your key can read every single row in it.",
+      "card": {
+        "kind": "hook",
+        "title": "Is Row Level Security on?",
+        "kicker": "Check your tables"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Row",
+        "Security"
+      ]
+    },
+    {
+      "say": "By default, new tables in the public schema have every privilege granted to everyone. That includes signed out visitors.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "OPEN",
+        "sub": "New tables might be public",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "privilege",
+        "public"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "If you leave it like that, permissions are open. It is like leaving your front door unlocked in a busy city.",
+      "card": {
+        "kind": "compare",
+        "bad": "No rules: Anyone can read or write",
+        "good": "RLS enabled: Policies control access",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "open",
+        "unlocked"
+      ]
+    },
+    {
+      "say": "Even if you add a policy, if you skip this step, an anonymous user might still have an insert path.",
+      "card": {
+        "kind": "flow",
+        "title": "The security gap",
+        "nodes": [
+          {
+            "icon": "user",
+            "label": "anon user"
+          },
+          {
+            "icon": "key",
+            "label": "public key"
+          },
+          {
+            "icon": "database",
+            "label": "your data"
+          }
+        ],
+        "bad": 3
+      },
+      "kobi": "shocked",
+      "keys": [
+        "policy",
+        "user"
+      ],
+      "chapter": "WHY IT MATTERS",
+      "then": {
+        "stamp": "SECURITY GAP"
+      }
+    },
+    {
+      "say": "To fix this, you need to do two things. First, enable it on the table. Second, revoke those default grants.",
+      "card": {
+        "kind": "steps",
+        "title": "Secure your table",
+        "items": [
+          "Enable RLS",
+          "Revoke all grants"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "enable",
+        "revoke"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Start with this SQL command to lock the door. It tells Postgres that this table now requires rules to be accessed.",
+      "card": {
+        "kind": "code",
+        "file": "secure_table.sql",
+        "lines": [
+          "alter table public.reports",
+          "enable row level security;"
+        ],
+        "highlight": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "SQL",
+        "Postgres"
+      ],
+      "then": {
+        "chips": [
+          "locks the table"
+        ]
+      }
+    },
+    {
+      "say": "In part two, I will show you how to write the actual policies and the tests to make sure they work.",
+      "card": {
+        "kind": "cta",
+        "action": "follow",
+        "text": "Part two: the policies. Follow!"
+      },
+      "kobi": "auto",
+      "keys": [
+        "part",
+        "policies"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Row Level Security is missing on your tables (Part 1)\nDon't let anyone read your Supabase data with just a public key.\nFollow for Part 2 where we write the policies! \n#webdev #supabase #rowlevelsecurity #codingtips",
+    "instagram": "Row Level Security in Supabase (Part 1)\nBy default, your new tables might be readable by anyone. Here is why you need rules.\nFollow for Part 2 where we write the policies!\n#webdev #supabase #rowlevelsecurity #codingtips",
+    "x": "Row Level Security might be missing on your tables. Here is how to check:"
+  }
+}

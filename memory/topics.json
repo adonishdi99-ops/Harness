@@ -219,7 +219,7 @@
       "kind": "evergreen",
       "runId": "vid_0026",
       "at": "2026-12-02T23:47:02.296Z",
-      "status": "awaiting-review",
+      "status": "edited",
       "pillar": "ship-safe"
     },
     {
@@ -229,6 +229,15 @@
       "runId": "vid_0027",
       "at": "2026-12-02T23:47:02.296Z",
       "status": "failed",
+      "pillar": "ship-safe"
+    },
+    {
+      "id": "supabase-rls",
+      "title": "Your database might be wide open",
+      "kind": "evergreen",
+      "runId": "vid_0028",
+      "at": "2026-12-03T00:22:14.181Z",
+      "status": "awaiting-review",
       "pillar": "ship-safe"
     }
   ]

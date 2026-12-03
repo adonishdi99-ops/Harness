@@ -1,0 +1,241 @@
+{
+  "id": "vid_0028",
+  "briefId": "supabase-rls",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-03T00:22:14.181Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "supabase-rls",
+    "title": "Your database might be wide open",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "format": "parts",
+    "source": {
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "title": "Your database might be wide open",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 12,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=30001, limit=30000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47002576516",
+  "editOf": {
+    "runId": "vid_0026",
+    "note": "Keep every spoken word exactly as it is, so the recording is reused. Only change beat 5's steps card: Kobi says two things, so keep the two items he names (Enable RLS, Revoke all grants) and remove the third one (Grant specific roles). Change nothing else.",
+    "voiceReused": true
+  },
+  "series": {
+    "group": "supabase-rls@2026-12-02T23:47:02.296Z",
+    "part": 1,
+    "of": 2
+  },
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Without Row Level Security, anyone with your public key can read every row in the table",
+        "verdict": "supported",
+        "why": "Docs state a table without RLS is readable and writable by any role with a grant, and the anon role (used with the public key) has select granted by default."
+      },
+      {
+        "claim": "By default, new tables in the public schema have every privilege granted to everyone, including signed‑out visitors",
+        "verdict": "supported",
+        "why": "Source lists default grants (select, insert, update, delete, truncate, references, trigger, maintain) for anon and authenticated roles on new tables."
+      },
+      {
+        "claim": "Adding a policy without revoking grants can still leave an anonymous user an insert path",
+        "verdict": "supported",
+        "why": "Docs say adding policies doesn’t remove existing grants; a table protected only by policies still hands anon an insert path if the grant isn’t revoked."
+      },
+      {
+        "claim": "To secure a table you must enable RLS and revoke the default grants",
+        "verdict": "supported",
+        "why": "The “Secure a table with RLS” section instructs to enable RLS then revoke all on the table from anon and authenticated."
+      },
+      {
+        "claim": "The SQL command `alter table public.reports enable row level security;` enables RLS on the table",
+        "verdict": "supported",
+        "why": "The same command appears in the source as the example for enabling RLS."
+      },
+      {
+        "claim": "Enabling RLS makes the table require policies to be accessed (i.e., it “locks the table”)",
+        "verdict": "supported",
+        "why": "Source explains that once RLS is enabled, no data is accessible through the API until policies are created, effectively locking the table."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E1: topic: Invalid input: expected string, received undefined",
+          "E1: keyword: Invalid input: expected string, received undefined",
+          "E1: beats: Invalid input: expected array, received undefined",
+          "E1: posts: Invalid input: expected object, received undefined",
+          "E1: draft: Unrecognized keys: \"kind\", \"title\", \"items\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "The term \"anon\" (anonymous role) is used without a brief explanation for beginners"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 44.77,
+    "transcriptMatch": 1,
+    "transcript": "Okay, so you just spun up a table, but without row-level security, anyone with your key can read every single row in it. By default, new tables in the public schema have every privilege granted to everyone. That includes signed-out visitors. If you leave it like that, permissions are open. It is like leaving your front door unlocked in a busy city. Even if you add a policy, if you skip this step, an anonymous user might still have an insert path. To fix this, you need to do two things. First, enable it on the table. Second, revoke those default grants. Start with this SQL command to lock the door. It tells Postgres that this table now requires rules to be accessed. In part two, I will show you how to write the actual policies and the tests to make sure they work."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 45 s; target is 55–75 s"
+  ],
+  "files": [
+    "runs/vid_0028/video.mp4",
+    "runs/vid_0028/preview.mp4",
+    "runs/vid_0028/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_49f11684eee21992fb1fd04d",
+    "wa_717390522bfddcd5e84b49d4"
+  ]
+}

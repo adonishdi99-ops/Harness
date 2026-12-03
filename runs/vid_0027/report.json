@@ -1,0 +1,274 @@
+{
+  "id": "vid_0027",
+  "briefId": "supabase-rls",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-02T23:47:02.296Z",
+  "status": "failed",
+  "topic": {
+    "id": "supabase-rls",
+    "title": "Your database might be wide open",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "format": "parts",
+    "source": {
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "title": "Your database might be wide open",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=30001, limit=30000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6700 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue requests limit reached (current=144, limit=144)\",\"type\":\"Overloaded\",\""
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "answer cut off at max_tokens (8192)"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    }
+  ],
+  "actionsRunId": "46997544423",
+  "series": {
+    "group": "supabase-rls@2026-12-02T23:47:02.296Z",
+    "part": 2,
+    "of": 2
+  },
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "revoke all on public.reports",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"revoke\")"
+      },
+      {
+        "cmd": "from anon, authenticated;",
+        "ran": false,
+        "output": "not run: needs a shell (pipes, redirects, chaining or substitution)"
+      },
+      {
+        "cmd": "supabase test db",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Running \"alter table public.reports enable row level security;\" tells Postgres the table now requires rules to be accessed",
+        "verdict": "supported",
+        "why": "Supabase docs list this exact command as the way to enable RLS on a table."
+      },
+      {
+        "claim": "New tables still have every privilege granted to everyone by default",
+        "verdict": "supported",
+        "why": "Source states default grants include select, insert, update, delete, etc., for all roles."
+      },
+      {
+        "claim": "\"$ revoke all on public.reports\" (and \"$ from anon, authenticated;\") revokes the default grants",
+        "verdict": "contradicted",
+        "why": "Correct syntax is \"revoke all on public.reports from anon, authenticated;\" – the split commands shown are invalid and would not revoke anything."
+      },
+      {
+        "claim": "Granting back only needed privileges with \"grant select, insert, update, delete on public.reports to authenticated;\" works as described",
+        "verdict": "supported",
+        "why": "Source provides the same grant example for the authenticated role."
+      },
+      {
+        "claim": "Policy example \"create policy \\\"View own\\\" on profiles for select to authenticated using (auth.uid() = user_id);\" creates a rule that lets users view their own profile",
+        "verdict": "supported",
+        "why": "Docs show a similar policy using auth.uid() in the USING clause; the syntax is valid."
+      },
+      {
+        "claim": "Running \"supabase test db\" executes the Supabase test suite to verify RLS rules",
+        "verdict": "supported",
+        "why": "Source instructs to run \"supabase test db\" after writing policies."
+      },
+      {
+        "claim": "Writing a policy for each operation (select, insert, etc.) is required to enforce access control",
+        "verdict": "supported",
+        "why": "Docs advise creating separate policies per operation; otherwise access may not be correctly restricted."
+      }
+    ],
+    "problems": [
+      "WRONG: \"\"$ revoke all on public.reports\" (and \"$ from anon, authenticated;\") revokes the default grants\" (Correct syntax is \"revoke all on public.reports from anon, authenticated;\" – the split commands shown are invalid and would not revoke anything.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge unavailable (all providers failed: nvidia/moonshotai/kimi-k3.1-pro=HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=30001, limit); not shipping an unjudged video",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkJCRTlDMTQ3NjIxRkRBQzFERgA="
+  ]
+}

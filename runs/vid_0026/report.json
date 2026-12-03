@@ -1,0 +1,297 @@
+{
+  "id": "vid_0026",
+  "briefId": "supabase-rls",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-02T23:47:02.296Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "supabase-rls",
+    "title": "Your database might be wide open",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "format": "parts",
+    "source": {
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "title": "Your database might be wide open",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 19,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=30001, limit=30000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "empty completion"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "46997544423",
+  "series": {
+    "group": "supabase-rls@2026-12-02T23:47:02.296Z",
+    "part": 1,
+    "of": 2
+  },
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "new tables in the public schema have every privilege granted to everyone",
+        "verdict": "supported",
+        "why": "Source states that a new table in public starts with all privileges (select, insert, update, delete, etc.) granted to all three roles (anon, authenticated, service_role)."
+      },
+      {
+        "claim": "That includes signed out visitors",
+        "verdict": "supported",
+        "why": "The anon role represents unauthenticated (signed‑out) visitors and is included in the default grants described in the source."
+      },
+      {
+        "claim": "If you leave it like that, permissions are open",
+        "verdict": "supported",
+        "why": "Because default grants give all privileges to anon and authenticated, anyone can read/write the table, which the source describes as an open table."
+      },
+      {
+        "claim": "Even if you add a policy, if you skip this step, an anonymous user might still have an insert path",
+        "verdict": "supported",
+        "why": "Source notes that adding policies does not remove existing grants; an anon role can still insert if the grant isn’t revoked."
+      },
+      {
+        "claim": "To fix this, you need to do two things: enable RLS on the table and revoke those default grants",
+        "verdict": "supported",
+        "why": "Source’s “Secure a table with RLS” steps list exactly these two actions: enable RLS then revoke all grants from anon/authenticated."
+      },
+      {
+        "claim": "alter table public.reports enable row level security; tells Postgres that this table now requires rules to be accessed",
+        "verdict": "supported",
+        "why": "Source gives the same SQL command and explains that once RLS is enabled, data is inaccessible via the API until policies are added."
+      },
+      {
+        "claim": "locks the table",
+        "verdict": "supported",
+        "why": "Enabling RLS effectively locks down access; the source describes this as “no data is accessible … until you create policies,” matching the claim."
+      },
+      {
+        "claim": "A table in an exposed schema without RLS is readable and writable by any role with a grant on it",
+        "verdict": "supported",
+        "why": "Source explicitly says a table without RLS is readable and writable by any role that has a grant, which includes the public key/anon role."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: key \"public key\" is not a word in its \"say\" line",
+          "E2: beat 1: key \"read every\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"every privilege\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"wide open\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"revoke\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"massive hole\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"enable RLS\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"lock the door\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"part 2\" is not a word in its \"say\" line",
+          "E4: keyword \"Row Level Security\" is not in beat 1 (say or title)",
+          "E4: posts.tiktok: first line is missing the keyword \"Row Level Security\"",
+          "E4: posts.instagram: first line is missing the keyword \"Row Level Security\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E2: beat 1: key \"Row Level Security\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "The concept card relies on a single word and may be too text‑heavy on mute; consider adding an icon or simple illustration of an open lock",
+      "The flow card could animate the nodes as Kobi speaks to reinforce the security‑gap metaphor"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 44.77,
+    "transcriptMatch": 1,
+    "transcript": "Okay, so you just spun up a table, but without row-level security, anyone with your key can read every single row in it. By default, new tables in the public schema have every privilege granted to everyone. That includes signed-out visitors. If you leave it like that, permissions are open. It is like leaving your front door unlocked in a busy city. Even if you add a policy, if you skip this step, an anonymous user might still have an insert path. To fix this, you need to do two things. First, enable it on the table. Second, revoke those default grants. Start with this SQL command to lock the door. It tells Postgres that this table now requires rules to be accessed. In part two, I will show you how to write the actual policies and the tests to make sure they work."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 45 s; target is 55–75 s"
+  ],
+  "files": [
+    "runs/vid_0026/video.mp4",
+    "runs/vid_0026/preview.mp4",
+    "runs/vid_0026/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjkzNjAzNjU3RjM5NTA0MjQ3RAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQ5NTU0NDQxQ0IyNUMxREEzMAA="
+  ]
+}

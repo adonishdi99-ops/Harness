@@ -306,32 +306,36 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1017d5eeac6c88db83d818",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-03T00:00:00.000Z",
         "metrics": {
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
-          "views": 0,
+          "views": 4,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 0.82,
+          "averageTimeWatched": 4.5
         },
-        "metricsAt": "2026-12-02T13:28:30.863Z"
+        "metricsAt": "2026-12-03T08:10:41.991Z",
+        "sentAt": "2026-12-03T00:03:01.418Z",
+        "link": "https://www.tiktok.com/@kobiexplains/video/7714861215138319622?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b1017d6aca318e85e6a22b4",
-        "status": "scheduled",
-        "dueAt": "2026-12-03T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-03T00:00:00.000Z",
+        "sentAt": "2026-12-03T00:03:46.261Z",
+        "link": "https://www.instagram.com/reel/Dgdy43dBZNL/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1017d6cab76a50fc3638f8",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-03T00:00:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -339,10 +343,17 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-02T13:28:30.863Z"
+        "metricsAt": "2026-12-03T08:10:41.991Z",
+        "sentAt": "2026-12-03T00:01:05.602Z",
+        "link": "https://www.youtube.com/shorts/H8FVWf3HKoE"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0025-shJCgdCuH1kgJ5v0xzroPHEulMWj4R.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

@@ -1,0 +1,311 @@
+{
+  "id": "vid_0030",
+  "briefId": "supabase-rls",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-03T08:13:05.496Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "supabase-rls",
+    "title": "Your database might be wide open",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "format": "parts",
+    "source": {
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "title": "Your database might be wide open",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 15,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "answer cut off at max_tokens (1200)"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47064390255",
+  "series": {
+    "group": "supabase-rls@2026-12-02T23:47:02.296Z",
+    "part": 2,
+    "of": 2
+  },
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "supabase test new reports_rls",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      },
+      {
+        "cmd": "supabase test db",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "new tables in Supabase can be wide open",
+        "verdict": "supported",
+        "why": "The source states that a table in an exposed schema without RLS is readable and writable by any role with a grant on it, and new tables in public start with every privilege granted to all three roles."
+      },
+      {
+        "claim": "alter table public.reports enable row level security;",
+        "verdict": "supported",
+        "why": "The source provides this exact SQL command to enable RLS."
+      },
+      {
+        "claim": "enabling RLS isn't enough; you have to revoke default grants or anyone can still find an insert path",
+        "verdict": "supported",
+        "why": "The source states: 'A table protected only by policies still hands anon an insert path if you never revoke the grant.'"
+      },
+      {
+        "claim": "revoke all on table public.reports from anon, authenticated;",
+        "verdict": "supported",
+        "why": "The source provides this exact SQL command to revoke existing grants."
+      },
+      {
+        "claim": "grant select, insert, update, delete on table public.reports to authenticated;",
+        "verdict": "supported",
+        "why": "The source provides this exact SQL command as an example of granting specific privileges."
+      },
+      {
+        "claim": "A policy is like adding a hidden WHERE clause to every single query automatically",
+        "verdict": "supported",
+        "why": "The source states: 'Think of a policy as adding a WHERE clause to every query.'"
+      },
+      {
+        "claim": "create policy \"Users can view their own todos.\" on todos for select using ( (select auth.uid()) = user_id );",
+        "verdict": "supported",
+        "why": "The source provides this exact policy example."
+      },
+      {
+        "claim": "supabase test new reports_rls",
+        "verdict": "supported",
+        "why": "The source lists this command as part of the procedure to test policies."
+      },
+      {
+        "claim": "supabase test db",
+        "verdict": "supported",
+        "why": "The source lists this command as part of the procedure to test policies."
+      },
+      {
+        "claim": "RLS enabled",
+        "verdict": "supported",
+        "why": "This is a valid step in the securing process described in the source."
+      },
+      {
+        "claim": "Grants revoked",
+        "verdict": "supported",
+        "why": "The source explicitly recommends revoking existing grants to ensure security."
+      },
+      {
+        "claim": "Tests passing",
+        "verdict": "supported",
+        "why": "The source states: 'Until the suite passes, you don't know whether the policies do what you intended.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemma-4-26b-a4b-it"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: no chapter on the hook (the tracker shows only dots there)",
+          "E2: beat 1: key \"Row Level\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"enable it\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"requires rules\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"insert path\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"in control\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"specific permissions\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"see nothing\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"hidden WHERE clause\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"own data\" is not a word in its \"say\" line",
+          "E2: beat 8: key \"test suite\" is not a word in its \"say\" line",
+          "E2: beat 9: key \"tests pass\" is not a word in its \"say\" line",
+          "E4: posts.tiktok: first line is missing the keyword \"Row Level Security\"",
+          "E4: posts.instagram: first line is missing the keyword \"Row Level Security\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 4,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "First line of the script is missing '(Part 2)' at the end as specified in the format instructions.",
+      "Clarity penalized for repeating Part 1: Beats 2, 3, and 5 re-explain enabling RLS and revoking grants, which Part 1 already covered. Part 2 should dive directly into writing policies and running tests."
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 68.59,
+    "transcriptMatch": 1,
+    "transcript": "In part one, we saw how new tables in Supabase can be wide open. Now, let's actually lock the door with row-level security. First, you have to enable it. Run this SQL to tell Postgres that this table now requires rules to be accessed. But enabling it isn't enough. You have to revoke those default grants, or anyone can still find an insert path. Now you're in control. You can grant back only the specific permissions you actually want people to have. For example, if you want signed-in users to manage reports but want visitors to see nothing, you'd do this. Next, write your actual policy. A policy is like adding a hidden where clause to every single query automatically. If you want users to only see their own data, use the auth.uid function to match their ID to the row. Finally, don't just assume it works. Run the Supabase test suite to make sure your policies actually block the bad stuff. Until those tests pass, you don't really know if your data is safe. So go check your tables today. Have you ever accidentally left a table wide open? Tell me your horror stories in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0030/video.mp4",
+    "runs/vid_0030/preview.mp4",
+    "runs/vid_0030/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_7daaf971e29806a5879b1396",
+    "wa_1618ed20a6c8fa03fd66ba23"
+  ]
+}

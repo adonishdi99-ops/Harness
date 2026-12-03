@@ -1,0 +1,203 @@
+{
+  "topic": "Your database might be wide open",
+  "keyword": "Row Level Security",
+  "beats": [
+    {
+      "say": "In part one, we saw how new tables in Supabase can be wide open. Now, let's actually lock the door with Row Level Security.",
+      "card": {
+        "kind": "hook",
+        "title": "Lock your database",
+        "kicker": "Part 2: The fix"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Row",
+        "Level",
+        "Security"
+      ]
+    },
+    {
+      "say": "First, you have to enable it. Run this SQL to tell Postgres that this table now requires rules to be accessed.",
+      "card": {
+        "kind": "code",
+        "file": "secure_table.sql",
+        "lines": [
+          "alter table public.reports",
+          "enable row level security;"
+        ],
+        "highlight": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "enable",
+        "requires",
+        "rules"
+      ]
+    },
+    {
+      "say": "But enabling it isn't enough. You have to revoke those default grants, or anyone can still find an insert path.",
+      "card": {
+        "kind": "code",
+        "file": "revoke_grants.sql",
+        "lines": [
+          "revoke all on table public.reports",
+          "from anon, authenticated;"
+        ],
+        "highlight": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "revoke",
+        "insert",
+        "path"
+      ],
+      "then": {
+        "stamp": "REVOKE FIRST"
+      }
+    },
+    {
+      "say": "Now you're in control. You can grant back only the specific permissions you actually want people to have.",
+      "card": {
+        "kind": "compare",
+        "bad": "Everything granted to everyone",
+        "good": "Only what your app needs",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "control",
+        "specific",
+        "permissions"
+      ]
+    },
+    {
+      "say": "For example, if you want signed-in users to manage reports, but want visitors to see nothing, you'd do this.",
+      "card": {
+        "kind": "code",
+        "file": "grant_access.sql",
+        "lines": [
+          "grant select, insert, update,",
+          "delete on table public.reports",
+          "to authenticated;"
+        ],
+        "highlight": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "signed-in",
+        "see",
+        "nothing"
+      ],
+      "then": {
+        "chips": [
+          "authenticated only"
+        ]
+      }
+    },
+    {
+      "say": "Next, write your actual policy. A policy is like adding a hidden WHERE clause to every single query automatically.",
+      "card": {
+        "kind": "concept",
+        "icon": "search",
+        "word": "POLICY",
+        "sub": "An automatic WHERE clause",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "hidden",
+        "WHERE",
+        "clause"
+      ]
+    },
+    {
+      "say": "If you want users to only see their own data, use the auth.uid function to match their ID to the row.",
+      "card": {
+        "kind": "code",
+        "file": "policy.sql",
+        "lines": [
+          "create policy \"Users can",
+          "view their own todos.\"",
+          "on todos for select",
+          "using ( (select auth.uid())",
+          "= user_id );"
+        ],
+        "highlight": 4
+      },
+      "kobi": "auto",
+      "keys": [
+        "own",
+        "data",
+        "auth.uid"
+      ],
+      "then": {
+        "chips": [
+          "row-level check"
+        ]
+      }
+    },
+    {
+      "say": "Finally, don't just assume it works. Run the Supabase test suite to make sure your policies actually block the bad stuff.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ supabase test new reports_rls",
+          "$ supabase test db"
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "test",
+        "suite",
+        "block"
+      ]
+    },
+    {
+      "say": "Until those tests pass, you don't really know if your data is safe. So, go check your tables today.",
+      "card": {
+        "kind": "verdict",
+        "title": "Before you ship",
+        "items": [
+          {
+            "text": "RLS enabled",
+            "ok": true
+          },
+          {
+            "text": "Grants revoked",
+            "ok": true
+          },
+          {
+            "text": "Tests passing",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "tests",
+        "pass",
+        "safe"
+      ]
+    },
+    {
+      "say": "Have you ever accidentally left a table wide open? Tell me your horror stories in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever left a table open?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "left",
+        "table",
+        "open"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Row Level Security: how to secure your Supabase tables (Part 2)\nUse RLS and proper grants to stop data leaks.\nEver left a table open? Tell me below 👇\n#webdev #supabase #rowlevelsecurity #codingtips",
+    "instagram": "Row Level Security: how to secure your Supabase tables (Part 2)\nUse RLS and proper grants to stop data leaks.\nEver left a table open? Tell me in the comments.\n#webdev #supabase #rowlevelsecurity #codingtips",
+    "x": "Stop leaving your Supabase tables wide open. Here is how to use Row Level Security correctly:"
+  }
+}

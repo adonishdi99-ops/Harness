@@ -73,6 +73,8 @@ export class LlmClient {
     messages: ChatMessage[];
     temperature?: number;
     maxTokens?: number;
+    /** Answer allowance for providers WITHOUT a small per-minute window (no maxPromptTokens): room for thinking models. */
+    roomToThink?: number;
     /** Providers to skip (e.g. the judge must not be the worker's provider). */
     avoid?: string[];
     /**
@@ -134,13 +136,15 @@ export class LlmClient {
     name: string,
     p: ProviderConfig,
     model: string,
-    opts: { messages: ChatMessage[]; temperature?: number; maxTokens?: number; images?: ImageInput[] },
+    opts: { messages: ChatMessage[]; temperature?: number; maxTokens?: number; roomToThink?: number; images?: ImageInput[] },
   ): Promise<{ text: string; model: string } | { error: string }> {
     const body: Record<string, unknown> = {
       model,
       messages: withImages(opts.messages, opts.images),
       temperature: opts.temperature ?? 0.7,
-      max_tokens: Math.min(opts.maxTokens ?? 4000, p.maxOutputTokens ?? Infinity),
+      // roomToThink: a bigger allowance for providers without a small per-minute window (thinking models spend
+      // most of it thinking); a provider with maxPromptTokens keeps the caller's maxTokens, so prompt + answer fit
+      max_tokens: Math.min(p.maxPromptTokens ? opts.maxTokens ?? 4000 : Math.max(opts.maxTokens ?? 4000, opts.roomToThink ?? 0), p.maxOutputTokens ?? Infinity),
       response_format: { type: "json_object" },
     };
     let res = await this.post(p, body);
@@ -162,10 +166,12 @@ export class LlmClient {
     }
     if (json.error) return { error: `provider error: ${json.error.message ?? "unknown"}` };
     const text = json.choices?.[0]?.message?.content;
-    if (!text || !text.trim()) return { error: "empty completion" };
     // 30 Nov (vid_0016): Gemini's thinking used up max_tokens and every draft ended mid-JSON. A cut-off answer is
-    // useless, so try the next model instead of spending a writer attempt on it.
-    if (json.choices?.[0]?.finish_reason === "length") return { error: `answer cut off at max_tokens (${body.max_tokens})` };
+    // useless, so try the next model instead of spending a writer attempt on it. Checked BEFORE "empty" (3 Dec): a
+    // thinking model that spends the whole allowance thinking returns no text at all, and was logged as "empty
+    // completion", which hid why five judge models in a row gave nothing.
+    if (json.choices?.[0]?.finish_reason === "length") return { error: `answer cut off at max_tokens (${body.max_tokens})${text?.trim() ? "" : ", nothing written: it spent them all thinking"}` };
+    if (!text || !text.trim()) return { error: "empty completion" };
     return { text, model: json.model ?? model };
   }
 

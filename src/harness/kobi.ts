@@ -193,7 +193,9 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
   for (let i = 0; i < 2; i++) {
     let c;
     try {
-      c = await opts.llm.complete({ role: "judge", avoid: [opts.avoidProvider], temperature: 0.2, maxTokens: 1200,
+      // roomToThink 4096 (3 Dec, vid_0029/vid_0031: every NVIDIA/OpenRouter judge answered nothing at 1200): the
+      // verdict is short JSON, the rest is room for thinking models to finish. Groq's small window keeps 1200.
+      c = await opts.llm.complete({ role: "judge", avoid: [opts.avoidProvider], temperature: 0.2, maxTokens: 1200, roomToThink: 4096,
         messages: [{ role: "system", content: opts.system }, { role: "user", content: user }] });
     } catch (e) {
       if (e instanceof AllProvidersFailedError || e instanceof LlmBudgetError) return { status: "unavailable", reason: e.message };

@@ -288,7 +288,7 @@ async function main(): Promise<number> {
               const raw = await fetch(`${baseUrlOf(p, process.env)}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${process.env[p.keyEnv]}`, ...(p.headers ?? {}) },
                 body: JSON.stringify({ model, messages: [{ role: "user", content: "Say hi" }], max_tokens: 20 }) }).catch((x: Error) => x);
               if (raw instanceof Error) console.log(`${"".padEnd(11)} raw: ${raw.message}`);
-              else console.log(`${"".padEnd(11)} raw: HTTP ${raw.status} ${raw.url} | ${[...raw.headers].filter(([k]) => /content-type|server|x-github|x-ms|location|via/i.test(k)).map(([k, v]) => `${k}=${v}`).join(" ")} | ${(await raw.text()).slice(0, 300)}`);
+              else console.log(`${"".padEnd(11)} raw: HTTP ${raw.status} ${raw.url} | ${(() => { const h: string[] = []; raw.headers.forEach((v, k) => { if (/content-type|server|x-github|x-ms|location|via/i.test(k)) h.push(`${k}=${v}`); }); return h.join(" "); })()} | ${(await raw.text()).slice(0, 300)}`);
             }
           }
         }

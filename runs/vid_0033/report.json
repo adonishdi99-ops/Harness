@@ -1,0 +1,260 @@
+{
+  "id": "vid_0033",
+  "briefId": "supabase-rls",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-03T10:00:53.283Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "supabase-rls",
+    "title": "Your database might be wide open",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "format": "parts",
+    "source": {
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "title": "Your database might be wide open",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47081610615",
+  "editOf": {
+    "runId": "vid_0030",
+    "note": "skip re-explaining enable and revoke, Part 1 covered that; one line of recap, then go straight to grants, policies and tests; use the reports table in the policy",
+    "voiceReused": false
+  },
+  "series": {
+    "group": "supabase-rls@2026-12-02T23:47:02.296Z",
+    "part": 2,
+    "of": 2
+  },
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "supabase test new reports_rls",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      },
+      {
+        "cmd": "supabase test db",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "New tables in Supabase can be wide open.",
+        "verdict": "supported",
+        "why": "Source states that on existing projects, a new table in public starts with every privilege already granted to all three roles (anon, authenticated, service_role)."
+      },
+      {
+        "claim": "You need to grant back only the specific permissions your app actually uses on the reports table.",
+        "verdict": "supported",
+        "why": "Source says 'Grant each role only the operations it needs.' and provides an example grant statement for the reports table."
+      },
+      {
+        "claim": "The SQL grant statement 'grant select, insert, update, delete on table public.reports to authenticated;' is correct.",
+        "verdict": "supported",
+        "why": "Source includes exactly this statement in the 'Enable RLS and set the grants' section."
+      },
+      {
+        "claim": "A policy is like adding a hidden WHERE clause to every single query automatically.",
+        "verdict": "supported",
+        "why": "Source explicitly says 'Think of a policy as adding a WHERE clause to every query.'"
+      },
+      {
+        "claim": "If you want users to only see their own data, use the auth.uid function to match their ID on the reports table.",
+        "verdict": "supported",
+        "why": "Source example policy uses auth.uid() to match user_id for a select policy on a todos table."
+      },
+      {
+        "claim": "The policy 'create policy \"Users can view their own reports.\" on reports for select using ( (select auth.uid()) = user_id );' restricts users to their own reports.",
+        "verdict": "supported",
+        "why": "Source shows an analogous policy for the todos table with a TO authenticated clause; the core mechanism using auth.uid() is correct."
+      },
+      {
+        "claim": "Run the Supabase test suite to make sure your policies actually block the bad stuff.",
+        "verdict": "supported",
+        "why": "Source instructs to write a test file and run 'supabase test db' to verify policies."
+      },
+      {
+        "claim": "The commands 'supabase test new reports_rls' and 'supabase test db' are the correct commands to create and run the test suite.",
+        "verdict": "supported",
+        "why": "Source lists these exact commands under 'Write the test file for the table, and run the suite.'"
+      },
+      {
+        "claim": "Until those tests pass, you don't really know if your data is safe.",
+        "verdict": "supported",
+        "why": "Source states 'Until the suite passes, you don't know whether the policies do what you intended.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 3,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "First spoken line missing required '(Part 2)' caption suffix per format spec",
+      "Hook line is a plain recap; could be punchier to stop scroll",
+      "Grant card shows only grant step — a one-line 'revoked defaults' reminder would reinforce the sequence",
+      "Policy example assumes 'user_id' column exists on reports; a quick note would prevent confusion",
+      "Test commands assume Supabase CLI is installed and project linked; not mentioned"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 47.82,
+    "transcriptMatch": 1,
+    "transcript": "In part one, we saw how new tables in Supabase can be wide open. Here is the fix with row-level security. Now, you need to grant back only the specific permissions your app actually uses on the reports table. Next, write your actual policy. A policy is like adding a hidden where clause to every single query automatically. If you want users to only see their own data, use the auth.uid function to match their ID on the reports table. Finally, don't just assume it works. Run the Supabase test suite to make sure your policies actually block the bad stuff. Until those tests pass, you don't really know if your data is safe. So go check your tables today. Have you ever accidentally left a table wide open? Tell me your horror stories in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 48 s; target is 55–75 s"
+  ],
+  "files": [
+    "runs/vid_0033/video.mp4",
+    "runs/vid_0033/preview.mp4",
+    "runs/vid_0033/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjZFQzI5M0E2MDEwNjcyREQ4RQA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjlFOEZDMkY5QjZCOUQwQUU4RAA="
+  ]
+}

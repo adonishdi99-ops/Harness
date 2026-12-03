@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-03T08:13:05.496Z",
-  "status": "awaiting-review",
+  "status": "edited",
   "topic": {
     "id": "supabase-rls",
     "title": "Your database might be wide open",

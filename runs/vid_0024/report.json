@@ -298,32 +298,36 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1011c3e7740a867be76919",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-02T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 4,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0,
+          "engagementRate": 6.9,
+          "views": 58,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 12.68,
+          "averageTimeWatched": 11.2
         },
-        "metricsAt": "2026-12-02T13:28:30.863Z"
+        "metricsAt": "2026-12-03T08:10:41.991Z",
+        "sentAt": "2026-12-02T19:03:57.102Z",
+        "link": "https://www.tiktok.com/@kobiexplains/video/7714784005698178310?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b1011c496af496e347d0f83",
-        "status": "scheduled",
-        "dueAt": "2026-12-02T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-02T19:00:00.000Z",
+        "sentAt": "2026-12-02T19:02:58.825Z",
+        "link": "https://www.instagram.com/reel/DgdQigUp1BZ/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1011c4db1bc44eb1766111",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-02T19:00:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -331,10 +335,17 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-02T13:28:30.863Z"
+        "metricsAt": "2026-12-03T08:10:41.991Z",
+        "sentAt": "2026-12-02T19:01:40.902Z",
+        "link": "https://www.youtube.com/watch?v=hVyjcWvmB8o"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0024-FnbQnRXXrWH9aHvxCL992twqAttT1E.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

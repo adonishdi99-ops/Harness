@@ -1,1 +1,9 @@
-null
+{
+  "intent": {
+    "action": "edit",
+    "text": "skip re-explaining enable and revoke, Part 1 covered that; one line of recap, then go straight to grants, policies and tests; use the reports table in the policy",
+    "understoodBy": "rules"
+  },
+  "needs": "video",
+  "at": "2026-12-03T08:35:37.885Z"
+}

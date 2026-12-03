@@ -283,6 +283,13 @@ async function main(): Promise<number> {
             ok++;
           } catch (e) {
             console.log(`${name.padEnd(11)} FAILED  ${model}: ${(e as Error).message.replace(/^all providers failed: /, "").slice(0, 220)}`);
+            // a reply that isn't JSON (GitHub Models' bare "OK"): show what really came back, to see why
+            if (/non-JSON/.test((e as Error).message)) {
+              const raw = await fetch(`${baseUrlOf(p, process.env)}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${process.env[p.keyEnv]}`, ...(p.headers ?? {}) },
+                body: JSON.stringify({ model, messages: [{ role: "user", content: "Say hi" }], max_tokens: 20 }) }).catch((x: Error) => x);
+              if (raw instanceof Error) console.log(`${"".padEnd(11)} raw: ${raw.message}`);
+              else console.log(`${"".padEnd(11)} raw: HTTP ${raw.status} ${raw.url} | ${[...raw.headers].filter(([k]) => /content-type|server|x-github|x-ms|location|via/i.test(k)).map(([k, v]) => `${k}=${v}`).join(" ")} | ${(await raw.text()).slice(0, 300)}`);
+            }
           }
         }
         // what else this key can use (most providers answer GET /models)

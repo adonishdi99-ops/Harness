@@ -21,7 +21,7 @@ import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
 import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
-import { bare, thenTimes, toks } from "./timing.ts";
+import { bare, itemCues, thenTimes } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -183,14 +183,8 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
     : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good]
     : c.kind === "pick" ? [c.does, c.tag ?? ""] : c.kind === "concept" ? [c.word, c.sub ?? ""] : c.kind === "chat" ? c.messages.map((m) => m.text) : null;
   if (!items) return undefined;
-  let from = b.w0;
-  return items.map((it) => {
-    const want = new Set(toks(it));
-    for (let i = from; i <= b.w1; i++) {
-      if (toks(W[i].w).some((w) => want.has(w))) { from = i + 1; return Math.max(0, W[i].start - b.t0 - 0.12); }
-    }
-    return undefined;
-  });
+  // lists, flows, chats and compare show their items strictly in order; a pick's line/tag and a concept's word/sub don't need it
+  return itemCues(items, b, W, c.kind !== "pick" && c.kind !== "concept");
 }
 
 /** Highlighter (Phase 2): each caption key with the local time Kobi first says it in this beat. */

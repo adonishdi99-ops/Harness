@@ -249,3 +249,22 @@ test("thenTimes: the stamp lands on the second sentence, chips on their words, n
     [{ w: "Yes.", start: 0, end: 0.2 }, { w: "Really", start: 0.25, end: 0.5 }, { w: "true", start: 0.5, end: 0.7 }] as never);
   assert.equal(early[0], 0.8, "never before the card has landed");
 });
+
+test("list items land in order on their own words (Adonis 3 Dec: 'saying the second one, the third one showed')", async () => {
+  const { itemCues } = await import("../src/remotion/explainer/timing.ts");
+  const say = "First, search Maps for your business. Then pick the listing that matches your business. Finally, claim it.";
+  const W = say.split(" ").map((w, i) => ({ w, start: i * 0.4, end: i * 0.4 + 0.35 }));
+  const b = { t0: 0, t1: W.length * 0.4, w0: 0, w1: W.length - 1 };
+  const at = (w: string) => W.findIndex((x) => x.w.toLowerCase().startsWith(w)) * 0.4 - 0.12;
+  const items = ["Search your business", "Pick your listing", "Claim your business"];
+  const cues = itemCues(items, b, W, true)!;
+  // before the fix item 3 matched "business" in item 2's sentence and showed while Kobi was still on item 2
+  assert.ok(Math.abs(cues[2] - at("claim")) < 1e-9, `item 3 on "claim" (got ${cues[2]})`);
+  assert.ok(Math.abs(cues[1] - at("pick")) < 1e-9);
+  // item 2 said in other words: lands between items 1 and 3, never after item 3
+  const other = itemCues(["Search your business", "Choose the right one", "Claim your business"], b, W, true)!;
+  assert.ok(other[0] < other[1] && other[1] < other[2], `in order: ${other.join(", ")}`);
+  assert.ok(Math.abs(other[2] - at("claim")) < 1e-9);
+  // nothing said word for word: the card keeps its own even timing
+  assert.equal(itemCues(["Alpha", "Beta"], b, W, true), undefined);
+});

@@ -27,7 +27,7 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
 - **Check-ins already scheduled in the previous chat** (they fire into that chat, not a new one): 3 Dec 10:50 and
   15:50 Lagos, to review the first videos made with the new voice (E11 + humour) and the Phase 1 visuals.
   If you're a new chat, do those checks yourself (see section 8).
-- Tests: `npm test` 153 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- Tests: `npm test` 157 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 
@@ -96,6 +96,7 @@ previous chat's scratchpad (gone); re-make with ffmpeg contact sheets if needed.
 | 1 Layout + Kobi | **DONE, live** | Kobi as a Remotion `<Img>` (inline SVG was captured half-painted: arms-only frames, jumps; 23 flickers in 6 s → 0); caption left-aligned ≤ 2 lines building word by word (≤ 8 words / 32 chars), accent colour only; `// 02 · chapter` + dots; Kobi stays ~full size, side spots keep him in frame; hook = card + tilted stamp |
 | 2a Cards build on the words | **DONE (3 Dec)** | template only: flow steps show as dashed outlines from frame 0 (no empty card); pick "does"/tag, concept word/sub, chat bubbles and the stat count-up land when Kobi says them; highlighter = accent hand-drawn underline on the card word matching a caption key, drawn when said; compare reserves its 2nd row (no height jump); fixed: words at a sentence end ("bill.") never matched their item |
 | 2b `then` per beat | **DONE (3 Dec)**, first real use in the next writer run | optional `then: {stamp}` (≤ 16) or `{chips: [≤ 18 × 1–3]}` on middle beats, landing on the 2nd sentence (`timing.ts thenTimes`); hung on the card's measured bottom edge (`cards.tsx ThenLayer`; concept: on the icon badge). E1 lengths, E2 not on hook/cta, E3 numbers, E11 chatbot; fact-check + judge see it (full draft JSON); judge "visuals" rewards cards that change |
+| 2a fix (3 Dec) | **DONE** | list items land in order (`timing.ts itemCues`: shared words ignored, never before the item above, unsaid items between neighbours); E2: what Kobi counts ("two things") must match the card's items; terminal: a long command continues on a line starting with two spaces (template, lab and fact-check read it as one command), E2 rejects "$ from …" continuations; failed Part 2 → `redo vid_N` remakes only that part (`remakeKobiPart`, kobi.yml topic=vid_N) |
 | 2c Real-looking objects | todo (Adonis chose 2a+2b first) | browser/PR, settings toggles, document; receipt + pie/progress left out (numbers) |
 | 3 Corner counter | todo | writer gives a running label + value per beat ("TOPICS LEFT 3"), top right |
 | 4 Kobi acting | todo | more poses (shock, shrug, hands on head, thumbs up) chosen per beat |

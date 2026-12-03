@@ -109,7 +109,9 @@ CAPTIONS (posts.tiktok / posts.instagram / posts.x; Instagram's text is also the
 CARDS (hard limits; longer text is rejected):
 - hook: title ≤ 40 chars (≤ 6 words), optional kicker ≤ 32 chars.
 - code: file ≤ 28 chars, 1–8 lines of ≤ 34 chars, optional highlight (1-based line), optional badge ≤ 22.
-- terminal: 1–7 lines of ≤ 34 chars; lines starting "$ " are commands.
+- terminal: 1–7 lines of ≤ 34 chars; lines starting "$ " are commands. A command too long for one line continues on
+  the next line starting with two spaces (no "$ "): never split one command into two "$ " lines (it reads as two broken
+  commands and the fact-check rejects it). SQL goes on a code card (file "….sql"), where it can wrap freely.
 - chat: app ≤ 16 chars, 1–3 messages {from: "you"|"ai", text ≤ 110 chars}.
 - checklist / steps: title ≤ 30 chars, 2–5 items of ≤ 30 chars.
 - compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do").

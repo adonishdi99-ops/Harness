@@ -127,7 +127,11 @@ async function main(): Promise<number> {
     case "kobi": {
       // one fully automatic Kobi Explains video: topic → worker → checks → judge → voice → render → review
       // --topic <id>: remake that evergreen topic (WhatsApp "redo" on a failed video) instead of the next one
-      const r = await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview"), topicId: flag("--topic") || undefined });
+      // --remake <vid_N>: a failed Part 2 of a two-parter → make only that part again, continuing the live Part 1
+      const remake = flag("--remake");
+      const r = remake
+        ? await (await import("./kobi.ts")).remakeKobiPart({ root, runId: remake, render: !args.includes("--no-render"), preview: args.includes("--preview") })
+        : await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview"), topicId: flag("--topic") || undefined });
       if (!r) return 0;
       console.log(JSON.stringify({ id: r.id, status: r.status, topic: r.topic, worker: r.worker && { provider: r.worker.provider, model: r.worker.model, drafts: r.worker.attempts.length },
         judge: r.judge, voice: r.voice, failure: r.failure }, null, 2));

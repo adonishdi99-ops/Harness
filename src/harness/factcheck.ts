@@ -29,16 +29,25 @@ import type { Topic } from "./topics.ts";
 export type LabStep = { cmd: string; ran: boolean; exit?: number; output: string };
 export type LabResult = { steps: LabStep[]; after?: { localHistoryHasEnv: boolean; remoteHistoryHasEnv: boolean; workingTreeHasEnv: boolean; status: string; trackedFiles: string[] } };
 
-/** "$ git rm --cached .env" lines from terminal cards, in order of appearance. */
+/** Is terminal line i a command or the continuation of one (two leading spaces after a command)? */
+function isCmdOrCont(lines: unknown[], i: number): boolean {
+  const s = (x: unknown) => (typeof x === "string" ? x : "");
+  while (i >= 0 && /^ {2}\S/.test(s(lines[i]))) i--;
+  return i >= 0 && s(lines[i]).startsWith("$ ");
+}
+
+/** "$ git rm --cached .env" lines from terminal cards, in order of appearance (a continued command is joined). */
 export function extractCommands(draft: ExplainerDraft): string[] {
   const out: string[] = [];
   for (const b of draft.beats) {
     const card = b.card as { kind: string; lines?: unknown[] };
     if (card.kind !== "terminal" || !Array.isArray(card.lines)) continue;
-    for (const l of card.lines) {
+    card.lines.forEach((l, k) => {
       const text = typeof l === "string" ? l : (l as { text?: string })?.text ?? "";
       if (text.startsWith("$ ")) out.push(text.slice(2).trim());
-    }
+      else if (/^ {2}\S/.test(text) && out.length && k > 0 && isCmdOrCont(card.lines!, k - 1))
+        out[out.length - 1] += ` ${text.trim()}`; // continues the command above
+    });
   }
   return out;
 }

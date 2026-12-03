@@ -428,3 +428,19 @@ test("queue edits: drop / undo / move up / next, by the numbers of the last 'que
   assert.match(await say("drop 9"), /There's no 9 in the queue list/);
   assert.equal(parseRules("next video"), null);
 });
+
+test("a failed Part 2 while Part 1 waits: 'redo vid_0027' remakes ONLY Part 2 and leaves Part 1 alone (3 Dec)", async () => {
+  const dir = sandbox([{ id: "vid_0026", title: "Your database might be wide open" }, { id: "vid_0027", status: "failed", title: "Your database might be wide open", wamids: ["wamid.P2"] }]);
+  for (const [id, part] of [["vid_0026", 1], ["vid_0027", 2]] as const) {
+    const p = join(dir, "runs", id, "report.json"), r = JSON.parse(readFileSync(p, "utf8"));
+    r.topic.id = "supabase-rls"; r.series = { group: "supabase-rls@x", part, of: 2 }; if (part === 2) r.failure = "fact-check: split command";
+    writeFileSync(p, JSON.stringify(r));
+  }
+  for (const [text, ctx] of [["redo vid_0027", undefined], ["redo", "wamid.P2"]] as const) {
+    const calls: [string, Record<string, string>][] = [];
+    const r = await handleCommand({ root: dir, text, contextId: ctx, env: {}, fetchImpl: noModel, now: NOW, dispatch: async (w, i) => { calls.push([w, i]); } });
+    assert.deepEqual(calls, [["kobi.yml", { topic: "vid_0027" }]], text);
+    assert.match(r.reply!, /Remaking only Part 2 of "Your database might be wide open" now .*continuing from Part 1 \(vid_0026/);
+    assert.equal(status(dir, "vid_0026"), "awaiting-review", "Part 1 untouched");
+  }
+});

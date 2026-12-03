@@ -462,3 +462,27 @@ test("lengthOf: | long / | short win; countdowns and two-parters ~1 min; one-poi
   ].join("\n"));
   assert.deepEqual(t.map((x) => [x.id, lengthOf(x)]), [["a", "long"], ["b", "long"], ["c", "short"], ["d", "short"], ["e", "long"], ["f", "short"], ["g", "long"]]);
 });
+
+test("remakeKobiPart: a failed Part 2 is written again from the live Part 1; Part 1 stays as it is (3 Dec)", async () => {
+  const { remakeKobiPart } = await import("../src/harness/kobi.ts");
+  const root = sandbox(0);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), "## pillar: ship-safe\n- key-leak | Your API key is public | angle | https://docs.example.com/keys | parts\n");
+  const p1 = structuredClone(good), p2 = structuredClone(good);
+  const last = p1.beats[p1.beats.length - 1];
+  last.say = "That's the leak. In part two, I'll show you how to move the key to a server route.";
+  last.card = { kind: "cta", action: "follow", text: "Part 2: the fix. Follow!" }; last.keys = [];
+  p2.beats[0].say = "In part one, we saw your API key sitting in the browser. Today, let's move it somewhere safe.";
+  await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: routed(fakeFetch({ worker: [p1, p2], judge: [verdict(5), verdict(5)] })), now: () => NOW });
+  const rp = join(root, "runs/vid_0002/report.json"), failed = JSON.parse(readFileSync(rp, "utf8"));
+  failed.status = "failed"; writeFileSync(rp, JSON.stringify(failed)); // as if the fact-check had blocked it
+  await assert.rejects(remakeKobiPart({ root, runId: "vid_0001", render: false, preview: true, env: KEYS, now: () => NOW }), /not a failed Part 2/);
+  const prompts: string[] = [], llm = fakeFetch({ worker: [p2], judge: [verdict(5)] });
+  const spy = (async (u: unknown, init?: RequestInit) => { if (init?.body) prompts.push(String(init.body)); return llm(u as string, init); }) as typeof fetch;
+  const r = await remakeKobiPart({ root, runId: "vid_0002", render: false, preview: true, env: KEYS, fetchImpl: routed(spy), now: () => NOW });
+  assert.equal(r.status, "awaiting-review", r.failure);
+  assert.equal(r.id, "vid_0003");
+  assert.deepEqual(r.series, failed.series, "same group, Part 2");
+  assert.match(prompts.filter((b) => /FORMAT: PART/.test(b)).at(-1)!, /FORMAT: PART 2 OF 2[\s\S]*PART 1 SAID[\s\S]*In part two, I'll show you/);
+  assert.equal(JSON.parse(readFileSync(join(root, "runs/vid_0001/report.json"), "utf8")).status, "awaiting-review", "Part 1 untouched");
+  await assert.rejects(remakeKobiPart({ root, runId: "vid_0002", render: false, preview: true, env: KEYS, now: () => NOW }), /already has a live video \(vid_0003\)/);
+});

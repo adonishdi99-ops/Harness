@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-03T10:00:53.283Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "supabase-rls",
     "title": "Your database might be wide open",
@@ -256,5 +256,10 @@
   "whatsappMessageIds": [
     "wa_c18faa03e446d0ff8faf5756",
     "wa_daa204f37734d73f1046c77b"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-03T14:01:06.353Z"
+  }
 }

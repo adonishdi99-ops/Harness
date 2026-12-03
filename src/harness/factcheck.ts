@@ -172,7 +172,8 @@ async function factCheckOnce(opts: { llm: LlmClient; system: string; topic: Topi
   for (let i = 0; i < 2; i++) {
     let c;
     try {
-      c = await opts.llm.complete({ role: "judge", avoid: [opts.avoidProvider], temperature: 0, maxTokens: 1800,
+      // roomToThink: thinking models get room to finish (same reason as the judge, 3 Dec); Groq's small window keeps 1800
+      c = await opts.llm.complete({ role: "judge", avoid: [opts.avoidProvider], temperature: 0, maxTokens: 1800, roomToThink: 4096,
         messages: [{ role: "system", content: opts.system }, { role: "user", content: user }] });
     } catch (e) {
       if (e instanceof AllProvidersFailedError || e instanceof LlmBudgetError) return { status: "unavailable", pass: false, reason: e.message };

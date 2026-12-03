@@ -248,3 +248,21 @@ test("review: redo writes a lesson and re-queues the brief with the reason; post
   assert.match(b.notes[0], /never sleeps/);
   assert.throws(() => review({ root, runId: "vid_0001", decision: "post", reason: "" }), /not awaiting review/);
 });
+
+test("judge models that think: room to finish, and a 'thought it all away' answer is named, not 'empty' (3 Dec, vid_0029/0031)", async () => {
+  const seen: { model: string; max: number }[] = [];
+  const f = (async (u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    seen.push({ model: body.model, max: body.max_tokens });
+    const thinker = seen.length === 1; // spends the whole allowance thinking: no content, finish_reason "length"
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: thinker ? null : '{"ok":1}' }, finish_reason: thinker ? "length" : "stop" }] }));
+  }) as typeof fetch;
+  const llm = new LlmClient({ ...cfg, roles: { worker: ["gemini"], judge: ["gemini"] } } as HarnessConfig, { GEMINI_API_KEY: "k" }, f);
+  await llm.complete({ role: "judge", maxTokens: 1200, roomToThink: 4096, messages: [{ role: "user", content: "y" }] });
+  assert.equal(seen[0].max, 4096, "a provider without a small window gets the room to think");
+  assert.match(llm.log[0].status, /answer cut off at max_tokens \(4096\), nothing written: it spent them all thinking/);
+  // Groq (small per-minute window, maxPromptTokens) keeps the caller's own allowance: prompt + answer still fit
+  const g = new LlmClient({ ...cfg, roles: { worker: ["groq"], judge: ["groq"] } } as HarnessConfig, { GROQ_API_KEY: "k" }, f);
+  await g.complete({ role: "judge", maxTokens: 1200, roomToThink: 4096, messages: [{ role: "user", content: "y" }] });
+  assert.equal(seen.at(-1)!.max, 1200);
+});

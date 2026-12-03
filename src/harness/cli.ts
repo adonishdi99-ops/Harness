@@ -265,13 +265,14 @@ async function main(): Promise<number> {
       // Which free models answer right now? One tiny request to EVERY configured model of every provider that has a
       // key (with a system message, like real runs: some models refuse those), then the provider's own model list,
       // so a new or renamed model can be put into config/harness.json without guessing.
-      const { LlmClient } = await import("./llm.ts");
+      const { LlmClient, baseUrlOf } = await import("./llm.ts");
       const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
       // --models=gemini:gemma-x,nvidia:y also tries models that aren't in the config yet
       const extra = (args.find((a) => a.startsWith("--models="))?.slice(9) ?? "").split(",").map((x) => x.trim().split(":")).filter((x) => x.length >= 2);
       let ok = 0;
       for (const [name, p] of Object.entries(cfg.providers)) {
         if (!process.env[p.keyEnv]) { console.log(`${name.padEnd(11)} no key (${p.keyEnv})`); continue; }
+        if (!baseUrlOf(p, process.env)) { console.log(`${name.padEnd(11)} no ${p.baseUrl.match(/\$\{([A-Z0-9_]+)\}/)?.[1]} for its URL`); continue; }
         for (const model of [...p.models, ...extra.filter(([prov]) => prov === name).map(([, ...m]) => m.join(":"))].filter((m, i, all) => all.indexOf(m) === i)) {
           // 60 s per model (a hung model would otherwise eat the whole check)
           const one = new LlmClient({ ...cfg, limits: { ...cfg.limits, requestTimeoutMs: 60_000 }, providers: { [name]: { ...p, models: [model] } }, roles: { worker: [name], judge: [name] } }, process.env);
@@ -285,7 +286,7 @@ async function main(): Promise<number> {
           }
         }
         // what else this key can use (most providers answer GET /models)
-        const r = await fetch(`${p.baseUrl.replace(/\/$/, "")}/models`, { headers: { authorization: `Bearer ${process.env[p.keyEnv]}`, accept: "application/json", ...(p.headers ?? {}) } }).catch(() => null);
+        const r = await fetch(`${baseUrlOf(p, process.env)}/models`, { headers: { authorization: `Bearer ${process.env[p.keyEnv]}`, accept: "application/json", ...(p.headers ?? {}) } }).catch(() => null);
         const list = r?.ok ? ((await r.json().catch(() => ({}))) as { data?: { id: string }[] }).data?.map((m) => m.id).sort((a, b) => Number(b.endsWith(":free")) - Number(a.endsWith(":free"))) : undefined; // free ones first (OpenRouter)
         console.log(`${"".padEnd(11)} models this key lists: ${list ? `${list.length}: ${list.join(", ").slice(0, 3000)}` : `none (HTTP ${r?.status ?? "error"})`}`);
       }

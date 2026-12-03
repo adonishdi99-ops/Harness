@@ -114,6 +114,33 @@ test("Groq says 'try again in 14s': wait that long and retry the same model once
   assert.deepEqual(waits2, []);
 });
 
+test("a model that is out for the day, or busy twice, is skipped for the rest of the run without spending a call", async () => {
+  const geminiOnly = { ...cfg, roles: { worker: ["gemini"], judge: ["gemini"] } } as HarnessConfig;
+  const hits: string[] = [];
+  let now = 0, busy = true;
+  const f = (async (_u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    hits.push(body.model);
+    if (body.model === "gemini-3.6-flash") return new Response(JSON.stringify([{ error: { code: 429, message: "You exceeded your current quota, please check your plan and billing details. " + "x".repeat(200) + ' quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"' } }]), { status: 429 });
+    if (body.model === "gemini-3.5-flash" && busy) return new Response(JSON.stringify({ error: { code: 503, message: "The model is overloaded due to high demand. Please try again later." } }), { status: 503 });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const llm = new LlmClient(geminiOnly, { GEMINI_API_KEY: "k" }, f, async () => {}, () => now);
+  const ask = () => llm.complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
+  await ask(); // 3.6 daily quota, 3.5 busy (1st), gemma answers
+  await ask(); // 3.6 skipped, 3.5 busy (2nd) → resting 60 s, gemma answers
+  await ask(); // both skipped
+  assert.deepEqual(hits, ["gemini-3.6-flash", "gemini-3.5-flash", "gemma-4-26b-a4b-it", "gemini-3.5-flash", "gemma-4-26b-a4b-it", "gemma-4-26b-a4b-it"]);
+  assert.equal(llm.calls, 6, "skips cost no call");
+  assert.match(llm.log.find((a) => a.status.startsWith("skipped: daily"))!.status, /used up earlier in this run/);
+  assert.match(llm.log[0].status, /\[daily quota\]$/);
+  // 61 s later the busy model gets a fresh try; the daily-quota one never does
+  now = 61_000; busy = false;
+  const c = await ask();
+  assert.equal(c.model, "gemini-3.5-flash");
+  assert.equal(hits.filter((m) => m === "gemini-3.6-flash").length, 1);
+});
+
 test("fitBySource drops what the model can do without before cutting the source", () => {
   const source = "s".repeat(10000), example = "EXAMPLE ".repeat(500), old = "OLD DRAFT ".repeat(400);
   const msgs: ChatMessage[] = [{ role: "system", content: "sys" }, { role: "user", content: `brief """${source}"""\n${example}` },

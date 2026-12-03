@@ -52,6 +52,14 @@ type FetchLike = typeof fetch;
 export class LlmClient {
   calls = 0;
   log: Attempt[] = [];
+  /**
+   * Models known to be unavailable in this run, until when (ms; Infinity = the whole run). 3 Dec (vid_0032): 18 of 30
+   * calls went to Gemini models that had already said "daily quota used up" or "high demand", and the run ran out of
+   * calls before its fact-check. A daily quota → skipped for the run; a per-minute quota, or busy (503) twice → 60 s,
+   * so a later "wait and try again" still gets a fresh try. Skipping costs no call.
+   */
+  private down = new Map<string, number>();
+  private busy = new Map<string, number>();
 
   constructor(
     private cfg: HarnessConfig,
@@ -59,6 +67,7 @@ export class LlmClient {
     private fetchImpl: FetchLike = fetch,
     /** waits before a retry after "try again in N s" (tests pass a no-op) */
     private sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+    private clock: () => number = () => Date.now(),
   ) {}
 
   /** Providers usable right now for a role (key present). */
@@ -104,6 +113,13 @@ export class LlmClient {
       }
       const models = opts.images?.length ? p.visionModels ?? [] : p.models;
       for (const model of models) {
+        const key = `${name}/${model}`, until = this.down.get(key);
+        if (until !== undefined && this.clock() < until) {
+          const a = { provider: name, model, status: until === Infinity ? "skipped: daily quota used up earlier in this run" : "skipped: busy or rate-limited a moment ago" };
+          attempts.push(a);
+          this.log.push(a);
+          continue;
+        }
         if (this.calls >= this.cfg.limits.maxLlmCallsPerRun)
           throw new LlmBudgetError(`LLM call budget (${this.cfg.limits.maxLlmCallsPerRun}) used up for this run`);
         this.calls++;
@@ -127,6 +143,13 @@ export class LlmClient {
         const a = { provider: name, model, status: status.error };
         attempts.push(a);
         this.log.push(a);
+        if (/\[daily quota\]/.test(status.error)) this.down.set(key, Infinity);
+        else if (/^HTTP 429/.test(status.error) && /exceeded your current quota/i.test(status.error)) this.down.set(key, this.clock() + 60_000);
+        else if (/^HTTP 503/.test(status.error)) {
+          const n = (this.busy.get(key) ?? 0) + 1;
+          this.busy.set(key, n);
+          if (n >= 2) { this.down.set(key, this.clock() + 60_000); this.busy.set(key, 0); }
+        }
       }
     }
     throw new AllProvidersFailedError(attempts);
@@ -156,7 +179,9 @@ export class LlmClient {
     if (res.status !== 200) {
       // a 429 says when to try again ("Please try again in 14.05s"); keep that part of the message
       const again = res.status === 429 ? / Please try again in [\d.]+s/i.exec(res.text)?.[0] ?? "" : "";
-      return { error: `HTTP ${res.status}${res.text ? ` ${res.text.slice(0, 120)}${again}` : ""}` };
+      // Gemini names the quota it hit ("…PerDay…" vs "…PerMinute…") far past the 120 characters kept below
+      const daily = res.status === 429 && /per ?day/i.test(res.text) ? " [daily quota]" : "";
+      return { error: `HTTP ${res.status}${res.text ? ` ${res.text.slice(0, 120)}${again}` : ""}${daily}` };
     }
     let json: { model?: string; choices?: { message?: { content?: string | null }; finish_reason?: string }[]; error?: { message?: string } };
     try {

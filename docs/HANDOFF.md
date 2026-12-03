@@ -27,7 +27,11 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
 - **Check-ins already scheduled in the previous chat** (they fire into that chat, not a new one): 3 Dec 10:50 and
   15:50 Lagos, to review the first videos made with the new voice (E11 + humour) and the Phase 1 visuals.
   If you're a new chat, do those checks yourself (see section 8).
-- Tests: `npm test` 157 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- 3 Dec LLM fixes: (1) judge and fact-check get `roomToThink: 4096` so thinking models (NVIDIA/OpenRouter) don't spend
+  every token thinking and answer empty; a cut-off answer now says so. (2) Within one run, a model that said "daily
+  quota used up" is skipped for the rest of the run, and one that hit a per-minute quota or was busy (503) twice rests
+  60 s; skips cost no call (vid_0032 lost 18 of its 30 calls to that). The 30-call budget is unchanged.
+- Tests: `npm test` 159 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 

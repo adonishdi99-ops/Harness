@@ -9,6 +9,16 @@
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
+/**
+ * A provider's base URL with ${VARS} filled from the environment (Cloudflare puts the account id in the URL), or
+ * undefined while one is missing: that provider is then skipped, like one without a key.
+ */
+export function baseUrlOf(p: { baseUrl: string }, env: Record<string, string | undefined>): string | undefined {
+  let missing = false;
+  const url = p.baseUrl.replace(/\$\{([A-Z0-9_]+)\}/g, (_, v: string) => env[v] ?? ((missing = true), ""));
+  return missing ? undefined : url.replace(/\/$/, "");
+}
+
 export type ProviderConfig = {
   baseUrl: string; keyEnv: string; models: string[];
   /** extra request headers (GitHub Models wants its API headers) */
@@ -72,7 +82,7 @@ export class LlmClient {
 
   /** Providers usable right now for a role (key present). */
   available(role: Role): string[] {
-    return (this.cfg.roles[role] ?? []).filter((p) => this.cfg.providers[p] && this.env[this.cfg.providers[p].keyEnv]);
+    return (this.cfg.roles[role] ?? []).filter((p) => this.cfg.providers[p] && this.env[this.cfg.providers[p].keyEnv] && baseUrlOf(this.cfg.providers[p], this.env));
   }
 
   async complete(opts: {
@@ -204,7 +214,7 @@ export class LlmClient {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.cfg.limits.requestTimeoutMs);
     try {
-      const res = await this.fetchImpl(`${p.baseUrl.replace(/\/$/, "")}/chat/completions`, {
+      const res = await this.fetchImpl(`${baseUrlOf(p, this.env)}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

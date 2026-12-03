@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compileDraft, CompileError } from "../src/harness/compile.ts";
 import { DRAFT_EXAMPLE, BriefSchema, DraftSchema } from "../src/harness/draft.ts";
-import { extractJson, fitBySource, LlmClient, AllProvidersFailedError, type ChatMessage, type HarnessConfig } from "../src/harness/llm.ts";
+import { baseUrlOf, extractJson, fitBySource, LlmClient, AllProvidersFailedError, type ChatMessage, type HarnessConfig } from "../src/harness/llm.ts";
 import { fakeFetch } from "../src/harness/fake.ts";
 import { produce, review, type RunReport } from "../src/harness/pipeline.ts";
 import { parseFacts, parseLicenses, validateScene } from "../src/validate_scene.ts";
@@ -139,6 +139,24 @@ test("a model that is out for the day, or busy twice, is skipped for the rest of
   const c = await ask();
   assert.equal(c.model, "gemini-3.5-flash");
   assert.equal(hits.filter((m) => m === "gemini-3.6-flash").length, 1);
+});
+
+test("Cloudflare: the account id is filled into the URL, and without it the provider is skipped like one without a key", async () => {
+  const cf = cfg.providers.cloudflare;
+  assert.ok(cf && cfg.roles.judge.at(-1) === "cloudflare", "configured, and last in line");
+  assert.equal(baseUrlOf(cf, { CLOUDFLARE_ACCOUNT_ID: "abc123" }), "https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1");
+  assert.equal(baseUrlOf(cf, {}), undefined);
+  assert.equal(baseUrlOf({ baseUrl: "https://api.groq.com/openai/v1/" }, {}), "https://api.groq.com/openai/v1");
+  const urls: string[] = [];
+  const f = (async (u: unknown, init?: RequestInit) => {
+    urls.push(String(u));
+    return new Response(JSON.stringify({ model: JSON.parse(String(init?.body)).model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const cfOnly = { ...cfg, roles: { worker: ["cloudflare"], judge: ["cloudflare"] } } as HarnessConfig;
+  assert.deepEqual(new LlmClient(cfOnly, { CLOUDFLARE_API_TOKEN: "t" }, f).available("judge"), []);
+  const c = await new LlmClient(cfOnly, { CLOUDFLARE_API_TOKEN: "t", CLOUDFLARE_ACCOUNT_ID: "abc123" }, f).complete({ role: "judge", messages: [{ role: "user", content: "y" }] });
+  assert.equal(c.model, "@cf/openai/gpt-oss-120b");
+  assert.deepEqual(urls, ["https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1/chat/completions"]);
 });
 
 test("fitBySource drops what the model can do without before cutting the source", () => {

@@ -237,7 +237,7 @@
       "kind": "evergreen",
       "runId": "vid_0028",
       "at": "2026-12-03T00:22:14.181Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "ship-safe"
     },
     {

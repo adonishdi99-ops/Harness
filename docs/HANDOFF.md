@@ -32,9 +32,10 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   quota used up" is skipped for the rest of the run, and one that hit a per-minute quota or was busy (503) twice rests
   60 s; skips cost no call (vid_0032 lost 18 of its 30 calls to that). The 30-call budget is unchanged.
 - Cloudflare Workers AI added as the last backup for writer and judge (free plan: 10,000 neurons/day, model
-  `@cf/openai/gpt-oss-120b`). Off until Adonis adds the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; then run
+  `@cf/openai/gpt-oss-120b`). Off until Adonis adds the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (3 Dec: his
+  account would not verify, parked); then run
   Actions → llm-check. Cerebras was looked at and skipped: since mid-2026 it is a one-time $5 trial (card needed), not a
-  free tier.
+  free tier. GitHub Models removed from the config: GitHub retired it on 30 Jul 2026 (its URL answers a bare "OK").
 - Tests: `npm test` 160 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)

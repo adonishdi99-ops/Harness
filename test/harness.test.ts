@@ -194,7 +194,7 @@ test("a cut-off answer (finish_reason length) moves on to the next model; small 
   assert.equal(seen.at(-1)!.max, 4000);
 });
 
-test("Mistral and GitHub Models: after Groq, before OpenRouter; right URLs and keys", async () => {
+test("providers past the first: each gets its own URL and key, in role order", async () => {
   const seen: { url: string; auth: string; model: string }[] = [];
   const f = (async (url: unknown, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body));
@@ -202,16 +202,16 @@ test("Mistral and GitHub Models: after Groq, before OpenRouter; right URLs and k
     if (String(url).includes("mistral")) return new Response(JSON.stringify({ error: { message: "rate limited" } }), { status: 429 });
     return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
   }) as typeof fetch;
-  // GitHub Models is configured but out of the roles until it answers (see config _comment); test it as if it were in
-  const withGithub = { ...cfg, roles: { worker: ["gemini", "groq", "mistral", "github", "openrouter"], judge: cfg.roles.judge } } as HarnessConfig;
-  const llm = new LlmClient(withGithub, { MISTRAL_API_KEY: "m-key", GITHUB_MODELS_TOKEN: "gh-token", OPENROUTER_API_KEY: "o" }, f);
-  assert.deepEqual(llm.available("worker"), ["mistral", "github", "openrouter"]);
+  // Mistral is configured but out of the roles (pay-only since Dec 2026); test it as if it were in. GitHub Models was retired.
+  const withMistral = { ...cfg, roles: { worker: ["gemini", "groq", "mistral", "cloudflare", "openrouter"], judge: cfg.roles.judge } } as HarnessConfig;
+  const llm = new LlmClient(withMistral, { MISTRAL_API_KEY: "m-key", CLOUDFLARE_API_TOKEN: "cf-token", CLOUDFLARE_ACCOUNT_ID: "acc", OPENROUTER_API_KEY: "o" }, f);
+  assert.deepEqual(llm.available("worker"), ["mistral", "cloudflare", "openrouter"]);
   const c = await llm.complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
-  assert.equal(c.provider, "github");
+  assert.equal(c.provider, "cloudflare");
   assert.deepEqual(seen.map((x) => [x.url, x.auth, x.model]), [
     ["https://api.mistral.ai/v1/chat/completions", "Bearer m-key", "mistral-medium-latest"],
     ["https://api.mistral.ai/v1/chat/completions", "Bearer m-key", "mistral-small-latest"],
-    ["https://models.github.ai/inference/chat/completions", "Bearer gh-token", "openai/gpt-4.1"],
+    ["https://api.cloudflare.com/client/v4/accounts/acc/ai/v1/chat/completions", "Bearer cf-token", "@cf/openai/gpt-oss-120b"],
   ]);
 });
 

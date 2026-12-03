@@ -27,26 +27,11 @@
     {
       "url": "https://github.com/mattpocock/skills",
       "id": "matt-pocock-agent-skills",
-      "status": "proposed",
-      "at": "2026-12-03T09:00:52.690Z"
+      "status": "added",
+      "at": "2026-12-03T09:11:24.105Z"
     }
   ],
   "lastScoutAt": "2026-12-03T09:00:52.690Z",
   "lastChangelogVersion": "2.1.335",
-  "batch": {
-    "at": "2026-12-03T09:00:52.690Z",
-    "ideas": [
-      {
-        "n": 1,
-        "id": "matt-pocock-agent-skills",
-        "title": "Matt Pocock's agent skills for real engineering",
-        "angle": "Install Matt Pocock's MIT-licensed skills from his GitHub repo. They are small, composable, and designed for real engineering workflows rather than vibe coding, working with any model.",
-        "pillar": "skills-plugins",
-        "list": false,
-        "save": 4,
-        "why": "High demand (S5) for practical AI coding; provides specific, actionable skills from a known engineer.",
-        "url": "https://github.com/mattpocock/skills"
-      }
-    ]
-  }
+  "batch": null
 }

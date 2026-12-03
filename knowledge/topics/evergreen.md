@@ -60,6 +60,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - claude-md | Give Claude your project rules | A CLAUDE.md file tells Claude Code your commands, conventions and rules at the start of every session; what to put in it and what to leave out. | https://code.claude.com/docs/en/memory.md
 - claude-code-plugins | Claude Code plugins, explained | A plugin bundles skills, agents, hooks and MCP servers into one install; how to find and install them, and only trusting sources you know. | https://code.claude.com/docs/en/plugins/overview.md
 - plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
+- matt-pocock-agent-skills | Matt Pocock's agent skills for real engineering | Install Matt Pocock's MIT-licensed skills from his GitHub repo. They are small, composable, and designed for real engineering workflows rather than vibe coding, working with any model. | https://github.com/mattpocock/skills
 
 ## pillar: after-launch
 > What people forget after shipping: privacy policy, legal pages, security contact, bills, backups, monitoring.

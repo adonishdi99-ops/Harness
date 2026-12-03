@@ -495,6 +495,25 @@ export async function restyleKobiVideo(opts: { root: string; runId: string; look
   return r;
 }
 
+/**
+ * A failed later part of a two-parter (3 Dec: vid_0027, Part 2 blocked by the fact-check while Part 1 vid_0026 was
+ * good): write ONLY that part again, from what the live Part 1 says. Before this, "redo" either remade both parts
+ * (new voice, Part 1 lost) or refused because the topic "already has a video".
+ */
+export async function remakeKobiPart(opts: { root: string; runId: string; render: boolean; preview?: boolean;
+  env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void> }): Promise<KobiReport> {
+  const c = context(opts);
+  if (!/^vid_\d{4,}$/.test(opts.runId)) throw new Error(`run id must look like vid_0002 (got "${opts.runId}")`);
+  const old = c.store.readJson<KobiReport>(`runs/${opts.runId}/report.json`);
+  if (old.project !== "kobi" || old.status !== "failed" || !old.series || old.series.part < 2)
+    throw new Error(`${opts.runId} is not a failed Part 2 of a two-part video`);
+  const m = seriesMembers(c.store, old.series.group);
+  if (m.has(old.series.part)) throw new Error(`Part ${old.series.part} already has a live video (${m.get(old.series.part)!.id})`);
+  for (let p = 1; p < old.series.part; p++) if (!m.has(p)) throw new Error(`Part ${p} has no live video to continue from; redo the whole topic instead`);
+  const topic = { ...withPart(c, old, await topicOf(c, old)), length: old.length ?? ("long" as const) };
+  return runVideo(c, topic, { series: old.series });
+}
+
 /** Lines starting with "lesson:" become rules for every future video; the rest is this video's edit. */
 export function splitNote(note: string): { edit: string; lessons: string[] } {
   const lessons: string[] = [], edit: string[] = [];

@@ -257,14 +257,29 @@ test("list items land in order on their own words (Adonis 3 Dec: 'saying the sec
   const b = { t0: 0, t1: W.length * 0.4, w0: 0, w1: W.length - 1 };
   const at = (w: string) => W.findIndex((x) => x.w.toLowerCase().startsWith(w)) * 0.4 - 0.12;
   const items = ["Search your business", "Pick your listing", "Claim your business"];
-  const cues = itemCues(items, b, W, true)!;
+  const cues = itemCues(items, b, W, true) as number[];
   // before the fix item 3 matched "business" in item 2's sentence and showed while Kobi was still on item 2
   assert.ok(Math.abs(cues[2] - at("claim")) < 1e-9, `item 3 on "claim" (got ${cues[2]})`);
   assert.ok(Math.abs(cues[1] - at("pick")) < 1e-9);
   // item 2 said in other words: lands between items 1 and 3, never after item 3
-  const other = itemCues(["Search your business", "Choose the right one", "Claim your business"], b, W, true)!;
+  const other = itemCues(["Search your business", "Choose the right one", "Claim your business"], b, W, true) as number[];
   assert.ok(other[0] < other[1] && other[1] < other[2], `in order: ${other.join(", ")}`);
   assert.ok(Math.abs(other[2] - at("claim")) < 1e-9);
   // nothing said word for word: the card keeps its own even timing
   assert.equal(itemCues(["Alpha", "Beta"], b, W, true), undefined);
+});
+
+test("E2 (3 Dec): what Kobi counts must match the card; a long command continues on an indented line, not a second '$ '", async () => {
+  const d = sample();
+  d.beats[2].say = "You only need to do two things to find it. Open your site, inspect it, and search for your key."; d.beats[2].keys = ["two"];
+  const det = failing(d).find((c) => c.id === "E2")!.details.join("\n");
+  assert.match(det, /beat 3: Kobi says "two things" but the steps card shows 4/);
+  const ok = sample(); ok.beats[2].card.items = ok.beats[2].card.items.slice(0, 2); ok.beats[2].say = d.beats[2].say; ok.beats[2].keys = ["two"];
+  assert.equal(failing(ok).find((c) => c.id === "E2"), undefined, "two things, two items");
+  const t = sample(); t.beats[6].card = { kind: "terminal", lines: ["$ revoke all on public.reports", "$ from anon, authenticated;"] };
+  assert.match(failing(t).find((c) => c.id === "E2")!.details.join(), /terminal line 2 "\$ from anon, authenticated;" is the rest of the command above/);
+  const cont = sample(); cont.beats[6].card = { kind: "terminal", lines: ["$ revoke all on public.reports", "  from anon, authenticated;", "REVOKE"] };
+  assert.equal(failing(cont).find((c) => c.id === "E2"), undefined);
+  const { extractCommands } = await import("../src/harness/factcheck.ts");
+  assert.deepEqual(extractCommands(cont), ["revoke all on public.reports from anon, authenticated;"], "the lab and fact-check read it as one command");
 });

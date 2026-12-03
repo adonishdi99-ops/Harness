@@ -55,7 +55,8 @@ export const CodeCard = z.object({
 
 export const TerminalCard = z.object({
   kind: z.literal("terminal"),
-  /** Lines starting with "$ " are typed commands; the rest are output. */
+  /** Lines starting with "$ " are typed commands; the rest are output. A line starting with two spaces right after a
+   *  command continues that command (3 Dec: a long SQL command split into two "$ " lines read as two broken ones). */
   lines: z.array(CodeLine.min(1)).min(1).max(7),
 }).strict();
 

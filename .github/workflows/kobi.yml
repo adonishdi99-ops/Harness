@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
       topic:
-        description: "Remake this evergreen topic id (WhatsApp 'redo' on a failed video); empty = the next topic"
+        description: "Remake this evergreen topic id (WhatsApp 'redo' on a failed video), or a failed Part 2 run id (vid_0027: only that part); empty = the next topic"
         required: false
         type: string
         default: ""
@@ -116,7 +116,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # read-only GitHub API calls for repo sources (licence, archived, last push)
           TOPIC: ${{ inputs.topic }}
         run: |
-          if [ -n "$TOPIC" ]; then
+          if [[ "$TOPIC" =~ ^vid_[0-9]{4,}$ ]]; then
+            npx tsx src/harness/cli.ts kobi --remake "$TOPIC"
+          elif [ -n "$TOPIC" ]; then
             [[ "$TOPIC" =~ ^[a-z0-9-]+$ ]] || { echo "topic must be an evergreen id like privacy-policy"; exit 1; }
             npx tsx src/harness/cli.ts kobi --topic "$TOPIC"
           else

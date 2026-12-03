@@ -185,11 +185,14 @@ const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps, hlAt: cueHl }) => {
 
 const Terminal: React.FC<C<"terminal">> = ({ c, P, t }) => {
   // commands type out; output lines appear right after their command finishes
-  let clock = 0.2;
+  // a line starting with two spaces right after a command continues it (3 Dec): typed on, in the command colour
+  let clock = 0.2, inCmd = false;
   const rows = c.lines.map((l) => {
-    const cmd = l.startsWith("$ "), start = clock, len = cmd ? l.length - 2 : 0;
-    clock += cmd ? 0.25 + len * 0.035 : 0.18;
-    return { l, cmd, start, chars: cmd ? Math.floor(clamp((t - start) / (len * 0.035 || 1)) * len) : 0, shown: t >= start };
+    const cmd = l.startsWith("$ "), cont = !cmd && inCmd && /^ {2}\S/.test(l), typed = cmd || cont;
+    inCmd = typed;
+    const start = clock, len = cmd ? l.length - 2 : cont ? l.length : 0;
+    clock += typed ? (cont ? 0.05 : 0.25) + len * 0.035 : 0.18;
+    return { l, cmd, cont, start, chars: typed ? Math.floor(clamp((t - start) / (len * 0.035 || 1)) * len) : 0, shown: t >= start };
   });
   const green = PALETTE.terminalLight;
   return (
@@ -199,8 +202,8 @@ const Terminal: React.FC<C<"terminal">> = ({ c, P, t }) => {
       </div>
       <div style={{ padding: "26px 34px 32px", fontFamily: MONO, fontSize: 36, lineHeight: 1.5, minHeight: 200 }}>
         {rows.filter((r) => r.shown).map((r, i) => (
-          <div key={i} style={{ whiteSpace: "pre", color: r.cmd ? PALETTE.paper : "#B4BCC4" }}>
-            {r.cmd ? <><span style={{ color: green }}>$ </span>{r.l.slice(2, 2 + r.chars)}</> : r.l}
+          <div key={i} style={{ whiteSpace: "pre", color: r.cmd || r.cont ? PALETTE.paper : "#B4BCC4" }}>
+            {r.cmd ? <><span style={{ color: green }}>$ </span>{r.l.slice(2, 2 + r.chars)}</> : r.cont ? r.l.slice(0, r.chars) : r.l}
           </div>
         ))}
         <span style={{ color: green, opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>▍</span>

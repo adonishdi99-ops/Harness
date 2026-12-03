@@ -28,7 +28,7 @@ import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
 import { ideasMessage, Scout } from "./scout.ts";
 import { lengthOf, Topics, type EvergreenTopic, type Topic } from "./topics.ts";
-import { publishPlan } from "./series.ts";
+import { publishPlan, seriesMembers, type SeriesInfo } from "./series.ts";
 
 export type Action = "post" | "redo" | "kill" | "edit" | "make" | "status" | "lesson" | "yes" | "no" | "pick" | "help" | "restyle" | "add-topics" | "skip-topics" | "ideas" | "queue" | "drop" | "move-up" | "move-down" | "next" | "undo" | "ask";
 export type Intent = { action: Action; runId?: string; text: string; understoodBy: "rules" | "model" };
@@ -314,6 +314,16 @@ async function failedRun(store: Store, run: KobiReport, action: string, text: st
   if (action === "kill") {
     topics.record({ id: t.id, title: t.title, kind: t.kind, ...(t.pillar ? { pillar: t.pillar } : {}) } as Topic, run.id, "killed", now);
     return { reply: `Dropped "${t.title}" for good: it won't be made again.${lesson}`, did: `failed ${run.id} → topic killed` };
+  }
+  // a failed Part 2 while Part 1 is still good: remake only Part 2, continuing from Part 1 (not the whole topic)
+  const series = (run as KobiReport & { series?: SeriesInfo }).series;
+  if (series && series.part > 1) {
+    const live = seriesMembers(store, series.group);
+    if ([...Array(series.part - 1)].every((_, i) => live.has(i + 1)) && !live.has(series.part)) {
+      await dispatch("kobi.yml", { topic: run.id });
+      return { reply: `Remaking only Part ${series.part} of "${t.title}" now${why}, continuing from Part ${series.part - 1} (${live.get(series.part - 1)!.id}, kept as it is).${lesson} It comes back here in about 15 min.`,
+        did: `failed ${run.id} → remake Part ${series.part} only` };
+    }
   }
   if (t.kind !== "evergreen") return { reply: `${run.id} was a news topic, and news can't be remade later. Send "make" for a new video.${lesson}`, did: `failed ${run.id}: trending, not remade` };
   if (topics.log().done.some((d) => d.id === t.id && d.status === "killed")) return { reply: `"${t.title}" was dropped with kill, so I won't make it again. Send "make" for a new video.`, did: `failed ${run.id}: topic killed` };

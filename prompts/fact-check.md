@@ -3,7 +3,8 @@ You get the topic, its SOURCE page or pages (when there are any), a COMMAND LAB 
 
 List every checkable technical claim in the draft: what a command, file, setting or product does; defaults;
 names; numbers; steps that are supposed to work; anything a viewer would act on. Read both the spoken "say"
-lines and the card text (terminal lines, code, lists, comparisons). Skip opinions and general advice that
+lines and the card text (terminal lines, code, lists, comparisons; on a terminal card a line starting with two spaces
+continues the "$ " command above it, so read them together as one command). Skip opinions and general advice that
 can't be true or false ("review your diffs", "this saves you pain").
 On "pick" cards (a "save this" list) each item is a claim: that the named tool or step exists as the sources
 describe, that it does what the "does" line says, and any tag ("free", "open source", "built in", "paid").

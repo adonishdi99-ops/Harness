@@ -133,6 +133,17 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   d.beats.forEach((b, i) => {
     const c = b.card, sayWords = new Set(wordsOf(b.say).map(norm));
     if (c.kind === "code" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the card has ${c.lines.length} lines`);
+    // what Kobi counts out loud must be what the card shows (3 Dec, vid_0026: "you need to do two things" over a
+    // three-item card; the third item had no words to land on and showed up out of order)
+    const shown = c.kind === "checklist" || c.kind === "steps" || c.kind === "verdict" ? c.items.length : c.kind === "flow" ? c.nodes.length : 0;
+    if (shown) for (const m of b.say.toLowerCase().matchAll(COUNTED)) {
+      const said = COUNT_WORDS.indexOf(m[1]) >= 0 ? COUNT_WORDS.indexOf(m[1]) : Number(m[1]);
+      if (said !== shown) e2.push(`beat ${i + 1}: Kobi says "${m[0]}" but the ${c.kind} card shows ${shown}: make them match (change the words or the card)`);
+    }
+    if (c.kind === "terminal") c.lines.forEach((l, k) => {
+      if (k > 0 && /^\$ (from|to|on|where|using|values|returning)\b/i.test(l))
+        e2.push(`beat ${i + 1}: terminal line ${k + 1} "${l}" is the rest of the command above, not a new one: start it with two spaces instead of "$ " (or put SQL on a code card)`);
+    });
     if (c.kind === "flow" && c.bad && c.bad > c.nodes.length) e2.push(`beat ${i + 1}: flow "bad" is ${c.bad} but there are ${c.nodes.length} nodes`);
     if (b.chapter && i === 0) e2.push(`beat 1: no chapter on the hook (the tracker shows only dots there)`);
     if (b.chapter && /\b(hook|intro|cta|outro|call to action)\b/i.test(b.chapter)) e2.push(`beat ${i + 1}: chapter "${b.chapter}" is production jargon; name it for the viewer ("THE FIX")`);
@@ -259,6 +270,10 @@ export function timeBeats(d: ExplainerDraft, voice: VoiceData): TimedBeat[] {
     return { ...b, w0, w1, t0: +t0.toFixed(3), t1: +t1.toFixed(3) };
   });
 }
+
+/** E2 count check: "two things", "3 steps" … said over a list/steps/verdict/flow card. */
+const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six"];
+const COUNTED = /\b(two|three|four|five|six|[2-6])\s+(?:quick\s+|simple\s+|easy\s+|key\s+|main\s+|big\s+)?(things|steps|ways|checks|rules|fixes|tips|commands|settings|mistakes|reasons|places|tools|items|moves|parts|questions)\b/g;
 
 /** E11: phrases that make a script sound like a chatbot explaining a concept (prompts/explainer.md lists them). */
 const CHATBOT: [RegExp, string][] = [

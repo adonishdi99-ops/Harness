@@ -31,7 +31,11 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   every token thinking and answer empty; a cut-off answer now says so. (2) Within one run, a model that said "daily
   quota used up" is skipped for the rest of the run, and one that hit a per-minute quota or was busy (503) twice rests
   60 s; skips cost no call (vid_0032 lost 18 of its 30 calls to that). The 30-call budget is unchanged.
-- Tests: `npm test` 159 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- Cloudflare Workers AI added as the last backup for writer and judge (free plan: 10,000 neurons/day, model
+  `@cf/openai/gpt-oss-120b`). Off until Adonis adds the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; then run
+  Actions → llm-check. Cerebras was looked at and skipped: since mid-2026 it is a one-time $5 trial (card needed), not a
+  free tier.
+- Tests: `npm test` 160 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 

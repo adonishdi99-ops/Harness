@@ -40,3 +40,38 @@ export function thenTimes(b: TimedBeat, W: Words): number[] {
   return out;
 }
 
+
+/**
+ * When each item of a card lands (local seconds): the moment Kobi first says one of its words.
+ * Fix (3 Dec, Adonis on the first Phase 2 video: "it was saying the second one, but the third one showed"):
+ *  - words that appear in more than one item ("your", "business") don't count: they can't tell which item he's on;
+ *  - `ordered` cards (lists, flows, chats, compare) never show an item before the one above it (≥ 0.35 s apart);
+ *  - an item he says in other words lands between its neighbours, not in a fixed slot that may come after the next one.
+ * Returns undefined when nothing matched (the card keeps its own even timing). Empty items stay undefined.
+ */
+export function itemCues(items: string[], b: Pick<TimedBeat, "t0" | "t1" | "w0" | "w1">, W: Words, ordered: boolean): (number | undefined)[] | undefined {
+  const dur = b.t1 - b.t0, own = items.map((it) => toks(it)), count = new Map<string, number>();
+  own.forEach((ts) => new Set(ts).forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
+  let from = b.w0;
+  const raw = own.map((ts, k): number | undefined => {
+    if (!items[k]) return undefined;
+    const distinct = ts.filter((t) => count.get(t) === 1), want = new Set(distinct.length ? distinct : ts);
+    for (let i = from; i <= b.w1; i++) if (toks(W[i].w).some((w) => want.has(w))) { from = i + 1; return Math.max(0, W[i].start - b.t0 - 0.12); }
+    return undefined;
+  });
+  if (!ordered) return raw;
+  if (raw.every((x) => x === undefined)) return undefined;
+  const out: number[] = [], GAP = 0.35, n = items.length;
+  for (let i = 0; i < n; i++) {
+    const prev = i ? out[i - 1] : undefined;
+    let at = raw[i];
+    if (at === undefined) {
+      // between the previous item and the next one he does say; after the last match, spread over the rest of the beat
+      const j = raw.findIndex((x, k) => k > i && x !== undefined), p = prev ?? 0.25;
+      const next = j >= 0 ? raw[j]! : Math.max(p + GAP * (n - i), dur * 0.8), steps = (j >= 0 ? j : n) - i + 1;
+      at = prev === undefined && j >= 0 ? Math.min(0.25, next - GAP) : p + (next - p) / steps;
+    }
+    out.push(prev === undefined ? Math.max(0, at) : Math.max(at, prev + GAP));
+  }
+  return out;
+}

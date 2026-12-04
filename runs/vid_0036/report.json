@@ -1,0 +1,263 @@
+{
+  "id": "vid_0036",
+  "briefId": "claude-limit-waste",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-04T17:09:47.830Z",
+  "status": "failed",
+  "topic": {
+    "id": "claude-limit-waste",
+    "title": "Your Claude limit runs out from waste",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "title": "Your Claude limit runs out from waste",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/Graphify-Labs/graphify",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/cheaper-inference/OmniRoute",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1753"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1707"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1574"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1533"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 20 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1753"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1707"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 27 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 2.37s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 33.255s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1574"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1533"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1753"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1707"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47383254542",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Ponytail stops writing code you did not ask for",
+        "verdict": "supported",
+        "why": "Source 1 describes Ponytail as making the AI agent reuse existing code and reduces unnecessary code, stating it \"Stops writing code you did not ask for\"."
+      },
+      {
+        "claim": "Ponytail is open source",
+        "verdict": "supported",
+        "why": "Source 1 shows the repository is licensed MIT, confirming it is open‑source."
+      },
+      {
+        "claim": "Ponytail makes your agent reuse existing code instead of writing hundreds of unnecessary lines",
+        "verdict": "supported",
+        "why": "Source 1 explains Ponytail \"reuses existing code\" and reduces code size (‑53% code), matching the claim."
+      },
+      {
+        "claim": "Graphify maps code into a graph to skip file re‑reads",
+        "verdict": "supported",
+        "why": "Source 2 states Graphify turns a codebase into a queryable knowledge graph so agents can query instead of grepping/re‑reading files."
+      },
+      {
+        "claim": "Graphify turns your repo into a local knowledge graph",
+        "verdict": "supported",
+        "why": "Source 2’s README says Graphify \"turns any codebase… into a queryable knowledge graph\" and runs locally."
+      },
+      {
+        "claim": "Graphify is open source",
+        "verdict": "supported",
+        "why": "Source 2 lists the licence as Apache‑2.0, confirming it is open‑source."
+      },
+      {
+        "claim": "OmniRoute is an AI gateway with caching and token compression",
+        "verdict": "supported",
+        "why": "Source 3 describes OmniRoute as an AI gateway that includes \"caching and token compression\"."
+      },
+      {
+        "claim": "OmniRoute is open source",
+        "verdict": "supported",
+        "why": "Source 3 shows the repository is licensed MIT, confirming it is open‑source."
+      },
+      {
+        "claim": "OmniRoute is free to use",
+        "verdict": "supported",
+        "why": "Source 3 repeatedly emphasizes that OmniRoute is \"free\" and has no paywall."
+      },
+      {
+        "claim": "The three tools stop Claude token waste / prevent running out of prompts",
+        "verdict": "supported",
+        "why": "Source 1 reports a ‑45% token reduction for Ponytail, Source 3 adds token compression, and Source 2 reduces file‑re‑reads, together supporting the claim that they curb Claude token waste."
+      },
+      {
+        "claim": "There are three open‑source tools that stop Claude token waste",
+        "verdict": "supported",
+        "why": "The draft lists exactly three tools (Ponytail, Graphify, OmniRoute) and each is confirmed open‑source in their respective sources."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge after rewrite: average 3.57/5 is under the 4 bar: Hook is generic ('If you keep running out...') and lacks the specific 'waste' angle promised in the topic; make it punchier like 'Your limit dies from waste, not work.'; Voice is too dry and list-like; add a relatable moment or dry humor to match the 'Kobi' persona.; Visuals are static text cards; add dynamic elements like a 'before/after' code line count for Ponytail or a graph animation for Graphify to show the concept.",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_dd516db0a53594a1059031a7"
+  ]
+}

@@ -269,24 +269,54 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1176b10486f6e453f81aba",
-        "status": "scheduled",
-        "dueAt": "2026-12-04T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-03T20:30:01.187Z",
+        "sentAt": "2026-12-03T20:33:20.825Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7715178190188137736",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0
+        },
+        "metricsAt": "2026-12-04T08:08:31.362Z"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b1176b2856820aba05cd265",
-        "status": "scheduled",
-        "dueAt": "2026-12-04T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-04T00:00:00.000Z",
+        "sentAt": "2026-12-04T00:02:51.562Z",
+        "link": "https://www.instagram.com/reel/DggXrkYKYsE/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1176b30e91d24230cf0280",
-        "status": "scheduled",
-        "dueAt": "2026-12-04T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-04T00:00:00.000Z",
+        "sentAt": "2026-12-04T00:00:38.414Z",
+        "link": "https://www.youtube.com/shorts/XYAKfbyeyc0",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0
+        },
+        "metricsAt": "2026-12-04T08:08:31.362Z"
       }
     ],
-    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0033-Jvixz3LMgThWqIDRD4jhs14U7a0uZs.mp4"
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0033-Jvixz3LMgThWqIDRD4jhs14U7a0uZs.mp4",
+    "blobDeleted": true,
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ]
   }
 }

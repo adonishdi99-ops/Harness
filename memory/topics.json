@@ -318,6 +318,15 @@
       "kind": "evergreen",
       "runId": "vid_0037",
       "at": "2026-12-04T17:14:30.627Z",
+      "status": "edited",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "claude-limit-waste",
+      "title": "Your Claude limit runs out from waste",
+      "kind": "evergreen",
+      "runId": "vid_0038",
+      "at": "2026-12-04T17:35:23.395Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
     }

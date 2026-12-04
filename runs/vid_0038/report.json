@@ -1,0 +1,247 @@
+{
+  "id": "vid_0038",
+  "briefId": "claude-limit-waste",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-04T17:35:23.395Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-limit-waste",
+    "title": "Your Claude limit runs out from waste",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "format": "list",
+    "source": {
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "title": "Your Claude limit runs out from waste",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/Graphify-Labs/graphify",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/cheaper-inference/OmniRoute",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1753"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1707"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 422 {\"error\":{\"message\":\"input rejected by content safety screening\"}}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1574"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 400 {\"message\":\"Failed to deserialize the JSON body into the target type: unexpected end of hex escape at line 1 column 1533"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 21 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47388465000",
+  "editOf": {
+    "runId": "vid_0037",
+    "note": "introduce what is about to be listed before listing\nSay, \"Here are three plugins that help cut that waste\"\nOr something in that line",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Ponytail forces your agent to write only what is necessary, cutting tokens and unnecessary code",
+        "verdict": "supported",
+        "why": "Source 1 describes Ponytail 5 as reducing code (-53%) and tokens (-45%) and says it writes only what the task needs."
+      },
+      {
+        "claim": "Ponytail \"Write only what the task needs\"",
+        "verdict": "supported",
+        "why": "Source 1 explicitly states Ponytail writes only what the task needs and never cuts validation, error handling, security, or accessibility."
+      },
+      {
+        "claim": "Graphify maps your codebase locally into a knowledge graph",
+        "verdict": "supported",
+        "why": "Source 2 says Graphify turns any codebase into a queryable knowledge graph and maps the entire project locally."
+      },
+      {
+        "claim": "Graphify allows your assistant to query concepts instead of grepping files",
+        "verdict": "supported",
+        "why": "Source 2 explains you can query the graph instead of grepping through files."
+      },
+      {
+        "claim": "Graphify \"Query a local graph instead of reading files\"",
+        "verdict": "supported",
+        "why": "Source 2 describes the tool as a local, deterministic AST‑based graph you query rather than reading files."
+      },
+      {
+        "claim": "Graphify uses no vector store",
+        "verdict": "supported",
+        "why": "Source 2 explicitly states Graphify is not a vector index and has no embeddings or vector store."
+      },
+      {
+        "claim": "OmniRoute is a free AI gateway",
+        "verdict": "supported",
+        "why": "Source 3 calls OmniRoute \"The Free AI Gateway\" and notes everything is free with no paywall."
+      },
+      {
+        "claim": "OmniRoute provides smart routing",
+        "verdict": "supported",
+        "why": "Source 3 lists \"smart routing\" among its features."
+      },
+      {
+        "claim": "OmniRoute provides caching",
+        "verdict": "supported",
+        "why": "Source 3 includes caching as a core feature."
+      },
+      {
+        "claim": "OmniRoute provides fallbacks across provider free tiers",
+        "verdict": "supported",
+        "why": "Source 3 mentions quota‑aware fallback and aggregation of free‑tier providers."
+      },
+      {
+        "claim": "OmniRoute is open source",
+        "verdict": "supported",
+        "why": "Source 3 states the licence is MIT, confirming it is open source."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Ponytail name case may not match exact source page name (source uses \"ponytail\")",
+      "Only OmniRoute is tagged as open source; Ponytail and Graphify are also open source per their repos and could be tagged for consistency",
+      "Consider adding the concrete savings numbers from Ponytail’s README (e.g., -45% tokens) to strengthen the “save this” value"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.54,
+    "transcriptMatch": 0.979,
+    "transcript": "Your clod limit doesn't run out from hard work. It runs out from waste. Here are three tools that help cut that waste. First, Ponytail. It forces your agent to write only what is necessary, cutting tokens and unnecessary code. Two, Graphify. It maps your codebase locally into a knowledge graph, so your assistant queries concepts instead of grapping files. Three, OmniRoute. It is a free AI gateway with smart routing, caching, and fallbacks across provider-free tiers. Save this for your next dev session and tell me in the comments which tool you will try first."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0038/video.mp4",
+    "runs/vid_0038/preview.mp4",
+    "runs/vid_0038/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkZDQ0RDM0IxQzU0NUFBOEEwMAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjdCNTUyMzgzNjMxMzk5ODE4QQA="
+  ]
+}

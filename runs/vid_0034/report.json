@@ -1,0 +1,334 @@
+{
+  "id": "vid_0034",
+  "briefId": "claude-design-plugins",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-04T08:42:59.479Z",
+  "status": "failed",
+  "topic": {
+    "id": "claude-design-plugins",
+    "title": "Make Claude design like a designer",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "format": "countdown",
+    "source": {
+      "url": "https://github.com/Nutlope/hallmark",
+      "title": "Make Claude design like a designer",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/Nutlope/hallmark",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/heydamir/unslop",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/facebook/astryx",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/21st-dev/magic-mcp",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6861 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 18 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 35.505s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 26 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47299782684",
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude plugin install unslop --marketplace heydamir/unslop",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "npx @21st-dev/cli@latest init --client claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Astryx is Meta's open source design system",
+        "verdict": "supported",
+        "why": "Source 3: GitHub repo meta/astryx, description 'An open source design system that grew inside Meta'"
+      },
+      {
+        "claim": "Astryx ships over a hundred accessible React components",
+        "verdict": "supported",
+        "why": "Source 3: 'It ships 150+ accessible components'"
+      },
+      {
+        "claim": "Both people and AI assistants (Claude) can build with Astryx",
+        "verdict": "supported",
+        "why": "Source 3: 'both people and AI assistants build with the same tooling'"
+      },
+      {
+        "claim": "Astryx requires React 19+",
+        "verdict": "supported",
+        "why": "Source 3: 'Astryx requires React 19 or later'"
+      },
+      {
+        "claim": "Hallmark lints pages in a real browser against AI tells",
+        "verdict": "supported",
+        "why": "Source 1: 'lints the result in a real browser against the tells that read as machine-made'"
+      },
+      {
+        "claim": "Hallmark has fifty themes",
+        "verdict": "supported",
+        "why": "Source 1: 'Fifty themes' in description and 'Fifty themes.' in v2 features"
+      },
+      {
+        "claim": "Hallmark themes are materials with their own components and texture",
+        "verdict": "supported",
+        "why": "Source 1: 'Each is a material (paper, type, colour, surfaces, its own components and texture)'"
+      },
+      {
+        "claim": "unslop redesigns AI-looking UI pass by pass like a designer doing a redline review",
+        "verdict": "supported",
+        "why": "Source 2: 'fixes the screen pass by pass like a designer doing a redline review'"
+      },
+      {
+        "claim": "unslop installs in Claude Code via 'claude plugin install unslop --marketplace heydamir/unslop'",
+        "verdict": "supported",
+        "why": "Source 2 shows exactly this command for Claude Code installation"
+      },
+      {
+        "claim": "unslop works on local projects and live sites",
+        "verdict": "supported",
+        "why": "Source 2: 'on dashboards, apps and landing pages, and even on a live site when all you have is a link'"
+      },
+      {
+        "claim": "21st MCP connects Claude via Model Context Protocol",
+        "verdict": "supported",
+        "why": "Source 4: 'Magic MCP is now the 21st MCP' and shows MCP server configuration"
+      },
+      {
+        "claim": "21st MCP searches 10,000+ React and Tailwind components",
+        "verdict": "supported",
+        "why": "Source 4: 'search 10,000+ React/Tailwind components'"
+      },
+      {
+        "claim": "21st MCP works directly in your editor",
+        "verdict": "supported",
+        "why": "Source 4: 'right from your editor'"
+      },
+      {
+        "claim": "21st MCP installs via 'npx @21st-dev/cli@latest init --client claude'",
+        "verdict": "supported",
+        "why": "Source 4 shows exactly this command"
+      },
+      {
+        "claim": "All four tools are free to use (Astryx MIT, Hallmark MIT, unslop CC-BY-4.0, 21st MCP ISC)",
+        "verdict": "supported",
+        "why": "Source 1: MIT licence; Source 2: CC-BY-4.0 licence; Source 3: MIT licence; Source 4: ISC licence — all permissive free licences"
+      },
+      {
+        "claim": "Astryx tag 'open source' is accurate",
+        "verdict": "supported",
+        "why": "Source 3: MIT licence, explicitly 'open source design system'"
+      },
+      {
+        "claim": "Hallmark tag 'open source' is accurate",
+        "verdict": "supported",
+        "why": "Source 1: MIT licence"
+      },
+      {
+        "claim": "unslop tag 'free' is accurate",
+        "verdict": "supported",
+        "why": "Source 2: CC-BY-4.0 licence permits free use including commercial"
+      },
+      {
+        "claim": "21st MCP tag 'free' is accurate",
+        "verdict": "supported",
+        "why": "Source 4: ISC licence permits free use including commercial"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge after rewrite: average 3.57/5 is under the 4 bar: Missing install instructions for Astryx (npm package) and Hallmark (skill) — topic requires install steps for each tool; Concept card (beat 2) is a generic text list with sparkles icon, not a visual; Voice leans textbook in places (e.g., 'Reach for Meta's open source design system when you need…') with no dry humor or relatable moment beyond the opening; Only 2 of 4 tools get terminal install cards; Astryx and Hallmark installs omitted entirely; Hallmark card says 'fifty custom themes' but source says 'fifty themes' (custom is a separate mode)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_56f175fece6e1e53089d4f7b"
+  ]
+}

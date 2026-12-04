@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 165,
-    "last": "E2: beat 7: key \"test suite\" is not a word in its \"say\" line"
+    "count": 168,
+    "last": "E10: beat 1 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards"
   },
   "json": {
     "count": 14,

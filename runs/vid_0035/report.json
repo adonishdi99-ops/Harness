@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-04T13:29:26.824Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-design-plugins",
     "title": "Make Claude design like a designer",
@@ -277,5 +277,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjE0NDI1ODcxRjc2RTVCNDc0NwA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjJGQjAzNDkwQkEwRTdCNDRCQQA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-04T14:01:46.948Z"
+  }
 }

@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-04T17:35:23.395Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-limit-waste",
     "title": "Your Claude limit runs out from waste",
@@ -243,5 +243,10 @@
   "whatsappMessageIds": [
     "wa_e8b23a5f88d9848067ea927c",
     "wa_7b705a7fac0563b0d8db6725"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-04T17:44:39.241Z"
+  }
 }

@@ -1,0 +1,178 @@
+{
+  "topic": "Make Claude design like a designer",
+  "keyword": "Claude Code",
+  "beats": [
+    {
+      "say": "You asked Claude Code for a design, and it gave you a generic template. Here are four add-ons to fix it.",
+      "card": {
+        "kind": "hook",
+        "title": "Make Claude design like a pro",
+        "kicker": "Stop AI UI slop"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "Code"
+      ]
+    },
+    {
+      "say": "Four. Astryx. Reach for this open source Meta design system when you need standard React components instead of Claude winging layout code.",
+      "card": {
+        "kind": "pick",
+        "name": "Astryx",
+        "does": "Meta design system built for AI agents",
+        "icon": "package",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Astryx",
+        "Meta"
+      ],
+      "chapter": "FOUR",
+      "then": {
+        "chips": [
+          "accessible UI",
+          "React components"
+        ]
+      }
+    },
+    {
+      "say": "Install the package, and both you and Claude build from the exact same accessible component library.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npm install @astryxdesign/core"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Install",
+        "library"
+      ]
+    },
+    {
+      "say": "Three. unslop. Reach for it when your app already works, but looks like a generic vibecoded AI prototype.",
+      "card": {
+        "kind": "pick",
+        "name": "unslop",
+        "does": "Redesigns AI looking UI pass by pass",
+        "icon": "sparkles",
+        "tag": "free"
+      },
+      "kobi": "auto",
+      "keys": [
+        "unslop",
+        "vibecoded"
+      ],
+      "chapter": "THREE",
+      "then": {
+        "stamp": "NO MORE GLOWS"
+      }
+    },
+    {
+      "say": "Install it as a plugin, and it strips away purple glows, emoji labels, and shouty headings pass by pass.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude plugin install unslop",
+          "  --marketplace heydamir/unslop"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "plugin",
+        "glows"
+      ]
+    },
+    {
+      "say": "Two. Hallmark. Reach for this design skill when you want your app to have a specific material theme from day one.",
+      "card": {
+        "kind": "pick",
+        "name": "Hallmark",
+        "does": "Design skill with fifty distinct materials",
+        "icon": "wrench",
+        "tag": "free"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Hallmark",
+        "theme"
+      ],
+      "chapter": "TWO",
+      "then": {
+        "chips": [
+          "fifty themes",
+          "no AI slop"
+        ]
+      }
+    },
+    {
+      "say": "It picks from material themes like paper or slate, lints against AI design tells, and enforces a hard visual floor.",
+      "card": {
+        "kind": "concept",
+        "icon": "sparkles",
+        "word": "Hallmark",
+        "sub": "Redesign pages with custom themes",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "themes",
+        "floor"
+      ]
+    },
+    {
+      "say": "And the last one: Magic MCP. This is the add-on most people miss.",
+      "card": {
+        "kind": "pick",
+        "name": "Magic MCP",
+        "does": "Search UI components right in Claude",
+        "icon": "search",
+        "tag": "free"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Magic",
+        "MCP"
+      ],
+      "chapter": "THE BEST ONE"
+    },
+    {
+      "say": "Run the setup command, and Claude can search thousands of React and Tailwind components directly inside your editor.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx @21st-dev/cli@latest init",
+          "  --client claude"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "search",
+        "components"
+      ],
+      "then": {
+        "stamp": "REAL COMPONENTS"
+      }
+    },
+    {
+      "say": "Stop shipping generic AI interfaces today. Which one of these are you trying first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which UI add-on would you try first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "interfaces",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Make Claude Code design like a pro developer.\n4 free add-ons that stop Claude making generic UI slop.\nWhich add-on would you try first? 👇\n#claudecode #vibecoding #uidesign #frontend #webdev",
+    "instagram": "Make Claude Code design like a pro developer.\n4 free add-ons that stop Claude making generic UI slop.\nWhich UI add-on would you try first?\n#claudecode #vibecoding #uidesign #frontend #webdev",
+    "x": "Make Claude Code design like a pro developer.\nStop shipping generic purple gradient AI components:"
+  }
+}

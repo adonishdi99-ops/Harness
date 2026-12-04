@@ -293,6 +293,15 @@
       "at": "2026-12-04T08:42:59.479Z",
       "status": "failed",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "claude-design-plugins",
+      "title": "Make Claude design like a designer",
+      "kind": "evergreen",
+      "runId": "vid_0035",
+      "at": "2026-12-04T13:29:26.824Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

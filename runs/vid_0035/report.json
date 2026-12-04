@@ -1,0 +1,281 @@
+{
+  "id": "vid_0035",
+  "briefId": "claude-design-plugins",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-04T13:29:26.824Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-design-plugins",
+    "title": "Make Claude design like a designer",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "format": "countdown",
+    "source": {
+      "url": "https://github.com/Nutlope/hallmark",
+      "title": "Make Claude design like a designer",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/Nutlope/hallmark",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/heydamir/unslop",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/facebook/astryx",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/21st-dev/magic-mcp",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47344062089",
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npm install @astryxdesign/core",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npm\")"
+      },
+      {
+        "cmd": "claude plugin install unslop --marketplace heydamir/unslop",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "npx @21st-dev/cli@latest init --client claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Astryx is an open source Meta design system built for AI agents",
+        "verdict": "supported",
+        "why": "Source 3: 'An open source design system that's fully customizable and built for how we build now: by people and the agents working alongside them.' and 'Astryx is an open source design system that grew inside Meta over the last eight years.' License MIT."
+      },
+      {
+        "claim": "Astryx provides accessible React components",
+        "verdict": "supported",
+        "why": "Source 3: 'It ships 150+ accessible components' and 'Built on React 19+ and StyleX'."
+      },
+      {
+        "claim": "Install Astryx with: npm install @astryxdesign/core",
+        "verdict": "supported",
+        "why": "Source 3 shows npm package @astryxdesign/core; command matches."
+      },
+      {
+        "claim": "unslop redesigns AI-looking UI pass by pass, stripping purple glows, emoji labels, shouty headings",
+        "verdict": "supported",
+        "why": "Source 2: 'turns vibecoded, AI-looking UI into a designed interface... finds the slop first, the purple gradients, glows, emoji labels, shouty copy and uneven spacing, then sets a direction from your product and fixes the screen pass by pass'."
+      },
+      {
+        "claim": "unslop is free (CC-BY-4.0 license)",
+        "verdict": "supported",
+        "why": "Source 2: licence CC-BY-4.0, a free license."
+      },
+      {
+        "claim": "Install unslop with: claude plugin install unslop --marketplace heydamir/unslop",
+        "verdict": "supported",
+        "why": "Source 2 gives exactly that command for Claude Code."
+      },
+      {
+        "claim": "Hallmark is a design skill with fifty distinct material themes",
+        "verdict": "supported",
+        "why": "Source 1: 'fifty themes', 'Fifty themes.', 'fifty materials', 'Each is a material (paper, type, colour, surfaces, its own components and texture)'."
+      },
+      {
+        "claim": "Hallmark lints against AI design tells and enforces a hard visual floor",
+        "verdict": "supported",
+        "why": "Source 1: 'lints the result in a real browser against the tells that read as machine-made' and 'The Floor never ships (contrast, focus, reduced motion, invented facts, a broken phone layout)'."
+      },
+      {
+        "claim": "Hallmark is free (MIT license)",
+        "verdict": "supported",
+        "why": "Source 1: licence MIT."
+      },
+      {
+        "claim": "Magic MCP (21st MCP) lets Claude search thousands of React/Tailwind components",
+        "verdict": "supported",
+        "why": "Source 4: 'search 10,000+ React/Tailwind components... right from your editor' and works with Claude Code via the 21st CLI."
+      },
+      {
+        "claim": "Magic MCP is free (ISC license)",
+        "verdict": "supported",
+        "why": "Source 4: licence ISC, a free license."
+      },
+      {
+        "claim": "Install Magic MCP with: npx @21st-dev/cli@latest init --client claude",
+        "verdict": "supported",
+        "why": "Source 4 gives exactly that command for Claude Code."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"Claude Code\" is not a word in its \"say\" line",
+          "E2: beat 1: key \"purple gradient\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"fifty themes\" is not a word in its \"say\" line",
+          "E2: beat 8: key \"Magic MCP\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 4,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Hallmark install command missing (source excerpt doesn't include it; either add a note or drop the install beat)",
+      "\"paper or slate\" cited as Hallmark theme examples — source lists named themes like Dusk Closewise, Cobalt Relay, not generic materials",
+      "Two Hallmark cards back-to-back (pick then concept) feels repetitive; merge or cut one",
+      "COUNTDOWN payoff debatable: Magic MCP as \"most missed\" vs Hallmark's 50 themes + redesign/audit or Unslop's live-site fix — judge will check honesty",
+      "Chapter name \"THE BEST ONE\" reads meta; use a natural label like \"LAST\" or the tool name"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 64.99,
+    "transcriptMatch": 0.995,
+    "transcript": "Okay, so you asked Claude Code for a design, and it gave you a generic template. Here are four add-ons to fix it. Four, asterisks. Reach for this open-source meta design system when you need standard React components instead of Claude winging layout code. Install the package, and both you and Claude build from the exact same accessible component library. Three, unslop. Reach for it when your app already works but looks like a generic vibe-coded AI prototype. Install it as a plug-in, and it strips away purple glows, emoji labels, and shouty headings, pass by pass. Two, Hallmark. Reach for this design skill when you want your app to have a specific material theme from day one. It picks from material themes like paper or slate, lints against AI design tells, and enforces a hard visual floor. And the last one, Magic MCP. This is the add-on most people miss. run the setup command, and Claude can search thousands of React and Tailwind components directly inside your editor. Stop shipping generic AI interfaces today. Which one of these are you trying first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0035/video.mp4",
+    "runs/vid_0035/preview.mp4",
+    "runs/vid_0035/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjE0NDI1ODcxRjc2RTVCNDc0NwA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjJGQjAzNDkwQkEwRTdCNDRCQQA="
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "topic": "Your Claude limit runs out from waste",
+  "keyword": "Claude limit",
+  "beats": [
+    {
+      "say": "Your Claude limit doesn't run out from hard work. It runs out from waste. Here are three tools that help cut that waste.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop wasting your Claude limit",
+        "kicker": "3 tools that cut AI waste"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "limit",
+        "waste"
+      ]
+    },
+    {
+      "say": "First, Ponytail. It forces your agent to write only what is necessary, cutting tokens and unnecessary code.",
+      "card": {
+        "kind": "pick",
+        "name": "Ponytail",
+        "does": "Write only what the task needs",
+        "icon": "code"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Ponytail",
+        "tokens",
+        "code"
+      ],
+      "chapter": "CUT WASTED TOKENS",
+      "then": {
+        "chips": [
+          "cuts extra code",
+          "saves tokens"
+        ]
+      }
+    },
+    {
+      "say": "Two, Graphify. It maps your codebase locally into a knowledge graph so your assistant queries concepts instead of grepping files.",
+      "card": {
+        "kind": "pick",
+        "name": "Graphify",
+        "does": "Query a local graph instead of reading files",
+        "icon": "database"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Graphify",
+        "graph",
+        "queries"
+      ],
+      "chapter": "LOCAL CONTEXT",
+      "then": {
+        "chips": [
+          "local graph",
+          "no vector store"
+        ]
+      }
+    },
+    {
+      "say": "Three, OmniRoute. It is a free AI gateway with smart routing, caching, and fallbacks across provider free tiers.",
+      "card": {
+        "kind": "pick",
+        "name": "OmniRoute",
+        "does": "Smart routing, caching, and free tiers",
+        "icon": "cloud",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "OmniRoute",
+        "routing",
+        "caching"
+      ],
+      "chapter": "SMART ROUTING",
+      "then": {
+        "chips": [
+          "caching & routing",
+          "free tiers"
+        ]
+      }
+    },
+    {
+      "say": "Save this for your next dev session, and tell me in the comments which tool you will try first.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next session"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "session",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop wasting your Claude limit on AI waste.\n3 open-source tools that cut wasted AI tokens in your workflow.\nWhich tool will you try first?\n#claudecode #aicoding #devtools #opensource",
+    "instagram": "Stop wasting your Claude limit on AI waste.\n3 open-source tools to stop your AI assistant wasting tokens on extra code and file reads.\nSave this for your next session. Which tool will you try first?\n#claudecode #aicoding #devtools #opensource",
+    "x": "Stop wasting your Claude limit on AI waste.\n3 open-source tools that cut wasted tokens in your workflow:\n#claudecode #devtools"
+  }
+}

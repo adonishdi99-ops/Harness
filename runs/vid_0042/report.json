@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-05T08:42:51.187Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "design-inspiration",
     "title": "Where good-looking sites get their ideas",
@@ -196,5 +196,10 @@
   "whatsappMessageIds": [
     "wa_6d71574af6b5a0c32fb90c52",
     "wa_ffb62301e1bb534484d8c273"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-05T09:23:50.166Z"
+  }
 }

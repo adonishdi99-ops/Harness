@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-05T17:18:37.997Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "rate-limiting",
     "title": "One user can burn your AI budget",
@@ -188,5 +188,10 @@
   "whatsappMessageIds": [
     "wa_ff95966c2aeac112a36389e9",
     "wa_4f6219254b14adb76b882136"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-05T17:47:21.693Z"
+  }
 }

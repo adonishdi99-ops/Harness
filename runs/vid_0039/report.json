@@ -1,0 +1,253 @@
+{
+  "id": "vid_0039",
+  "briefId": "before-you-publish",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-04T23:59:03.618Z",
+  "status": "failed",
+  "topic": {
+    "id": "before-you-publish",
+    "title": "Do this before you publish your site",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "format": "countdown",
+    "source": {
+      "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+      "title": "Do this before you publish your site",
+      "site": "developers.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 17,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47450830700",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Add a favicon link tag to your header.",
+        "verdict": "supported",
+        "why": "Source 1 explicitly instructs: 'Add a <link> tag to the header of your home page with the following syntax: <link rel=\"icon\" href=\"/path/to/favicon.ico\">'."
+      },
+      {
+        "claim": "Without a favicon, your browser tab shows a default icon, making your link look unfinished.",
+        "verdict": "unsupported",
+        "why": "Source 1 discusses favicon eligibility in Google Search results, not browser tab behavior. It does not mention default browser tab icons."
+      },
+      {
+        "claim": "Favicon replaces the default blank tab icon.",
+        "verdict": "unsupported",
+        "why": "The pick card's 'does' line refers to browser tab icon, but Source 1 only covers favicon display in search results."
+      },
+      {
+        "claim": "Set a concise title element on every page.",
+        "verdict": "supported",
+        "why": "Source 2 states: 'Make sure every page on your site has a title specified in the <title> element.'"
+      },
+      {
+        "claim": "Leaving titles as untitled or home makes your browser tabs look generic and confuses users.",
+        "verdict": "unsupported",
+        "why": "Source 2 warns against vague descriptors like 'Home' for title links in search results, but does not mention browser tabs or user confusion."
+      },
+      {
+        "claim": "<title> element names your tab and main search link.",
+        "verdict": "unsupported",
+        "why": "Source 2 describes the title element's role in search result title links, but does not mention browser tab naming."
+      },
+      {
+        "claim": "Provide a meta description tag.",
+        "verdict": "supported",
+        "why": "Source 3 recommends using the meta description tag to improve the quality of snippets shown in search results."
+      },
+      {
+        "claim": "If you skip meta description, search engines auto-generate a snippet from random body text that looks ugly in search.",
+        "verdict": "contradicted",
+        "why": "Source 3 explains snippets are automatically created from page content that best matches the user's query, not from 'random body text', and does not characterize them as 'ugly'."
+      },
+      {
+        "claim": "Meta description tag controls search result preview text.",
+        "verdict": "supported",
+        "why": "Source 3 states Google may use the meta description tag as the snippet in search results if it accurately reflects the page content."
+      },
+      {
+        "claim": "Create a sitemap file.",
+        "verdict": "supported",
+        "why": "Source 4 defines a sitemap as a file that provides information about pages and helps search engines crawl more efficiently."
+      },
+      {
+        "claim": "If your pages aren't linked clearly, search engines can miss deep parts of your site entirely.",
+        "verdict": "supported",
+        "why": "Source 4 says Google can usually discover most of a site if pages are properly linked, implying poor linking can cause deep pages to be missed, and that sitemaps help with large or complex sites."
+      },
+      {
+        "claim": "Sitemap helps search engines discover pages.",
+        "verdict": "supported",
+        "why": "Source 4 states a sitemap tells search engines which files are important and that submitting a sitemap improves crawling of large or complex sites."
+      }
+    ],
+    "problems": [
+      "not in the source: \"Without a favicon, your browser tab shows a default icon, making your link look unfinished.\" (Source 1 discusses favicon eligibility in Google Search results, not browser tab behavior. It does not mention default browser tab icons.)",
+      "not in the source: \"Favicon replaces the default blank tab icon.\" (The pick card's 'does' line refers to browser tab icon, but Source 1 only covers favicon display in search results.)",
+      "not in the source: \"Leaving titles as untitled or home makes your browser tabs look generic and confuses users.\" (Source 2 warns against vague descriptors like 'Home' for title links in search results, but does not mention browser tabs or user confusion.)",
+      "not in the source: \"<title> element names your tab and main search link.\" (Source 2 describes the title element's role in search result title links, but does not mention browser tab naming.)",
+      "WRONG: \"If you skip meta description, search engines auto-generate a snippet from random body text that looks ugly in search.\" (Source 3 explains snippets are automatically created from page content that best matches the user's query, not from 'random body text', and does not characterize them as 'ugly'.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Without a favicon, your browser tab shows a default icon, making your link look unfinished.\" (Source 1 discusses favicon eligibility in Google Search results, not browser tab behavior. It does not mention default browser tab icons.); not in the source: \"Favicon replaces the default blank tab icon.\" (The pick card's 'does' line refers to browser tab icon, but Source 1 only covers favicon display in search results.); not in the source: \"Leaving titles as untitled or home makes your browser tabs look generic and confuses users.\" (Source 2 warns against vague descriptors like 'Home' for title links in search results, but does not mention browser tabs or user confusion.); not in the source: \"<title> element names your tab and main search link.\" (Source 2 describes the title element's role in search result title links, but does not mention browser tab naming.); WRONG: \"If you skip meta description, search engines auto-generate a snippet from random body text that looks ugly in search.\" (Source 3 explains snippets are automatically created from page content that best matches the user's query, not from 'random body text', and does not characterize them as 'ugly'.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_5a7539c94dcc3dc08fb0c355"
+  ]
+}

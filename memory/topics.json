@@ -329,6 +329,15 @@
       "at": "2026-12-04T17:35:23.395Z",
       "status": "approved",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "before-you-publish",
+      "title": "Do this before you publish your site",
+      "kind": "evergreen",
+      "runId": "vid_0039",
+      "at": "2026-12-04T23:59:03.618Z",
+      "status": "failed",
+      "pillar": "after-launch"
     }
   ]
 }

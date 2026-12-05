@@ -1,0 +1,114 @@
+{
+  "topic": "One user can burn your AI budget",
+  "keyword": "AI budget",
+  "beats": [
+    {
+      "say": "Without limits on your backend, one client can run a script and completely burn your AI budget in minutes.",
+      "card": {
+        "kind": "hook",
+        "title": "Protect your AI budget",
+        "kicker": "Backend security tip"
+      },
+      "kobi": "auto",
+      "keys": [
+        "AI",
+        "budget"
+      ]
+    },
+    {
+      "say": "Every request hits your third party API provider. A simple automated script floods your route, causing massive resource starvation and huge cloud bills.",
+      "card": {
+        "kind": "flow",
+        "title": "Unchecked API calls",
+        "nodes": [
+          {
+            "icon": "user",
+            "label": "attacker"
+          },
+          {
+            "icon": "bolt",
+            "label": "script"
+          },
+          {
+            "icon": "server",
+            "label": "your backend"
+          },
+          {
+            "icon": "money",
+            "label": "cloud bill"
+          }
+        ],
+        "bad": 3
+      },
+      "kobi": "auto",
+      "keys": [
+        "third",
+        "party"
+      ],
+      "chapter": "THE RISK"
+    },
+    {
+      "say": "First, add rate limiting. Limit and throttle how often a single client or user can hit your route within a defined timeframe.",
+      "card": {
+        "kind": "compare",
+        "bad": "Unlimited requests per client",
+        "good": "Strict rate limiting per user",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "rate",
+        "limiting"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Next, configure spending limits with your service providers. If they do not support hard caps, set up real time billing alerts instead.",
+      "card": {
+        "kind": "verdict",
+        "title": "Provider controls",
+        "items": [
+          {
+            "text": "Hard spending limits",
+            "ok": true
+          },
+          {
+            "text": "Real time billing alerts",
+            "ok": true
+          },
+          {
+            "text": "No spending cap",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "spending",
+        "limits"
+      ],
+      "then": {
+        "stamp": "HARD CAP"
+      }
+    },
+    {
+      "say": "Have you set up rate limits on your endpoints yet? Tell me how you protect your routes in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "How do you protect your AI routes?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "protect",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How one unthrottled script can burn your AI budget.\nProtect your backend with rate limits and provider spending caps.\nHow do you protect your AI routes? Tell me below 👇\n#webdev #codingtips #saas #apisecurity",
+    "instagram": "How one unthrottled script can burn your AI budget.\nProtect your backend with rate limits and provider spending caps.\nHow do you protect your AI routes? Tell me in the comments.\n#webdev #codingtips #saas #apisecurity",
+    "x": "How one unthrottled script can burn your AI budget:\nWithout rate limiting, automated requests can drain your cloud budget in minutes."
+  }
+}

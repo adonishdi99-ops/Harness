@@ -374,6 +374,15 @@
       "at": "2026-12-05T13:29:33.174Z",
       "status": "in-progress",
       "pillar": "clients"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "One user can burn your AI budget",
+      "kind": "evergreen",
+      "runId": "vid_0044",
+      "at": "2026-12-05T17:18:37.997Z",
+      "status": "awaiting-review",
+      "pillar": "ship-safe"
     }
   ]
 }

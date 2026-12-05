@@ -1,0 +1,90 @@
+{
+  "topic": "Your AI writes yesterday's web code",
+  "keyword": "Modern Web Guidance",
+  "beats": [
+    {
+      "say": "Your AI assistant loves writing yesterday's web code with heavy extra libraries and old JavaScript workarounds.",
+      "card": {
+        "kind": "hook",
+        "title": "Modern Web Guidance",
+        "kicker": "Vibe coders"
+      },
+      "kobi": "auto",
+      "keys": [
+        "yesterday's",
+        "web"
+      ]
+    },
+    {
+      "say": "That's because models learned from years of outdated code. They often miss built-in browser features for dialogs, animations, and accessibility.",
+      "card": {
+        "kind": "concept",
+        "icon": "bug",
+        "word": "OLD TRICKS",
+        "sub": "Outdated patterns and extra packages",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "models",
+        "outdated"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "So Google built Modern Web Guidance. It plugs modern web standards and browser data straight into your coding agent.",
+      "card": {
+        "kind": "concept",
+        "icon": "sparkles",
+        "word": "MODERN WEB",
+        "sub": "Teaches AI native browser features",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Modern",
+        "Web"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Just run one terminal command to give your AI current web platform skills and let it scan your codebase for upgrades.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx modern-web-guidance@latest",
+          "  install"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "terminal",
+        "command"
+      ],
+      "then": {
+        "chips": [
+          "scans codebase",
+          "cross-browser"
+        ]
+      }
+    },
+    {
+      "say": "Save this for your next project, or try running the scan on your app today.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save for your next project"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "today"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Upgrade your coding AI with Modern Web Guidance. Stop letting AI write outdated web code when modern browsers have native features.\nSave this command for your next project 👇\n#claudecode #aicoding #webdev #frontend #devtools",
+    "instagram": "Upgrade your coding AI with Modern Web Guidance. Stop letting AI write outdated web code when modern browsers have native features.\nSave this command for your next project 👇\n#webdev #aicoding #frontend #devtools #claudecode",
+    "x": "Upgrade your coding AI with Modern Web Guidance. Stop letting AI write outdated web code when browsers have native features:"
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "id": "vid_0040",
+  "briefId": "before-you-publish",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T01:29:15.111Z",
+  "status": "failed",
+  "topic": {
+    "id": "before-you-publish",
+    "title": "Do this before you publish your site",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "format": "countdown",
+    "source": {
+      "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+      "title": "Do this before you publish your site",
+      "site": "developers.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6527 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 17 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 35.3325s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    }
+  ],
+  "actionsRunId": "47461560119",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Favicon: Helps Google show your icon in search results",
+        "verdict": "supported",
+        "why": "Source 1 states: 'If your site has a favicon, it can be included in Google Search results for your site.'"
+      },
+      {
+        "claim": "Favicon tag: 'built in'",
+        "verdict": "supported",
+        "why": "Source 1 describes the implementation as adding a standard HTML `<link>` tag, which is a built-in HTML feature."
+      },
+      {
+        "claim": "Title tag: Sets the clickable headline in search results",
+        "verdict": "supported",
+        "why": "Source 2 states: 'Title link is the title of the search result that links to a web page... Google uses many different sources to automatically determine the title link... Ensure that every page on your site has a title specified in the <title> element.'"
+      },
+      {
+        "claim": "Title tag: 'built in'",
+        "verdict": "supported",
+        "why": "The `<title>` tag is a standard HTML element, implied by the instruction to use it in the page's HTML."
+      },
+      {
+        "claim": "Snippet: Provides a summary Google may use for results",
+        "verdict": "supported",
+        "why": "Source 3 states: 'Google sometimes uses the <meta name=\"description\"> tag from the page... when we determine that it describes the page more accurately than snippets pulled directly from its content.'"
+      },
+      {
+        "claim": "Snippet tag: 'built in'",
+        "verdict": "supported",
+        "why": "The meta description tag is a standard HTML element."
+      },
+      {
+        "claim": "Sitemap: Helps search engines find all your site URLs",
+        "verdict": "supported",
+        "why": "Source 4 states: 'Sitemap helps search engines discover URLs on your site' and 'Sitemap is a file that provides information about pages, videos, and other files on your website.'"
+      },
+      {
+        "claim": "Sitemap tag: 'open source'",
+        "verdict": "contradicted",
+        "why": "A sitemap is a standard file format (XML) defined by web standards, not a software product with a license. Labeling it 'open source' is technically incorrect and unsupported by the sources, which describe it as a file format for search engines."
+      },
+      {
+        "claim": "Sitemap helps crawlers discover your URLs, but it does not guarantee Google will index every single page",
+        "verdict": "supported",
+        "why": "Source 4 states: 'Sitemap helps search engines discover URLs on your site but does not guarantee that every item in the Sitemap will be crawled and indexed.'"
+      }
+    ],
+    "problems": [
+      "WRONG: \"Sitemap tag: 'open source'\" (A sitemap is a standard file format (XML) defined by web standards, not a software product with a license. Labeling it 'open source' is technically incorrect and unsupported by the sources, which describe it as a file format for search engines.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "failure": "fact-check after rewrite: WRONG: \"Sitemap tag: 'open source'\" (A sitemap is a standard file format (XML) defined by web standards, not a software product with a license. Labeling it 'open source' is technically incorrect and unsupported by the sources, which describe it as a file format for search engines.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjU4QzdGNEVBNDY1NDQ4MzhFRAA="
+  ]
+}

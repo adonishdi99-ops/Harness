@@ -1,0 +1,200 @@
+{
+  "id": "vid_0042",
+  "briefId": "design-inspiration",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T08:42:51.187Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "design-inspiration",
+    "title": "Where good-looking sites get their ideas",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "list",
+    "source": {
+      "url": "https://60fps.design",
+      "title": "Where good-looking sites get their ideas",
+      "site": "60fps.design"
+    },
+    "sources": [
+      {
+        "url": "https://60fps.design",
+        "site": "60fps.design"
+      },
+      {
+        "url": "https://retouche.dev",
+        "site": "retouche.dev"
+      },
+      {
+        "url": "https://curated.design",
+        "site": "curated.design"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47500419548",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "60fps provides UI animations from real iOS apps",
+        "verdict": "supported",
+        "why": "Source 1 explicitly states '60fps: UI animations from the best iOS apps' and shows an endless collection of delightful details from best-in-class apps with numerous iOS app examples."
+      },
+      {
+        "claim": "You can grab screen recordings of micro-interactions from real iOS apps on 60fps",
+        "verdict": "supported",
+        "why": "Source 1 lists hundreds of 'Shots' from iOS apps like Airbnb, Plasma, DOOD, Runmo, etc., each describing specific interactions (swipe, animation, etc.), implying video/GIF recordings of micro-interactions are available."
+      },
+      {
+        "claim": "Retouche is a dev overlay that pins typography overrides in React apps",
+        "verdict": "supported",
+        "why": "Source 2 states 'Retouche is a dev overlay for React. It pins every call site that overrides your design system's typography...' exactly matching the claim."
+      },
+      {
+        "claim": "Retouche pins every font override in your React app so your design system stays consistent",
+        "verdict": "supported",
+        "why": "Source 2 explains Retouche pins every call site that overrides typography, shows what changed, and lets you decide to fix or keep it, ensuring design system consistency."
+      },
+      {
+        "claim": "Curated provides hand-picked website sections for your agent",
+        "verdict": "supported",
+        "why": "Source 3 says 'Curated: Hand-picked websites, cut into sections. Browse them here, or let your agent build from them' and 'Real sections from handpicked websites, assembled into a page for your coding agent.'"
+      },
+      {
+        "claim": "You can browse real web sections, screenshot the exact layout, and hand that reference to your AI agent on Curated",
+        "verdict": "supported",
+        "why": "Source 3 mentions 'Two free unlocks: the prompt, image and tokens of any two sections' and 'Connect your agent to Curated', indicating you can obtain images (screenshots) of sections and use them as references for AI agents."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Retouche pick could clarify it's React-specific for beginners unfamiliar with 'design system' term"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 37.12,
+    "transcriptMatch": 0.979,
+    "transcript": "Your site looks AI-made because your prompt gave the AI zero references. Save these three design galleries to steal layouts before you prompt. First, 60 FPS. When you need smooth animations, grab screen recordings of micro-interactions from real iOS apps instead of guessing. Two, retouch. It pins every font override in your React app so your design system actually stays consistent. Three, curated. Browse real web sections, screenshot the exact layout you want, and hand that reference straight to your AI agent. Save this list before your next build and stop settling for generic AI layouts."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0042/video.mp4",
+    "runs/vid_0042/preview.mp4",
+    "runs/vid_0042/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkU3N0M0MjJCNjk0QjM2MTYzOAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjAyNEJENjk1RDgwQTlCMzQ2QwA="
+  ]
+}

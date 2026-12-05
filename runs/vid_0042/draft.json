@@ -1,0 +1,97 @@
+{
+  "topic": "Where good-looking sites get their ideas",
+  "keyword": "design galleries",
+  "beats": [
+    {
+      "say": "Your site looks AI-made because your prompt gave the AI zero references. Save these 3 design galleries to steal layouts before you prompt.",
+      "card": {
+        "kind": "hook",
+        "title": "Where to get site layout ideas",
+        "kicker": "Stop prompting blind"
+      },
+      "kobi": "auto",
+      "keys": [
+        "AI-made",
+        "design",
+        "galleries",
+        "prompt"
+      ]
+    },
+    {
+      "say": "First, 60fps. When you need smooth animations, grab screen recordings of micro-interactions from real iOS apps instead of guessing.",
+      "card": {
+        "kind": "pick",
+        "name": "60fps",
+        "does": "UI animations from real iOS apps",
+        "icon": "sparkles"
+      },
+      "kobi": "auto",
+      "keys": [
+        "60fps",
+        "micro-interactions",
+        "iOS"
+      ],
+      "chapter": "ANIMATION",
+      "then": {
+        "stamp": "REAL MICRO-UI"
+      }
+    },
+    {
+      "say": "Two, Retouche. It pins every font override in your React app so your design system actually stays consistent.",
+      "card": {
+        "kind": "pick",
+        "name": "Retouche",
+        "does": "Dev overlay that pins typography overrides",
+        "icon": "wrench"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Retouche",
+        "font",
+        "override"
+      ],
+      "chapter": "TYPOGRAPHY",
+      "then": {
+        "stamp": "REACT OVERLAY"
+      }
+    },
+    {
+      "say": "Three, Curated. Browse real web sections, screenshot the exact layout you want, and hand that reference straight to your AI agent.",
+      "card": {
+        "kind": "pick",
+        "name": "Curated",
+        "does": "Hand-picked website sections for your agent",
+        "icon": "globe"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Curated",
+        "screenshot",
+        "reference"
+      ],
+      "chapter": "LAYOUTS",
+      "then": {
+        "stamp": "AI REFERENCE"
+      }
+    },
+    {
+      "say": "Save this list before your next build, and stop settling for generic AI layouts.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next build"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "generic",
+        "layouts"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop using blank prompts: 3 design galleries for site layout references.\nSave these before your next build, so your site doesn't look generic.\nSave this for your next build 📌\n#uidesign #webdev #frontend #claudecode",
+    "instagram": "Stop using blank prompts: 3 design galleries for site layout references.\nHere are 3 places to steal animations, typography rules, and layouts before prompting your AI agent.\nSave this for your next build 📌\n#uidesign #webdev #frontend #claudecode",
+    "x": "Stop using blank prompts: 3 design galleries for site layout references.\nSteal animations, typography rules, and layouts before prompting your AI:"
+  }
+}

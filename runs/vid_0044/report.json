@@ -1,0 +1,192 @@
+{
+  "id": "vid_0044",
+  "briefId": "rate-limiting",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T17:18:37.997Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "rate-limiting",
+    "title": "One user can burn your AI budget",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+      "title": "One user can burn your AI budget",
+      "site": "owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+        "site": "owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47546949211",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Without limits on your backend, one client can run a script and completely burn your AI budget in minutes.",
+        "verdict": "supported",
+        "why": "OWASP API4:2023 Scenario #1 describes an attacker script sending tens of thousands of requests to a forgot-password endpoint, causing the backend to call a third-party SMS provider and lose thousands of dollars in minutes."
+      },
+      {
+        "claim": "Every request hits your third party API provider.",
+        "verdict": "supported",
+        "why": "The same scenario shows the backend making a call to a third-party API (Willyo) for each incoming request."
+      },
+      {
+        "claim": "A simple automated script floods your route, causing massive resource starvation and huge cloud bills.",
+        "verdict": "supported",
+        "why": "OWASP Scenario #1 and Scenario #3 both illustrate automated scripts causing high costs (thousands of dollars, or a bill jumping from $13 to $8k) and resource exhaustion."
+      },
+      {
+        "claim": "First, add rate limiting. Limit and throttle how often a single client or user can hit your route within a defined timeframe.",
+        "verdict": "supported",
+        "why": "OWASP prevention section explicitly recommends: 'Implement a limit on how often a client can interact with the API within a defined timeframe (rate limiting)' and 'Limit/throttle how many times or how often a single API client/user can execute a single operation'."
+      },
+      {
+        "claim": "Next, configure spending limits with your service providers.",
+        "verdict": "supported",
+        "why": "OWASP prevention: 'Configure spending limits for all service providers/API integrations.'"
+      },
+      {
+        "claim": "If they do not support hard caps, set up real time billing alerts instead.",
+        "verdict": "supported",
+        "why": "OWASP prevention: 'When setting spending limits is not possible, billing alerts should be configured instead.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Flow card includes internal field 'bad: 3' that should be stripped before render",
+      "Voice misses a tiny relatable beat (e.g., 'ask me how I know') to go from solid to share-worthy"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 36.96,
+    "transcriptMatch": 0.991,
+    "transcript": "Without limits on your backend, one client can run a script and completely burn your AI budget in minutes. Every request hits your third-party API provider. A simple automated script floods your route, causing massive resource starvation and huge cloud bills. First, add rate limiting. Limit and throttle how often a single client or user can hit your route within a defined time frame. Next, configure spending limits with your service providers. If they do not support hard caps, set up real-time billing alerts instead. Have you set up rate limits on your endpoints yet? Tell me how you protect your routes in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0044/video.mp4",
+    "runs/vid_0044/preview.mp4",
+    "runs/vid_0044/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjdBMzM2MzZDOTg3QzUyQTE0MQA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjIzMThCN0Q5RDk5Q0FDOERDOAA="
+  ]
+}

@@ -202,7 +202,18 @@
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b144e451c202fc1dc0a778a",
         "status": "scheduled",
-        "dueAt": "2026-12-06T00:00:00.000Z"
+        "dueAt": "2026-12-06T00:00:00.000Z",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0
+        },
+        "metricsAt": "2026-12-05T20:51:05.818Z"
       },
       {
         "service": "instagram",
@@ -216,9 +227,17 @@
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b144e468f3fff7d72727104",
         "status": "scheduled",
-        "dueAt": "2026-12-06T00:00:00.000Z"
+        "dueAt": "2026-12-06T00:00:00.000Z",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0
+        },
+        "metricsAt": "2026-12-05T20:51:05.818Z"
       }
     ],
-    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0044-xCdH0AuZwwJFLINu4c90nIZSHGPm0p.mp4"
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0044-xCdH0AuZwwJFLINu4c90nIZSHGPm0p.mp4",
+    "notified": []
   }
 }

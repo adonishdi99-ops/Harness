@@ -347,6 +347,15 @@
       "at": "2026-12-05T01:29:15.111Z",
       "status": "failed",
       "pillar": "after-launch"
+    },
+    {
+      "id": "before-you-publish",
+      "title": "Do this before you publish your site",
+      "kind": "evergreen",
+      "runId": "vid_0041",
+      "at": "2026-12-05T02:05:24.113Z",
+      "status": "failed",
+      "pillar": "after-launch"
     }
   ]
 }

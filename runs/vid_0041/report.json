@@ -1,0 +1,272 @@
+{
+  "id": "vid_0041",
+  "briefId": "before-you-publish",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T02:05:24.113Z",
+  "status": "failed",
+  "topic": {
+    "id": "before-you-publish",
+    "title": "Do this before you publish your site",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "format": "countdown",
+    "source": {
+      "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+      "title": "Do this before you publish your site",
+      "site": "developers.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 21,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "answer cut off at max_tokens (8192)"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47465313242",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Without a favicon, your browser tab shows a generic file icon or host logo.",
+        "verdict": "unsupported",
+        "why": "Sources discuss favicon in Google Search results, not browser tab behavior."
+      },
+      {
+        "claim": "Add a link tag in your head element pointing to your icon file so your tab has real branding.",
+        "verdict": "supported",
+        "why": "Source 1 shows exactly: <link rel=\"icon\" href=\"/path/to/favicon.ico\"> in the head."
+      },
+      {
+        "claim": "Leave out the title element or default to home, and your browser tab literally says Untitled.",
+        "verdict": "unsupported",
+        "why": "Source 2 covers title links in search results, not browser tab text."
+      },
+      {
+        "claim": "<title> element stops browser tab from saying Untitled.",
+        "verdict": "unsupported",
+        "why": "Source 2 does not mention browser tab behavior."
+      },
+      {
+        "claim": "Avoid vague descriptors like 'Home' for your home page.",
+        "verdict": "supported",
+        "why": "Source 2 explicitly says: \"Avoid vague descriptors like 'Home' for your home page\"."
+      },
+      {
+        "claim": "Write descriptive and concise text for your <title> elements.",
+        "verdict": "supported",
+        "why": "Source 2: \"Write descriptive and concise text for your <title> elements.\""
+      },
+      {
+        "claim": "Without a meta description, Google grabs random text off your page for the search snippet.",
+        "verdict": "supported",
+        "why": "Source 3: Google uses page content primarily to generate snippets automatically."
+      },
+      {
+        "claim": "meta name=\"description\" controls search result summary snippet.",
+        "verdict": "supported",
+        "why": "Source 3: Google may use the meta description element for the snippet when it describes the page better."
+      },
+      {
+        "claim": "Add a meta description tag with a short summary. It acts like a pitch to get users to click.",
+        "verdict": "supported",
+        "why": "Source 3: Meta description is like a pitch to attract users to click."
+      },
+      {
+        "claim": "A brand new site has few links, so search bots might miss half your pages.",
+        "verdict": "unsupported",
+        "why": "Source 4 says bots may miss pages on new sites with few links, but does not quantify as \"half\"."
+      },
+      {
+        "claim": "Sitemap helps search engines find all your pages.",
+        "verdict": "supported",
+        "why": "Source 4: \"Файл Sitemap помогает поисковым системам находить URL на вашем сайте\" (Sitemap helps search engines find URLs on your site)."
+      },
+      {
+        "claim": "A sitemap tells search engines how your site is structured so they can find and index your pages.",
+        "verdict": "supported",
+        "why": "Source 4: Sitemap contains info about site organization and helps Google index more accurately."
+      }
+    ],
+    "problems": [
+      "not in the source: \"Without a favicon, your browser tab shows a generic file icon or host logo.\" (Sources discuss favicon in Google Search results, not browser tab behavior.)",
+      "not in the source: \"Leave out the title element or default to home, and your browser tab literally says Untitled.\" (Source 2 covers title links in search results, not browser tab text.)",
+      "not in the source: \"<title> element stops browser tab from saying Untitled.\" (Source 2 does not mention browser tab behavior.)",
+      "not in the source: \"A brand new site has few links, so search bots might miss half your pages.\" (Source 4 says bots may miss pages on new sites with few links, but does not quantify as \"half\".)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Without a favicon, your browser tab shows a generic file icon or host logo.\" (Sources discuss favicon in Google Search results, not browser tab behavior.); not in the source: \"Leave out the title element or default to home, and your browser tab literally says Untitled.\" (Source 2 covers title links in search results, not browser tab text.); not in the source: \"<title> element stops browser tab from saying Untitled.\" (Source 2 does not mention browser tab behavior.); not in the source: \"A brand new site has few links, so search bots might miss half your pages.\" (Source 4 says bots may miss pages on new sites with few links, but does not quantify as \"half\".)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_cce8d23e3c72e8331486febf"
+  ]
+}

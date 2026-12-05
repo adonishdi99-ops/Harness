@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 215,
-    "last": "E1: draft: Unrecognized keys: \"kind\", \"title\", \"kicker\""
+    "count": 234,
+    "last": "E7: beat 6: pick \"meta description\" is not named in the source pages; use only tools/steps the sources name, spelled the same way"
   },
   "json": {
     "count": 14,

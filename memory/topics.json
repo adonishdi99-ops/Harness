@@ -383,6 +383,15 @@
       "at": "2026-12-05T17:18:37.997Z",
       "status": "approved",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "modern-web-guidance",
+      "title": "Your AI writes yesterday's web code",
+      "kind": "evergreen",
+      "runId": "vid_0045",
+      "at": "2026-12-05T23:20:07.925Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
     }
   ]
 }

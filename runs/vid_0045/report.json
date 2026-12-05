@@ -1,0 +1,228 @@
+{
+  "id": "vid_0045",
+  "briefId": "modern-web-guidance",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T23:20:07.925Z",
+  "status": "failed",
+  "topic": {
+    "id": "modern-web-guidance",
+    "title": "Your AI writes yesterday's web code",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "title": "Your AI writes yesterday's web code",
+      "site": "developer.chrome.com"
+    },
+    "sources": [
+      {
+        "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+        "site": "developer.chrome.com"
+      },
+      {
+        "url": "https://developer.chrome.com/docs/modern-web-guidance/get-started",
+        "site": "developer.chrome.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47581745138",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx modern-web-guidance@latest install",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "AI assistants write outdated web code with heavy extra libraries and old JavaScript workarounds",
+        "verdict": "supported",
+        "why": "Source 1 states models learned from old code and reach for old tricks and extra libraries; experts find AI code can be improved for performance, accessibility, security."
+      },
+      {
+        "claim": "Models learned from years of outdated code",
+        "verdict": "supported",
+        "why": "Source 1: 'AI models learned the web from old code, so they reach for old tricks and extra libraries.'"
+      },
+      {
+        "claim": "Models often miss built-in browser features for dialogs, animations, and accessibility",
+        "verdict": "supported",
+        "why": "Source 1 lists gaps in accessibility (keyboard focus, inert, reduced-motion), UX (swipe/touch gestures, dialog/popover transitions), and notes HTML/CSS features can replace JavaScript for dialogs, popovers, scroll interactions."
+      },
+      {
+        "claim": "Google built Modern Web Guidance",
+        "verdict": "supported",
+        "why": "Source 1: 'Chrome is investing heavily... we introduced an early preview of Modern Web Guidance at Google I/O... Today we're excited to announce the stable release of Modern Web Guidance version 1.0.'"
+      },
+      {
+        "claim": "Modern Web Guidance plugs modern web standards and browser compatibility data into coding agents",
+        "verdict": "supported",
+        "why": "Source 1: 'Modern Web Guidance is a set of skills that embed web platform expertise, best practices, and browser compatibility data directly into your coding agents.' Source 2 confirms embedding platform expertise, best practices, and browser compatibility data."
+      },
+      {
+        "claim": "Install command: npx modern-web-guidance@latest install",
+        "verdict": "supported",
+        "why": "Source 1: 'To install Modern Web Guidance, run this command from your project directory: npx modern-web-guidance@latest install.' Source 2 shows same command."
+      },
+      {
+        "claim": "Running the command gives your AI current web platform skills",
+        "verdict": "supported",
+        "why": "Source 1: Modern Web Guidance embeds web platform expertise, best practices, and browser compatibility data into coding agents; version 1.0 includes expanded guide database targeting verified AI knowledge gaps."
+      },
+      {
+        "claim": "Modern Web Guidance can scan your codebase for upgrade opportunities",
+        "verdict": "supported",
+        "why": "Source 1: 'Version 1.0 adds a new modernization workflow that can analyze your existing HTML, CSS, JavaScript, and package.json to find opportunities to safely upgrade.'"
+      },
+      {
+        "claim": "Modern Web Guidance is a cross-browser effort",
+        "verdict": "supported",
+        "why": "Source 1: 'Modern Web Guidance is becoming a cross-browser effort, with Firefox and Edge joining Chrome to support, improve cross-browser compatibility, and contribute to the project.'"
+      },
+      {
+        "claim": "Modern Web Guidance scans codebase",
+        "verdict": "supported",
+        "why": "Source 1 describes modernization workflow that analyzes existing codebase to find upgrade opportunities."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.3.card.lines.0: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 47.63,
+    "transcriptMatch": 0.956,
+    "transcript": "Kobe is a young dev explaining tech to a friend. Relaxed, casual, and warm. Never a newsreader or ad voice. Statements land flat or go down at the end. Only real questions go up. Keep the energy steady and natural. Small pauses where a person would breathe. Your AI assistant loves writing yesterday's web code with heavy extra libraries and old JavaScript workarounds. That's because models learn from years of outdated code. They often miss built-in browser features for dialogues, animations, and accessibility. So Google built Modern Web Guidance. It plugs modern web standards and browser data straight into your coding agent. Just run one terminal command to give your AI current web platform skills and let it scan your code base for upgrades. Save this for your next project or try running the scan on your app today."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 1 holds one card for 21.3 s (max 14 s: split it)"
+      ]
+    }
+  ],
+  "warnings": [
+    "voice is 48 s; target is 30–45 s"
+  ],
+  "files": [],
+  "failure": "checks failed: E6 beat 1 holds one card for 21.3 s (max 14 s: split it)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_46129e96f90ab074b7af025a"
+  ]
+}

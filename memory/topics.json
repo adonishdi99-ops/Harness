@@ -356,6 +356,15 @@
       "at": "2026-12-05T02:39:15.525Z",
       "status": "killed",
       "pillar": "after-launch"
+    },
+    {
+      "id": "design-inspiration",
+      "title": "Where good-looking sites get their ideas",
+      "kind": "evergreen",
+      "runId": "vid_0042",
+      "at": "2026-12-05T08:42:51.187Z",
+      "status": "awaiting-review",
+      "pillar": "design"
     }
   ]
 }

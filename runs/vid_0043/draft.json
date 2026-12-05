@@ -1,0 +1,101 @@
+{
+  "topic": "Your site is live. Nobody can find it",
+  "keyword": "Google Search Console",
+  "beats": [
+    {
+      "say": "You deployed your site, but zero users show up from Google. Here is how to use Google Search Console and two checks to fix it.",
+      "card": {
+        "kind": "hook",
+        "title": "Your site is live. Nobody can find it",
+        "kicker": "Post-launch SEO checks"
+      },
+      "kobi": "auto",
+      "keys": [
+        "zero",
+        "Google",
+        "Search",
+        "Console"
+      ]
+    },
+    {
+      "say": "First, set up Google Search Console. It tells you if Google actually found your pages, and lets you request re-indexing if it missed your site.",
+      "card": {
+        "kind": "pick",
+        "name": "Google Search Console",
+        "does": "Request indexing and inspect crawler traffic",
+        "icon": "search",
+        "tag": "free"
+      },
+      "kobi": "auto",
+      "keys": [
+        "request",
+        "re-indexing"
+      ],
+      "chapter": "SEARCH CONSOLE",
+      "then": {
+        "chips": [
+          "Request indexing",
+          "Check errors"
+        ]
+      }
+    },
+    {
+      "say": "Two, inspect your robots.txt file. A single accidental disallow line in your CMS or framework config blocks Google crawlers from accessing your URLs.",
+      "card": {
+        "kind": "pick",
+        "name": "robots.txt",
+        "does": "Ensure you are not blocking search crawlers",
+        "icon": "file"
+      },
+      "kobi": "auto",
+      "keys": [
+        "robots.txt",
+        "disallow"
+      ],
+      "chapter": "ROBOTS CHECK",
+      "then": {
+        "stamp": "CHECK DISALLOW"
+      }
+    },
+    {
+      "say": "Three, run PageSpeed Insights. It checks real user experience data like LCP, so slow mobile page loads don't kill your traffic before users even see your content.",
+      "card": {
+        "kind": "pick",
+        "name": "PageSpeed Insights",
+        "does": "Check mobile performance and slow LCP",
+        "icon": "gauge"
+      },
+      "kobi": "auto",
+      "keys": [
+        "PageSpeed",
+        "Insights",
+        "LCP"
+      ],
+      "chapter": "PAGESPEED",
+      "then": {
+        "chips": [
+          "Mobile speed",
+          "Fix slow LCP"
+        ]
+      }
+    },
+    {
+      "say": "Which one of these checks saved your last launch? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which check caught your last launch bug?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "saved",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Why your site gets zero traffic on Google Search Console\n3 free post-launch checks to make sure Google can find your site.\nWhich check caught your last launch bug? Tell me below 👇\n#webdev #codingtips #frontend #seo",
+    "instagram": "Why your site gets zero traffic on Google Search Console\n3 free post-launch checks to ensure Google crawlers can actually find and index your site.\nWhich check caught your last launch bug? Tell me in the comments.\n#webdev #codingtips #frontend #seo",
+    "x": "Why your site gets zero traffic on Google Search Console\n3 quick post-launch checks to ensure search engines can crawl and index your pages:\n#webdev #seo"
+  }
+}

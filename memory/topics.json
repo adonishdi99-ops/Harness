@@ -353,8 +353,8 @@
       "title": "Do this before you publish your site",
       "kind": "evergreen",
       "runId": "vid_0041",
-      "at": "2026-12-05T02:05:24.113Z",
-      "status": "failed",
+      "at": "2026-12-05T02:39:15.525Z",
+      "status": "killed",
       "pillar": "after-launch"
     }
   ]

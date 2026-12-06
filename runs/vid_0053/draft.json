@@ -1,0 +1,151 @@
+{
+  "topic": "Free libraries that make your site move",
+  "keyword": "open-source libraries",
+  "beats": [
+    {
+      "say": "Your site works, but it feels flat. Here are four open source libraries that add smooth movement, and the last one works with your AI agent.",
+      "card": {
+        "kind": "hook",
+        "title": "4 open-source libraries for your site",
+        "kicker": "Vibe coding UI"
+      },
+      "kobi": "auto",
+      "keys": [
+        "libraries",
+        "movement"
+      ]
+    },
+    {
+      "say": "Four. Apache ECharts. Writing canvas charts from scratch is painful. This gives you interactive charts out of the box, with an Apache licence safe for client work.",
+      "card": {
+        "kind": "pick",
+        "name": "Apache ECharts",
+        "does": "Interactive charts and data visualisations",
+        "icon": "gauge",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Apache",
+        "charts"
+      ],
+      "chapter": "CHARTS & UI",
+      "then": {
+        "chips": [
+          "Apache licence",
+          "client work safe"
+        ]
+      }
+    },
+    {
+      "say": "Three. Motion-Primitives. Hand-crafting modal and card transitions takes hours. This gives you easy to integrate UI motion components for Tailwind, under an MIT licence.",
+      "card": {
+        "kind": "pick",
+        "name": "Motion-Primitives",
+        "does": "Animated UI components for Tailwind CSS",
+        "icon": "sparkles",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "transitions",
+        "Tailwind"
+      ],
+      "then": {
+        "chips": [
+          "MIT licence",
+          "Tailwind ready"
+        ]
+      }
+    },
+    {
+      "say": "Two. Anime.js. Complex staggered animations across CSS, SVG, or Canvas usually break your brain. Anime.js handles keyframes smoothly, also under an MIT licence.",
+      "card": {
+        "kind": "pick",
+        "name": "Anime.js",
+        "does": "Staggered animations across CSS and SVG",
+        "icon": "bolt",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "keyframes",
+        "animations"
+      ],
+      "chapter": "COMPLEX MOTION",
+      "then": {
+        "chips": [
+          "MIT licence",
+          "CSS SVG Canvas"
+        ]
+      }
+    },
+    {
+      "say": "And the last one: React Bits. Adding shader backgrounds or particle grids by hand is hard.",
+      "card": {
+        "kind": "pick",
+        "name": "React Bits",
+        "does": "Animated backgrounds and UI components",
+        "icon": "code",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "shader",
+        "backgrounds"
+      ],
+      "chapter": "THE BEST PICK"
+    },
+    {
+      "say": "It gives you over two hundred free animated components and backgrounds, ready to drop into your app.",
+      "card": {
+        "kind": "concept",
+        "icon": "sparkles",
+        "word": "React Bits",
+        "sub": "215+ free components and backgrounds",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "animated",
+        "components"
+      ]
+    },
+    {
+      "say": "You can install them straight into your project using the shadcn CLI, or pass them to your AI agent.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx shadcn@latest add",
+          "  @react-bits/SplitText-TS-TW"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "shadcn",
+        "agent"
+      ],
+      "then": {
+        "stamp": "WORKS WITH AI"
+      }
+    },
+    {
+      "say": "Save this for your next build. Which of these libraries would you drop in first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which library would you use first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "libraries",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "open-source libraries to make your site move.\nDrop these into your next vibe-coded project to add animation.\nWhich library would you use first? 👇\n#vibecoding #webdev #frontend #uidesign #opensource",
+    "instagram": "open-source libraries to make your site move.\nFour free animation tools you can drop into your site or give to your AI agent.\nWhich library would you use first? Tell me in the comments.\n#vibecoding #webdev #frontend #uidesign #opensource",
+    "x": "open-source libraries to make your vibe-coded site move.\nHow to add smooth animation without writing math from scratch:"
+  }
+}

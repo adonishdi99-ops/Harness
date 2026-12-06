@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseTakes } from "../src/harness/takes.ts";
 import {
   resegment,
-  alignWords, envelope, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPrompt, type VoiceConfig, type Word,
+  alignWords, envelope, leakedDirection, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPrompt, type VoiceConfig, type Word,
 } from "../src/harness/voice.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -30,7 +30,8 @@ const heardFor = (text: string, dur = 1): Word[] => {
 };
 
 /** Fake Gemini + Groq. gemini: "ok" | HTTP status to return. */
-function fakeApis(opts: { gemini: "ok" | number; heard: string; calls?: string[] }): typeof fetch {
+function fakeApis(opts: { gemini: "ok" | number; heard: string | string[]; calls?: string[] }): typeof fetch {
+  let n = 0; // a list = what Whisper hears on each take
   return (async (url: string | URL) => {
     const u = String(url);
     opts.calls?.push(u.includes("generativelanguage") ? "gemini" : "groq");
@@ -44,7 +45,8 @@ function fakeApis(opts: { gemini: "ok" | number; heard: string; calls?: string[]
         { candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/L16;codec=pcm;rate=24000", data: data.slice(half) } }] } }] },
       ]);
     }
-    return Response.json({ text: opts.heard, words: heardFor(opts.heard).map((w) => ({ word: w.w, start: w.start, end: w.end })) });
+    const heard = Array.isArray(opts.heard) ? opts.heard[Math.min(n++, opts.heard.length - 1)] : opts.heard;
+    return Response.json({ text: heard, words: heardFor(heard).map((w) => ({ word: w.w, start: w.start, end: w.end })) });
   }) as typeof fetch;
 }
 const tools = {
@@ -130,6 +132,27 @@ test("V1 fails when the audio doesn't say the script", async () => {
   const root = mkdtempSync(join(tmpdir(), "voice-"));
   const v = await makeVoice({ root, text: SCRIPT, outDir: "out", cfg: CFG, env, fetchImpl: fakeApis({ gemini: "ok", heard: "Read in a warm conversational tone please" }), tools });
   assert.equal(v.checks.find((c) => c.id === "V1")?.pass, false);
+});
+
+test("V3: the voice read its director's notes out loud (vid_0045): one more take; twice = the check fails", async () => {
+  const leaked = `Kobi is a young dev explaining tech to a friend. Relaxed, casual and warm. ${SCRIPT}`;
+  assert.equal(leakedDirection(leaked, CFG.direction, SCRIPT), "kobi is a young dev");
+  assert.equal(leakedDirection(SCRIPT, CFG.direction, SCRIPT), "");
+  assert.equal(leakedDirection("a friend to explain it", "explaining it to a friend", "a friend to explain it"), "", "a few shared words are not a leak");
+  // 1st take leaks, 2nd is clean: passes, says so, 2 voice requests counted
+  const root = mkdtempSync(join(tmpdir(), "voice-")), calls: string[] = [];
+  const v = await makeVoice({ root, text: SCRIPT, outDir: "out", cfg: CFG, env, fetchImpl: fakeApis({ gemini: "ok", heard: [leaked, SCRIPT], calls }), tools });
+  assert.deepEqual(calls, ["gemini", "groq", "gemini", "groq"]);
+  const v3 = v.checks.find((c) => c.id === "V3")!;
+  assert.equal(v3.pass, true);
+  assert.match(v3.detail, /2nd take/);
+  assert.equal(readUsage(join(root, "memory/voice-usage.json")).requests, 2);
+  // both takes leak: V3 fails (V1 alone would have passed it)
+  const root2 = mkdtempSync(join(tmpdir(), "voice-"));
+  const w = await makeVoice({ root: root2, text: SCRIPT, outDir: "out", cfg: CFG, env, fetchImpl: fakeApis({ gemini: "ok", heard: leaked }), tools });
+  assert.equal(w.checks.find((c) => c.id === "V1")!.pass, true);
+  assert.equal(w.checks.find((c) => c.id === "V3")!.pass, false);
+  assert.match(w.checks.find((c) => c.id === "V3")!.detail, /twice/);
 });
 
 test("no Gemini key: Kokoro, no crash; no Groq key: clear error", async () => {

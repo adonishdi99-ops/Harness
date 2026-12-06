@@ -1,0 +1,200 @@
+{
+  "id": "vid_0046",
+  "briefId": "modern-web-guidance",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-05T23:39:43.534Z",
+  "status": "failed",
+  "topic": {
+    "id": "modern-web-guidance",
+    "title": "Your AI writes yesterday's web code",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "title": "Your AI writes yesterday's web code",
+      "site": "developer.chrome.com"
+    },
+    "sources": [
+      {
+        "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+        "site": "developer.chrome.com"
+      },
+      {
+        "url": "https://developer.chrome.com/docs/modern-web-guidance/get-started",
+        "site": "developer.chrome.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 21,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47583522651",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx modern-web-guidance@latest install",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Your AI coding agent usually generates something that works, but Modern Web Guidance makes sure it uses expert-backed best practices.",
+        "verdict": "supported",
+        "why": "Source 1 states latest coding models usually generate working code but experts find ways to improve speed, accessibility, security; evaluations show models miss important best-practice areas."
+      },
+      {
+        "claim": "The Chrome team made Modern Web Guidance to embed web platform expertise and browser compatibility data directly into your agent.",
+        "verdict": "supported",
+        "why": "Source 1 says Chrome introduced Modern Web Guidance at Google I/O; Source 1 and Source 2 both define it as a skill set embedding web platform knowledge, best practices, and browser compatibility data into coding agents."
+      },
+      {
+        "claim": "It covers critical areas like keyboard accessibility, main thread task scheduling, and strict web security.",
+        "verdict": "supported",
+        "why": "Source 1 explicitly lists accessibility (keyboard focus/inactive element management), performance (main thread task scheduling), and security (safe HTML sanitization, strict CSP) as areas where models fall short and guides address."
+      },
+      {
+        "claim": "Firefox and Edge joined Chrome to support cross-browser compatibility across the whole project.",
+        "verdict": "supported",
+        "why": "Source 1 states with version 1.0, Modern Web Guidance becomes a multi-browser project as Firefox and Edge join Chrome to support and improve cross-browser compatibility and contribute."
+      },
+      {
+        "claim": "You can install it in your project folder with one simple terminal command: npx modern-web-guidance@latest install",
+        "verdict": "supported",
+        "why": "Source 1 and Source 2 both give the exact command 'npx modern-web-guidance@latest install' as the recommended installation method in the project directory."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge after rewrite: average 3.29/5 is under the 4 bar: Hook misses the core angle: AI writes yesterday's code (old patterns, extra libs) — the unique problem this solves.; Voice reads like a press release: no relatable dev moment, no dry humor, corporate phrasing ('embed directly', 'critical areas', 'cross-browser compatibility across the whole project').; Four of six cards are static text/icon lists; only the terminal card shows real code. No progressive reveals (chips/stamps) synced to speech.; CTA is a generic 'send to a friend' — not a question devs want to answer from experience.; Chapter 'THE PROBLEM' labels beat 2, but that beat describes the solution (what MWG is), not the problem.; Omits key differentiators from source: modernization process that scans codebases, expert-verified guides with accessibility testing by real AT users, and the search/retrieve CLI to explore guides before install.",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_4cd00f18c0a27785660e3c34"
+  ]
+}

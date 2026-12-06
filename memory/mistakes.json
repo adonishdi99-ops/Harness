@@ -1,10 +1,10 @@
 {
   "other": {
-    "count": 326,
-    "last": "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 136 spoken words (allowed 75–125)"
+    "count": 355,
+    "last": "E2: beat 7: key \"hardest task\" is not a word in its \"say\" line"
   },
   "json": {
-    "count": 14,
-    "last": "json: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    "count": 15,
+    "last": "json: Expected ',' or ']' after array element in JSON at position 1355 (line 52 column 7)"
   }
 }

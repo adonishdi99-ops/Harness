@@ -1,0 +1,407 @@
+{
+  "id": "vid_0052",
+  "briefId": "be-ambitious-prompt",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T18:54:40.316Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "be-ambitious-prompt",
+    "title": "You ask AI for the small fix",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models",
+      "title": "You ask AI for the small fix",
+      "site": "felixrieseberg.com"
+    },
+    "sources": [
+      {
+        "url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models",
+        "site": "felixrieseberg.com"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/DannyMac180/skills/main/be-ambitious/SKILL.md",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 24,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47688040043",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "You ask Claude for a small fix, and it gives you exactly that.",
+        "verdict": "supported",
+        "why": "Source 1 describes users asking for small tasks like 'make this email sound less angry' and getting exactly that, illustrating the problem of low ambition."
+      },
+      {
+        "claim": "You need to be more ambitious.",
+        "verdict": "supported",
+        "why": "Source 1 explicitly states 'we ought to be more ambitious when using it' and the skill in Source 2 is named 'be-ambitious'."
+      },
+      {
+        "claim": "The ceiling isn't the model. The ceiling is your request.",
+        "verdict": "supported",
+        "why": "Source 1's thesis is that model capabilities are high but users limit results with low-ambition prompts; Source 2's skill turns a prompt into a deeper version, implying the prompt is the limit."
+      },
+      {
+        "claim": "If you ask for a typo fix, it won't find the logic error.",
+        "verdict": "supported",
+        "why": "Source 1 contrasts fixing individual crashes (small fix) with asking to keep the app crash-free (higher ambition), analogous to typo vs logic error."
+      },
+      {
+        "claim": "To get better results, don't just ask to fix a crash. Ask it to keep the app crash-free.",
+        "verdict": "supported",
+        "why": "Source 1 directly states: 'At the beginning of last year, I still asked Claude to fix individual crashes for me. Eventually I asked Claude to simply keep our apps crash-free.'"
+      },
+      {
+        "claim": "Use the skill prompt. It tells the AI to think like a top professional first.",
+        "verdict": "supported",
+        "why": "Source 2 skill description: 'Before rewriting, names what a top pro would add, the rawest source material, specific methods/tools, and an external check proving it's right.'"
+      },
+      {
+        "claim": "The skill is invoked with '/be-ambitious [your task]' and the AI responds by outlining expert moves, raw material, tools, and verification.",
+        "verdict": "supported",
+        "why": "Source 2 defines the input as whatever follows '/be-ambitious' and the steps include naming expert moves, rawest material, specific methods/tools, and external checks before rewriting."
+      },
+      {
+        "claim": "The skill's principle is 'deeper, not bigger'.",
+        "verdict": "supported",
+        "why": "Source 2 section 'Deeper, not bigger': 'Keep the user's goal and scope. Depth means a higher standard for the same outcome... Do not add deliverables, features, or side quests.'"
+      },
+      {
+        "claim": "The skill asks for four things: expert moves, rawest material, specific tools, and external checks.",
+        "verdict": "supported",
+        "why": "Source 2 lists exactly four steps: (1) what a top professional would do, (2) the rawest material, (3) specific methods and tools, (4) what other than user/model would show it's right."
+      },
+      {
+        "claim": "Aim for a higher standard on big tasks, not just simple typos.",
+        "verdict": "supported",
+        "why": "Source 1 says altitude ambition 'works best if you really are after some ultimate outcome' and less well for small tasks; Source 2 skill is 'NOT FOR: expanding scope, adding features, or tone/length polishing' (which includes typo fixes)."
+      },
+      {
+        "claim": "Stop asking for small fixes. Be more ambitious with your next prompt.",
+        "verdict": "supported",
+        "why": "This is the core message of both sources: Source 1 urges ambition; Source 2 provides a skill to deepen prompts."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: key \"bug fix\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"your request\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"more ambitious\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"top professional\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"deeper version\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"rawest material\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"higher standard\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"big tasks\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"more ambitious\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"hardest task\" is not a word in its \"say\" line",
+          "E4: keyword \"be more ambitious\" is not in beat 1 (say or title)",
+          "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 151 spoken words (allowed 75–125)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: key \"more ambitious\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"top professional\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"rawest material\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"deeper version\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"higher standard\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"big tasks\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"more ambitious\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"hardest task\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4,
+    "scores": {
+      "hook": 3,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 4,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Hook is functional but generic; open with a lived moment (e.g., \"You ask Claude to fix a typo. It fixes the typo. The real bug ships.\") to stop the scroll.",
+      "Voice reads like a competent chatbot — no relatable dry line or self-aware humor; add one human beat (e.g., \"Your prompt is the ceiling. Right now it's a drop ceiling.\").",
+      "Skill prompt assumes viewer knows what a Claude 'skill' is and how to install it; either show the raw slash command works in any chat or note it's a community skill you can paste.",
+      "Checklist card is a static text list; animate the four items landing on their spoken words (expert moves → rawest material → specific tools → external checks) so the card changes while Kobi talks."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 38.84,
+    "transcriptMatch": 0.992,
+    "transcript": "You ask Claude for a small fix, and it gives you exactly that. You need to be more ambitious. The ceiling isn't the model. The ceiling is your request. If you ask for a typo fix, it won't find the logic error. To get better results, don't just ask to fix a crash. Ask it to keep the app crash-free. Use the skill prompt. It tells the AI to think like a top professional first. It asks for the rawest material and specific tools to create a deeper version of your task. Aim for a higher standard on big tasks, not just simple typos. Stop asking for small fixes. Be more ambitious with your next prompt. What's your hardest task?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0052/video.mp4",
+    "runs/vid_0052/preview.mp4",
+    "runs/vid_0052/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_42222a9b16b1cd8a22dfd2d7",
+    "wa_989f237501dca67f03d3b8ff"
+  ]
+}

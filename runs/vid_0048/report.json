@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-06T08:42:52.458Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "modern-web-guidance",
     "title": "Your AI writes yesterday's web code",
@@ -235,5 +235,10 @@
   "whatsappMessageIds": [
     "wa_97609cf47d5180f0b6c52f23",
     "wa_44d71c263317eef8a9de37b9"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-06T09:17:47.413Z"
+  }
 }

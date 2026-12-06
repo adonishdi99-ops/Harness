@@ -421,13 +421,13 @@
       "pillar": "skills-plugins"
     },
     {
-      "id": "be-ambitious-prompt",
-      "title": "You ask AI for the small fix",
+      "id": "security-txt",
+      "title": "Where do people report your bugs?",
       "kind": "evergreen",
       "runId": "vid_0049",
-      "at": "2026-12-06T13:29:27.365Z",
-      "status": "in-progress",
-      "pillar": "ai-workflow"
+      "at": "2026-12-06T17:16:04.661Z",
+      "status": "failed",
+      "pillar": "after-launch"
     }
   ]
 }

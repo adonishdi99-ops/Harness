@@ -283,3 +283,33 @@ test("E2 (3 Dec): what Kobi counts must match the card; a long command continues
   const { extractCommands } = await import("../src/harness/factcheck.ts");
   assert.deepEqual(extractCommands(cont), ["revoke all on public.reports from anon, authenticated;"], "the lab and fact-check read it as one command");
 });
+
+test("Phase 5 chapter wipes: from the 2nd chapter on, never the CTA; the last chapter is the one accent flash", async () => {
+  const { chapterWipes, wipeX, WIPE_IN, WIPE_HOLD, WIPE_OUT } = await import("../src/remotion/explainer/timing.ts");
+  const beat = (t0: number, kind: string, chapter?: string) => ({ t0, t1: t0 + 5, w0: 0, w1: 0, say: "x", keys: [], kobi: "auto", card: { kind }, ...(chapter ? { chapter } : {}) });
+  // vid_0052's shape: THE PROBLEM (right after the hook: the push, no wipe), THE FIX = payoff
+  const two = [beat(0, "hook"), beat(7, "concept", "THE PROBLEM"), beat(15.6, "compare", "THE FIX"), beat(22, "chat"), beat(38, "cta", "YOUR TURN")];
+  assert.deepEqual(chapterWipes(two as never), [{ at: 15.6, label: "THE FIX", payoff: true }]);
+  // a list: every pick a chapter → ink wipes, the last pick is the payoff
+  const list = [beat(0, "hook"), beat(5, "pick", "ANIMATION"), beat(10, "pick", "TYPOGRAPHY"), beat(15, "pick", "LAYOUTS"), beat(20, "cta")];
+  assert.deepEqual(chapterWipes(list as never).map((w) => [w.label, w.payoff]), [["TYPOGRAPHY", false], ["LAYOUTS", true]]);
+  // one chapter or none: no wipe (no accent flash on a video without a payoff section)
+  assert.deepEqual(chapterWipes([beat(0, "hook"), beat(5, "concept", "THE IDEA"), beat(9, "cta")] as never), []);
+  assert.deepEqual(chapterWipes([beat(0, "hook"), beat(5, "concept"), beat(9, "cta")] as never), []);
+  // motion: off screen outside its window, covering at the chapter start, ~0.3 s in all, out faster than in
+  const w = { at: 10, label: "X", payoff: false };
+  assert.equal(wipeX(w, 10 - WIPE_IN - 0.01), null);
+  assert.equal(wipeX(w, 10), 0);
+  assert.equal(wipeX(w, 10 + WIPE_HOLD + WIPE_OUT + 0.01), null);
+  assert.ok(WIPE_OUT < WIPE_IN && Math.abs(WIPE_IN + WIPE_HOLD + WIPE_OUT - 0.32) < 1e-9);
+  assert.ok(wipeX(w, 10 - WIPE_IN / 2)! > 0 && wipeX(w, 10 + WIPE_HOLD + WIPE_OUT / 2)! < 0, "in from the right, out to the left");
+});
+
+test("outro clips are made from the current outro (else run `npx tsx src/harness/cli.ts outro-clips`)", async () => {
+  const { outroFingerprint, OUTRO_CLIPS_JSON } = await import("../src/harness/outro-clips.ts");
+  const { WARDROBE } = await import("../src/brand.ts");
+  const { existsSync } = await import("node:fs");
+  const j = JSON.parse(readFileSync(OUTRO_CLIPS_JSON, "utf8")) as { fingerprint: string };
+  assert.equal(j.fingerprint, outroFingerprint("."), "the outro, Kobi's drawing, the brand or the outro voice changed: run `npx tsx src/harness/cli.ts outro-clips` and commit public/_fx/outro-*.mp4");
+  for (const o of Object.keys(WARDROBE)) assert.ok(existsSync(`public/_fx/outro-${o}.mp4`), `public/_fx/outro-${o}.mp4 missing`);
+});

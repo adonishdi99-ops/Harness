@@ -255,16 +255,16 @@
         "sentAt": "2026-12-03T19:02:46.179Z",
         "link": "https://tiktok.com/@kobiexplains/video/7715155059037752594",
         "metrics": {
-          "reactions": 18,
+          "reactions": 20,
           "comments": 0,
-          "engagementRate": 5.36,
-          "views": 336,
+          "engagementRate": 5.93,
+          "views": 337,
           "shares": 0,
-          "reach": 42,
-          "totalTimeWatched": 34.95,
-          "averageTimeWatched": 4.93
+          "reach": 274,
+          "totalTimeWatched": 35.43,
+          "averageTimeWatched": 4.91
         },
-        "metricsAt": "2026-12-05T20:51:05.818Z"
+        "metricsAt": "2026-12-06T08:06:17.831Z"
       },
       {
         "service": "instagram",
@@ -285,7 +285,7 @@
           "averageTimeWatched": 5.37,
           "reach": 20
         },
-        "metricsAt": "2026-12-05T20:51:05.818Z"
+        "metricsAt": "2026-12-06T08:06:17.831Z"
       },
       {
         "service": "youtube",
@@ -296,12 +296,12 @@
         "sentAt": "2026-12-03T19:01:53.338Z",
         "link": "https://www.youtube.com/shorts/wBlequKkV5E",
         "metrics": {
-          "reactions": 0,
+          "reactions": 2,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 5
+          "engagementRate": 10,
+          "views": 20
         },
-        "metricsAt": "2026-12-05T20:51:05.818Z"
+        "metricsAt": "2026-12-06T08:06:17.831Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0028-P5roU3dEVZU8yovL1P4XcYGcY09mGQ.mp4",

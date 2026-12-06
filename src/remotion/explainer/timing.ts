@@ -75,3 +75,28 @@ export function itemCues(items: string[], b: Pick<TimedBeat, "t0" | "t1" | "w0" 
   }
   return out;
 }
+
+/**
+ * Phase 5 (6 Dec): chapter wipes. A beat that starts a new chapter (after the first one; the hook → first card is
+ * the push) gets a 0.3 s panel sweeping across the card area with the chapter name. The start of the LAST chapter
+ * is the payoff ("THE FIX", "THE BEST ONE", the last pick): its panel is the accent colour, the video's one accent
+ * flash. Videos with fewer than two chapters get none. Never on the CTA.
+ */
+export type Wipe = { at: number; label: string; payoff: boolean };
+export function chapterWipes(beats: TimedBeat[]): Wipe[] {
+  const starts = beats.map((b, i) => ({ b, i })).filter(({ b, i }) => i > 0 && b.chapter && b.card.kind !== "cta");
+  if (starts.length < 2) return [];
+  const last = starts[starts.length - 1].i;
+  return starts.filter(({ i }) => i > 1).map(({ b, i }) => ({ at: b.t0, label: b.chapter!, payoff: i === last }));
+}
+/** The wipe's motion, seconds around the chapter start: in over WIPE_IN before it, held, out over WIPE_OUT after.
+ *  Exits faster than entrances. Returns the panel's x offset (px, 0 = covering) or null when off screen. */
+export const WIPE_IN = 0.16, WIPE_HOLD = 0.04, WIPE_OUT = 0.12;
+export function wipeX(w: Wipe, t: number): number | null {
+  const d = t - w.at;
+  if (d < -WIPE_IN || d > WIPE_HOLD + WIPE_OUT) return null;
+  const easeOut = (x: number) => 1 - (1 - x) ** 3, easeIn = (x: number) => x ** 3;
+  if (d < 0) return 1080 * (1 - easeOut((d + WIPE_IN) / WIPE_IN));
+  if (d <= WIPE_HOLD) return 0;
+  return -1080 * easeIn((d - WIPE_HOLD) / WIPE_OUT);
+}

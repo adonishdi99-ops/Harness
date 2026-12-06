@@ -1,0 +1,274 @@
+{
+  "id": "vid_0049",
+  "briefId": "security-txt",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T17:16:04.661Z",
+  "status": "failed",
+  "topic": {
+    "id": "security-txt",
+    "title": "Where do people report your bugs?",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+      "title": "Where do people report your bugs?",
+      "site": "www.rfc-editor.org"
+    },
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+        "site": "www.rfc-editor.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    }
+  ],
+  "actionsRunId": "47677930349",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Without a security.txt file, researchers might just post vulnerabilities online.",
+        "verdict": "unsupported",
+        "why": "RFC 9116 abstract states vulnerabilities may be left unreported, but does not say they are posted publicly."
+      },
+      {
+        "claim": "When researchers can't find your security contact, your vulnerability stays unreported or gets posted publicly.",
+        "verdict": "unsupported",
+        "why": "RFC says vulnerabilities may be left unreported; it does not mention public posting."
+      },
+      {
+        "claim": "The file is named security.txt.",
+        "verdict": "supported",
+        "why": "RFC Section 2: \"By convention, the file is named 'security.txt'.\""
+      },
+      {
+        "claim": "The file should be placed in the .well-known folder.",
+        "verdict": "unsupported",
+        "why": "The provided RFC excerpt does not specify the file location; Section 3 (not included) covers this."
+      },
+      {
+        "claim": "Every security.txt file requires a Contact field.",
+        "verdict": "supported",
+        "why": "RFC Section 2.5.3: \"This field MUST always be present in a 'security.txt' file.\""
+      },
+      {
+        "claim": "The Contact field points to an email or security page (mailto: or https:).",
+        "verdict": "supported",
+        "why": "RFC Section 2.5.3 says Contact field indicates a method such as email address, phone number, or web page, and values must use mailto:, tel:, or https: URIs."
+      },
+      {
+        "claim": "The standard path for the file is .well-known/security.txt (badge 'standard path').",
+        "verdict": "unsupported",
+        "why": "The provided RFC text does not define the file location; the badge implies a standard path not evidenced in the source."
+      },
+      {
+        "claim": "The example fields Contact: mailto:sec@example.com and Canonical: https://ex.com/sec.txt are valid per the RFC.",
+        "verdict": "supported",
+        "why": "RFC examples show similar Contact and Canonical fields with mailto: and https: URIs."
+      }
+    ],
+    "problems": [
+      "not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 abstract states vulnerabilities may be left unreported, but does not say they are posted publicly.)",
+      "not in the source: \"When researchers can't find your security contact, your vulnerability stays unreported or gets posted publicly.\" (RFC says vulnerabilities may be left unreported; it does not mention public posting.)",
+      "not in the source: \"The file should be placed in the .well-known folder.\" (The provided RFC excerpt does not specify the file location; Section 3 (not included) covers this.)",
+      "not in the source: \"The standard path for the file is .well-known/security.txt (badge 'standard path').\" (The provided RFC text does not define the file location; the badge implies a standard path not evidenced in the source.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 abstract states vulnerabilities may be left unreported, but does not say they are posted publicly.); not in the source: \"When researchers can't find your security contact, your vulnerability stays unreported or gets posted publicly.\" (RFC says vulnerabilities may be left unreported; it does not mention public posting.); not in the source: \"The file should be placed in the .well-known folder.\" (The provided RFC excerpt does not specify the file location; Section 3 (not included) covers this.); not in the source: \"The standard path for the file is .well-known/security.txt (badge 'standard path').\" (The provided RFC text does not define the file location; the badge implies a standard path not evidenced in the source.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjM3Qjg5NjUwMUE2NERFMkM4NgA="
+  ]
+}

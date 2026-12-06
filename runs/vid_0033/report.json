@@ -272,7 +272,7 @@
         "status": "sent",
         "dueAt": "2026-12-03T20:30:01.187Z",
         "sentAt": "2026-12-03T20:33:20.825Z",
-        "link": "https://tiktok.com/@kobiexplains/video/7715178190188137736",
+        "link": "https://www.tiktok.com/@kobiexplains/video/7715178190188137736?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
         "metrics": {
           "reactions": 24,
           "comments": 0,
@@ -280,10 +280,10 @@
           "views": 214,
           "shares": 0,
           "reach": 198,
-          "totalTimeWatched": 21.57,
-          "averageTimeWatched": 4.59
+          "totalTimeWatched": 21.63,
+          "averageTimeWatched": 4.56
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z"
       },
       {
         "service": "instagram",
@@ -304,7 +304,7 @@
           "averageTimeWatched": 4.47,
           "reach": 101
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z"
       },
       {
         "service": "youtube",
@@ -320,7 +320,7 @@
           "engagementRate": 10,
           "views": 20
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0033-Jvixz3LMgThWqIDRD4jhs14U7a0uZs.mp4",

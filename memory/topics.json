@@ -410,6 +410,15 @@
       "at": "2026-12-06T07:55:53.072Z",
       "status": "failed",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "modern-web-guidance",
+      "title": "Your AI writes yesterday's web code",
+      "kind": "evergreen",
+      "runId": "vid_0048",
+      "at": "2026-12-06T08:42:52.458Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

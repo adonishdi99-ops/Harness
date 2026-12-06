@@ -1,0 +1,87 @@
+{
+  "topic": "Your AI writes yesterday's web code",
+  "keyword": "Modern Web Guidance",
+  "beats": [
+    {
+      "say": "Your AI agent learned web coding from older code, so it defaults to heavy extra libraries for simple tasks.",
+      "card": {
+        "kind": "hook",
+        "title": "Modern Web Guidance",
+        "kicker": "AI writing old web code?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "learned",
+        "libraries"
+      ]
+    },
+    {
+      "say": "It writes complex JavaScript for dialogs and popovers when modern native HTML and CSS handle them easily.",
+      "card": {
+        "kind": "concept",
+        "icon": "clock",
+        "word": "OLD PATTERNS",
+        "sub": "Extra JS for simple browser features",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "JavaScript",
+        "native"
+      ],
+      "chapter": "THE PROBLEM",
+      "then": {
+        "stamp": "OLD TRICKS"
+      }
+    },
+    {
+      "say": "Modern Web Guidance gives your coding agent browser standards and compatibility data so it picks clean native features instead.",
+      "card": {
+        "kind": "concept",
+        "icon": "sparkles",
+        "word": "WEB SKILLS",
+        "sub": "Modern browser standards for AI",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Guidance",
+        "compatibility"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "You can install it with one single terminal command in your project folder to upgrade your agent today.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx modern-web-guidance@latest",
+          "  install"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "install",
+        "command"
+      ]
+    },
+    {
+      "say": "Save this post for the next time your AI tries to write fifty lines of custom JavaScript for a simple modal.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this before your next build"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "modal"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Modern Web Guidance stops your AI writing old web code.\nUpgrade your coding agent with browser standards and modern web features.\nSave this before your next build 👇\n#webdev #frontend #devtools #claudecode",
+    "instagram": "Modern Web Guidance stops your AI writing old web code.\nGive your AI agent modern browser knowledge with one command.\nSave this before your next build.\n#webdev #frontend #devtools #claudecode",
+    "x": "Modern Web Guidance stops your AI from writing old web code:\n#webdev #devtools"
+  }
+}

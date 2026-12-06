@@ -61,6 +61,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - claude-code-plugins | Claude Code plugins, explained | A plugin bundles skills, agents, hooks and MCP servers into one install; how to find and install them, and only trusting sources you know. | https://code.claude.com/docs/en/plugins/overview.md
 - plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
 - matt-pocock-agent-skills | Matt Pocock's agent skills for real engineering | Install Matt Pocock's MIT-licensed skills from his GitHub repo. They are small, composable, and designed for real engineering workflows rather than vibe coding, working with any model. | https://github.com/mattpocock/skills
+- claude-code-git-plugin-install | Install Claude Code plugins directly from Git URLs | Claude Code 2.1.337 adds `/plugin install` in the terminal. You can paste a `git@`, `https://`, or `owner/repo` address to install a plugin and use it immediately without manual setup steps. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337
 
 ## pillar: after-launch
 > What people forget after shipping: privacy policy, legal pages, security contact, bills, backups, monitoring.

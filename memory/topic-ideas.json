@@ -33,52 +33,17 @@
     {
       "url": "https://github.com/weavon/weavon",
       "id": "weavon-pandoc-replacement",
-      "status": "proposed",
-      "at": "2026-12-06T16:22:01.527Z"
+      "status": "skipped",
+      "at": "2026-12-06T17:42:42.485Z"
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337",
       "id": "claude-code-git-plugin-install",
-      "status": "proposed",
-      "at": "2026-12-06T16:22:01.527Z"
+      "status": "added",
+      "at": "2026-12-06T17:42:42.485Z"
     }
   ],
   "lastScoutAt": "2026-12-06T16:22:01.527Z",
   "lastChangelogVersion": "2.1.337",
-  "batch": {
-    "at": "2026-12-06T16:22:01.527Z",
-    "ideas": [
-      {
-        "n": 1,
-        "id": "weavon-pandoc-replacement",
-        "title": "Weavon: Pandoc replacement in one 9.3 MB Rust binary",
-        "angle": "Weavon is a drop-in Pandoc 3.13 replacement that runs as a single Rust binary. It supports 129 formats, PDF generation without TeX, and claims 15-50x faster performance. You can run it as `pandoc` to use existing scripts.",
-        "pillar": "free-tools",
-        "list": false,
-        "save": 5,
-        "why": "Direct, faster, local alternative to Pandoc for document conversion; useful for devs generating docs or PDFs.",
-        "url": "https://github.com/weavon/weavon"
-      },
-      {
-        "n": 2,
-        "id": "claude-code-git-plugin-install",
-        "title": "Install Claude Code plugins directly from Git URLs",
-        "angle": "Claude Code 2.1.337 adds `/plugin install` in the terminal. You can paste a `git@`, `https://`, or `owner/repo` address to install a plugin and use it immediately without manual setup steps.",
-        "pillar": "skills-plugins",
-        "list": false,
-        "save": 4,
-        "why": "Simplifies plugin workflow; new feature in latest changelog that saves setup time.",
-        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337"
-      }
-    ],
-    "asked": [
-      {
-        "title": "How to fix your vibe-coded brain",
-        "where": "YouTube (bigboxSWE)",
-        "engagement": "322,335 views",
-        "url": "https://www.youtube.com/watch?v=fqGS1raEoeE",
-        "note": "How to maintain code ownership while using AI for 80% of the work (manual vs AI task split)."
-      }
-    ]
-  }
+  "batch": null
 }

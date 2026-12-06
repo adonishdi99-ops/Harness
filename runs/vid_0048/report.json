@@ -1,0 +1,239 @@
+{
+  "id": "vid_0048",
+  "briefId": "modern-web-guidance",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T08:42:52.458Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "modern-web-guidance",
+    "title": "Your AI writes yesterday's web code",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "title": "Your AI writes yesterday's web code",
+      "site": "developer.chrome.com"
+    },
+    "sources": [
+      {
+        "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+        "site": "developer.chrome.com"
+      },
+      {
+        "url": "https://developer.chrome.com/docs/modern-web-guidance/get-started",
+        "site": "developer.chrome.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47629210169",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx modern-web-guidance@latest install",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Modern native HTML and CSS can handle dialogs and popovers",
+        "verdict": "supported",
+        "why": "Source 2 describes native interactive APIs (Dialog, Popover, Details) that let developers implement dialogs and popovers without custom JavaScript, confirming native HTML/CSS support."
+      },
+      {
+        "claim": "Modern Web Guidance embeds browser standards and compatibility data into coding agents",
+        "verdict": "supported",
+        "why": "Source 1 states Modern Web Guidance is a set of skills that embed web platform expertise, best practices, and live browser compatibility data into your coding agent."
+      },
+      {
+        "claim": "You can install Modern Web Guidance with the single command `npx modern-web-guidance@latest install` from your project folder",
+        "verdict": "supported",
+        "why": "Both Source 1 and Source 2 give the exact install command `npx modern-web-guidance@latest install`; the draft’s combined command matches this, confirming the claim."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 2: key \"custom scripts\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"native HTML\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"Modern Web Guidance\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"browser data\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"one simple command\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"Save this\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"extra code\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 2: key \"custom JS\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"native HTML\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"Modern Web Guidance\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"one command\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"Save this\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"extra code\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Beat 3 says 'browser standards' – source says 'web platform expertise, best practices, and browser compatibility data'; a tiny precision tweak would match the source exactly."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.91,
+    "transcriptMatch": 0.979,
+    "transcript": "Okay, so your AI agent learned web coding from older code, so it defaults to heavy extra libraries for simple tasks. It writes complex JavaScript for dialogues and popovers when modern native HTML and CSS handle them easily. Modern web guidance gives your coding agent browser standards and compatibility data, so it picks clean native features instead. You can install it with one single terminal command in your project folder to upgrade your agent today. Save this post for the next time your AI tries to write 50 lines of custom JavaScript for a simple modal."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0048/video.mp4",
+    "runs/vid_0048/preview.mp4",
+    "runs/vid_0048/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_97609cf47d5180f0b6c52f23",
+    "wa_44d71c263317eef8a9de37b9"
+  ]
+}

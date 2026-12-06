@@ -52,7 +52,9 @@ export async function buildExplainer(opts: {
     writeFileSync(join(root, out, "voice.wav"), p.wav);
   } else {
     const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
+    const t = Date.now();
     voice = await makeVoice({ root, text: script, outDir: out, cfg: cfg.voice, env: opts.env, fetchImpl: opts.fetchImpl });
+    if (process.env.GITHUB_ACTIONS) console.error(`[voice] ${voice.provider}, ${voice.duration.toFixed(1)} s of audio (${Math.round((Date.now() - t) / 1000)} s)`);
   }
   const beats = timeBeats(draft, voice), timing = checkTiming(beats, voice, opts.length ? LENGTHS[opts.length].seconds : undefined);
   mkdirSync(join(root, "public/_voice"), { recursive: true });
@@ -64,10 +66,13 @@ export async function buildExplainer(opts: {
   const checks: CheckResult[] = [...voice.checks.map((c) => ({ id: c.id, pass: c.pass, details: c.pass ? [] : [c.detail] })), timing.check];
   let files: string[] = [];
   if (checks.every((c) => c.pass) && opts.render) {
+    const t = Date.now();
+    if (process.env.GITHUB_ACTIONS) console.error(`[render] ${opts.id} starting`);
     const r = await renderScene({ root, scenePath: join(out, "scene.json"), outDir: out, minSeconds: 0, maxSeconds: 600,
       chrome: process.env.CHROME || undefined, composition: "Explainer" });
     checks.push(...r.check.checks.map((c) => ({ id: c.id, pass: c.pass, details: c.pass ? [] : [c.detail] })));
     files = [r.video, r.preview, r.thumbnail];
+    if (process.env.GITHUB_ACTIONS) console.error(`[render] done (${Math.round((Date.now() - t) / 1000)} s)`);
   }
   return { voice, scene, checks, warnings: timing.warnings, pass: checks.every((c) => c.pass), files };
 }

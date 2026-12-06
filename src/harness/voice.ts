@@ -6,7 +6,9 @@
  *   2. Word timings: Gemini doesn't report when each word is spoken, so Groq Whisper listens to the
  *      audio and returns word timestamps. We line those up with the script's own words.
  *   3. Check V1: the transcript must match the script (default ≥ 90% of words). This catches a
- *      TTS that skipped a line, mumbled, or read a stage direction out loud.
+ *      TTS that skipped a line or mumbled. Check V3: nothing of the director's notes was read out loud
+ *      (5 Dec, vid_0045: Gemini read "Kobi is a young dev explaining tech…" before the script, and V1 still
+ *      passed, because V1 only asks whether the script was said, not whether anything else was). One retry.
  *   4. Lip-sync: Rhubarb turns the audio into mouth shapes (A–H, X) over time.
  *   5. Loudness envelope per video frame: drives the mascot's head nods and brow lifts.
  *
@@ -144,6 +146,21 @@ export function parseGeminiAudio(body: unknown): { pcm: Buffer; rate: number } {
 }
 
 /** Gemini TTS prompt: optional director's notes (tone), then the words to speak. */
+/**
+ * Did the voice read the director's notes out loud? Returns the first 5 words in a row of the notes that the
+ * transcript has and the script doesn't, or "" (a run of 5 can't happen by chance; the script's own words don't count).
+ */
+export function leakedDirection(heard: string, direction: string | undefined, script: string): string {
+  if (!direction?.trim()) return "";
+  const toks = (s: string) => s.split(/[\s\-–—]+/).map(norm).filter(Boolean);
+  const d = toks(direction), h = ` ${toks(heard).join(" ")} `, sc = ` ${toks(script).join(" ")} `;
+  for (let i = 0; i + 5 <= d.length; i++) {
+    const run = d.slice(i, i + 5).join(" ");
+    if (h.includes(` ${run} `) && !sc.includes(` ${run} `)) return run;
+  }
+  return "";
+}
+
 export function ttsPrompt(text: string, direction?: string): string {
   return (direction?.trim() ? `## Director's notes:\n${direction.trim()}\n\n` : "") + `## Transcript:\n${text}`;
 }
@@ -297,31 +314,37 @@ export async function makeVoice(opts: {
   mkdirSync(join(opts.root, opts.outDir), { recursive: true });
   const usagePath = join(opts.root, opts.usagePath ?? "memory/voice-usage.json");
 
-  // 1. speech
+  // 1. speech (a second time if the first one read the director's notes out loud)
   let provider: VoiceData["provider"] = "gemini", voice = opts.cfg.voiceName, fallbackReason: string | undefined;
   const usage = readUsage(usagePath);
   const key = env.GEMINI_API_KEY;
-  try {
-    if (!key) throw new TtsUnavailable("GEMINI_API_KEY is not set");
-    if (usage.requests >= opts.cfg.maxRequestsPerDay) throw new TtsUnavailable(`daily Gemini TTS budget used (${usage.requests}/${opts.cfg.maxRequestsPerDay})`);
-    if (spoken.length > opts.cfg.maxCharsPerRequest) throw new TtsUnavailable(`script is ${spoken.length} chars (max ${opts.cfg.maxCharsPerRequest} per request)`);
-    usage.requests++; // count the attempt even if it fails: a failed call can still use quota
-    mkdirSync(dirname(usagePath), { recursive: true });
-    writeFileSync(usagePath, JSON.stringify(usage) + "\n");
-    writeFileSync(join(opts.root, wavPath), await geminiTts(spoken, opts.cfg, key, f));
-  } catch (e) {
-    if (!(e instanceof TtsUnavailable)) throw e;
-    provider = "kokoro"; voice = opts.cfg.kokoroVoice; fallbackReason = e.message;
-    await k(opts.root, plain, voice, join(opts.root, wavPath));
-  }
+  let heard: Awaited<ReturnType<typeof whisperWords>>, wav: Buffer, leak = "", retried = false;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      if (!key) throw new TtsUnavailable("GEMINI_API_KEY is not set");
+      if (usage.requests >= opts.cfg.maxRequestsPerDay) throw new TtsUnavailable(`daily Gemini TTS budget used (${usage.requests}/${opts.cfg.maxRequestsPerDay})`);
+      if (spoken.length > opts.cfg.maxCharsPerRequest) throw new TtsUnavailable(`script is ${spoken.length} chars (max ${opts.cfg.maxCharsPerRequest} per request)`);
+      usage.requests++; // count the attempt even if it fails: a failed call can still use quota
+      mkdirSync(dirname(usagePath), { recursive: true });
+      writeFileSync(usagePath, JSON.stringify(usage) + "\n");
+      writeFileSync(join(opts.root, wavPath), await geminiTts(spoken, opts.cfg, key, f));
+    } catch (e) {
+      if (!(e instanceof TtsUnavailable)) throw e;
+      provider = "kokoro"; voice = opts.cfg.kokoroVoice; fallbackReason = e.message;
+      await k(opts.root, plain, voice, join(opts.root, wavPath));
+    }
 
-  // 2. word timings
-  const wav = readFileSync(join(opts.root, wavPath));
+    // 2. word timings
+    wav = readFileSync(join(opts.root, wavPath));
+    const groqKey = env.GROQ_API_KEY;
+    if (!groqKey) throw new Error("GROQ_API_KEY is not set (needed for word timings)");
+    heard = await whisperWords(wav, opts.cfg.whisperModel, groqKey, f);
+    leak = provider === "gemini" ? leakedDirection(heard.text, opts.cfg.direction, plain) : "";
+    if (!leak || attempt > 0 || usage.requests >= opts.cfg.maxRequestsPerDay) break;
+    retried = true;
+  }
   const { rate, samples } = readWav(wav);
   const duration = samples.length / rate;
-  const groqKey = env.GROQ_API_KEY;
-  if (!groqKey) throw new Error("GROQ_API_KEY is not set (needed for word timings)");
-  const heard = await whisperWords(wav, opts.cfg.whisperModel, groqKey, f);
   const { words, match } = alignWords(plain, heard.words, duration);
 
   // 3–5. lip-sync, envelope, checks
@@ -329,6 +352,7 @@ export async function makeVoice(opts: {
   const checks = [
     { id: "V1", pass: match >= opts.cfg.minTranscriptMatch, detail: `transcript matches ${(match * 100).toFixed(0)}% of script words (need ${(opts.cfg.minTranscriptMatch * 100).toFixed(0)}%)` },
     { id: "V2", pass: duration > 0.5 && words.length > 0, detail: `audio ${duration.toFixed(2)}s, ${words.length} timed words` },
+    { id: "V3", pass: !leak, detail: leak ? `the voice read its director's notes out loud ("${leak}…")${retried ? ", twice" : ""}` : `no director's notes read out loud${retried ? " (2nd take; the 1st read them)" : ""}` },
   ];
   const data: VoiceData = {
     provider, voice, ...(fallbackReason ? { fallbackReason } : {}),

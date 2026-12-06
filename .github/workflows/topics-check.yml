@@ -2,6 +2,11 @@
 name: topics-check
 on:
   workflow_dispatch:
+    inputs:
+      show:
+        description: "A topic id whose source text to print (optional)"
+        required: false
+        default: ""
   push:
     paths: ["knowledge/topics/evergreen.md"]
 permissions:
@@ -17,6 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx src/harness/cli.ts topics --check
+      - run: npx tsx src/harness/cli.ts topics --check "--show=${SHOW}"
         env:
+          SHOW: ${{ inputs.show }}
           GITHUB_TOKEN: ${{ github.token }} # GitHub API for repo sources; shared runner IPs hit the anonymous limit

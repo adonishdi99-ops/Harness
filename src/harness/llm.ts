@@ -81,6 +81,14 @@ export class LlmClient {
   ) {}
 
   /** Providers usable right now for a role (key present). */
+  /**
+   * One line per model call on GitHub Actions, as it happens (6 Dec: two runs were killed at the 40-minute limit
+   * with an empty log, because the run only prints its report at the end, so nobody could see what was slow).
+   */
+  private progress(role: string, provider: string, model: string, status: string, began: number) {
+    if (this.env.GITHUB_ACTIONS) console.error(`[llm ${this.calls}] ${role} ${provider}/${model}: ${status.replace(/\s+/g, " ")} (${Math.round((this.clock() - began) / 1000)} s)`);
+  }
+
   available(role: Role): string[] {
     return (this.cfg.roles[role] ?? []).filter((p) => this.cfg.providers[p] && this.env[this.cfg.providers[p].keyEnv] && baseUrlOf(this.cfg.providers[p], this.env));
   }
@@ -133,6 +141,7 @@ export class LlmClient {
         if (this.calls >= this.cfg.limits.maxLlmCallsPerRun)
           throw new LlmBudgetError(`LLM call budget (${this.cfg.limits.maxLlmCallsPerRun}) used up for this run`);
         this.calls++;
+        const began = this.clock();
         let status = await this.tryOnce(name, p, model, { ...opts, messages }).catch((e: Error) => ({ error: e.message }));
         // Groq's per-minute window: "Please try again in 14.05s". A short wait beats losing the model for this call.
         const wait = "error" in status && /^HTTP 429/.test(status.error) ? /try again in (\d+(?:\.\d+)?)s/i.exec(status.error) : null;
@@ -148,11 +157,13 @@ export class LlmClient {
           const a = { provider: name, model: status.model, status: "ok" };
           attempts.push(a);
           this.log.push(a);
+          this.progress(opts.role, name, model, "ok", began);
           return { text: status.text, provider: name, model: status.model };
         }
         const a = { provider: name, model, status: status.error };
         attempts.push(a);
         this.log.push(a);
+        this.progress(opts.role, name, model, status.error.slice(0, 90), began);
         if (/\[daily quota\]/.test(status.error)) this.down.set(key, Infinity);
         else if (/^HTTP 429/.test(status.error) && /exceeded your current quota/i.test(status.error)) this.down.set(key, this.clock() + 60_000);
         else if (/^HTTP 503/.test(status.error)) {

@@ -1,0 +1,365 @@
+{
+  "id": "vid_0051",
+  "briefId": "security-txt",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T18:16:11.406Z",
+  "status": "failed",
+  "topic": {
+    "id": "security-txt",
+    "title": "Where do people report your bugs?",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+      "title": "Where do people report your bugs?",
+      "site": "www.rfc-editor.org"
+    },
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+        "site": "www.rfc-editor.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    }
+  ],
+  "actionsRunId": "47684095378",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "A security.txt file fixes the problem of researchers not knowing where to report bugs.",
+        "verdict": "supported",
+        "why": "RFC 9116 abstract states the file helps organizations describe vulnerability disclosure practices to make it easier for researchers to report vulnerabilities."
+      },
+      {
+        "claim": "RFC 9116 defines a machine-parsable file named security.txt to help organizations describe their vulnerability disclosure practices.",
+        "verdict": "supported",
+        "why": "RFC 9116 abstract and Section 2 define the security.txt file format for this purpose."
+      },
+      {
+        "claim": "By convention, the security.txt file is placed in a known location (/.well-known/security.txt) so security researchers can easily find it.",
+        "verdict": "supported",
+        "why": "RFC 9116 Section 3 states the file SHOULD be located at the well-known path '/.well-known/security.txt' per RFC 8615."
+      },
+      {
+        "claim": "The security.txt file at .well-known/security.txt contains a line 'Canonical: example.com'.",
+        "verdict": "contradicted",
+        "why": "RFC 9116 Section 2.5.2 requires the Canonical field value to be a URI beginning with 'https://'; 'example.com' is not a valid URI."
+      },
+      {
+        "claim": "The Contact field is required in a security.txt file.",
+        "verdict": "supported",
+        "why": "RFC 9116 Section 2.5.3 explicitly states 'This field MUST always be present in a security.txt file'."
+      },
+      {
+        "claim": "A Contact field value 'security@example.com' (without a URI scheme) is valid.",
+        "verdict": "contradicted",
+        "why": "RFC 9116 Section 2.5.3 requires the value to follow URI syntax; email addresses must use the 'mailto:' scheme (per RFC 6068)."
+      },
+      {
+        "claim": "A Contact field value '/security-contact.html' (a relative path) is valid.",
+        "verdict": "contradicted",
+        "why": "RFC 9116 Section 2.5.3 requires web URIs to begin with 'https://'; a relative path is not a valid URI."
+      },
+      {
+        "claim": "An Encryption field can be added pointing to a key URI for secure communication.",
+        "verdict": "supported",
+        "why": "RFC 9116 Section 2.5.4 defines the Encryption field as a URI pointing to a location where the key can be retrieved."
+      },
+      {
+        "claim": "An Encryption field value '/pgp.asc' (a relative path) is valid.",
+        "verdict": "contradicted",
+        "why": "RFC 9116 Section 2.5.4 requires web URIs to begin with 'https://'; a relative path is not a valid URI."
+      },
+      {
+        "claim": "An Acknowledgments field can be added linking to a page recognizing researchers.",
+        "verdict": "supported",
+        "why": "RFC 9116 Section 2.5.1 defines the Acknowledgments field as a link to a page where security researchers are recognized."
+      },
+      {
+        "claim": "An Acknowledgments field value '/hall.html' (a relative path) is valid.",
+        "verdict": "contradicted",
+        "why": "RFC 9116 Section 2.5.1 requires web URIs to begin with 'https://'; a relative path is not a valid URI."
+      }
+    ],
+    "problems": [
+      "WRONG: \"The security.txt file at .well-known/security.txt contains a line 'Canonical: example.com'.\" (RFC 9116 Section 2.5.2 requires the Canonical field value to be a URI beginning with 'https://'; 'example.com' is not a valid URI.)",
+      "WRONG: \"A Contact field value 'security@example.com' (without a URI scheme) is valid.\" (RFC 9116 Section 2.5.3 requires the value to follow URI syntax; email addresses must use the 'mailto:' scheme (per RFC 6068).)",
+      "WRONG: \"A Contact field value '/security-contact.html' (a relative path) is valid.\" (RFC 9116 Section 2.5.3 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)",
+      "WRONG: \"An Encryption field value '/pgp.asc' (a relative path) is valid.\" (RFC 9116 Section 2.5.4 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)",
+      "WRONG: \"An Acknowledgments field value '/hall.html' (a relative path) is valid.\" (RFC 9116 Section 2.5.1 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: WRONG: \"The security.txt file at .well-known/security.txt contains a line 'Canonical: example.com'.\" (RFC 9116 Section 2.5.2 requires the Canonical field value to be a URI beginning with 'https://'; 'example.com' is not a valid URI.); WRONG: \"A Contact field value 'security@example.com' (without a URI scheme) is valid.\" (RFC 9116 Section 2.5.3 requires the value to follow URI syntax; email addresses must use the 'mailto:' scheme (per RFC 6068).); WRONG: \"A Contact field value '/security-contact.html' (a relative path) is valid.\" (RFC 9116 Section 2.5.3 requires web URIs to begin with 'https://'; a relative path is not a valid URI.); WRONG: \"An Encryption field value '/pgp.asc' (a relative path) is valid.\" (RFC 9116 Section 2.5.4 requires web URIs to begin with 'https://'; a relative path is not a valid URI.); WRONG: \"An Acknowledgments field value '/hall.html' (a relative path) is valid.\" (RFC 9116 Section 2.5.1 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_491f98de29396cb798215846"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "topic": "You ask AI for the small fix",
+  "keyword": "be more ambitious",
+  "beats": [
+    {
+      "say": "You ask Claude for a small fix, and it gives you exactly that. You need to be more ambitious.",
+      "card": {
+        "kind": "hook",
+        "title": "Why your AI feels mid",
+        "kicker": "Be more ambitious"
+      },
+      "kobi": "neutral",
+      "keys": [
+        "be",
+        "more",
+        "ambitious"
+      ]
+    },
+    {
+      "say": "The ceiling isn't the model. The ceiling is your request. If you ask for a typo fix, it won't find the logic error.",
+      "card": {
+        "kind": "concept",
+        "icon": "gauge",
+        "word": "AMBITION",
+        "sub": "The ceiling is your prompt",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "ceiling",
+        "request"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "To get better results, don't just ask to fix a crash. Ask it to keep the app crash-free.",
+      "card": {
+        "kind": "compare",
+        "bad": "Fix this specific crash",
+        "good": "Ensure the app stays crash-free",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "crash-free"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Use the skill prompt. It tells the AI to think like a top professional first.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "/be-ambitious [your task]"
+          },
+          {
+            "from": "ai",
+            "text": "A pro would use these tools and verify it like this..."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "top",
+        "professional"
+      ],
+      "then": {
+        "chips": [
+          "deeper, not bigger"
+        ]
+      }
+    },
+    {
+      "say": "It asks for the rawest material and specific tools to create a deeper version of your task.",
+      "card": {
+        "kind": "checklist",
+        "title": "What it asks for",
+        "items": [
+          "Expert moves",
+          "Rawest material",
+          "Specific tools",
+          "External checks"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "rawest",
+        "material",
+        "deeper"
+      ]
+    },
+    {
+      "say": "Aim for a higher standard on big tasks, not just simple typos.",
+      "card": {
+        "kind": "verdict",
+        "title": "When to use it",
+        "items": [
+          {
+            "text": "Big tasks",
+            "ok": true
+          },
+          {
+            "text": "Typo fixes",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "higher",
+        "standard",
+        "big"
+      ]
+    },
+    {
+      "say": "Stop asking for small fixes. Be more ambitious with your next prompt. What's your hardest task?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What's your hardest task?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "more",
+        "ambitious",
+        "hardest"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to be more ambitious with Claude AI\nStop asking for small fixes and start asking for expert results.\nWhat's your hardest task? 👇\n#aicoding #claudeai #promptengineering",
+    "instagram": "How to be more ambitious with Claude AI\nStop asking for small fixes and start asking for expert results.\nWhat's your hardest task? Tell me below.\n#aicoding #claudeai #promptengineering",
+    "x": "Stop asking for small fixes in Claude. Learn how to be more ambitious with your prompts."
+  }
+}

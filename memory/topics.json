@@ -446,6 +446,15 @@
       "at": "2026-12-06T18:47:36.562Z",
       "status": "killed",
       "pillar": "after-launch"
+    },
+    {
+      "id": "be-ambitious-prompt",
+      "title": "You ask AI for the small fix",
+      "kind": "evergreen",
+      "runId": "vid_0052",
+      "at": "2026-12-06T18:54:40.316Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

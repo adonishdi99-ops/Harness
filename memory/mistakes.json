@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 253,
-    "last": "E2: beat 5: key \"extra code\" is not a word in its \"say\" line"
+    "count": 256,
+    "last": "E4: keyword \"Claude Code\" is not in beat 1 (say or title)"
   },
   "json": {
     "count": 14,

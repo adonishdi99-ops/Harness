@@ -1,0 +1,234 @@
+{
+  "id": "vid_0047",
+  "briefId": "modern-web-guidance",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T07:55:53.072Z",
+  "status": "failed",
+  "topic": {
+    "id": "modern-web-guidance",
+    "title": "Your AI writes yesterday's web code",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "title": "Your AI writes yesterday's web code",
+      "site": "developer.chrome.com"
+    },
+    "sources": [
+      {
+        "url": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+        "site": "developer.chrome.com"
+      },
+      {
+        "url": "https://developer.chrome.com/docs/modern-web-guidance/get-started",
+        "site": "developer.chrome.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 23,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47625184492",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx modern-web-guidance@latest install",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Your AI writes yesterday's web code because it learned from years of old tutorials and outdated libraries.",
+        "verdict": "unsupported",
+        "why": "The sources state that AI models fall short in areas like accessibility and performance and often reach for JavaScript workarounds, but they do not explicitly say the models learned from \"old tutorials and outdated libraries\"."
+      },
+      {
+        "claim": "When you ask for a dialog or transition, the AI installs extra packages instead of using native browser features.",
+        "verdict": "unsupported",
+        "why": "The sources say AI models tend to use JavaScript where HTML/CSS features could do the job with less code, but they do not state that the AI installs extra packages."
+      },
+      {
+        "claim": "Google's Chrome team made Modern Web Guidance to embed expert web skills directly into your coding agent.",
+        "verdict": "supported",
+        "why": "Source 1: \"Modern Web Guidance is a set of skills that embed web platform expertise, best practices, and browser compatibility data directly into your coding agents.\" Source 2 repeats this."
+      },
+      {
+        "claim": "It teaches your AI accessible HTML, smooth CSS transitions, and scans your repo to safely modernize legacy code.",
+        "verdict": "supported",
+        "why": "Source 1 lists accessibility best practices, features to animate popovers/dialogs (smooth CSS transitions), and a modernization workflow that analyzes HTML, CSS, JavaScript, and package.json to find safe upgrade opportunities."
+      },
+      {
+        "claim": "Modern Web Guidance updates/teaches native HTML dialogs.",
+        "verdict": "supported",
+        "why": "Source 1 mentions \"Features to animate popovers and dialogs\" and the guide database includes native dialog/popover features."
+      },
+      {
+        "claim": "Modern Web Guidance updates/teaches keyboard accessibility.",
+        "verdict": "supported",
+        "why": "Source 1 explicitly lists \"Keyboard focus and inert management\" under accessibility best practices."
+      },
+      {
+        "claim": "Modern Web Guidance does not update legacy JS workarounds (card shows ok: false).",
+        "verdict": "contradicted",
+        "why": "Source 1 says the modernization workflow analyzes existing code to find opportunities to safely upgrade, including \"outdated workarounds, unnecessary dependencies, and polyfills that are no longer needed.\" This indicates it does address legacy JS workarounds."
+      },
+      {
+        "claim": "You can add Modern Web Guidance to your project with one command: npx modern-web-guidance@latest install.",
+        "verdict": "supported",
+        "why": "Both Source 1 and Source 2 give exactly this command as the recommended installation method."
+      },
+      {
+        "claim": "Modern Web Guidance includes browser compatibility data and expert practices.",
+        "verdict": "supported",
+        "why": "Source 1: \"embed web platform expertise, best practices, and browser compatibility data directly into your coding agents.\""
+      }
+    ],
+    "problems": [
+      "not in the source: \"Your AI writes yesterday's web code because it learned from years of old tutorials and outdated libraries.\" (The sources state that AI models fall short in areas like accessibility and performance and often reach for JavaScript workarounds, but they do not explicitly say the models learned from \"old tutorials and outdated libraries\".)",
+      "not in the source: \"When you ask for a dialog or transition, the AI installs extra packages instead of using native browser features.\" (The sources say AI models tend to use JavaScript where HTML/CSS features could do the job with less code, but they do not state that the AI installs extra packages.)",
+      "WRONG: \"Modern Web Guidance does not update legacy JS workarounds (card shows ok: false).\" (Source 1 says the modernization workflow analyzes existing code to find opportunities to safely upgrade, including \"outdated workarounds, unnecessary dependencies, and polyfills that are no longer needed.\" This indicates it does address legacy JS workarounds.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Your AI writes yesterday's web code because it learned from years of old tutorials and outdated libraries.\" (The sources state that AI models fall short in areas like accessibility and performance and often reach for JavaScript workarounds, but they do not explicitly say the models learned from \"old tutorials and outdated libraries\".); not in the source: \"When you ask for a dialog or transition, the AI installs extra packages instead of using native browser features.\" (The sources say AI models tend to use JavaScript where HTML/CSS features could do the job with less code, but they do not state that the AI installs extra packages.); WRONG: \"Modern Web Guidance does not update legacy JS workarounds (card shows ok: false).\" (Source 1 says the modernization workflow analyzes existing code to find opportunities to safely upgrade, including \"outdated workarounds, unnecessary dependencies, and polyfills that are no longer needed.\" This indicates it does address legacy JS workarounds.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkJDMTdBOUI2MTY5NEQwREVCQgA="
+  ]
+}

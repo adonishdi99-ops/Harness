@@ -176,12 +176,15 @@ async function main(): Promise<number> {
       const topics = new Topics(root);
       let bad = 0;
       console.log(`pillar rotation (next first): ${topics.pillarOrder().join(" → ")}`);
+      // --show=<id>: also print what that topic's sources give the writer (to see if a page has what the angle needs)
+      const show = args.find((a) => a.startsWith("--show="))?.slice(7);
       for (const t of topics.evergreen()) {
         const label = `${t.id}${t.format === "list" ? " [list]" : ""} (${t.pillar})`;
         if (!t.sourceUrl) { console.log(`NO SOURCE  ${label}`); bad++; continue; }
         try {
           const loaded = await topics.load(t);
           console.log(`ok         ${label}  ${loaded.source!.text.length} chars from ${loaded.sources!.length} page(s)`);
+          if (t.id === show) console.log(`\n----- ${t.id}: the source text the writer and fact-check see -----\n${loaded.source!.text}\n-----\n`);
         } catch (e) { console.log(`FAILED     ${label}  ${(e as Error).message}  ${(t.sourceUrls ?? []).join(" ")}`); bad++; }
       }
       return bad ? 1 : 0;

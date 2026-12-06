@@ -49,6 +49,10 @@ CRAFT (distilled from the short-form scripting playbooks in .claude/skills; watc
 - Hook = the first 1–3 seconds. Lead with the most specific, surprising TRUE thing: a concrete detail,
   stakes ("this one file can empty your API account"), a common mistake, or a myth you're about to bust.
   Open a question the video answers later; don't answer it in the first line.
+- Stakes and causes are claims too. "Without X, Y happens" or "it does this because…" only when a source
+  says so; the fact-check fails anything else (4–6 Dec: "without a favicon your link looks unfinished", "AI
+  learned from old tutorials", "researchers post it publicly" each failed a run). If the source names no
+  consequence, the stakes are what the thing does for the viewer, in the source's words.
 - Never open with throat-clearing ("In today's video", "Let's talk about", "Hey guys"), a vague tease
   ("You won't believe this"), or a promise the video can't keep. The payoff must deliver what the hook sold.
 - Write for muted viewers first: the card + the highlighted keys must tell the story without sound.

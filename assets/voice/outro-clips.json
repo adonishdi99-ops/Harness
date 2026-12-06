@@ -1,0 +1,26 @@
+{
+ "fingerprint": "6b77659ea04e21df",
+ "clips": [
+  {
+   "outfit": "charcoal",
+   "file": "public/_fx/outro-charcoal.mp4"
+  },
+  {
+   "outfit": "offwhite",
+   "file": "public/_fx/outro-offwhite.mp4"
+  },
+  {
+   "outfit": "terminal",
+   "file": "public/_fx/outro-terminal.mp4"
+  },
+  {
+   "outfit": "slate",
+   "file": "public/_fx/outro-slate.mp4"
+  },
+  {
+   "outfit": "sand",
+   "file": "public/_fx/outro-sand.mp4"
+  }
+ ],
+ "note": "made by `npx tsx src/harness/cli.ts outro-clips`; see src/harness/outro-clips.ts"
+}

@@ -25,7 +25,7 @@ concurrency:
 jobs:
   install:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,6 +58,10 @@ jobs:
         env:
           FILE: ${{ inputs.file }}
         run: npx tsx src/harness/cli.ts outro --wav runs/chosen.wav --text "Kobi here." --provider gemini
+      - name: Re-make the outro clips (the mouth moves with the new take; one tab at a time, every frame checked)
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          npx tsx src/harness/cli.ts outro-clips
       - name: Commit
         env:
           RUN_ID: ${{ inputs.run_id }}
@@ -65,5 +69,5 @@ jobs:
         run: |
           git config user.name "harness-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/_voice/outro.wav assets/voice/outro.json
+          git add public/_voice/outro.wav assets/voice/outro.json assets/voice/outro-clips.json public/_fx/outro-*.mp4
           git diff --cached --quiet || (git commit -m "outro: install $FILE from voice-takes run $RUN_ID [skip ci]" && git pull --rebase -q && git push)

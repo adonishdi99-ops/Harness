@@ -248,32 +248,36 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1528561c202fc1dc705957",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-06T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 3,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0,
+          "engagementRate": 14.29,
+          "views": 21,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 1.88,
+          "averageTimeWatched": 16.26
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z",
+        "sentAt": "2026-12-06T19:02:43.028Z",
+        "link": "https://www.tiktok.com/@kobiexplains/video/7716267668436684038?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b152857b4760ec00e641236",
-        "status": "scheduled",
-        "dueAt": "2026-12-06T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-06T19:00:00.000Z",
+        "sentAt": "2026-12-06T19:02:26.008Z",
+        "link": "https://www.instagram.com/reel/DgnjsTtqAg1/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1528571c202fc1dc7059d1",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-06T19:00:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -281,10 +285,17 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z",
+        "sentAt": "2026-12-06T19:00:59.924Z",
+        "link": "https://www.youtube.com/shorts/akoF0osNxp0"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0048-MxFs3WqbECtx4rnVfgOv1sBbPRl0nh.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

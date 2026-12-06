@@ -204,18 +204,18 @@
         "status": "sent",
         "dueAt": "2026-12-06T00:00:00.000Z",
         "metrics": {
-          "reactions": 5,
+          "reactions": 11,
           "comments": 0,
-          "engagementRate": 6.94,
-          "views": 72,
+          "engagementRate": 6.29,
+          "views": 175,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 9.5,
-          "averageTimeWatched": 6.79
+          "totalTimeWatched": 22.93,
+          "averageTimeWatched": 5.98
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z",
+        "metricsAt": "2026-12-06T20:53:40.096Z",
         "sentAt": "2026-12-06T00:01:34.064Z",
-        "link": "https://tiktok.com/@kobiexplains/video/7715974195737283846"
+        "link": "https://www.tiktok.com/@kobiexplains/video/7715974195737283846?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
       {
         "service": "instagram",
@@ -236,7 +236,7 @@
           "averageTimeWatched": 6.87,
           "reach": 103
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z"
+        "metricsAt": "2026-12-06T20:53:40.096Z"
       },
       {
         "service": "youtube",
@@ -250,7 +250,7 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-06T13:28:30.349Z",
+        "metricsAt": "2026-12-06T20:53:40.096Z",
         "sentAt": "2026-12-06T00:00:34.645Z",
         "link": "https://www.youtube.com/shorts/orJ-IskDS84"
       }

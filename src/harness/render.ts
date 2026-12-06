@@ -1,5 +1,5 @@
 /**
- * render.ts — scene.json → raw.mp4 (Remotion) → video.mp4 (mastered to -14 LUFS) → H1–H3 check,
+ * render.ts — scene.json → raw.mp4 (Remotion) → glitched frames repaired (R1) → video.mp4 (mastered to -14 LUFS) → H1–H3 check,
  * plus a ≤16 MB 720p preview (WhatsApp's video limit) and a thumbnail.
  */
 import { execFile } from "node:child_process";
@@ -38,7 +38,13 @@ export async function renderScene(opts: {
       "--x264-preset=veryfast", "--audio-codec=aac", "--log=error", ...browser],
     big,
   );
-  await run("python3", ["scripts/master_audio.py", raw, video], big);
+  // R1 (6 Dec): Chrome sometimes draws a frame wrong when Remotion renders several at once; such a frame is
+  // swapped for the one before it (scripts/fix_glitches.py). Many of them = a broken render, not a hiccup: fail.
+  const fixed = `${opts.outDir}/raw.fixed.mp4`;
+  const g = JSON.parse((await run("python3", ["scripts/fix_glitches.py", raw, fixed], big)).stdout) as { repaired: number[]; frames: number };
+  const r1 = { id: "R1", pass: g.repaired.length <= g.frames * 0.05,
+    detail: g.repaired.length ? `repaired ${g.repaired.length} glitched frame(s) of ${g.frames}: ${g.repaired.slice(0, 20).join(", ")}${g.repaired.length > 20 ? "…" : ""}` : `no glitched frames in ${g.frames}` };
+  await run("python3", ["scripts/master_audio.py", fixed, video], big);
 
   let check: RenderResult["check"];
   try {
@@ -49,6 +55,7 @@ export async function renderScene(opts: {
     if (!out) throw e;
     check = JSON.parse(out); // exit code 1 = a check failed; the JSON still describes it
   }
+  check = { pass: check.pass && r1.pass, checks: [...check.checks, r1] };
 
   // WhatsApp Cloud API caps video at 16 MB: 720p preview, bitrate stepped down if needed.
   for (const crf of [28, 32, 36]) {

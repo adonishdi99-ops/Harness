@@ -381,8 +381,14 @@ async function main(): Promise<number> {
       console.log(JSON.stringify(data));
       return 0;
     }
+    case "outro-clips": {
+      // render the outro picture once per outfit (one tab at a time: no lens glitches), see src/harness/outro-clips.ts
+      const { makeOutroClips } = await import("./outro-clips.ts");
+      console.log(JSON.stringify(await makeOutroClips(root, process.env.CHROME || undefined), null, 1));
+      return 0;
+    }
     default:
-      console.error("usage: cli.ts produce|review|voice|takes|explainer|kobi|kobi-edit|wa-command|whatsapp|outro ...");
+      console.error("usage: cli.ts produce|review|voice|takes|explainer|kobi|kobi-edit|wa-command|whatsapp|outro|outro-clips ...");
       return 2;
   }
 }

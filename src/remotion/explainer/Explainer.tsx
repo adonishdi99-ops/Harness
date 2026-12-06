@@ -21,7 +21,7 @@ import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
 import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
-import { bare, itemCues, thenTimes } from "./timing.ts";
+import { bare, chapterWipes, itemCues, thenTimes, wipeX } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -355,6 +355,18 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
           </>
         );
       })()}
+      {chapterWipes(scene.beats).map((w, i) => {
+        // Phase 5: the chapter wipe (accent on the payoff), over the cards and captions, under Kobi
+        const x = wipeX(w, t);
+        if (x === null) return null;
+        return (
+          <div key={i} style={{ position: "absolute", left: 0, top: AREA.top - 70, width: 1080, height: KOBI_TOP + 40 - (AREA.top - 70), transform: `translateX(${x}px)`,
+            background: w.payoff ? P.accent : P.ink, display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: 60, boxSizing: "border-box" }}>
+            <div style={{ fontFamily: fontFamily("display"), fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: -2, textAlign: "center", padding: "0 60px",
+              color: w.payoff ? P.onAccent : P.bg }}>{w.label}</div>
+          </div>
+        );
+      })}
       <div style={{ position: "absolute", inset: 0, transform: `scale(${kobiScale(scene.beats, t, fps)})`, transformOrigin: `${st.left + KOBI_W / 2}px 1920px` }}>
         <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={scene.voice.mouthCues} env={scene.voice.env}
           place={{ left: st.left, top: KOBI_TOP + st.bounce, width: KOBI_W }} moveLean={st.lean} theme={WARDROBE[look.outfit]} />

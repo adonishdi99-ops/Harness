@@ -36,7 +36,12 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   account would not verify, parked); then run
   Actions → llm-check. Cerebras was looked at and skipped: since mid-2026 it is a one-time $5 trial (card needed), not a
   free tier. GitHub Models removed from the config: GitHub retired it on 30 Jul 2026 (its URL answers a bare "OK").
-- Tests: `npm test` 160 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- 6 Dec fixes from the 4–6 Dec logs: V3 voice check (Gemini TTS read its director's notes out loud in vid_0045 and
+  V1 passed it; one retake, then fail); writer prompt: stakes/causes are claims (5 runs failed fact-check on invented
+  "without X, Y happens"); security-txt topic: honest angle + securitytxt.org + RFC from its location section
+  (`topics-check` input `show` prints a topic's source text); kobi job limit 55 min (the 14:23 Lagos run was killed
+  at 40 two days running) and `[llm n]`, `[voice]`, `[render]` progress lines in the Actions log.
+- Tests: `npm test` 164 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 
@@ -109,7 +114,7 @@ previous chat's scratchpad (gone); re-make with ffmpeg contact sheets if needed.
 | 2c Real-looking objects | todo (Adonis chose 2a+2b first) | browser/PR, settings toggles, document; receipt + pie/progress left out (numbers) |
 | 3 Corner counter | todo | writer gives a running label + value per beat ("TOPICS LEFT 3"), top right |
 | 4 Kobi acting | todo | more poses (shock, shrug, hands on head, thumbs up) chosen per beat |
-| 5 Transitions + outro | todo | ~0.3 s chapter transition, one accent flash at the payoff, calmer outro (last 3 s are the most chaotic part now) |
+| 5 Transitions + outro | **DONE (6 Dec)** | the "chaos" in the last seconds was a BUG: Chrome drew the outro's lens filter wrongly on ~1 frame in 4 when rendering several frames at once (strips of hair). Outro now pre-rendered per outfit, one tab at a time, every frame checked (`cli.ts outro-clips` → `public/_fx/outro-<outfit>.mp4`; test fails when the outro's inputs change without new clips; install-outro re-makes them); handheld shake slowed (6–13 Hz → ~2 Hz). Chapter wipe (`timing.ts chapterWipes/wipeX`): 0.32 s ink panel with the chapter name from the 2nd chapter on; the LAST chapter (the payoff: THE FIX / THE BEST ONE / last pick) is the accent panel = the one accent flash; none with < 2 chapters, never on the CTA. R1 (`scripts/fix_glitches.py`, in `render.ts`): any single garbled frame elsewhere (seen in a hook and a caption) is swapped for the one before; > 5 % repaired fails the render |
 
 Each phase: change the template (`src/remotion/explainer/`), keep `src/explainer.schema.ts`, the checks and the
 writer prompt in sync, render a real draft (`npx tsx src/harness/cli.ts explainer --draft runs/vid_0025/draft.json

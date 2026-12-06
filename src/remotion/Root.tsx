@@ -12,6 +12,7 @@ import "./fonts.ts";
 import { Promo } from "./Promo.tsx";
 import { MascotTest, totalSeconds, type MascotTestProps } from "./MascotTest.tsx";
 import outroAsset from "../../assets/voice/outro.json";
+import { OutroClip, outroClipFrames, type OutroData } from "./parts/Outro.tsx";
 import voiceFixture from "../../fixtures/voice/voice.json";
 import { Explainer, explainerSeconds } from "./explainer/Explainer.tsx";
 import type { ExplainerScene } from "../harness/explainer.ts";
@@ -51,6 +52,16 @@ export const Root: React.FC = () => (
     durationInFrames={Math.ceil(explainerSeconds(explainerFixture as unknown as ExplainerScene) * FPS)}
     defaultProps={explainerFixture as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(explainerSeconds(props as unknown as ExplainerScene) * FPS) })}
+  />
+  <Composition
+    id="OutroClip"
+    component={OutroClip as unknown as React.FC<Record<string, unknown>>}
+    fps={FPS}
+    width={WIDTH}
+    height={HEIGHT}
+    durationInFrames={outroClipFrames(outroAsset as unknown as OutroData, FPS)}
+    defaultProps={{ outfit: "charcoal", outro: outroAsset } as unknown as Record<string, unknown>}
+    calculateMetadata={({ props }) => ({ durationInFrames: outroClipFrames((props as unknown as { outro: OutroData }).outro, FPS) })}
   />
   <Still id="Pfp" component={Pfp} width={1080} height={1080} />
   </>

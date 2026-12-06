@@ -1,0 +1,308 @@
+{
+  "id": "vid_0050",
+  "briefId": "security-txt",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T17:43:06.951Z",
+  "status": "failed",
+  "topic": {
+    "id": "security-txt",
+    "title": "Where do people report your bugs?",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+      "title": "Where do people report your bugs?",
+      "site": "www.rfc-editor.org"
+    },
+    "sources": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9116.html",
+        "site": "www.rfc-editor.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47680710384",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Without a security.txt file, researchers might just post vulnerabilities online.",
+        "verdict": "unsupported",
+        "why": "RFC 9116 states that lack of reporting channels may leave vulnerabilities unreported, not that they are posted online."
+      },
+      {
+        "claim": "security.txt is for every web app.",
+        "verdict": "unsupported",
+        "why": "RFC 9116 applies to any organization or resource, not exclusively web apps."
+      },
+      {
+        "claim": "security.txt is a plain text file hosted at /.well-known/security.txt.",
+        "verdict": "supported",
+        "why": "RFC Section 3 requires the file to be placed in the /.well-known/ directory and named security.txt."
+      },
+      {
+        "claim": "The main required line is Contact.",
+        "verdict": "supported",
+        "why": "RFC Section 2.5.3 states the Contact field MUST always be present in a security.txt file."
+      },
+      {
+        "claim": "Contact field should point to a security email or contact page using mailto or https.",
+        "verdict": "supported",
+        "why": "RFC Section 2.5.3 specifies the value must be a URI, with mailto and https examples given."
+      },
+      {
+        "claim": "You can also add canonical URIs (Canonical field) or a security hall of fame (Acknowledgments field).",
+        "verdict": "supported",
+        "why": "RFC Sections 2.5.2 (Canonical) and 2.5.1 (Acknowledgments) define these as optional fields."
+      },
+      {
+        "claim": "Adding a security.txt file will make security reports go directly to your inbox.",
+        "verdict": "unsupported",
+        "why": "RFC says the file helps researchers report vulnerabilities, but does not guarantee reports will be sent or go to an inbox."
+      },
+      {
+        "claim": "Researchers look for Contact method, Canonical location link, and not 'No contact info anywhere'.",
+        "verdict": "supported",
+        "why": "RFC defines Contact as required and Canonical as optional; the verdict card summarizes the fields researchers would use."
+      }
+    ],
+    "problems": [
+      "not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 states that lack of reporting channels may leave vulnerabilities unreported, not that they are posted online.)",
+      "not in the source: \"security.txt is for every web app.\" (RFC 9116 applies to any organization or resource, not exclusively web apps.)",
+      "not in the source: \"Adding a security.txt file will make security reports go directly to your inbox.\" (RFC says the file helps researchers report vulnerabilities, but does not guarantee reports will be sent or go to an inbox.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 states that lack of reporting channels may leave vulnerabilities unreported, not that they are posted online.); not in the source: \"security.txt is for every web app.\" (RFC 9116 applies to any organization or resource, not exclusively web apps.); not in the source: \"Adding a security.txt file will make security reports go directly to your inbox.\" (RFC says the file helps researchers report vulnerabilities, but does not guarantee reports will be sent or go to an inbox.)",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_67998a501a1bd27cd55b27a6"
+  ]
+}

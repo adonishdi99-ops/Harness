@@ -419,6 +419,15 @@
       "at": "2026-12-06T08:42:52.458Z",
       "status": "approved",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "be-ambitious-prompt",
+      "title": "You ask AI for the small fix",
+      "kind": "evergreen",
+      "runId": "vid_0049",
+      "at": "2026-12-06T13:29:27.365Z",
+      "status": "in-progress",
+      "pillar": "ai-workflow"
     }
   ]
 }

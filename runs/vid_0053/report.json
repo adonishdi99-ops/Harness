@@ -1,0 +1,280 @@
+{
+  "id": "vid_0053",
+  "briefId": "free-ui-libraries",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-06T23:28:35.434Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "free-ui-libraries",
+    "title": "Free libraries that make your site move",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "countdown",
+    "source": {
+      "url": "https://github.com/DavidHDev/react-bits",
+      "title": "Free libraries that make your site move",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/DavidHDev/react-bits",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/ibelick/motion-primitives",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/apache/echarts",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/juliangarnier/anime",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47716311918",
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx shadcn@latest add @react-bits/SplitText-TS-TW",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Apache ECharts provides interactive charts and data visualizations",
+        "verdict": "supported",
+        "why": "Source 3 describes Apache ECharts as a 'powerful, interactive charting and data visualization library'"
+      },
+      {
+        "claim": "Apache ECharts is licensed under Apache-2.0",
+        "verdict": "supported",
+        "why": "Source 3 shows licence Apache-2.0 via GitHub API and README badge"
+      },
+      {
+        "claim": "Apache ECharts licence allows commercial use (safe for client work)",
+        "verdict": "supported",
+        "why": "Source 3 README states it offers charts 'to your commercial products'"
+      },
+      {
+        "claim": "Motion-Primitives provides animated UI components for Tailwind CSS",
+        "verdict": "supported",
+        "why": "Source 2 describes it as 'motion components for engineers and designers, built with motion and Tailwind CSS'"
+      },
+      {
+        "claim": "Motion-Primitives is licensed under MIT",
+        "verdict": "supported",
+        "why": "Source 2 shows licence MIT via GitHub API and README"
+      },
+      {
+        "claim": "Anime.js handles staggered animations across CSS, SVG, and Canvas",
+        "verdict": "supported",
+        "why": "Source 4 says it works with CSS, SVG, HTML, WebGL, WebGPU and Canvas2D, and the example uses stagger"
+      },
+      {
+        "claim": "Anime.js is licensed under MIT",
+        "verdict": "supported",
+        "why": "Source 4 shows licence MIT via GitHub API and README"
+      },
+      {
+        "claim": "React Bits provides animated backgrounds and UI components",
+        "verdict": "supported",
+        "why": "Source 1 lists 63 backgrounds and 48 components among 215+ free animated components"
+      },
+      {
+        "claim": "React Bits is open source",
+        "verdict": "supported",
+        "why": "Source 1 description calls it 'The largest open-source library of animated, interactive, and customizable React & Next.js components'"
+      },
+      {
+        "claim": "React Bits offers 215+ free animated components and backgrounds",
+        "verdict": "supported",
+        "why": "Source 1 README states '215+ free animated components and backgrounds for React'"
+      },
+      {
+        "claim": "React Bits components can be installed via shadcn CLI with `npx shadcn@latest add @react-bits/SplitText-TS-TW`",
+        "verdict": "supported",
+        "why": "Source 1 installation guide shows exactly that command"
+      },
+      {
+        "claim": "React Bits works with AI agents via the shadcn MCP server",
+        "verdict": "supported",
+        "why": "Source 1 says 'React Bits works with the shadcn MCP server, so Claude Code, Cursor, Codex, VS Code and Antigravity can find and add components for you'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"open-source libraries\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"Apache ECharts\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"React Bits\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"shadcn CLI\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"four libraries\" is not a word in its \"say\" line",
+          "E10: beat 5 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "React Bits license not mentioned (source says 'Other')",
+      "Motion-Primitives beta status not mentioned"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 64.91,
+    "transcriptMatch": 0.964,
+    "transcript": "Your site works, but it feels flat. Here are four open source libraries that add smooth movement, and the last one works with your AI agent. 4. Apache E-Charts. Writing Canvas charts from scratch is painful. This gives you interactive charts out of the box, with an Apache license safe for client work. 3. Motion Primitives. Handcrafting modal and card transitions takes hours. This gives you easy-to-integrate UI motion components for Tailwind under an MIT license. Two, anime.js. Complex, staggered animations across CSS, SVG, or Canvas usually break your brain. Anime.js handles keyframes smoothly, also under an MIT license. And the last one, React Bits. Adding shader backgrounds or particle grids by hand is hard. It gives you over 200 free animated components and backgrounds ready to drop into your app. You can install them straight into your project using the ShadCN CLI or pass them to your AI agent. Save this for your next build. Which of these libraries would you drop in first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0053/video.mp4",
+    "runs/vid_0053/preview.mp4",
+    "runs/vid_0053/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjMwMDQ3NkMwMjgxNDU1QjFBOAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkEzN0Y4QkU2QUZEMEM1MUVDQwA="
+  ]
+}

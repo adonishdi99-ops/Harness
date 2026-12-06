@@ -13,3 +13,6 @@ Written from Adonis's review decisions (redo/kill reasons). Workers read the mos
 
 ## 2026-11-29 · vid_0011 · pillar=evergreen · status=kill
 - reason: superseded by vid_0012.
+
+## 2026-12-06 · vid_0050 · pillar=kobi · status=lesson
+- reason: use only what's in the source

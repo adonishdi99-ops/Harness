@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-07T08:42:53.099Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "marketing-connectors",
     "title": "Let Claude do your marketing research",
@@ -291,5 +291,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkE1MkU3NDY1Njc0NUUzMTVDNQA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkU4RTkyNkM2MzEyN0E0MTE5MgA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-07T11:25:42.927Z"
+  }
 }

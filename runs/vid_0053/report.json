@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-06T23:28:35.434Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "free-ui-libraries",
     "title": "Free libraries that make your site move",
@@ -276,5 +276,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjMwMDQ3NkMwMjgxNDU1QjFBOAA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkEzN0Y4QkU2QUZEMEM1MUVDQwA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-07T02:04:29.585Z"
+  }
 }

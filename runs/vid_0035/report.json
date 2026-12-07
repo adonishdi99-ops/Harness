@@ -297,14 +297,14 @@
         "metrics": {
           "reactions": 36,
           "comments": 0,
-          "engagementRate": 7.92,
-          "views": 480,
+          "engagementRate": 7.85,
+          "views": 484,
           "shares": 2,
           "reach": 47,
-          "totalTimeWatched": 128.8,
-          "averageTimeWatched": 12.46
+          "totalTimeWatched": 130.57,
+          "averageTimeWatched": 12.44
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       },
       {
         "service": "instagram",
@@ -318,14 +318,14 @@
           "reactions": 4,
           "comments": 0,
           "engagementRate": 5.02,
-          "views": 292,
+          "views": 297,
           "shares": 2,
           "saves": 7,
-          "totalTimeWatched": 33.64,
-          "averageTimeWatched": 7.56,
+          "totalTimeWatched": 34.75,
+          "averageTimeWatched": 7.75,
           "reach": 259
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       },
       {
         "service": "youtube",
@@ -338,10 +338,10 @@
         "metrics": {
           "reactions": 2,
           "comments": 0,
-          "engagementRate": 1.14,
-          "views": 176
+          "engagementRate": 0.95,
+          "views": 210
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0035-91237WZgCubsqjGvU4IVfhRLo2XDZg.mp4",

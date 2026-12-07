@@ -460,8 +460,6 @@ const Pick: React.FC<C<"pick">> = ({ c, P, t, dur, fps, pick, cues }) => {
           fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, color: P.onAccent, opacity: t < 0.05 ? 0 : 1, transform: `scale(${1.6 - 0.6 * num}) rotate(${(1 - num) * -10}deg)` }}>
           {pick?.n ?? "•"}
         </div>
-        {pick && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 30, color: pick.countdown && pick.n === 1 ? P.accent : P.muted, letterSpacing: 2, opacity: clamp(num * 1.4) }}>
-          {pick.countdown ? (pick.n === 1 ? "LAST ONE" : "COUNTDOWN") : `OF ${pick.of}`}</div>}
         <div style={{ marginLeft: "auto", width: 132, height: 132, borderRadius: 34, border: `5px solid ${P.ink}`, background: P.bg, display: "flex", alignItems: "center", justifyContent: "center",
           transform: `scale(${clamp(springAt(t, 0.3, fps, 220)) * breathe})` }}>
           <Ico size={76} strokeWidth={2.2} color={P.ink} />

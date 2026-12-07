@@ -41,7 +41,7 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   "without X, Y happens"); security-txt topic: honest angle + securitytxt.org + RFC from its location section
   (`topics-check` input `show` prints a topic's source text); kobi job limit 55 min (the 14:23 Lagos run was killed
   at 40 two days running) and `[llm n]`, `[voice]`, `[render]` progress lines in the Actions log.
-- Tests: `npm test` 167 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- Tests: `npm test` 169 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 
@@ -49,7 +49,7 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
 Vercel Cron 08:23Z + 13:23Z (fires any minute in that hour) ─► kobi.yml scheduled=true
    due job (outside the queue): older kobi run still going? → stop. kobi-due: today's count < perDay? else stop
    kobi job (queue "harness"): topic (pinned first, else pillar rotation, preferring the slot's length)
-   → writer (free LLM) → checks E1–E11 (errors back to the writer, no voice spent) → judge (7 scores) + fact-check
+   → writer (free LLM) → checks E1–E12 (errors back to the writer, no voice spent) → judge (7 scores) + fact-check
    → Gemini voice "Mako" → Remotion render → H1–H3 → WhatsApp alert + preview video
  ├─► publish-status.yml (live links, metrics; deletes temp video files)   └─► topic-scout.yml (weekly / pillar low)
 
@@ -112,7 +112,7 @@ previous chat's scratchpad (gone); re-make with ffmpeg contact sheets if needed.
 | 2b `then` per beat | **DONE (3 Dec)**, first real use in the next writer run | optional `then: {stamp}` (≤ 16) or `{chips: [≤ 18 × 1–3]}` on middle beats, landing on the 2nd sentence (`timing.ts thenTimes`); hung on the card's measured bottom edge (`cards.tsx ThenLayer`; concept: on the icon badge). E1 lengths, E2 not on hook/cta, E3 numbers, E11 chatbot; fact-check + judge see it (full draft JSON); judge "visuals" rewards cards that change |
 | 2a fix (3 Dec) | **DONE** | list items land in order (`timing.ts itemCues`: shared words ignored, never before the item above, unsaid items between neighbours); E2: what Kobi counts ("two things") must match the card's items; terminal: a long command continues on a line starting with two spaces (template, lab and fact-check read it as one command), E2 rejects "$ from …" continuations; failed Part 2 → `redo vid_N` remakes only that part (`remakeKobiPart`, kobi.yml topic=vid_N) |
 | 2c Real-looking objects | todo (Adonis chose 2a+2b first) | browser/PR, settings toggles, document; receipt + pie/progress left out (numbers) |
-| 3 Corner counter | todo | writer gives a running label + value per beat ("TOPICS LEFT 3"), top right |
+| 3 Corner counter | **DONE (7 Dec)** | top right, takes the progress dots' place from the first tick to the CTA. The writer gives only `counter: {label, mode: up|left}` and `count: true` on the counted beats; code counts (`timing.ts counterTicks`), so no number is ever written by a model. "up" = 1, 2, 3; "left" = how many still to come, "LAST ONE" on the last. List videos get "LEFT n" from their pick cards automatically, and the pick card's "OF 4"/COUNTDOWN label is gone (Adonis: the counter does that). Ticks on the word naming the item (first caption key, by 1.5 s in), number rolls, tick sound on the same frame, ink not accent. E12: ≥ 2 counted beats, not hook/CTA, no digits in the label, no counter on list topics |
 | 4 Kobi acting | **DONE (7 Dec)** | writers left `kobi` on "auto" for ~59 of 60 beats, so he pointed at nearly every card. New poses (`Mascot.tsx`): shrug, handsOnHead, thumbsUp/thumbsUpL (new "thumb" hand + "meh" mouth in `rig.ts`). Code picks per beat (`timing.ts pickActs`): compare → hands on head (max ~1.5 s, then points) → thumbs up when the DO side lands; verdict/pick cards and the payoff chapter → thumbs up that swings into the point; stat → shocked; an auto gesture never repeats the previous beat's. Writer can still choose (KOBI_MOVES + prompt line). Timing (`hitTime`): the gesture lands on the loudest non-filler word in the first ~1.2 s after he arrives (voice envelope), 0.15 s early so the spring arrives on the word. Outro clips re-made (mascot files changed) |
 | 5 Transitions + outro | **DONE (6 Dec)** | the "chaos" in the last seconds was a BUG: Chrome drew the outro's lens filter wrongly on ~1 frame in 4 when rendering several frames at once (strips of hair). Outro now pre-rendered per outfit, one tab at a time, every frame checked (`cli.ts outro-clips` → `public/_fx/outro-<outfit>.mp4`; test fails when the outro's inputs change without new clips; install-outro re-makes them); handheld shake slowed (6–13 Hz → ~2 Hz). Chapter wipe (`timing.ts chapterWipes/wipeX`): 0.32 s ink panel with the chapter name from the 2nd chapter on; the LAST chapter (the payoff: THE FIX / THE BEST ONE / last pick) is the accent panel = the one accent flash; none with < 2 chapters, never on the CTA. R1 (`scripts/fix_glitches.py`, in `render.ts`): any single garbled frame elsewhere (seen in a hook and a caption) is swapped for the one before; > 5 % repaired fails the render |
 

@@ -192,8 +192,19 @@ export const BeatSchema = z.object({
   chapter: S(18).optional(),
   /** Phase 2: optional second move on the card (stamp or chips), landing on the second sentence. */
   then: ThenSchema.optional(),
+  /** Phase 3: this beat is one of the things the corner counter counts (needs the draft's `counter`). */
+  count: z.boolean().optional(),
 }).strict();
 export type Beat = z.infer<typeof BeatSchema>;
+
+/**
+ * Phase 3 (7 Dec): the corner counter, e.g. "MISTAKES 2" or "TIPS LEFT 1". The writer gives only the label and the
+ * direction and marks the beats that count (`count: true`); code works out every number from those marks, so the
+ * counter never claims anything the video doesn't show. "up": 1, 2, 3 … "left": how many are still to come after
+ * this one, "LAST ONE" on the last. List videos get one automatically from their pick cards (E12).
+ */
+export const CounterSchema = z.object({ label: S(14), mode: z.enum(["up", "left"]) }).strict();
+export type Counter = z.infer<typeof CounterSchema>;
 
 export const ExplainerDraftSchema = z.object({
   topic: S(80),
@@ -201,6 +212,7 @@ export const ExplainerDraftSchema = z.object({
   keyword: S(40),
   beats: z.array(BeatSchema).min(3).max(14),
   posts: z.object({ tiktok: S(500), instagram: S(800), x: S(280) }).strict(),
+  counter: CounterSchema.optional(),
 }).strict();
 export type ExplainerDraft = z.infer<typeof ExplainerDraftSchema>;
 

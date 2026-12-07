@@ -350,3 +350,41 @@ test("Phase 4 poses: every pose draws, and the new ones exist", async () => {
     assert.ok(svg.startsWith("<svg") && !/NaN|undefined/.test(svg), n);
   }
 });
+
+test("Phase 3 counter: code counts the marked beats (or a list's picks), ticks when Kobi names the item, gone at the CTA", async () => {
+  const { counterTicks } = await import("../src/remotion/explainer/timing.ts");
+  const W = [{ w: "first,", start: 5.1, end: 5.4 }, { w: "secrets", start: 5.6, end: 6 }, { w: "then", start: 10.1, end: 10.3 }, { w: "logs", start: 10.9, end: 11.2 }, { w: "and", start: 15.1, end: 15.3 }];
+  const beat = (t0: number, kind: string, w0: number, w1: number, extra = {}) => ({ t0, t1: t0 + 5, w0, w1, say: "x", keys: [], kobi: "auto", card: { kind }, ...extra });
+  const beats = [beat(0, "hook", 0, -1), beat(5, "code", 0, 1, { count: true, keys: ["secrets"] }), beat(10, "terminal", 2, 3, { count: true, keys: ["logs"] }),
+    beat(15, "concept", 4, 4, { count: true }), beat(20, "cta", 5, 4)];
+  const up = counterTicks(beats as never, { label: "MISTAKES", mode: "up" }, W)!;
+  assert.deepEqual(up, { label: "MISTAKES", until: 20, ticks: [{ at: 5.6, value: "1" }, { at: 10.9, value: "2" }, { at: 15.35, value: "3" }] });
+  assert.deepEqual(counterTicks(beats as never, { label: "TIPS LEFT", mode: "left" }, W)!.ticks.map((x) => x.value), ["2", "1", "LAST ONE"]);
+  // no counter: nothing counts unless it's a list (pick cards → "LEFT")
+  assert.equal(counterTicks(beats as never, undefined, W), null);
+  const list = [beat(0, "hook", 0, -1), beat(5, "pick", 0, 1), beat(10, "pick", 2, 3), beat(15, "pick", 4, 4), beat(20, "cta", 5, 4)];
+  assert.deepEqual(counterTicks(list as never, undefined, W)!.ticks.map((x) => x.value), ["2", "1", "LAST ONE"]);
+  // one counted beat isn't a count
+  assert.equal(counterTicks([beat(0, "hook", 0, -1), beat(5, "pick", 0, 1), beat(10, "cta", 2, 1)] as never, undefined, W), null);
+  // a key said late in the beat: the tick still comes by 1.5 s in
+  const late = [beat(0, "hook", 0, -1), beat(5, "code", 0, 1, { count: true }), beat(10, "code", 2, 4, { count: true, keys: ["and"] })];
+  assert.deepEqual(counterTicks(late as never, { label: "X", mode: "up" }, [...W.slice(0, 4), { w: "and", start: 13.9, end: 14 }])!.ticks.map((x) => x.at), [5.35, 11.5]);
+});
+
+test("E12: the counter's numbers come from code; at least 2 counted beats, never hook/CTA, no digits, none on lists", () => {
+  const e12 = (d: unknown, topic?: object) => checkDraft(d, { facts, root: repo, topic: topic as never }).checks.find((c) => c.id === "E12")!;
+  const d = sample();
+  assert.equal(e12(d).pass, true, "no counter, nothing marked: fine");
+  d.counter = { label: "MISTAKES", mode: "up" }; d.beats[1].count = true; d.beats[2].count = true;
+  assert.equal(e12(d).pass, true);
+  d.counter.label = "3 MISTAKES";
+  assert.match(e12(d).details.join(), /number in it/);
+  d.counter.label = "MISTAKES"; delete d.beats[2].count;
+  assert.match(e12(d).details.join(), /counts 1 beat/);
+  d.beats[0].count = true;
+  assert.match(e12(d).details.join(), /beat 1 is the hook/);
+  const m = sample(); m.beats[1].count = true;
+  assert.match(e12(m).details.join(), /no "counter"/);
+  const l = sample(); l.counter = { label: "TOOLS", mode: "up" }; l.beats[1].count = true; l.beats[2].count = true;
+  assert.match(e12(l, { format: "list" }).details.join(), /list videos get their counter/);
+});

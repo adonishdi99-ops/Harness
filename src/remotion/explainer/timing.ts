@@ -2,7 +2,7 @@
  * timing.ts — pure timing helpers for the explainer template (no React, no fonts), so tests can import them.
  * Everything here works on the voice's word timestamps: things land on the words Kobi says.
  */
-import type { TimedBeat } from "../../explainer.schema.ts";
+import type { Counter, TimedBeat } from "../../explainer.schema.ts";
 
 type Words = { w: string; start: number; end: number }[];
 
@@ -149,4 +149,29 @@ export function hitTime(b: TimedBeat, W: Words, env: number[], fps: number, from
     if (loud > best) { best = loud; at = w.start; }
   }
   return Math.max(from, at - GESTURE_LEAD);
+}
+
+/**
+ * Phase 3 (7 Dec): the corner counter's ticks. Every number comes from counting beats: the writer's `count: true`
+ * beats (with the draft's counter), or, with no counter, a list video's pick cards ("LEFT 3"). Each tick lands
+ * when Kobi first says one of the beat's caption keys (that's him naming the item), else 0.35 s into the beat;
+ * never later than 1.5 s in.
+ * "up" shows 1, 2, 3; "left" shows how many are still to come after this one and "LAST ONE" on the last.
+ * The counter goes away when the CTA starts. Null when the video counts nothing (fewer than 2 beats).
+ */
+export type CounterTicks = { label: string; ticks: { at: number; value: string }[]; until: number };
+export function counterTicks(beats: TimedBeat[], counter: Counter | undefined, W: Words): CounterTicks | null {
+  const counted = counter ? beats.filter((b) => b.count) : beats.filter((b) => b.card.kind === "pick");
+  if (counted.length < 2) return null;
+  const { label, mode } = counter ?? { label: "LEFT", mode: "left" as const };
+  const ticks = counted.map((b, k) => {
+    const keys = new Set(b.keys.map(bare));
+    let at = b.t0 + 0.35;
+    for (let i = b.w0; i <= b.w1; i++) if (keys.has(bare(W[i].w)) && W[i].start >= b.t0 + 0.2) { at = W[i].start; break; }
+    at = Math.min(at, b.t0 + Math.min(1.5, (b.t1 - b.t0) * 0.4)); // a key said late in the beat would leave the old number up too long
+    const left = counted.length - k - 1;
+    return { at, value: mode === "up" ? String(k + 1) : left ? String(left) : "LAST ONE" };
+  });
+  const cta = beats.find((b) => b.card.kind === "cta");
+  return { label, ticks, until: cta ? cta.t0 : beats[beats.length - 1].t1 };
 }

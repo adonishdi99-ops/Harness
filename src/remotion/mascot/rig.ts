@@ -5,7 +5,7 @@
  * Coordinates are the mascot's own SVG space: viewBox "40 128 320 356".
  */
 export type Pt = [number, number];
-export type HandType = "palm" | "point" | "fist";
+export type HandType = "palm" | "point" | "fist" | "thumb";
 export type Hand = { type: HandType; flip?: number; scale?: number; twist?: number };
 export type ArmPose = { e: Pt; w: Pt; hand?: Hand };
 export type Face = {
@@ -49,6 +49,11 @@ function handShapes(type: HandType) {
       s: [`<rect x="-19" y="-15" width="38" height="36" rx="13"/>`, cap(-8, -10, -8, -52, 11), cap(-19, 4, -5, -6, 11)],
       l: `<path d="M1 -7 q8 0 9 6 M1 4 q8 0 9 6" ${INK} stroke-width="2.8" fill="none"/>`,
     };
+  if (type === "thumb") // Phase 4: thumbs up. A fist with the thumb along the forearm's direction; creases = curled fingers
+    return {
+      s: [`<rect x="-19" y="-15" width="38" height="36" rx="14"/>`, cap(-11, -10, -12, -44, 13)],
+      l: `<path d="M3 -6 q7 -3 14 0 M3 3 q7 -3 14 0 M3 12 q7 -3 14 0" ${INK} stroke-width="2.6" fill="none"/>`,
+    };
   return {
     s: [`<rect x="-19" y="-17" width="38" height="36" rx="14"/>`, cap(-19, 0, -10, -14, 11)],
     l: `<path d="M-8 -6 q5 -4 10 0 q5 -4 10 0" ${INK} stroke-width="2.8" fill="none"/>`,
@@ -78,6 +83,8 @@ const MOUTH: Record<string, string> = {
   H: `<path d="M185 281 Q200 278 215 281 Q213 299 200 300 Q187 299 185 281 Z" fill="${C.mouth}" ${INK} stroke-width="3.6"/><path d="M193 284 Q200 279 207 284 L206 290 Q200 292 194 290 Z" fill="${C.tongue}"/>`,
   grin: `<path d="M183 280 Q200 304 217 280 Q200 285 183 280 Z" fill="${C.white}" ${INK} stroke-width="4"/>`,
   flat: `<path d="M189 289 Q200 286 211 289" ${INK} stroke-width="4.2" fill="none"/>`,
+  /** Phase 4: lopsided "meh" for the shrug. */
+  meh: `<path d="M187 291 Q199 292 213 284" ${INK} stroke-width="4.2" fill="none"/>`,
   shock: `<ellipse cx="200" cy="292" rx="10" ry="13" fill="${C.mouth}" ${INK} stroke-width="3.6"/><ellipse cx="200" cy="299" rx="6" ry="3.5" fill="${C.tongue}"/>`,
 };
 let CURLS = "";

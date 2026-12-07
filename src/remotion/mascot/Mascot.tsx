@@ -10,7 +10,8 @@ import React from "react";
 import { Img, spring } from "remotion";
 import { applyTheme, mascotSvg, EYE_CENTER, SL, SR, VIEW, type ArmPose, type Hand, type Pt, type Theme } from "./rig.ts";
 
-export type PoseName = "wave" | "neutral" | "smile" | "pointAt" | "pointAtL" | "thinking" | "shocked";
+export type PoseName = "wave" | "neutral" | "smile" | "pointAt" | "pointAtL" | "thinking" | "shocked"
+  | "shrug" | "handsOnHead" | "thumbsUp" | "thumbsUpL";
 export type PoseKey = [number, PoseName, Pt?];
 export type LookKey = [number, Pt];
 export type Placement = { left: number; top: number; width: number };
@@ -31,7 +32,23 @@ const POSES: Record<PoseName, Pose> = {
     L: { e: [112, 446], w: [140, 356], hand: { type: "palm", twist: -16 } },
     R: { e: [288, 446], w: [260, 356], hand: { type: "palm", flip: -1, twist: 16 } }, brow: [9, 9], tilt: 0, lean: -2, expr: "shock", wide: true,
   },
+  // Phase 4 (7 Dec): more acting, so he doesn't point at every card.
+  /** "It depends" / "nobody does this": forearms out, palms up, brows up, lopsided mouth. */
+  shrug: {
+    L: { e: [110, 452], w: [50, 428], hand: { type: "palm", twist: 30 } },
+    R: { e: [290, 452], w: [350, 428], hand: { type: "palm", flip: -1, twist: -30 } }, brow: [8, 8], tilt: -4, expr: "meh",
+  },
+  /** "Oh no": both hands on his head, wide eyes (the bad side of a compare). */
+  handsOnHead: {
+    L: { e: [80, 316], w: [127, 242], hand: { type: "palm", twist: 15 } },
+    R: { e: [320, 316], w: [273, 242], hand: { type: "palm", flip: -1, twist: -15 } }, brow: [9, 9], tilt: 0, lean: -1.5, expr: "shock", wide: true,
+  },
+  /** The fix / the payoff: thumbs up with the arm on the card's side, so it swings straight into the point. */
+  thumbsUp: { L: DOWN_L, R: { e: [312, 440], w: [318, 362], hand: { type: "thumb" } }, brow: [4, 4], tilt: -3, lean: 1, expr: "grin" },
+  thumbsUpL: { L: { e: [88, 440], w: [82, 362], hand: { type: "thumb", flip: -1 } }, R: DOWN_R, brow: [4, 4], tilt: 3, lean: -1, expr: "grin" },
 };
+/** Every pose name, for tests and the pose sheet. */
+export const POSE_NAMES = Object.keys(POSES) as PoseName[];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerpPt = (a: Pt, b: Pt, t: number): Pt => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];

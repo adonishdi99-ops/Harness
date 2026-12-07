@@ -21,7 +21,7 @@ import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
 import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
-import { bare, chapterWipes, itemCues, thenTimes, wipeX } from "./timing.ts";
+import { GESTURE_LEAD, bare, chapterWipes, hitTime, itemCues, pickActs, thenTimes, wipeX } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -41,16 +41,15 @@ const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 
 /** Kobi's spots, poses and gaze for the whole video. He moves only when the card changes: hook and
  *  CTA in the centre facing you; otherwise he steps to the side away from what he's explaining and
- *  points across at it (right arm from the left, left arm from the right). */
-function choreography(beats: TimedBeat[], end: number): { poses: PoseKey[]; looks: LookKey[]; moves: [number, number][] } {
+ *  points across at it (right arm from the left, left arm from the right).
+ *  Phase 4: the gesture per beat comes from pickActs (timing.ts) and hits on the loudest word near the start of
+ *  the beat (hitTime), not on the beat's first frame. */
+function choreography(beats: TimedBeat[], end: number, W: ExplainerScene["voice"]["words"], env: number[], fps: number): { poses: PoseKey[]; looks: LookKey[]; moves: [number, number][] } {
   const poses: PoseKey[] = [], looks: LookKey[] = [], moves: [number, number][] = [];
+  const acts = pickActs(beats);
   let at: Station = "center";
   beats.forEach((b, i) => {
-    const a = cardAnchor(b.card), dur = b.t1 - b.t0, t = b.t0;
-    const move = b.kobi !== "auto" ? b.kobi
-      : b.card.kind === "hook" ? (i === 0 ? "wave" : "neutral")
-      : b.card.kind === "compare" ? "think"
-      : b.card.kind === "stat" ? "shocked" : "point";
+    const a = cardAnchor(b.card), dur = b.t1 - b.t0, t = b.t0, move = acts[i];
     // where to stand: centred to talk to you, else opposite the focus point (alternate when it's central)
     let next: Station = b.card.kind === "hook" || b.card.kind === "cta" || move === "wave" ? "center"
       : a[0] > 600 ? "left" : a[0] < 480 ? "right" : at === "left" ? "right" : "left";
@@ -59,13 +58,33 @@ function choreography(beats: TimedBeat[], end: number): { poses: PoseKey[]; look
     if (moving) moves.push([Math.max(0, t - 0.1), to]);
     at = next;
     const V = viewer(to), land = t + (moving ? MOVE_S : 0);  // gestures start once he has arrived
-    const arm = (V[0] < a[0] ? "pointAt" : "pointAtL") as "pointAt" | "pointAtL";
-    const back = land + Math.min(2.2, dur * 0.55);
+    const toCard = V[0] < a[0];
+    const arm = (toCard ? "pointAt" : "pointAtL") as "pointAt" | "pointAtL";
+    const thumb = (toCard ? "thumbsUp" : "thumbsUpL") as "thumbsUp" | "thumbsUpL"; // same arm as the point, so it swings into it
+    const hit = hitTime(b, W, env, fps, land);
+    const back = hit + Math.min(2.2, dur * 0.55);
+    const calm = Math.min(t + dur - 0.2, hit + Math.min(1.6, dur * 0.6)); // when a held gesture lets go
     looks.push([t, move === "wave" || move === "neutral" ? V : a]); // eyes lead the step
     if (move === "wave") { poses.push([t, "wave"], [t + Math.min(1.4, dur * 0.6), "neutral"]); }
-    else if (move === "point") { poses.push([land, arm, a], [back, "neutral"]); looks.push([back + 0.1, V]); }
+    else if (move === "point") { poses.push([hit, arm, a], [back, "neutral"]); looks.push([back + 0.1, V]); }
     else if (move === "think") { poses.push([land, "thinking"], [t + dur * 0.45, arm, a], [t + dur * 0.8, "neutral"]); looks.splice(-1, 1, [t, [a[0], a[1] - 200]], [t + dur * 0.45, a]); looks.push([t + dur * 0.8, V]); }
-    else if (move === "shocked") { poses.push([land, "shocked"], [land + Math.min(1.5, dur * 0.6), "neutral"]); looks.push([land + 0.9, V]); }
+    else if (move === "shocked" || move === "handsOnHead" || move === "shrug") {
+      // a reaction: he looks at the card, reacts to you on the stressed word, then settles
+      poses.push([hit, move], [calm, "neutral"]); looks.push([hit, V], [calm + 0.1, a]);
+    } else if (move === "thumbsUp") {
+      // thumbs up to you, then the same arm swings over to point at the card
+      const swing = Math.min(hit + Math.min(1.1, dur * 0.35), t + dur - 0.6);
+      poses.push([hit, thumb], [swing, arm, a], [Math.max(swing + 0.6, Math.min(swing + 1.8, t + dur - 0.2)), "neutral"]);
+      looks.push([hit, V], [swing, a]);
+    } else if (move === "ohNoThenFix") {
+      // compare: hands on head while the bad side is up, thumbs up when the good side lands
+      const cue = itemCues([(b.card as { bad: string }).bad, (b.card as { good: string }).good], b, W, true)?.[1];
+      const good = Math.max(hit + 0.7, t + (cue ?? dur * 0.55) - GESTURE_LEAD);
+      poses.push([hit, "handsOnHead"], [good, thumb], [Math.max(good + 0.6, Math.min(good + 1.4, t + dur - 0.2)), "neutral"]);
+      // a reaction held for seconds looks stuck: after ~1.5 s he points at the card until the good side lands
+      if (good - hit > 2.1) poses.push([hit + 1.5, arm, a]);
+      looks.push([hit, a], [good, V]);
+    }
     else poses.push([t, "neutral"]);
   });
   poses.push([end - 0.4, "neutral"]);
@@ -74,7 +93,6 @@ function choreography(beats: TimedBeat[], end: number): { poses: PoseKey[]; look
   return { poses: poses.sort(byTime), looks: looks.sort(byTime), moves };
 }
 
-/** Kobi's spot at time t: a sideways glide with two little steps (bounce) and a lean into the move. */
 function stage(moves: [number, number][], t: number, fps: number): { left: number; bounce: number; lean: number } {
   let left: number = STATION.center, prev: number = STATION.center, bounce = 0, lean = 0;
   for (const [at, to] of moves) {
@@ -296,7 +314,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   const look: Look = LOOKS.find((l) => l.name === scene.look) ?? pickLook(scene.id);
   const P: Pal = { bg: look.bg, card: look.card, ink: look.ink, muted: look.muted, accent: look.accent, line: look.line, onAccent: look.onAccent, dark: look.dark };
   const D = scene.voice.duration;
-  const { poses, looks, moves } = React.useMemo(() => choreography(scene.beats, D), [scene.beats, D]);
+  const { poses, looks, moves } = React.useMemo(() => choreography(scene.beats, D, scene.voice.words, scene.voice.env, fps), [scene.beats, D, scene.voice, fps]);
   const st = stage(moves, t, fps);
   const beat = scene.beats.find((b) => t >= b.t0 && t < b.t1);
 

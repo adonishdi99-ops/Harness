@@ -149,6 +149,8 @@ SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into picture
 verdict, pick, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
 sentence on a card that Kobi is already saying word for word.
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
-- kobi: leave "auto" unless a beat needs "shocked" (a bad surprise), "think" (a question) or "neutral".
+- kobi: leave "auto" (code picks his gesture from the card and the video's shape) unless a beat clearly needs
+  "shocked" (a bad surprise), "handsOnHead" (an "oh no" mistake), "shrug" ("it depends", "nobody does this"),
+  "thumbsUp" (the fix works), "think" (a question) or "neutral".
 
 If you get an error list back, fix every listed problem and return the full corrected JSON.

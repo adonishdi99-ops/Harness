@@ -100,3 +100,53 @@ export function wipeX(w: Wipe, t: number): number | null {
   if (d <= WIPE_HOLD) return 0;
   return -1080 * easeIn((d - WIPE_HOLD) / WIPE_OUT);
 }
+
+/**
+ * Phase 4 (7 Dec): Kobi acting. Before this, code picked his move from the card kind and the writer almost never
+ * overrode it ("auto" on ~59 of 60 beats), so he pointed at nearly every card. Now the video's structure picks:
+ *  - compare → hands on head at the bad side, thumbs up when the good side lands ("ohNoThenFix");
+ *  - verdict / pick cards and the payoff chapter (the one with the accent wipe) → thumbs up, then he points at it;
+ *  - stat → shocked; hook → wave (first) / neutral; the rest → point.
+ *  - an "auto" gesture never repeats the previous beat's: it falls back to pointing.
+ * The writer can still choose any move for a beat (KOBI_MOVES), including shrug / handsOnHead / thumbsUp.
+ */
+export type Act = "wave" | "point" | "think" | "shocked" | "neutral" | "shrug" | "handsOnHead" | "thumbsUp" | "ohNoThenFix";
+export function pickActs(beats: TimedBeat[]): Act[] {
+  const payoff = chapterWipes(beats).find((w) => w.payoff)?.at;
+  const out: Act[] = [];
+  let last: Act | undefined; // the gesture the previous beat ended on
+  beats.forEach((b, i) => {
+    let act: Act;
+    if (b.kobi !== "auto") act = b.kobi;
+    else {
+      const k = b.card.kind;
+      act = k === "hook" ? (i === 0 ? "wave" : "neutral") : k === "compare" ? "ohNoThenFix" : k === "stat" ? "shocked"
+        : k === "verdict" || k === "pick" || (b.t0 === payoff && k !== "cta") ? "thumbsUp" : "point";
+      const first = act === "ohNoThenFix" ? "handsOnHead" : act;
+      if (first !== "point" && first !== "neutral" && first === last) act = "point";
+    }
+    out.push(act);
+    last = act === "ohNoThenFix" ? "thumbsUp" : act;
+  });
+  return out;
+}
+
+/** How long before a word the pose key goes in, so the spring arrives (and overshoots) as the word is said. */
+export const GESTURE_LEAD = 0.15;
+/**
+ * When a gesture hits (absolute seconds): on the loudest word (3+ letters, not filler like "your") in the first part of the beat after
+ * `from` (when he has arrived at his spot), so the move and the stress in his voice land on the same frame.
+ * Loudness = the voice envelope's peak over the word (the same data the head nods use). No word → `from`.
+ */
+export function hitTime(b: TimedBeat, W: Words, env: number[], fps: number, from: number): number {
+  const until = from + Math.min(1.2, (b.t1 - b.t0) * 0.5);
+  let best = -1, at = from;
+  for (let i = b.w0; i <= b.w1; i++) {
+    const w = W[i];
+    if (w.start < from || w.start > until || bare(w.w).length < 3 || STOP.has(bare(w.w))) continue;
+    let loud = 0;
+    for (let f = Math.floor(w.start * fps); f <= Math.ceil(w.end * fps); f++) loud = Math.max(loud, env[f] ?? 0);
+    if (loud > best) { best = loud; at = w.start; }
+  }
+  return Math.max(from, at - GESTURE_LEAD);
+}

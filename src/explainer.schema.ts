@@ -177,8 +177,9 @@ export const ThenSchema = z.union([
 ]);
 export type Then = z.infer<typeof ThenSchema>;
 
-/** What Kobi does during a beat. "auto" = picked from the card kind. */
-export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral"] as const;
+/** What Kobi does during a beat. "auto" = picked by code from the card kind and the video's structure
+ *  (timing.ts pickActs). Phase 4 added shrug, handsOnHead ("oh no") and thumbsUp. */
+export const KOBI_MOVES = ["auto", "wave", "point", "think", "shocked", "neutral", "shrug", "handsOnHead", "thumbsUp"] as const;
 
 export const BeatSchema = z.object({
   /** What Kobi says while this card is on screen (one or two sentences). */

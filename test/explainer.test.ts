@@ -313,3 +313,40 @@ test("outro clips are made from the current outro (else run `npx tsx src/harness
   assert.equal(j.fingerprint, outroFingerprint("."), "the outro, Kobi's drawing, the brand or the outro voice changed: run `npx tsx src/harness/cli.ts outro-clips` and commit public/_fx/outro-*.mp4");
   for (const o of Object.keys(WARDROBE)) assert.ok(existsSync(`public/_fx/outro-${o}.mp4`), `public/_fx/outro-${o}.mp4 missing`);
 });
+
+test("Phase 4 acting: gestures come from the video's shape, never the same one twice in a row; the writer still wins", async () => {
+  const { pickActs } = await import("../src/remotion/explainer/timing.ts");
+  const beat = (t0: number, kind: string, chapter?: string, kobi = "auto") => ({ t0, t1: t0 + 5, w0: 0, w1: 0, say: "x", keys: [], kobi, card: { kind }, ...(chapter ? { chapter } : {}) });
+  // vid_0052's shape: the compare is the payoff → oh no, then thumbs up; the next beat doesn't thumbs-up again
+  const v52 = [beat(0, "hook"), beat(7, "concept", "THE PROBLEM"), beat(15.6, "compare", "THE FIX"), beat(22, "verdict"), beat(30, "chat"), beat(38, "cta", "YOUR TURN")];
+  assert.deepEqual(pickActs(v52 as never), ["wave", "point", "ohNoThenFix", "point", "point", "point"]);
+  // the payoff chapter on a plain card → thumbs up; a list's picks alternate thumbs up / point
+  const fix = [beat(0, "hook"), beat(5, "concept", "THE LEAK"), beat(10, "code", "WHY"), beat(15, "terminal", "THE FIX"), beat(20, "cta")];
+  assert.deepEqual(pickActs(fix as never), ["wave", "point", "point", "thumbsUp", "point"]);
+  const list = [beat(0, "hook"), beat(5, "pick", "A"), beat(10, "pick", "B"), beat(15, "pick", "C"), beat(20, "stat"), beat(25, "stat")];
+  assert.deepEqual(pickActs(list as never), ["wave", "thumbsUp", "point", "thumbsUp", "shocked", "point"]);
+  // the writer's choice is kept, even twice in a row
+  const own = [beat(0, "hook"), beat(5, "concept", undefined, "shrug"), beat(10, "code", undefined, "shrug"), beat(15, "flow", undefined, "handsOnHead")];
+  assert.deepEqual(pickActs(own as never), ["wave", "shrug", "shrug", "handsOnHead"]);
+});
+
+test("Phase 4 timing: a gesture hits just before the loudest word near the start of the beat", async () => {
+  const { hitTime, GESTURE_LEAD } = await import("../src/remotion/explainer/timing.ts");
+  const W = [{ w: "so", start: 10, end: 10.2 }, { w: "this", start: 10.2, end: 10.5 }, { w: "LEAKS", start: 10.5, end: 10.9 }, { w: "your", start: 10.9, end: 11.1 }, { w: "key", start: 11.1, end: 11.4 }, { w: "everywhere", start: 13, end: 13.6 }];
+  const env = Array.from({ length: 30 * 15 }, (_, f) => (f >= 316 && f <= 327 ? 0.9 : f >= 390 ? 1 : 0.3)); // "LEAKS" loud; a louder word later, outside the window
+  const b = { t0: 10, t1: 16, w0: 0, w1: 5 } as never;
+  assert.ok(Math.abs(hitTime(b, W, env, 30, 10) - (10.5 - GESTURE_LEAD)) < 1e-9);
+  // never before he has arrived at his spot; short and filler words ("so", "your") don't count
+  assert.equal(hitTime(b, W, env, 30, 10.55), 11.1 - GESTURE_LEAD);
+  // all equally quiet → the first real word ("this" is filler)
+  assert.ok(Math.abs(hitTime(b, W, env.map(() => 0), 30, 10) - (10.5 - GESTURE_LEAD)) < 1e-9);
+});
+
+test("Phase 4 poses: every pose draws, and the new ones exist", async () => {
+  const { POSE_NAMES, useMascotSvg } = await import("../src/remotion/mascot/Mascot.tsx");
+  for (const n of ["shrug", "handsOnHead", "thumbsUp", "thumbsUpL"]) assert.ok(POSE_NAMES.includes(n as never), n);
+  for (const n of POSE_NAMES) {
+    const { svg } = useMascotSvg({ frame: 30, fps: 30, poses: [[0, "neutral"], [0.1, n]], looks: [[0, [0, 0]]], mouthCues: [], env: [], place: { left: 0, top: 0, width: 320 } });
+    assert.ok(svg.startsWith("<svg") && !/NaN|undefined/.test(svg), n);
+  }
+});

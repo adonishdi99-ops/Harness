@@ -388,3 +388,48 @@ test("E12: the counter's numbers come from code; at least 2 counted beats, never
   const l = sample(); l.counter = { label: "TOOLS", mode: "up" }; l.beats[1].count = true; l.beats[2].count = true;
   assert.match(e12(l, { format: "list" }).details.join(), /list videos get their counter/);
 });
+
+test("Phase 2c objects: the browser / pr / settings sample passes every draft check", () => {
+  const d = JSON.parse(readFileSync(`${repo}fixtures/explainer/objects.draft.json`, "utf8"));
+  assert.deepEqual(failing(d), []);
+  assert.deepEqual(d.beats.slice(1, 4).map((b: { card: { kind: string } }) => b.card.kind), ["browser", "pr", "settings"]);
+});
+
+test("E13: a browser card shows a placeholder site or one the sources name, never a made-up real address", () => {
+  const d = JSON.parse(readFileSync(`${repo}fixtures/explainer/objects.draft.json`, "utf8"));
+  const e13 = (url: string, topic?: object) => { d.beats[1].card.url = url; return checkDraft(d, { facts, root: repo, topic: topic as never }).checks.find((c) => c.id === "E13")!; };
+  for (const ok of ["yoursite.com/.well-known/security.txt", "localhost:3000/admin", "app.yourapp.com/settings", "example.com"]) assert.equal(e13(ok).pass, true, ok);
+  assert.match(e13("stripe-dashboard.io/keys").details.join(), /isn't a placeholder/);
+  // a site the sources name is fine; a lookalike isn't
+  const topic = { source: { url: "https://securitytxt.org", text: "Put the file at https://www.rfc-editor.org/rfc/rfc9116 ..." } };
+  assert.equal(e13("securitytxt.org", topic).pass, true);
+  assert.equal(e13("rfc-editor.org/rfc/rfc9116", topic).pass, true);
+  assert.equal(e13("editor.org", topic).pass, false);
+  assert.equal(e13("notsecuritytxt.org", topic).pass, false);
+});
+
+test("Phase 2c objects: schema limits, row/line numbers point at something, card text is checked like any other", () => {
+  const d = JSON.parse(readFileSync(`${repo}fixtures/explainer/objects.draft.json`, "utf8"));
+  d.beats[1].card.url = "https://yoursite.com";
+  assert.match(failing(d)[0].details.join(), /url: host\/path without https/);
+  const h = JSON.parse(readFileSync(`${repo}fixtures/explainer/objects.draft.json`, "utf8"));
+  h.beats[1].card.highlight = 4; h.beats[1].card.lines = ["a page", "one line"]; h.beats[3].card.flip = 3;
+  const e2 = failing(h).find((c) => c.id === "E2")!.details.join();
+  assert.match(e2, /highlight 4 but the page has 2 lines/);
+  assert.match(e2, /flip 3 but there are 2 rows/);
+  // a settings hint is a claim: numbers in it must be allowed (E3); diff lines are code, so versions/ports are fine
+  const n = JSON.parse(readFileSync(`${repo}fixtures/explainer/objects.draft.json`, "utf8"));
+  n.beats[3].card.rows[0].hint = "Blocks 93% of abuse"; n.beats[2].card.diff[1].text = "listen(8080)";
+  assert.deepEqual(failing(n).map((c) => c.id), ["E3"]);
+});
+
+test("Phase 2c timing: a merged PR flips after its last diff line; a settings row flips on its words", async () => {
+  const { prMergeAt, settingsFlipAt, urlDoneAt } = await import("../src/remotion/explainer/timing.ts");
+  assert.equal(prMergeAt({ status: "open", diff: [1] }, 6), undefined);
+  assert.equal(prMergeAt({ status: "merged", diff: [1, 2] }, 8, [1, 2.5]), 4.4); // max(2.5 + 0.7, 8 × 0.55)
+  assert.equal(prMergeAt({ status: "merged", diff: [1, 2] }, 6, [1, 5.8]), 5.4, "never in the last 0.6 s");
+  assert.equal(settingsFlipAt({}, 6), undefined);
+  assert.equal(settingsFlipAt({ flip: 2 }, 8, [0.3, 3.1]), 3.1);
+  assert.equal(settingsFlipAt({ flip: 1 }, 8, [0.1]), 0.7, "not before the card has landed");
+  assert.ok(urlDoneAt({ url: "yoursite.com/a" }) < 1, "a short url types in well under a second");
+});

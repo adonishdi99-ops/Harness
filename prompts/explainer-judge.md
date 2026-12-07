@@ -17,7 +17,7 @@ Score each 1–5 (5 = excellent, 3 = acceptable, 1 = unusable):
   3 = correct but bland, like a chatbot explaining a concept; ≤ 2 = ad copy, textbook, cringe slang, or a
   joke that gets in the way of the lesson.
 - visuals: does each card SHOW what is being said at that moment, as a picture where possible (flow,
-  concept, verdict, real-looking code)? Several text-list cards, or cards that repeat the spoken sentence,
+  concept, verdict, real-looking code, a browser window, a pull request, a settings screen)? Several text-list cards, or cards that repeat the spoken sentence,
   score ≤ 3. A card that changes while Kobi talks (items landing on their words, a "then" stamp or chips on the
   second sentence) beats one that sits still for a long beat. Chapter names should read naturally for a viewer (never "hook"/"intro").
 - cta: one natural ask at the end (a real question, save, or share) that fits the topic? A question people

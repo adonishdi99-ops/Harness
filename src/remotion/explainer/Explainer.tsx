@@ -20,7 +20,7 @@ import type { TimedBeat } from "../../explainer.schema.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
-import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
+import { AREA, CardView, ThenLayer, cardAnchor, itemAt, prMergeAt, settingsFlipAt, urlDoneAt, type Pal } from "./cards.tsx";
 import { GESTURE_LEAD, bare, chapterWipes, counterTicks, hitTime, itemCues, pickActs, thenTimes, wipeX, type CounterTicks } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
@@ -153,6 +153,7 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
 
 /** Fallback labels when the writer gave no chapter names (older drafts). Never "the hook": viewers don't need the jargon. */
 const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
+  browser: "LOOK", pr: "THE FIX", settings: "SETTINGS",
   steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", pick: "THE LIST", cta: "YOUR TURN" };
 
 /** Phase 3: the corner counter ("MISTAKES 2", "LEFT 3", "LAST ONE"). The number rolls: the old one slides up and out,
@@ -221,10 +222,12 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
   // Phase 2: pick / concept / chat parts land on their words too (cards.tsx caps how late)
   const items = c.kind === "checklist" || c.kind === "steps" ? c.items : c.kind === "verdict" ? c.items.map((x) => x.text)
     : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good]
-    : c.kind === "pick" ? [c.does, c.tag ?? ""] : c.kind === "concept" ? [c.word, c.sub ?? ""] : c.kind === "chat" ? c.messages.map((m) => m.text) : null;
+    : c.kind === "pick" ? [c.does, c.tag ?? ""] : c.kind === "concept" ? [c.word, c.sub ?? ""] : c.kind === "chat" ? c.messages.map((m) => m.text)
+    : c.kind === "browser" ? c.lines : c.kind === "pr" ? c.diff.map((x) => x.text) : c.kind === "settings" ? c.rows.map((r) => r.label) : null;
   if (!items) return undefined;
-  // lists, flows, chats and compare show their items strictly in order; a pick's line/tag and a concept's word/sub don't need it
-  return itemCues(items, b, W, c.kind !== "pick" && c.kind !== "concept");
+  // lists, flows, chats, compare, pages and diffs show their items strictly in order; a pick's line/tag, a concept's
+  // word/sub and settings rows (all on screen from the start; only the flipped row needs its moment) don't need it
+  return itemCues(items, b, W, c.kind !== "pick" && c.kind !== "concept" && c.kind !== "settings");
 }
 
 /** Highlighter (Phase 2): each caption key with the local time Kobi first says it in this beat. */
@@ -297,6 +300,13 @@ function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"], counter?: 
     if (c.kind === "pick") { at(b.t0 + 0.1, "sfx/stamp.wav", 0.18); if (c.tag) at(b.t0 + 0.85, "sfx/blip0.wav", 0.1); }
     if (c.kind === "code" && c.highlight) at(b.t0 + (key ?? Math.min(1.1, dur * 0.35)), "sfx/scan.wav", 0.1);
     if (c.kind === "cta") at(b.t0 + 0.1, "sfx/pop.wav", 0.14);
+    // Phase 2c: the page lines and diff lines blip in, a merge thuds, a switch clicks, each on the frame it moves
+    if (c.kind === "browser") c.lines.forEach((_, k) => at(b.t0 + Math.max(urlDoneAt(c) + 0.35 + k * 0.12, cues?.[k] ?? 0), `sfx/blip${Math.min(k, 3)}.wav`, 0.1));
+    if (c.kind === "pr") {
+      c.diff.forEach((_, k) => at(b.t0 + (cues?.[k] ?? itemAt(k, c.diff.length, dur)), `sfx/blip${Math.min(k, 3)}.wav`, 0.1));
+      const m = prMergeAt(c, dur, cues); if (m !== undefined) at(b.t0 + m, "sfx/stamp.wav", 0.16);
+    }
+    if (c.kind === "settings") { const f = settingsFlipAt(c, dur, cues); if (f !== undefined) at(b.t0 + f, "sfx/tick.wav", 0.16); }
     // Phase 2: the stamp thuds, chips blip, on the same frame they land
     thenTimes(b, W).forEach((x, k) => at(b.t0 + x, b.then && "stamp" in b.then ? "sfx/stamp.wav" : `sfx/blip${Math.min(k, 3)}.wav`, b.then && "stamp" in b.then ? 0.18 : 0.12));
   });

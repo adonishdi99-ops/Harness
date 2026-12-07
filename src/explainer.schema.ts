@@ -160,9 +160,47 @@ export const CtaCard = z.object({
   text: S(40),
 }).strict();
 
-export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard, PickCard]);
+/**
+ * Phase 2c (7 Dec): real-looking objects. Drawn in our house style with real UI detail (tab strip, padlock,
+ * branch chips, diff gutters, switches) but no product's logo or look. No counts anywhere (no "+12 −3",
+ * no PR numbers): those would be invented numbers.
+ */
+/** A browser window: the URL types in, then the page loads line by line as Kobi says each line.
+ *  url: a placeholder (yoursite.com, localhost, example.com) or a site the topic's sources name (E13). */
+export const BrowserCard = z.object({
+  kind: z.literal("browser"),
+  url: z.string().trim().min(1).max(44).regex(/^[a-z0-9][a-z0-9.-]*(:\d+)?(\/[^\s]*)?$/i, "url: host/path without https://, e.g. yoursite.com/.well-known/security.txt"),
+  /** The tab's title. */
+  title: S(28),
+  lines: z.array(S(34)).min(1).max(4),
+  /** 1-based line that gets marked. */
+  highlight: z.number().int().min(1).max(4).optional(),
+}).strict();
+
+/** A pull request: status pill, title, branch, and 1–4 diff lines (+ added, - removed) landing as Kobi says them.
+ *  status "merged" starts as open and flips to merged after the last diff line. */
+export const PrCard = z.object({
+  kind: z.literal("pr"),
+  title: S(44),
+  status: z.enum(["open", "merged", "changes"]),
+  /** The branch it comes from, e.g. "fix/leaked-key". */
+  branch: z.string().trim().min(1).max(24).regex(/^[a-z0-9._\/-]+$/i, "branch: letters, digits, . _ / - only"),
+  file: S(28),
+  diff: z.array(z.object({ op: z.enum(["+", "-"]), text: z.string().max(34) }).strict()).min(1).max(4),
+}).strict();
+
+/** A settings screen: 2–4 rows with switches. `flip` (1-based row) starts the other way and flips to its `on`
+ *  value when Kobi says that row's words (the one thing that changes). */
+export const SettingsCard = z.object({
+  kind: z.literal("settings"),
+  title: S(24),
+  rows: z.array(z.object({ label: S(26), hint: S(36).optional(), on: z.boolean() }).strict()).min(2).max(4),
+  flip: z.number().int().min(1).max(4).optional(),
+}).strict();
+
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard, PickCard, BrowserCard, PrCard, SettingsCard]);
 export type Card = z.infer<typeof CardSchema>;
-export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick"] as const;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick", "browser", "pr", "settings"] as const;
 
 /**
  * Phase 2 (3 Dec): one thing that CHANGES on the card when the beat's second sentence starts, so a card never

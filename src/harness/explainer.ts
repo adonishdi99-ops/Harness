@@ -60,6 +60,10 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     if (c.kind === "verdict") { add(`${w} title`, c.title); c.items.forEach((x) => add(`${w} item`, x.text)); }
     // a pick's name is checked against the sources by E7 (names like "Kokoro-82M" carry digits), its line is a claim
     if (c.kind === "pick") { add(`${w} pick name`, c.name, false); add(`${w} pick`, c.does); }
+    // Phase 2c: page text and settings are claims; the url, branch, file and diff are code (ports, versions aren't claims)
+    if (c.kind === "browser") { add(`${w} url`, c.url, false); add(`${w} tab`, c.title); c.lines.forEach((l) => add(`${w} page`, l)); }
+    if (c.kind === "pr") { add(`${w} pr title`, c.title); add(`${w} branch`, c.branch, false); add(`${w} file`, c.file, false); c.diff.forEach((x) => add(`${w} diff`, x.text, false)); }
+    if (c.kind === "settings") { add(`${w} title`, c.title); c.rows.forEach((r) => { add(`${w} setting`, r.label); add(`${w} hint`, r.hint); }); }
     add(`${w} chapter`, b.chapter);
     // Phase 2: the stamp / chips are on-screen claims like any card text (numbers, banned phrases)
     if (b.then && "stamp" in b.then) add(`${w} stamp`, b.then.stamp);
@@ -67,6 +71,14 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
   });
   Object.entries(d.posts).forEach(([k, v]) => add(`posts.${k}`, v));
   return out;
+}
+
+/** Phase 2c: browser cards may show these made-up sites (they read as "your site"), or a site named in the sources. */
+export const PLACEHOLDER_HOSTS = ["yoursite.com", "yourapp.com", "yourdomain.com", "example.com", "localhost", "127.0.0.1"];
+export function urlHostAllowed(host: string, topic?: DraftTopic): boolean {
+  if (PLACEHOLDER_HOSTS.some((p) => host === p || host.endsWith(`.${p}`))) return true;
+  const src = `${topic?.source?.url ?? ""} ${topic?.source?.text ?? ""}`.toLowerCase();
+  return host.includes(".") && new RegExp(`(^|[^a-z0-9.-])(www\\.)?${host.replace(/[.]/g, "\\.")}($|[^a-z0-9-])`).test(src);
 }
 
 /** Lowercase, punctuation → spaces (keeps / . - + inside names like "/clear" or "piper1-gpl"), padded for whole-word search. */
@@ -113,7 +125,7 @@ export function checkHashtags(d: ExplainerDraft, rules: HashtagRules): string[] 
 }
 
 /** What checkDraft needs to know about the topic: its format and the source text picks must come from. */
-export type DraftTopic = { format?: "list" | "countdown" | "parts"; source?: { text: string }; part?: { n: number; of: number }; length?: keyof typeof LENGTHS };
+export type DraftTopic = { format?: "list" | "countdown" | "parts"; source?: { text: string; url?: string }; part?: { n: number; of: number }; length?: keyof typeof LENGTHS };
 
 /** E1–E5 and E7: checks that need no audio. `root` is the repo (screenshots are looked up in public/). */
 export function checkDraft(input: unknown, opts: { facts: Facts; root: string; topic?: DraftTopic }): { draft?: ExplainerDraft; checks: CheckResult[] } {
@@ -146,6 +158,8 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
       if (k > 0 && /^\$ (from|to|on|where|using|values|returning)\b/i.test(l))
         e2.push(`beat ${i + 1}: terminal line ${k + 1} "${l}" is the rest of the command above, not a new one: start it with two spaces instead of "$ " (or put SQL on a code card)`);
     });
+    if (c.kind === "browser" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the page has ${c.lines.length} lines`);
+    if (c.kind === "settings" && c.flip && c.flip > c.rows.length) e2.push(`beat ${i + 1}: flip ${c.flip} but there are ${c.rows.length} rows`);
     if (c.kind === "flow" && c.bad && c.bad > c.nodes.length) e2.push(`beat ${i + 1}: flow "bad" is ${c.bad} but there are ${c.nodes.length} nodes`);
     if (b.chapter && i === 0) e2.push(`beat 1: no chapter on the hook (the tracker shows only dots there)`);
     if (b.chapter && /\b(hook|intro|cta|outro|call to action)\b/i.test(b.chapter)) e2.push(`beat ${i + 1}: chapter "${b.chapter}" is production jargon; name it for the viewer ("THE FIX")`);
@@ -258,6 +272,17 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   } else if (counted.length) e12.push('beats are marked "count": true but there is no "counter": add one ({"label", "mode"}) or remove the marks');
   for (const { b, i } of counted) if (b.card.kind === "hook" || b.card.kind === "cta") e12.push(`beat ${i + 1} is the ${b.card.kind}: it can't be counted`);
   checks.push({ id: "E12", pass: !e12.length, details: e12 });
+
+  // E13 addresses (Phase 2c): a browser card's site is a placeholder or one the topic's sources name, so a card never
+  // shows a real-looking address nobody checked.
+  const e13: string[] = [];
+  d.beats.forEach((b, i) => {
+    if (b.card.kind !== "browser") return;
+    const host = b.card.url.split(/[/:]/)[0].toLowerCase().replace(/^www\./, "");
+    if (urlHostAllowed(host, opts.topic)) return;
+    e13.push(`beat ${i + 1}: "${host}" isn't a placeholder (${PLACEHOLDER_HOSTS.join(", ")}) or a site the sources name: use a placeholder`);
+  });
+  checks.push({ id: "E13", pass: !e13.length, details: e13 });
 
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");

@@ -21,7 +21,7 @@ import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
 import { AREA, CardView, ThenLayer, cardAnchor, itemAt, type Pal } from "./cards.tsx";
-import { GESTURE_LEAD, bare, chapterWipes, hitTime, itemCues, pickActs, thenTimes, wipeX } from "./timing.ts";
+import { GESTURE_LEAD, bare, chapterWipes, counterTicks, hitTime, itemCues, pickActs, thenTimes, wipeX, type CounterTicks } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -155,7 +155,28 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
 const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
   steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", pick: "THE LIST", cta: "YOUR TURN" };
 
-const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number; part?: { n: number; of: number } }> = ({ beats, t, P, fps, end, part }) => {
+/** Phase 3: the corner counter ("MISTAKES 2", "LEFT 3", "LAST ONE"). The number rolls: the old one slides up and out,
+ *  the new one comes up from below, on the word that names the item (a tick sound on the same frame, see sfx).
+ *  Ink, not accent: the payoff wipe stays the video's one accent flash. */
+const CounterView: React.FC<{ c: CounterTicks; t: number; P: Pal; fps: number }> = ({ c, t, P, fps }) => {
+  const j = c.ticks.filter((x) => x.at <= t).length - 1;
+  const show = spring({ frame: Math.round((t - c.ticks[0].at) * fps), fps, config: { damping: 15, stiffness: 220 } });
+  const roll = spring({ frame: Math.round((t - c.ticks[Math.max(0, j)].at) * fps), fps, config: { damping: 14, stiffness: 260 } });
+  const text = (v: string) => (/^\d+$/.test(v) ? `${c.label} ${v}` : v);
+  const cur = c.ticks[Math.max(0, j)].value, prev = j > 0 ? c.ticks[j - 1].value : null;
+  const line = (v: string, y: number, o: number) => (
+    <div style={{ position: "absolute", right: 0, top: 0, whiteSpace: "nowrap", transform: `translateY(${y}px)`, opacity: o }}>{text(v)}</div>
+  );
+  return (
+    <div style={{ position: "relative", height: 46, minWidth: 240, overflow: "hidden", fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 2,
+      lineHeight: "46px", color: P.ink, opacity: clamp(show * 1.4), transform: `scale(${0.8 + 0.2 * clamp(show)})`, transformOrigin: "right center" }}>
+      {prev !== null && roll < 1 && line(prev, -46 * roll, 1 - roll)}
+      {line(cur, prev === null ? 0 : 46 * (1 - roll), prev === null ? 1 : clamp(roll * 1.5))}
+    </div>
+  );
+};
+
+const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; end: number; part?: { n: number; of: number }; counter?: CounterTicks | null }> = ({ beats, t, P, fps, end, part, counter }) => {
   const i = Math.max(0, beats.findIndex((b) => t >= b.t0 && t < b.t1));
   if (t >= end) return null;
   const usesChapters = beats.some((b) => b.chapter);
@@ -175,7 +196,8 @@ const Tracker: React.FC<{ beats: TimedBeat[]; t: number; P: Pal; fps: number; en
         {`// ${String(i + 1).padStart(2, "0")}${label ? ` · ${label}` : ""}`}
       </div>
       <div style={{ flex: 1 }} />
-      {beats.map((_, j) => (
+      {/* Phase 3: from the first tick to the CTA the counter takes the dots' place, so the bar doesn't get crowded */}
+      {counter && t >= counter.ticks[0].at && t < counter.until ? <CounterView c={counter} t={t} P={P} fps={fps} /> : beats.map((_, j) => (
         <div key={j} style={{ width: j === i ? 34 : 12, height: 12, borderRadius: 6, background: j <= i ? (j === i ? P.accent : P.ink) : "transparent",
           border: `3px solid ${j === i ? P.accent : P.muted}`, opacity: j < i ? 0.45 : 1 }} />
       ))}
@@ -255,7 +277,7 @@ function enterStyle(m: Move, local: number, fps: number): React.CSSProperties {
 /** Sound design: every sound lands on the same frame as the move it belongs to (our own synthesized
  *  files in public/sfx, quiet under the voice). Riser into a new chapter, soft thud on a morph, whoosh on
  *  fly/push, rising blips as items land, a stamp when something is stamped, a scan with the code sweep. */
-function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"]): { at: number; src: string; volume: number }[] {
+function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"], counter?: CounterTicks | null): { at: number; src: string; volume: number }[] {
   const out: { at: number; src: string; volume: number }[] = [];
   const at = (t: number, src: string, volume: number) => out.push({ at: Math.max(0, t), src, volume });
   beats.forEach((b, i) => {
@@ -278,6 +300,7 @@ function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"]): { at: num
     // Phase 2: the stamp thuds, chips blip, on the same frame they land
     thenTimes(b, W).forEach((x, k) => at(b.t0 + x, b.then && "stamp" in b.then ? "sfx/stamp.wav" : `sfx/blip${Math.min(k, 3)}.wav`, b.then && "stamp" in b.then ? 0.18 : 0.12));
   });
+  for (const x of counter?.ticks ?? []) at(x.at, "sfx/tick.wav", 0.12); // Phase 3: the counter rolls on this frame
   return out;
 }
 
@@ -314,6 +337,7 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   const look: Look = LOOKS.find((l) => l.name === scene.look) ?? pickLook(scene.id);
   const P: Pal = { bg: look.bg, card: look.card, ink: look.ink, muted: look.muted, accent: look.accent, line: look.line, onAccent: look.onAccent, dark: look.dark };
   const D = scene.voice.duration;
+  const counter = React.useMemo(() => counterTicks(scene.beats, scene.counter, scene.voice.words), [scene.beats, scene.counter, scene.voice.words]);
   const { poses, looks, moves } = React.useMemo(() => choreography(scene.beats, D, scene.voice.words, scene.voice.env, fps), [scene.beats, D, scene.voice, fps]);
   const st = stage(moves, t, fps);
   const beat = scene.beats.find((b) => t >= b.t0 && t < b.t1);
@@ -330,13 +354,13 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
   return (
     <AbsoluteFill style={{ background: P.bg }}>
       <Audio src={staticFile(scene.audio)} />
-      {sfx(scene.beats, scene.voice.words).map((x, i) => (
+      {sfx(scene.beats, scene.voice.words, counter).map((x, i) => (
         <Sequence key={i} from={Math.round(x.at * fps)} durationInFrames={Math.round(0.6 * fps)} layout="none">
           <Audio src={staticFile(x.src)} volume={x.volume} />
         </Sequence>
       ))}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${P.line} 2.5px, transparent 2.5px)`, backgroundSize: "44px 44px" }} />
-      <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} part={scene.part} />
+      <Tracker beats={scene.beats} t={t} P={P} fps={fps} end={D} part={scene.part} counter={counter} />
       <Captions scene={scene} t={t} P={P} fps={fps} />
       {beat && t < D && (() => {
         const bi = scene.beats.indexOf(beat), prev = bi > 0 ? scene.beats[bi - 1] : undefined;

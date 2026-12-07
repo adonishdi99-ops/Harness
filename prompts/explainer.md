@@ -152,5 +152,10 @@ sentence on a card that Kobi is already saying word for word.
 - kobi: leave "auto" (code picks his gesture from the card and the video's shape) unless a beat clearly needs
   "shocked" (a bad surprise), "handsOnHead" (an "oh no" mistake), "shrug" ("it depends", "nobody does this"),
   "thumbsUp" (the fix works), "think" (a question) or "neutral".
+- counter (optional, top level): when the video walks through several things of one kind (3 mistakes, 4 tips),
+  add "counter": {"label": "MISTAKES", "mode": "up"} (shows 1, 2, 3) or {"label": "TIPS LEFT", "mode": "left"}
+  (shows how many are still to come) and put "count": true on each beat that covers one of them (at least 2,
+  never the hook or the CTA). Give only the word: code counts, never write a number in the label. Leave it out
+  for one-idea videos, and on list videos (their pick cards are counted automatically).
 
 If you get an error list back, fix every listed problem and return the full corrected JSON.

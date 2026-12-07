@@ -61,7 +61,8 @@ export async function buildExplainer(opts: {
   copyFileSync(join(root, out, "voice.wav"), join(root, "public/_voice/explainer.wav"));
   const scene: ExplainerScene = { version: 1, id: opts.id, topic: draft.topic, look: opts.look, audio: "_voice/explainer.wav", voice,
     outro: JSON.parse(readFileSync(join(root, "assets/voice/outro.json"), "utf8")), beats,
-    ...(opts.part ? { part: { n: opts.part.n, of: opts.part.of } } : {}), ...(opts.countdown ? { countdown: true } : {}) };
+    ...(opts.part ? { part: { n: opts.part.n, of: opts.part.of } } : {}), ...(opts.countdown ? { countdown: true } : {}),
+    ...(draft.counter ? { counter: draft.counter } : {}) };
   writeFileSync(join(root, out, "scene.json"), JSON.stringify(scene));
   const checks: CheckResult[] = [...voice.checks.map((c) => ({ id: c.id, pass: c.pass, details: c.pass ? [] : [c.detail] })), timing.check];
   let files: string[] = [];

@@ -28,6 +28,8 @@ export type ExplainerScene = {
   part?: { n: number; of: number };
   /** Countdown list: pick cards count down (5 → 1), the last one labelled. */
   countdown?: boolean;
+  /** Phase 3: the writer's corner counter (the beats it counts have `count: true`). */
+  counter?: import("../explainer.schema.ts").Counter;
 };
 
 const wordsOf = (s: string) => stripTags(s).split(/\s+/).filter(Boolean);
@@ -246,6 +248,16 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
     for (const [re, name] of CHATBOT) if (re.test(text)) e11.push(`beat ${i + 1}: "${name}" sounds like a chatbot; say it the way a friend would`);
   });
   checks.push({ id: "E11", pass: !e11.length, details: e11 });
+
+  // E12 corner counter (Phase 3): code does the counting, so the draft only says what is counted and where.
+  const e12: string[] = [], counted = d.beats.map((b, i) => ({ b, i })).filter(({ b }) => b.count);
+  if (d.counter) {
+    if (/\d/.test(d.counter.label)) e12.push(`counter label "${d.counter.label}" has a number in it: give only the word (e.g. "MISTAKES"); code counts`);
+    if (counted.length < 2) e12.push(`the counter counts ${counted.length} beat(s): mark at least 2 beats with "count": true, or leave the counter out`);
+    if (opts.topic?.format === "list" || opts.topic?.format === "countdown") e12.push("list videos get their counter from the pick cards: leave \"counter\" out");
+  } else if (counted.length) e12.push('beats are marked "count": true but there is no "counter": add one ({"label", "mode"}) or remove the marks');
+  for (const { b, i } of counted) if (b.card.kind === "hook" || b.card.kind === "cta") e12.push(`beat ${i + 1} is the ${b.card.kind}: it can't be counted`);
+  checks.push({ id: "E12", pass: !e12.length, details: e12 });
 
   // E8 captions: hashtags by Adonis's rules (knowledge/hashtags.md). Skipped only when the file doesn't exist.
   const tagFile = join(opts.root, "knowledge/hashtags.md");

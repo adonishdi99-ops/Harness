@@ -261,10 +261,10 @@
           "views": 339,
           "shares": 0,
           "reach": 274,
-          "totalTimeWatched": 35.65,
-          "averageTimeWatched": 4.86
+          "totalTimeWatched": 35.68,
+          "averageTimeWatched": 4.87
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       },
       {
         "service": "instagram",
@@ -285,7 +285,7 @@
           "averageTimeWatched": 5.37,
           "reach": 20
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       },
       {
         "service": "youtube",
@@ -301,7 +301,7 @@
           "engagementRate": 10,
           "views": 20
         },
-        "metricsAt": "2026-12-06T20:53:40.096Z"
+        "metricsAt": "2026-12-07T08:42:08.445Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0028-P5roU3dEVZU8yovL1P4XcYGcY09mGQ.mp4",

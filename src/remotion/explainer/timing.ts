@@ -175,3 +175,23 @@ export function counterTicks(beats: TimedBeat[], counter: Counter | undefined, W
   const cta = beats.find((b) => b.card.kind === "cta");
   return { label, ticks, until: cta ? cta.t0 : beats[beats.length - 1].t1 };
 }
+
+// Phase 2c card timing (pure, so tests can import it; cards.tsx re-exports these)
+/** When item i of n appears inside a beat of `dur` seconds. */
+export const itemAt = (i: number, n: number, dur: number) => 0.25 + (Math.max(0.6, dur - 1.2) * i) / Math.max(1, n);
+
+/** When a browser card's URL has finished typing (local s). */
+export const urlDoneAt = (c: { url: string }) => 0.25 + c.url.length * 0.028;
+
+/** When a "merged" PR card flips from Open to Merged (local s): after its last diff line has landed. */
+export function prMergeAt(c: { status: string; diff: unknown[] }, dur: number, cues?: (number | undefined)[]): number | undefined {
+  if (c.status !== "merged") return undefined;
+  const last = Math.max(...c.diff.map((_, i) => cues?.[i] ?? itemAt(i, c.diff.length, dur)));
+  return Math.min(Math.max(last + 0.7, dur * 0.55), dur - 0.6);
+}
+
+/** When a settings card's chosen row flips (local s): when Kobi says that row's words, else a bit before halfway. */
+export function settingsFlipAt(c: { flip?: number }, dur: number, cues?: (number | undefined)[]): number | undefined {
+  if (!c.flip) return undefined;
+  return Math.min(Math.max(0.7, cues?.[c.flip - 1] ?? dur * 0.4), dur - 0.6);
+}

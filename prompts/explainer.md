@@ -129,8 +129,17 @@ CARDS (hard limits; longer text is rejected):
 - verdict: title ≤ 30, 2–4 items {text ≤ 26, ok: true|false}: things that work (✓) vs don't (✗).
 - pick: name ≤ 24 (the tool, skill, command or step, spelled exactly as the source writes it), does ≤ 48
   (what changes for the viewer), icon, optional tag "free" | "open source" | "built in" | "paid" (only when
-  a source says so). Shown big and numbered "1 of 3" automatically: don't write the number yourself.
+  a source says so). Numbered automatically (and counted in the corner): don't write the number yourself.
   Only for tools/steps named in the SOURCE pages (checked by code).
+- browser: url ≤ 44 (host/path, no https://), title ≤ 28 (the tab), 1–4 lines ≤ 34 (the first is the page's
+  heading), optional highlight (1-based line). The url must be a placeholder (yoursite.com, yourapp.com,
+  yourdomain.com, example.com, localhost) or a site the SOURCE pages name. Use it to SHOW where something lives
+  ("yoursite.com/.well-known/security.txt", the dashboard page that leaks).
+- pr: title ≤ 44, status "open" | "merged" | "changes", branch ≤ 24 (like "fix/leaked-key"), file ≤ 28, 1–4 diff
+  lines {op: "+" | "-", text ≤ 34}. "merged" flips from open to merged on screen after the last line. Use it when
+  the fix is a small change ("the fix is one line"). No counts: never "+12 −3" or a PR number.
+- settings: title ≤ 24 (the screen), 2–4 rows {label ≤ 26, optional hint ≤ 36, on: true|false}, optional flip
+  (1-based row that switches to its "on" value when Kobi says it). Use it for "turn this on / off".
 - icons (flow/concept): lock, unlock, key, warning, check, cross, file, code-file, folder, server, cloud,
   bug, shield, shield-ok, user, users, database, terminal, branch, commit, bot, eye, hidden, clock, money,
   bolt, globe, phone, laptop, code, package, mail, search, bell, refresh, trash, upload, download,
@@ -146,7 +155,7 @@ CARDS (hard limits; longer text is rejected):
   Never on beat 1 and never words like HOOK, INTRO or CTA.
 
 SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into pictures. Prefer flow, concept,
-verdict, pick, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
+verdict, pick, browser, pr, settings, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
 sentence on a card that Kobi is already saying word for word.
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
 - kobi: leave "auto" (code picks his gesture from the card and the video's shape) unless a beat clearly needs

@@ -12,8 +12,12 @@ import { PALETTE } from "../../brand.ts";
 import { fontFamily } from "../fonts.ts";
 import { Ban, Bell, Bot, Brain, Bug, Check, Clock, Cloud, Database, DollarSign, Download, Eye, EyeOff, File, FileCode, Flame, Folder,
   Gauge, GitBranch, GitCommitHorizontal, Globe, Key, Laptop, Link, Lock, LockOpen, Mail, MessageSquare, Package, RefreshCw, Search, Server, Code as CodeIcon,
+  ArrowLeft, ArrowRight, ChevronLeft, GitMerge, GitPullRequest, Plus,
   Shield, ShieldCheck, Smartphone, Sparkles, Terminal as TerminalIcon, Trash2, TriangleAlert, Upload, User, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
 import type { ICONS } from "../../explainer.schema.ts";
+import { itemAt, prMergeAt, settingsFlipAt, urlDoneAt } from "./timing.ts";
+export { itemAt, prMergeAt, settingsFlipAt, urlDoneAt };
+const urlDone = urlDoneAt;
 
 export type Pal = { bg: string; card: string; ink: string; muted: string; accent: string; line: string; onAccent: string; dark: boolean };
 type Pt = [number, number];
@@ -22,11 +26,10 @@ const DISPLAY = fontFamily("display"), MONO = fontFamily("mono");
 /** Card area: below the captions (y ≈ 250–470), above Kobi's head (y ≈ 1270). */
 export const AREA = { left: 90, top: 560, width: 900 } as const;
 const CODE_ROW = 58, CODE_HEAD = 86, CODE_PAD = 24;
+const BROWSER_HEAD = 72 + 88, SETTINGS_ROW = 132;
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
-/** When item i of n appears inside a beat of `dur` seconds. */
-export const itemAt = (i: number, n: number, dur: number) => 0.25 + (Math.max(0.6, dur - 1.2) * i) / Math.max(1, n);
 const springAt = (t: number, at: number, fps: number, stiff = 170) => spring({ frame: Math.round((t - at) * fps), fps, config: { damping: 14, stiffness: stiff } });
 
 /** Where Kobi points / looks while this card is up (screen px). */
@@ -42,6 +45,9 @@ export function cardAnchor(c: Card): Pt {
     case "concept": return [AREA.left + 450, AREA.top + 170];
     case "flow": return [AREA.left + 450, AREA.top + (c.title ? 230 : 130)];
     case "pick": return [AREA.left + 380, AREA.top + 250];
+    case "browser": return [AREA.left + 460, AREA.top + BROWSER_HEAD + 64 + ((c.highlight ?? 1) - 1) * 62];
+    case "pr": return [AREA.left + 470, AREA.top + 330 + Math.min(c.diff.length, 3) * 26];
+    case "settings": return [AREA.left + 720, AREA.top + 84 + ((c.flip ?? 1) - 0.5) * SETTINGS_ROW];
     default: return [AREA.left + 450, AREA.top + 240];
   }
 }
@@ -119,6 +125,9 @@ const CardBody: React.FC<Props> = (p) => {
     case "concept": return <Concept {...p} c={card} />;
     case "verdict": return <Verdict {...p} c={card} />;
     case "pick": return <Pick {...p} c={card} />;
+    case "browser": return <Browser {...p} c={card} />;
+    case "pr": return <Pr {...p} c={card} />;
+    case "settings": return <Settings {...p} c={card} />;
   }
 };
 
@@ -522,5 +531,143 @@ export const ThenLayer: React.FC<{ then?: Then; P: Pal; t: number; fps: number; 
         </div>
       )}
     </div>
+  );
+};
+
+
+// ---------------------------------------------------------------- Phase 2c (7 Dec): real-looking objects
+// Adonis: "don't make them look too generic". So: real UI detail (a tab strip with a favicon and a close mark,
+// back/forward/reload, a padlock in the address bar, a loading bar; PR status pill, branch chips, a file header and
+// diff gutter; a settings header with a back chevron, hints under labels, switches with a knob). Still our palette
+// and our ink outlines, and nobody's logo.
+
+
+const Browser: React.FC<C<"browser">> = ({ c, P, t, dur, fps, cues }) => {
+  const typed = Math.floor(clamp((t - 0.25) / (c.url.length * 0.028)) * c.url.length), done = urlDone(c);
+  const load = ease((t - done) / 0.55), cut = c.url.search(/[/:]/), host = cut < 0 ? c.url : c.url.slice(0, cut), path = cut < 0 ? "" : c.url.slice(cut);
+  const shownHost = host.slice(0, typed), shownPath = path.slice(0, Math.max(0, typed - host.length));
+  const hl = c.highlight ? ease((t - Math.max(done + 0.5, (cues?.[c.highlight - 1] ?? done + 0.5) + 0.25)) / 0.35) : 0;
+  return (
+    <Frame P={P}>
+      {/* tab strip */}
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 72, padding: "0 26px", background: P.bg, boxSizing: "border-box" }}>
+        <div style={{ display: "flex", gap: 12, alignSelf: "center" }}><Dots c={P.ink} /></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, height: 56, padding: "0 22px", marginLeft: 8, background: P.card, border: `4px solid ${P.ink}`, borderBottom: "none",
+          borderRadius: "16px 16px 0 0", maxWidth: 520, boxSizing: "border-box", position: "relative", top: 4 }}>
+          <div style={{ width: 28, height: 28, borderRadius: 8, background: P.ink, display: "flex", alignItems: "center", justifyContent: "center" }}><Globe size={18} color={P.card} strokeWidth={2.6} /></div>
+          <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 26, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{load > 0.3 ? c.title : "Loading…"}</div>
+          <X size={22} color={P.muted} strokeWidth={3} style={{ marginLeft: 8, flexShrink: 0 }} />
+        </div>
+        <Plus size={28} color={P.muted} strokeWidth={3} style={{ alignSelf: "center" }} />
+      </div>
+      {/* toolbar + address bar */}
+      <div style={{ display: "flex", alignItems: "center", gap: 18, height: 88, padding: "0 24px", borderTop: `4px solid ${P.ink}`, borderBottom: `4px solid ${P.ink}`, boxSizing: "border-box", position: "relative" }}>
+        <ArrowLeft size={32} color={P.ink} strokeWidth={2.6} /><ArrowRight size={32} color={P.muted} strokeWidth={2.6} />
+        <RefreshCw size={28} color={P.ink} strokeWidth={2.6} style={{ transform: `rotate(${load < 1 ? t * 400 : 0}deg)` }} />
+        <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 12, height: 56, padding: "0 22px", background: P.bg, border: `3px solid ${P.ink}`, borderRadius: 999, overflow: "hidden" }}>
+          <Lock size={24} color={P.ink} strokeWidth={2.8} style={{ flexShrink: 0 }} />
+          <div style={{ fontFamily: MONO, fontSize: 30, whiteSpace: "nowrap" }}>
+            <span style={{ fontWeight: 700 }}>{shownHost}</span><span style={{ color: P.muted }}>{shownPath}</span>
+            {t < done + 0.3 && <span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>▍</span>}
+          </div>
+        </div>
+        {/* loading bar along the toolbar's bottom edge */}
+        {load > 0 && load < 1 && <div style={{ position: "absolute", left: 0, bottom: -4, height: 7, width: `${load * 100}%`, background: P.ink }} />}
+      </div>
+      {/* the page */}
+      <div style={{ padding: "30px 44px 40px", minHeight: 230 }}>
+        {c.lines.map((l, i) => {
+          const at = Math.max(done + 0.35 + i * 0.12, cues?.[i] ?? 0), s = springAt(t, at, fps, 220), head = i === 0, on = i + 1 === c.highlight;
+          return (
+            <div key={i} style={{ position: "relative", fontFamily: head ? DISPLAY : MONO, fontWeight: head ? 800 : 400, fontSize: head ? 46 : 32, lineHeight: head ? 1.15 : "52px",
+              marginTop: i === 1 ? 18 : 6, padding: on ? "0 14px" : 0, marginLeft: on ? -14 : 0, whiteSpace: head ? "normal" : "pre",
+              opacity: t < at ? 0 : clamp(s * 1.5), transform: `translateY(${(1 - clamp(s)) * 14}px)` }}>
+              {on && <div style={{ position: "absolute", inset: 0, background: P.accent, opacity: 0.2 * hl, borderRadius: 8 }} />}
+              {on && <div style={{ position: "absolute", left: 0, top: 6, bottom: 6, width: 8, background: P.accent, transform: `scaleY(${hl})`, borderRadius: 4 }} />}
+              <span style={{ position: "relative" }}><Marked text={l} /></span>
+            </div>
+          );
+        })}
+      </div>
+    </Frame>
+  );
+};
+
+
+const Pr: React.FC<C<"pr">> = ({ c, P, t, dur, fps, cues }) => {
+  const mergeAt = prMergeAt(c, dur, cues), merged = mergeAt !== undefined && t >= mergeAt, pop = mergeAt === undefined ? 1 : springAt(t, mergeAt, fps, 280);
+  const state = merged ? "merged" : c.status === "merged" ? "open" : c.status;
+  const pill = state === "open" ? { bg: P.accent, fg: P.onAccent, Icon: GitPullRequest, text: "Open" }
+    : state === "merged" ? { bg: P.ink, fg: P.card, Icon: GitMerge, text: "Merged" } : { bg: "transparent", fg: P.ink, Icon: TriangleAlert, text: "Changes requested" };
+  const Chip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <span style={{ fontFamily: MONO, fontSize: 26, background: P.bg, border: `3px solid ${P.ink}`, borderRadius: 10, padding: "2px 12px", whiteSpace: "nowrap" }}>{children}</span>
+  );
+  return (
+    <Frame P={P}>
+      <div style={{ padding: "32px 40px 26px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, background: pill.bg, color: pill.fg, border: `4px solid ${P.ink}`, borderRadius: 999, padding: "8px 22px 8px 16px",
+            fontFamily: DISPLAY, fontWeight: 800, fontSize: 30, transform: `scale(${merged ? 1.25 - 0.25 * pop : 1})`, transformOrigin: "left center" }}>
+            <pill.Icon size={28} color={pill.fg} strokeWidth={2.8} />{pill.text}
+          </div>
+          <div style={{ fontFamily: MONO, fontSize: 26, color: P.muted }}>pull request</div>
+        </div>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 46, lineHeight: 1.15, letterSpacing: -1, marginTop: 20 }}><Marked text={c.title} /></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 18, fontFamily: DISPLAY, fontWeight: 600, fontSize: 28, color: P.muted, flexWrap: "nowrap" }}>
+          <div style={{ width: 40, height: 40, borderRadius: 20, background: P.line, border: `3px solid ${P.ink}`, display: "flex", alignItems: "center", justifyContent: "center",
+            fontWeight: 800, fontSize: 22, color: P.ink, flexShrink: 0 }}>Y</div>
+          <span>{merged ? "merged" : "wants to merge"}</span><Chip>{c.branch}</Chip><span>into</span><Chip>main</Chip>
+        </div>
+      </div>
+      <div style={{ margin: "0 30px 32px", border: `4px solid ${P.ink}`, borderRadius: 18, overflow: "hidden" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, height: 58, padding: "0 20px", background: P.bg, borderBottom: `3px solid ${P.ink}`, fontFamily: MONO, fontWeight: 700, fontSize: 28 }}>
+          <FileCode size={26} color={P.ink} strokeWidth={2.6} />{c.file}
+        </div>
+        {c.diff.map((d, i) => {
+          const at = cues?.[i] ?? itemAt(i, c.diff.length, dur), s = springAt(t, at, fps, 220), add = d.op === "+";
+          return (
+            <div key={i} style={{ display: "flex", position: "relative", fontFamily: MONO, fontSize: 32, lineHeight: "54px", whiteSpace: "pre", opacity: t < at ? 0.12 : 1 }}>
+              <div style={{ position: "absolute", inset: 0, background: add ? P.accent : P.ink, opacity: (add ? 0.2 : 0.07) * clamp(s), transformOrigin: "left", transform: `scaleX(${t < at ? 0 : clamp(s)})` }} />
+              <span style={{ width: 56, textAlign: "center", fontWeight: 700, color: add ? P.ink : P.muted, borderRight: `3px solid ${P.line}`, position: "relative" }}>{d.op === "-" ? "−" : "+"}</span>
+              <span style={{ paddingLeft: 18, color: add ? P.ink : P.muted, position: "relative", fontWeight: add ? 700 : 400 }}>{d.text}</span>
+            </div>
+          );
+        })}
+      </div>
+    </Frame>
+  );
+};
+
+
+const Settings: React.FC<C<"settings">> = ({ c, P, t, dur, fps, cues }) => {
+  const flipAt = settingsFlipAt(c, dur, cues), k = flipAt === undefined ? 1 : springAt(t, flipAt, fps, 260);
+  return (
+    <Frame P={P}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, height: 84, padding: "0 26px", background: P.bg, borderBottom: `4px solid ${P.ink}`, boxSizing: "border-box" }}>
+        <ChevronLeft size={40} color={P.ink} strokeWidth={2.8} />
+        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 38 }}>{c.title}</div>
+      </div>
+      {c.rows.map((r, i) => {
+        const flipping = c.flip === i + 1, s = springAt(t, 0.12 + i * 0.07, fps, 220);
+        // the flipped row starts the other way round and springs to its value
+        const on = flipping ? (t >= (flipAt ?? 0) ? clamp(r.on ? k : 1 - k, 0, 1.1) : r.on ? 0 : 1) : r.on ? 1 : 0;
+        const lit = flipping && flipAt !== undefined ? clamp(1 - Math.abs(t - flipAt - 0.4) / 0.9) : 0;
+        return (
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 24, height: SETTINGS_ROW, padding: "0 36px 0 40px", boxSizing: "border-box", position: "relative",
+            borderTop: i ? `3px solid ${P.line}` : "none", opacity: clamp(s * 1.5), transform: `translateY(${(1 - clamp(s)) * 16}px)` }}>
+            <div style={{ position: "absolute", inset: 0, background: P.accent, opacity: 0.12 * lit }} />
+            <div style={{ flex: 1, position: "relative", minWidth: 0 }}>
+              <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 40, whiteSpace: "nowrap" }}><Marked text={r.label} /></div>
+              {r.hint && <div style={{ fontFamily: DISPLAY, fontWeight: 500, fontSize: 27, color: P.muted, marginTop: 4, whiteSpace: "nowrap" }}>{r.hint}</div>}
+            </div>
+            {/* switch: track + knob, on = accent */}
+            <div style={{ position: "relative", width: 112, height: 62, borderRadius: 31, border: `4px solid ${P.ink}`, boxSizing: "border-box", flexShrink: 0,
+              background: on > 0.5 ? P.accent : P.bg }}>
+              <div style={{ position: "absolute", top: 5, left: 5 + 50 * on, width: 44, height: 44, borderRadius: 22, background: P.card, border: `4px solid ${P.ink}`, boxSizing: "border-box" }} />
+            </div>
+          </div>
+        );
+      })}
+    </Frame>
   );
 };

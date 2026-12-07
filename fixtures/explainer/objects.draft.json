@@ -1,0 +1,104 @@
+{
+  "topic": "Why an API key in your frontend is public, and how to fix it",
+  "keyword": "API key",
+  "beats": [
+    {
+      "say": "So you vibe coded your app, and it actually works. Nice! But before you ship it, check where your API key lives.",
+      "card": {
+        "kind": "hook",
+        "kicker": "Vibe coders, check this",
+        "title": "Is your API key public?"
+      },
+      "keys": [
+        "API",
+        "key"
+      ]
+    },
+    {
+      "say": "Open your site, view the page source, and search for your API key. If it shows up here, anyone can copy it.",
+      "card": {
+        "kind": "browser",
+        "url": "yoursite.com/assets/app.js",
+        "title": "yoursite.com",
+        "lines": [
+          "app.js",
+          "const client = new OpenAI({",
+          "  apiKey: \"sk-proj-\u2026\",",
+          "});"
+        ],
+        "highlight": 3
+      },
+      "keys": [
+        "source",
+        "copy"
+      ],
+      "chapter": "THE LEAK"
+    },
+    {
+      "say": "The fix is small. Move the key into a server route, and the browser only ever calls your own route.",
+      "card": {
+        "kind": "pr",
+        "title": "Move the API key to the server",
+        "status": "merged",
+        "branch": "fix/leaked-key",
+        "file": "src/App.jsx",
+        "diff": [
+          {
+            "op": "-",
+            "text": "apiKey: \"sk-proj-\u2026\","
+          },
+          {
+            "op": "+",
+            "text": "fetch(\"/api/chat\", { body })"
+          }
+        ]
+      },
+      "keys": [
+        "server",
+        "route"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Then open your provider's dashboard and turn on a spending limit, so a leaked key can't run up your bill.",
+      "card": {
+        "kind": "settings",
+        "title": "API keys",
+        "rows": [
+          {
+            "label": "Spending limit",
+            "hint": "Stop requests past your cap",
+            "on": true
+          },
+          {
+            "label": "Allow browser use",
+            "hint": "Keys called from any site",
+            "on": false
+          }
+        ],
+        "flip": 1
+      },
+      "keys": [
+        "spending",
+        "limit"
+      ]
+    },
+    {
+      "say": "So go check your frontend today. And if a key ever slipped into your code, tell me what happened in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever leaked a key?"
+      },
+      "keys": [
+        "today",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Is your API key sitting in your frontend? Anyone can copy it.\nHere's how to check and fix it before you ship.\nEver leaked one? Tell me below \ud83d\udc47\n#vibecoding #webdev #apikeys",
+    "instagram": "Is your API key in your frontend? Then it's public.\nHow to check it, fix it, and what to do if it already leaked.\nEver leaked a key? Tell me in the comments.\n#webdev #vibecoding #apisecurity",
+    "x": "Your API key in frontend code = your API key on every visitor's browser.\nHow to check it and fix it:"
+  }
+}

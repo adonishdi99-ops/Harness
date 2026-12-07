@@ -1,0 +1,119 @@
+{
+  "topic": "Let Claude do your marketing research",
+  "keyword": "marketing research",
+  "beats": [
+    {
+      "say": "If you ask Claude for marketing research, it is just guessing. Connect these three tools with MCP for real data.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop guessing marketing research",
+        "kicker": "Connect Claude to real data"
+      },
+      "kobi": "auto",
+      "keys": [
+        "guessing",
+        "data"
+      ]
+    },
+    {
+      "say": "First. Connect the Apify MCP server. It lets Claude discover and run Actors from the store.",
+      "card": {
+        "kind": "pick",
+        "name": "Apify MCP server",
+        "does": "discover and run Actors from Apify Store",
+        "icon": "bot"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Apify",
+        "discover"
+      ],
+      "chapter": "THE TOOLS",
+      "then": {
+        "stamp": "LIVE DATA"
+      }
+    },
+    {
+      "say": "Just add mcp.apify.com as a remote server using OAuth.",
+      "card": {
+        "kind": "browser",
+        "url": "mcp.apify.com",
+        "title": "Apify MCP",
+        "lines": [
+          "https://mcp.apify.com",
+          "Connect with OAuth"
+        ],
+        "highlight": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "server",
+        "OAuth"
+      ]
+    },
+    {
+      "say": "Two. Notion MCP. This lets Claude search your workspace and manage project databases.",
+      "card": {
+        "kind": "pick",
+        "name": "Notion MCP",
+        "does": "find answers and manage projects in Notion",
+        "icon": "file"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Notion",
+        "workspace"
+      ]
+    },
+    {
+      "say": "Set up the connection in your assistant so it can edit your pages directly.",
+      "card": {
+        "kind": "steps",
+        "title": "Set up Notion MCP",
+        "items": [
+          "Set up in AI assistant",
+          "Search workspace pages",
+          "Manage project databases"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "assistant",
+        "pages"
+      ]
+    },
+    {
+      "say": "Three. HubSpot MCP server. It gives Claude real customer context and deals.",
+      "card": {
+        "kind": "pick",
+        "name": "HubSpot MCP server",
+        "does": "gives agents real customer context",
+        "icon": "user"
+      },
+      "kobi": "auto",
+      "keys": [
+        "HubSpot",
+        "customer"
+      ],
+      "chapter": "THE CRM"
+    },
+    {
+      "say": "Use built-in connectors or run setup. Save this for your next research session.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next research"
+      },
+      "kobi": "auto",
+      "keys": [
+        "built-in",
+        "Save"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop guessing your marketing research with Claude.\nConnect Apify, Notion, and HubSpot using MCP for real data.\nSave this for your next session! 👇\n#claudecode #vibecoding #devtools #saas",
+    "instagram": "Stop guessing your marketing research with Claude.\nConnect Apify, Notion, and HubSpot using MCP for real data.\nSave this for your next research session!\n#claudecode #vibecoding #devtools #saas",
+    "x": "Stop guessing your marketing research with Claude. Use MCP connectors to give your assistant real data from Apify, Notion, and HubSpot."
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "id": "vid_0054",
+  "briefId": "marketing-connectors",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-07T08:42:53.099Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "marketing-connectors",
+    "title": "Let Claude do your marketing research",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "format": "list",
+    "source": {
+      "url": "https://docs.apify.com/platform/integrations/mcp",
+      "title": "Let Claude do your marketing research",
+      "site": "docs.apify.com"
+    },
+    "sources": [
+      {
+        "url": "https://docs.apify.com/platform/integrations/mcp",
+        "site": "docs.apify.com"
+      },
+      {
+        "url": "https://developers.notion.com/docs/mcp",
+        "site": "developers.notion.com"
+      },
+      {
+        "url": "https://developers.hubspot.com/mcp",
+        "site": "developers.hubspot.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 18,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47782742874",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Apify MCP server lets Claude discover and run Actors from the Apify Store",
+        "verdict": "supported",
+        "why": "Source 1: 'The MCP server enables AI agents to discover and run Actors from Apify Store'."
+      },
+      {
+        "claim": "Add mcp.apify.com as a remote server using OAuth",
+        "verdict": "supported",
+        "why": "Source 1: 'Streamable HTTP with OAuth (recommended) — Add https://mcp.apify.com to your MCP client. On first connection, your browser opens so you can sign in to Apify and approve access.'"
+      },
+      {
+        "claim": "Notion MCP lets Claude search your workspace and manage project databases",
+        "verdict": "supported",
+        "why": "Source 2: 'Notion MCP lets your AI assistant search your workspace, create and edit pages, and manage databases' and 'Manage a project' examples."
+      },
+      {
+        "claim": "Set up the Notion connection in your AI assistant so it can edit your pages directly",
+        "verdict": "supported",
+        "why": "Source 2: 'Connect an MCP client, such as Claude... through the Model Context Protocol' and the assistant can 'create and edit pages'; steps card items (set up in assistant, search workspace pages, manage project databases) all match Source 2 capabilities."
+      },
+      {
+        "claim": "HubSpot MCP server gives Claude real customer context and deals",
+        "verdict": "supported",
+        "why": "Source 3: 'Your agents get real customer context' and the sample flow reads/creates deals via search_crm_objects/get_crm_objects/manage_crm_objects."
+      },
+      {
+        "claim": "Use HubSpot's built-in connectors or run setup",
+        "verdict": "supported",
+        "why": "Source 3: 'Already using Claude, ChatGPT, Gemini, or Microsoft Copilot? HubSpot's built-in AI connectors work with no custom setup,' plus documented setup paths (Development › MCP Connectors › Create MCP connector; 'hs mcp setup')."
+      },
+      {
+        "claim": "Connecting Apify, Notion, and HubSpot via MCP gives Claude real data instead of guessing (posts/hook framing)",
+        "verdict": "supported",
+        "why": "All three sources describe MCP servers/connectors that expose live platform data (Apify Actors/store, Notion workspace, HubSpot CRM) to Claude; the 'guessing' framing itself is opinion, but the connector claims are backed."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E1: beats.2.card: Unrecognized key: \"count\"",
+          "E1: beats.4.card: Unrecognized key: \"count\"",
+          "E1: beats.6.card: Unrecognized key: \"count\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": [
+          "E2: beat 1: no chapter on the hook (the tracker shows only dots there)",
+          "E2: beat 1: key \"real data\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"run Actors\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"assistant settings\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"CRM data\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"Save this\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 4,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Notion setup card is a text-list 'steps' card; a browser/settings shot would show the actual connect flow",
+      "HubSpot pick lacks a matching setup visual (browser or steps) like Apify and Notion get",
+      "Hook's 'just guessing' is slight hyperbole — Claude has training data — but acceptable for the beat"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 41.11,
+    "transcriptMatch": 0.979,
+    "transcript": "Okay, so if you ask Claude for marketing research, it is just guessing. Connect these three tools with MCP for real data. First, connect the Appify MCP server. It lets Claude discover and run actors from the store. Just add mcp.appify.com as a remote server using OAuth. Two, Notion MCP. This lets Claude search your workspace and manage project databases. Set up the connection in your assistant so it can edit your pages directly. 3. HubSpot MCP Server. It gives Claude real customer context and deals. Use built-in connectors or run setup. Save this for your next research session."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0054/video.mp4",
+    "runs/vid_0054/preview.mp4",
+    "runs/vid_0054/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_03690ec047e5b9c27244e75f",
+    "wa_1034029d8773a37caafd0ce7"
+  ]
+}

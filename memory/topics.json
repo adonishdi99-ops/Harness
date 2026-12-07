@@ -464,6 +464,15 @@
       "at": "2026-12-06T23:28:35.434Z",
       "status": "approved",
       "pillar": "design"
+    },
+    {
+      "id": "marketing-connectors",
+      "title": "Let Claude do your marketing research",
+      "kind": "evergreen",
+      "runId": "vid_0054",
+      "at": "2026-12-07T08:42:53.099Z",
+      "status": "awaiting-review",
+      "pillar": "clients"
     }
   ]
 }

@@ -214,14 +214,14 @@
         "metrics": {
           "reactions": 25,
           "comments": 0,
-          "engagementRate": 9.78,
-          "views": 276,
+          "engagementRate": 9.61,
+          "views": 281,
           "shares": 2,
-          "reach": 0,
-          "totalTimeWatched": 41.77,
-          "averageTimeWatched": 7.67
+          "reach": 57,
+          "totalTimeWatched": 43.13,
+          "averageTimeWatched": 7.68
         },
-        "metricsAt": "2026-12-08T02:32:35.667Z",
+        "metricsAt": "2026-12-08T08:42:05.756Z",
         "sentAt": "2026-12-05T19:02:54.716Z",
         "link": "https://www.tiktok.com/@kobiexplains/video/7715896994048396596?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
@@ -237,14 +237,14 @@
           "reactions": 3,
           "comments": 0,
           "engagementRate": 4.94,
-          "views": 191,
+          "views": 193,
           "shares": 1,
           "saves": 4,
-          "totalTimeWatched": 22.36,
-          "averageTimeWatched": 7.85,
+          "totalTimeWatched": 22.41,
+          "averageTimeWatched": 7.82,
           "reach": 162
         },
-        "metricsAt": "2026-12-08T02:32:35.667Z"
+        "metricsAt": "2026-12-08T08:42:05.756Z"
       },
       {
         "service": "youtube",
@@ -258,7 +258,7 @@
           "engagementRate": 3.25,
           "views": 123
         },
-        "metricsAt": "2026-12-08T02:32:35.667Z",
+        "metricsAt": "2026-12-08T08:42:05.756Z",
         "sentAt": "2026-12-05T19:00:38.527Z",
         "link": "https://www.youtube.com/shorts/CHiMDK-Apdc"
       }

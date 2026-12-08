@@ -482,6 +482,15 @@
       "at": "2026-12-08T00:38:06.112Z",
       "status": "approved",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "claude-skills",
+      "title": "What are Claude Skills?",
+      "kind": "evergreen",
+      "runId": "vid_0056",
+      "at": "2026-12-08T03:41:20.631Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

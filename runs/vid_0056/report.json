@@ -1,0 +1,208 @@
+{
+  "id": "vid_0056",
+  "briefId": "claude-skills",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-08T03:41:20.631Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-skills",
+    "title": "What are Claude Skills?",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://claude.com/docs/skills/overview.md",
+      "title": "What are Claude Skills?",
+      "site": "claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://claude.com/docs/skills/overview.md",
+        "site": "claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47980616746",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Skills let Claude load instructions only when it needs them (dynamic loading)",
+        "verdict": "supported",
+        "why": "Source states: 'Claude doesn't read every skill in full at the start of a conversation. It works through three stages: Knows what's available... Loads the one that fits... Opens extra files only when needed'"
+      },
+      {
+        "claim": "A skill is a folder with a SKILL.md file inside",
+        "verdict": "supported",
+        "why": "Source: 'Skills are directories containing instructions, scripts, and resources... Each skill has a `SKILL.md` file that defines when it should be activated and what instructions Claude should follow.'"
+      },
+      {
+        "claim": "A skill holds instructions and resources for a specific task",
+        "verdict": "supported",
+        "why": "Source: 'Skills are directories containing instructions, scripts, and resources that Claude dynamically loads to handle specific tasks.'"
+      },
+      {
+        "claim": "Claude sees only the skill's name and one-line description first",
+        "verdict": "supported",
+        "why": "Source: 'Claude sees each skill's name and one-line description' and 'A skill's description matters because it's the only part Claude sees before deciding to use the skill.'"
+      },
+      {
+        "claim": "When your request matches a skill's description, Claude opens the SKILL.md and runs the instructions",
+        "verdict": "supported",
+        "why": "Source: 'Loads the one that fits: when your request matches a description, Claude reads that skill's `SKILL.md` instructions'"
+      },
+      {
+        "claim": "You can let Claude pick a skill automatically based on your task description",
+        "verdict": "supported",
+        "why": "Source: 'Describe your task, and Claude loads a skill that's turned on when the task matches the skill's description.'"
+      },
+      {
+        "claim": "You can type a forward slash (/) in the message box to select a skill yourself",
+        "verdict": "supported",
+        "why": "Source: 'To pick one yourself, type `/` in the message box and select the skill.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 3
+    },
+    "issues": [
+      "Video doesn't mention plan requirements (Pro/Max/Ultra/Team/Enterprise) or that Code execution must be enabled",
+      "Angle promises 'how to start one' but draft doesn't explain creating custom skills",
+      "CTA asks about building custom skills but video doesn't teach that"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.96,
+    "transcriptMatch": 0.99,
+    "transcript": "What actually are Claude skills? Instead of dumping massive prompts into every chat, skills let Claude load instructions only when it needs them. A skill is just a folder with a skill.md file inside. It holds the instructions and resources for a specific task. Claude sees only the description first. When your request matches that description, it opens the skill.md and runs the instructions. You can let Claude pick a skill automatically or type a forward slash in the chat box to select one yourself. Have you tried building a custom scale yet? Tell me what you think in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0056/video.mp4",
+    "runs/vid_0056/preview.mp4",
+    "runs/vid_0056/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_8e4884040afaf704b834f02f",
+    "wa_bce003311bba4a6f9f3dc647"
+  ]
+}

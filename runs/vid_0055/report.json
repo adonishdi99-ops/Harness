@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-08T00:38:06.112Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "prompt-injection",
     "title": "Users can hijack your AI feature",
@@ -222,5 +222,10 @@
   "whatsappMessageIds": [
     "wa_e4505f92c672f49aae27910f",
     "wa_d01bd3d9ad306d106a05ac20"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-08T01:06:01.361Z"
+  }
 }

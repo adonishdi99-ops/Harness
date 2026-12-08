@@ -289,7 +289,7 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b16145233eb5c4cdc60f79c",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-07T19:00:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -301,31 +301,42 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "metricsAt": "2026-12-07T13:28:29.208Z"
+        "metricsAt": "2026-12-08T02:32:35.667Z",
+        "sentAt": "2026-12-07T19:04:05.969Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7716639715469954310"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b161452214dac02092c0a7d",
-        "status": "scheduled",
-        "dueAt": "2026-12-07T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-07T19:00:00.000Z",
+        "sentAt": "2026-12-07T19:04:29.294Z",
+        "link": "https://www.instagram.com/reel/DgqItP3gva-/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b161454c706e62d56201cfc",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-07T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 1,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0
+          "engagementRate": 1.25,
+          "views": 80
         },
-        "metricsAt": "2026-12-07T13:28:29.208Z"
+        "metricsAt": "2026-12-08T02:32:35.667Z",
+        "sentAt": "2026-12-07T19:02:54.313Z",
+        "link": "https://www.youtube.com/shorts/WFtTl9DZ5PA"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0053-NoALo94Ah3PO80hqS1b3cbPVXNZbCc.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

@@ -1,0 +1,118 @@
+{
+  "topic": "Users can hijack your AI feature",
+  "keyword": "prompt injection",
+  "beats": [
+    {
+      "say": "You built a cool AI feature to summarize emails or user files. But untrusted text can trigger a prompt injection and hijack your model.",
+      "card": {
+        "kind": "hook",
+        "title": "Can users hijack your AI?",
+        "kicker": "AI security tip"
+      },
+      "kobi": "auto",
+      "keys": [
+        "AI",
+        "feature",
+        "prompt",
+        "injection"
+      ]
+    },
+    {
+      "say": "Hidden text in a web page or resume can instruct your AI to ignore your guidelines and execute commands.",
+      "card": {
+        "kind": "flow",
+        "title": "How prompt injection works",
+        "nodes": [
+          {
+            "icon": "file",
+            "label": "untrusted text"
+          },
+          {
+            "icon": "bot",
+            "label": "your AI model"
+          },
+          {
+            "icon": "warning",
+            "label": "hijacked"
+          }
+        ],
+        "bad": 3
+      },
+      "kobi": "shocked",
+      "keys": [
+        "Hidden",
+        "commands"
+      ],
+      "chapter": "HOW IT HAPPENS",
+      "then": {
+        "stamp": "IGNORES RULES"
+      }
+    },
+    {
+      "say": "If your model has direct access to database tools or email APIs, a rogue prompt can leak private data.",
+      "card": {
+        "kind": "compare",
+        "bad": "AI with direct database access",
+        "good": "Strict permissions and code checks",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "think",
+      "keys": [
+        "direct",
+        "access"
+      ]
+    },
+    {
+      "say": "Keep high-risk actions behind code boundaries, restricted privileges, and require human approval before running critical commands.",
+      "card": {
+        "kind": "verdict",
+        "title": "How to stay safe",
+        "items": [
+          {
+            "text": "Restrict AI permissions",
+            "ok": true
+          },
+          {
+            "text": "Handle functions in code",
+            "ok": true
+          },
+          {
+            "text": "Require human approval",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "code",
+        "approval"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "chips": [
+          "least privilege",
+          "human check"
+        ]
+      }
+    },
+    {
+      "say": "Check what tools your AI can touch today. What tools do you give your models?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What tools do you give your AI?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "tools",
+        "models"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop prompt injection attacks on your AI feature.\nUntrusted web pages or files can hijack your model. Here is how to protect your tools.\nWhat tools do you give your models? Tell me below 👇\n#aicoding #webdev #promptengineering #cybersecurity",
+    "instagram": "Stop prompt injection attacks on your AI feature.\nHow untrusted text hijacks your AI models and how to secure your application.\nWhat tools do you give your models? Tell me in the comments.\n#webdev #aicoding #promptengineering #cybersecurity",
+    "x": "Prompt injection can turn untrusted user text into harmful AI commands.\nHow to protect your AI features:"
+  }
+}

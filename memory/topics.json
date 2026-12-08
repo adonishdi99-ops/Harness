@@ -473,6 +473,15 @@
       "at": "2026-12-07T08:42:53.099Z",
       "status": "approved",
       "pillar": "clients"
+    },
+    {
+      "id": "prompt-injection",
+      "title": "Users can hijack your AI feature",
+      "kind": "evergreen",
+      "runId": "vid_0055",
+      "at": "2026-12-08T00:38:06.112Z",
+      "status": "awaiting-review",
+      "pillar": "ship-safe"
     }
   ]
 }

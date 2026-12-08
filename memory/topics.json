@@ -489,7 +489,7 @@
       "kind": "evergreen",
       "runId": "vid_0056",
       "at": "2026-12-08T03:41:20.631Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "skills-plugins"
     }
   ]

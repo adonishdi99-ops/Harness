@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-08T03:41:20.631Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-skills",
     "title": "What are Claude Skills?",
@@ -204,5 +204,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjBEQUI2MDhDQjhBQUMxOTQyQgA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQ1ODcyRjI2NzNERjY0RDY2NAA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-08T10:22:47.763Z"
+  }
 }

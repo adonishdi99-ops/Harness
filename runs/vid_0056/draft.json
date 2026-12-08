@@ -1,0 +1,107 @@
+{
+  "topic": "What are Claude Skills?",
+  "keyword": "Claude Skills",
+  "beats": [
+    {
+      "say": "What actually are Claude Skills? Instead of dumping massive prompts into every chat, skills let Claude load instructions only when it needs them.",
+      "card": {
+        "kind": "hook",
+        "title": "What are Claude Skills?",
+        "kicker": "Claude AI guide"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "Skills"
+      ]
+    },
+    {
+      "say": "A skill is just a folder with a SKILL.md file inside. It holds the instructions and resources for a specific task.",
+      "card": {
+        "kind": "concept",
+        "icon": "folder",
+        "word": "SKILL.md",
+        "sub": "Instructions & scripts",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "folder",
+        "SKILL.md"
+      ],
+      "chapter": "HOW IT WORKS",
+      "then": {
+        "chips": [
+          "folder based",
+          "SKILL.md file"
+        ]
+      }
+    },
+    {
+      "say": "Claude sees only the description first. When your request matches that description, it opens the SKILL.md and runs the instructions.",
+      "card": {
+        "kind": "flow",
+        "title": "How Claude uses a skill",
+        "nodes": [
+          {
+            "icon": "chat",
+            "label": "your prompt"
+          },
+          {
+            "icon": "search",
+            "label": "match desc"
+          },
+          {
+            "icon": "file",
+            "label": "load skill"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "description",
+        "matches"
+      ]
+    },
+    {
+      "say": "You can let Claude pick a skill automatically, or type a forward slash in the chat box to select one yourself.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "/ custom-skill to format code"
+          },
+          {
+            "from": "ai",
+            "text": "Loaded skill instructions from SKILL.md."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "forward",
+        "slash"
+      ],
+      "chapter": "HOW TO USE IT"
+    },
+    {
+      "say": "Have you tried building a custom skill yet? Tell me what you think in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Tried custom Claude Skills?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "What are Claude Skills and how do they work?\nHere is how Claude dynamically loads SKILL.md files for your tasks.\nHave you built one yet? Tell me below 👇\n#claudeai #claudecode #promptengineering",
+    "instagram": "What are Claude Skills and how do they work?\nHow Claude dynamically loads SKILL.md files when your prompt matches.\nHave you built a custom skill yet? Tell me in the comments.\n#claudeai #vibecoding #softwareengineering",
+    "x": "What are Claude Skills and how do they work? A quick breakdown of SKILL.md and dynamic loading in Claude:"
+  }
+}

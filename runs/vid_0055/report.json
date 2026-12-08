@@ -1,0 +1,226 @@
+{
+  "id": "vid_0055",
+  "briefId": "prompt-injection",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-08T00:38:06.112Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "prompt-injection",
+    "title": "Users can hijack your AI feature",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "title": "Users can hijack your AI feature",
+      "site": "genai.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "site": "genai.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "47955265818",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Untrusted text can trigger a prompt injection and hijack your model.",
+        "verdict": "supported",
+        "why": "The OWASP source defines prompt injection as when user prompts alter the LLM’s behavior in unintended ways, and describes both direct and indirect injections from external sources like websites or files."
+      },
+      {
+        "claim": "Hidden text in a web page or resume can instruct your AI to ignore your guidelines and execute commands.",
+        "verdict": "supported",
+        "why": "The source describes indirect prompt injections from websites (Scenario #2) and resumes (Scenario #6), and lists 'Executing arbitrary commands in connected systems' as a possible impact."
+      },
+      {
+        "claim": "If your model has direct access to database tools or email APIs, a rogue prompt can leak private data.",
+        "verdict": "supported",
+        "why": "The source lists 'Providing unauthorized access to functions available to the LLM' and 'Executing arbitrary commands in connected systems' as impacts, and Scenario #1 and #5 show chatbots and email assistants leaking data via injected prompts."
+      },
+      {
+        "claim": "Restrict AI permissions (least privilege) helps stay safe.",
+        "verdict": "supported",
+        "why": "The source's prevention strategy #4: 'Enforce privilege control and least privilege access... Restrict the model’s access privileges to the minimum necessary for its intended operations.'"
+      },
+      {
+        "claim": "Handle functions in code rather than providing them to the model helps stay safe.",
+        "verdict": "supported",
+        "why": "The source's prevention strategy #4: 'Provide the application with its own API tokens for extensible functionality, and handle these functions in code rather than providing them to the model.'"
+      },
+      {
+        "claim": "Require human approval for high-risk actions helps stay safe.",
+        "verdict": "supported",
+        "why": "The source's prevention strategy #5: 'Require human approval for high-risk actions: Implement human-in-the-loop controls for privileged operations to prevent unauthorized actions.'"
+      },
+      {
+        "claim": "Untrusted web pages or files can hijack your model.",
+        "verdict": "supported",
+        "why": "The source describes indirect prompt injections from external sources such as websites or files that alter model behavior."
+      },
+      {
+        "claim": "Prompt injection can turn untrusted user text into harmful AI commands.",
+        "verdict": "supported",
+        "why": "The source defines prompt injection as inputs that alter the LLM’s behavior, potentially causing it to 'violate guidelines, generate harmful content, enable unauthorized access, or influence critical decisions.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1 must be a hook card (got concept)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook card title repeats the spoken question; could show the risk visually (e.g., \"Prompt Injection = Hijacked AI\").",
+      "Flow card nodes are abstract icons; a concrete example (web page with hidden text → AI → data leak) would be clearer on mute.",
+      "Verdict card sits static for three items; animate each item on the \"then\" chips (least privilege, human check) to match the spoken list."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.72,
+    "transcriptMatch": 1,
+    "transcript": "Okay, so you built a cool AI feature to summarize emails or user files, but untrusted text can trigger a prompt injection and hijack your model. Hidden text in a web page or resume can instruct your AI to ignore your guidelines and execute commands. If your model has direct access to database tools or email APIs, a rogue prompt can leak private data. Keep high-risk actions behind code boundaries, restricted privileges, and require human approval before running critical commands. Check what tools your AI can touch today. What tools do you give your models?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0055/video.mp4",
+    "runs/vid_0055/preview.mp4",
+    "runs/vid_0055/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkNBMTZEQTQ2RTgwNzkyNDE5QgA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjQyMUE4NjYyQTI1OEQ3NDNCRgA="
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "topic": "Small details that make an app feel expensive",
+  "keyword": "app feel expensive",
+  "beats": [
+    {
+      "say": "You built an app with AI, but it feels like a prototype. Five small details make your app feel expensive, and the last one most people miss.",
+      "card": {
+        "kind": "hook",
+        "title": "Make your app feel expensive",
+        "kicker": "Polished UI details"
+      },
+      "kobi": "auto",
+      "keys": [
+        "feels",
+        "expensive"
+      ]
+    },
+    {
+      "say": "Five. useOptimistic. Update the UI the second a user clicks, before the server answers. If the request fails, React rolls it back.",
+      "card": {
+        "kind": "pick",
+        "name": "useOptimistic",
+        "does": "Update UI instantly before server response",
+        "icon": "bolt",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Five",
+        "useOptimistic"
+      ],
+      "chapter": "INSTANT UI",
+      "then": {
+        "chips": [
+          "instant feedback",
+          "error rollback"
+        ]
+      }
+    },
+    {
+      "say": "Four. View Transition API. Instead of abrupt page cuts, morph elements smoothly between routes using native browser animations.",
+      "card": {
+        "kind": "pick",
+        "name": "View Transition API",
+        "does": "Animate smooth transitions between pages",
+        "icon": "sparkles",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Four",
+        "Transition"
+      ],
+      "chapter": "SMOOTH MORPHS",
+      "then": {
+        "chips": [
+          "smooth page morphs",
+          "native browser API"
+        ]
+      }
+    },
+    {
+      "say": "Three. font-variant-numeric with tabular numbers. Standard numbers have different widths, so counters jiggle as they change. Tabular figures fix that.",
+      "card": {
+        "kind": "pick",
+        "name": "font-variant-numeric",
+        "does": "Keep equal width numbers so layout stays still",
+        "icon": "clock",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Three",
+        "tabular"
+      ],
+      "chapter": "STABLE NUMBERS",
+      "then": {
+        "stamp": "NO MORE JIGGLE"
+      }
+    },
+    {
+      "say": "Two. text-wrap set to balance or pretty. Stop leaving one lonely word hanging on your headlines. CSS balances the line lengths automatically.",
+      "card": {
+        "kind": "pick",
+        "name": "text-wrap",
+        "does": "Balance headline text and fix orphan words",
+        "icon": "code",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Two",
+        "text-wrap"
+      ],
+      "chapter": "CLEAN TYPOGRAPHY",
+      "then": {
+        "stamp": "NO LONELY WORDS"
+      }
+    },
+    {
+      "say": "And the last one: Idempotent requests. When a user double clicks payment, sending an idempotency key guarantees Stripe only charges them once.",
+      "card": {
+        "kind": "pick",
+        "name": "Idempotent requests",
+        "does": "Safely retry API calls without duplicate charges",
+        "icon": "shield-ok",
+        "tag": "built in"
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "last",
+        "Idempotent"
+      ],
+      "chapter": "IDEMPOTENCY",
+      "then": {
+        "stamp": "NO DOUBLE CHARGE"
+      }
+    },
+    {
+      "say": "Save this checklist for your next build, and tell me which detail you notice first in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which detail do you notice first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "notice",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to make your app feel expensive with 5 small UI details.\nFrom instant updates to preventing double charges.\nWhich one do you notice first? Tell me below 👇\n#webdev #frontend #uidesign #codingtips",
+    "instagram": "How to make your app feel expensive with 5 small UI details.\nSmall CSS and API patterns that turn AI prototypes into polished products.\nWhich detail do you notice first? Tell me in the comments.\n#webdev #frontend #uidesign #codingtips",
+    "x": "How to make your app feel expensive with 5 small details:\nInstant UI updates, stable numbers, balanced headers, and idempotency keys.\n#webdev #frontend"
+  }
+}

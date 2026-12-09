@@ -36,6 +36,22 @@ export function verifySignature(raw: string, header: string | null, secret: stri
 
 const digits = (s: string) => s.replace(/\D/g, "");
 
+/** A delivery receipt Meta sends for a message WE sent: sent → delivered → read, or failed with a reason. */
+type WaStatus = { id?: string; status?: string; recipient_id?: string; errors?: { code?: number; title?: string; message?: string; error_data?: { details?: string } }[] };
+
+/**
+ * One log line per failed delivery, so Vercel's logs say WHY a message never arrived (e.g. 131049 "healthy
+ * ecosystem" = Meta held back a marketing template; 131047 = outside the 24 h window). Only the message id,
+ * the code and Meta's text: no phone number, no message content.
+ */
+export function failedDeliveries(statuses: WaStatus[]): string[] {
+  return statuses.filter((s) => s.status === "failed").map((s) => {
+    const e = s.errors?.[0];
+    const why = [e?.code, e?.title ?? e?.message, e?.error_data?.details].filter((x) => x !== undefined && x !== "").join(" · ");
+    return `delivery failed: ${s.id ?? "?"} · ${why || "no reason given"}`;
+  });
+}
+
 /** The text to act on; unsupported kinds (voice notes, videos…) become "(unsupported: audio)" so the bot can say so. */
 export function messageText(m: WaMessage): string {
   if (m.type === "text") return m.text?.body ?? "";
@@ -55,11 +71,13 @@ export async function handlePost(raw: string, signature: string | null, env: Env
   if (!env.META_APP_SECRET || !env.GITHUB_TOKEN || !env.GITHUB_REPO || !env.ALLOWED_FROM) return new Response("relay not configured", { status: 500 });
   if (!verifySignature(raw, signature, env.META_APP_SECRET.trim())) { console.log("rejected: bad signature"); return new Response("bad signature", { status: 401 }); }
 
-  let body: { entry?: { changes?: { value?: { messages?: WaMessage[] } }[] }[] };
+  let body: { entry?: { changes?: { value?: { messages?: WaMessage[]; statuses?: WaStatus[] } }[] }[] };
   try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
-  const messages = (body.entry ?? []).flatMap((e) => (e.changes ?? []).flatMap((c) => c.value?.messages ?? []));
+  const values = (body.entry ?? []).flatMap((e) => (e.changes ?? []).map((c) => c.value ?? {}));
+  const messages = values.flatMap((v) => v.messages ?? []);
+  for (const line of failedDeliveries(values.flatMap((v) => v.statuses ?? []))) console.log(line);
   const mine = messages.filter((m) => digits(m.from) === digits(env.ALLOWED_FROM!));
-  // Delivery/read receipts and strangers: nothing to do, but answer 200 so Meta doesn't retry.
+  // Receipts (failed ones are logged above) and strangers: nothing to do, but answer 200 so Meta doesn't retry.
   // One log line per webhook (no message text, no numbers) so Vercel's logs show whether Meta is calling at all.
   console.log(`webhook: ${messages.length} message(s), ${mine.length} from Adonis`);
 

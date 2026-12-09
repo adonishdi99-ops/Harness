@@ -235,43 +235,66 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b175817a8ee5de0469179c0",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-08T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 7,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0,
+          "engagementRate": 12.73,
+          "views": 55,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 7.12,
+          "averageTimeWatched": 5.86
         },
-        "metricsAt": "2026-12-08T18:59:58.373Z"
+        "metricsAt": "2026-12-09T08:42:03.219Z",
+        "sentAt": "2026-12-08T19:05:12.603Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7717010740174949650"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b175818429d6af6aa175e6e",
-        "status": "scheduled",
-        "dueAt": "2026-12-08T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-08T19:00:00.000Z",
+        "sentAt": "2026-12-08T19:05:05.950Z",
+        "link": "https://www.instagram.com/reel/DgstkSEiFRw/",
+        "metrics": {
+          "reactions": 1,
+          "comments": 0,
+          "engagementRate": 3.03,
+          "views": 36,
+          "shares": 0,
+          "saves": 0,
+          "totalTimeWatched": 2.87,
+          "averageTimeWatched": 5.37,
+          "reach": 33
+        },
+        "metricsAt": "2026-12-09T08:42:03.219Z"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b175818429d6af6aa175eba",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-08T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 3,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0
+          "engagementRate": 6.67,
+          "views": 45
         },
-        "metricsAt": "2026-12-08T18:59:58.373Z"
+        "metricsAt": "2026-12-09T08:42:03.219Z",
+        "sentAt": "2026-12-08T19:03:00.395Z",
+        "link": "https://www.youtube.com/shorts/I_wgW7Lyq1E"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0055-9zWdRuG5imiJbk46oYgmAYSZw89VDg.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

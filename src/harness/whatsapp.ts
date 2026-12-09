@@ -3,8 +3,13 @@
  * "Harness Agent Employees" app). Only ever messages WHATSAPP_TO.
  *
  * WhatsApp rule that shapes this file: a business can send free-form text only within 24 h of the
- * person's last message. Outside that window it must use a pre-approved TEMPLATE. So every alert
- * goes out as the "video_ready" template, with a plain-text fallback.
+ * person's last message. Outside that window it must use a pre-approved template. So every alert
+ * tries the templates in TEMPLATES order, then a plain-text fallback.
+ *
+ * Why two templates: Meta re-filed "video_ready" as MARKETING (its friendly wording reads like a promo),
+ * and marketing templates are silently dropped or capped even though the API says "sent". REVIEW_NOTICE
+ * is worded as a dry account notice so it gets filed as UTILITY, which is delivered. Until Meta approves
+ * it, sending it fails and notify() falls through to video_ready, so nothing is lost while it's in review.
  *
  * Notifications are best-effort: a WhatsApp problem is logged and never fails a video run.
  */
@@ -12,7 +17,19 @@ type FetchLike = typeof fetch;
 export type WaConfig = { phoneNumberId: string; wabaId: string; apiVersion: string };
 export type WaEnv = { token?: string; to?: string };
 
-export const TEMPLATE = {
+export type WaTemplate = { name: string; language: string; category: "UTILITY"; body: string; example: readonly string[] };
+
+/** Service notice: facts only, no greeting, no "watch", no channel name, so Meta's classifier sees an account update. */
+export const REVIEW_NOTICE: WaTemplate = {
+  name: "harness_review_notice",
+  language: "en",
+  category: "UTILITY",
+  // {{1}} item, {{2}} status, {{3}} review link. Variables can't start or end the body; fixed text keeps the ratio Meta wants.
+  body: "Account notice from Harness: an item in your review queue was updated.\n\nItem: {{1}}\nStatus: {{2}}\nReview link: {{3}}\n\nNo action is taken on this item until you reply with a decision.",
+  example: ["New Kobi video ready: Your .env file is on GitHub", "Judge 4.2/5 · voice Mako · 58 s", "https://github.com/adonishdi99-ops/Harness/actions/runs/123"],
+};
+
+export const TEMPLATE: WaTemplate = {
   name: "video_ready",
   language: "en",
   category: "UTILITY",
@@ -20,7 +37,10 @@ export const TEMPLATE = {
   // Meta rejects templates with too many variables for their length, so the fixed text is generous.
   body: "Hi Adonis, Harness has an update for you on the Kobi Explains channel.\n\nWhat happened: {{1}}\n\nDetails: {{2}}\n\nOpen this link to watch the video and review it: {{3}}\n\nNothing gets posted until you approve it.",
   example: ["New Kobi video ready: Your .env file is on GitHub", "Judge 4.2/5 · voice Mako · 58 s", "https://github.com/adonishdi99-ops/Harness/actions/runs/123"],
-} as const;
+};
+
+/** Tried in this order. The first one Meta accepts is used. */
+export const TEMPLATES: readonly WaTemplate[] = [REVIEW_NOTICE, TEMPLATE];
 
 const api = (cfg: WaConfig, path: string) => `https://graph.facebook.com/${cfg.apiVersion}/${path}`;
 
@@ -37,10 +57,10 @@ export const cleanParam = (s: string) => s.replace(/[\n\t]+/g, " · ").replace(/
 /** The id Meta gives a sent message ("wamid..."). When Adonis swipe-replies, the webhook carries it back as context.id. */
 export const messageId = (r: Record<string, unknown>) => ((r.messages as { id?: string }[] | undefined)?.[0]?.id);
 
-export async function sendTemplate(cfg: WaConfig, env: Required<WaEnv>, params: [string, string, string], fetchImpl: FetchLike = fetch) {
+export async function sendTemplate(cfg: WaConfig, env: Required<WaEnv>, params: [string, string, string], fetchImpl: FetchLike = fetch, tpl: WaTemplate = TEMPLATE) {
   return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, {
     messaging_product: "whatsapp", to: env.to, type: "template",
-    template: { name: TEMPLATE.name, language: { code: TEMPLATE.language }, components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text: cleanParam(text) })) }] },
+    template: { name: tpl.name, language: { code: tpl.language }, components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text: cleanParam(text) })) }] },
   }, fetchImpl);
 }
 
@@ -48,12 +68,12 @@ export async function sendText(cfg: WaConfig, env: Required<WaEnv>, text: string
   return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, { messaging_product: "whatsapp", to: env.to, type: "text", text: { body: text.slice(0, 4000), preview_url: true } }, fetchImpl);
 }
 
-/** Submit the template for Meta's review (once). "already exists" counts as fine. */
-export async function createTemplate(cfg: WaConfig, token: string, fetchImpl: FetchLike = fetch): Promise<string> {
+/** Submit a template for Meta's review (once). "already exists" counts as fine. */
+export async function createTemplate(cfg: WaConfig, token: string, fetchImpl: FetchLike = fetch, tpl: WaTemplate = TEMPLATE): Promise<string> {
   try {
     const r = await post(api(cfg, `${cfg.wabaId}/message_templates`), token, {
-      name: TEMPLATE.name, language: TEMPLATE.language, category: TEMPLATE.category,
-      components: [{ type: "BODY", text: TEMPLATE.body, example: { body_text: [TEMPLATE.example] } }],
+      name: tpl.name, language: tpl.language, category: tpl.category,
+      components: [{ type: "BODY", text: tpl.body, example: { body_text: [tpl.example] } }],
     }, fetchImpl);
     return `submitted (id ${r.id}, status ${r.status})`;
   } catch (e) {
@@ -81,11 +101,11 @@ export async function subscribedApps(cfg: WaConfig, token: string, subscribe = f
   return names.length ? names.join(", ") : "NONE (incoming messages will not be delivered)";
 }
 
-export async function templateStatus(cfg: WaConfig, token: string, fetchImpl: FetchLike = fetch): Promise<string> {
-  const r = await fetchImpl(api(cfg, `${cfg.wabaId}/message_templates?name=${TEMPLATE.name}&fields=name,status,category`), { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
+export async function templateStatus(cfg: WaConfig, token: string, fetchImpl: FetchLike = fetch, tpl: WaTemplate = TEMPLATE): Promise<string> {
+  const r = await fetchImpl(api(cfg, `${cfg.wabaId}/message_templates?name=${tpl.name}&fields=name,status,category`), { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20000) });
   const j = (await r.json()) as { data?: { name: string; status: string; category: string }[]; error?: { message: string } };
   if (!r.ok) throw new Error(`WhatsApp API ${r.status}: ${j.error?.message}`);
-  const t = j.data?.find((x) => x.name === TEMPLATE.name);
+  const t = j.data?.find((x) => x.name === tpl.name);
   return t ? `${t.status} (${t.category})` : "not created";
 }
 
@@ -106,23 +126,26 @@ export async function sendVideo(cfg: WaConfig, env: Required<WaEnv>, file: { byt
 }
 
 /**
- * Best-effort alert: template first, then plain text (works only inside the 24 h window).
+ * Best-effort alert: each template in TEMPLATES order, then plain text (works only inside the 24 h window).
+ * The result names the template that went out, so a report shows which one Adonis actually got.
  * `out.messageIds` collects the ids of what was sent, so a swipe-reply can be matched to this video.
  */
 export async function notify(cfg: WaConfig | undefined, envIn: WaEnv, params: [string, string, string], fetchImpl: FetchLike = fetch, out?: { messageIds: string[] }): Promise<string> {
   if (!cfg || !envIn.token || !envIn.to) return "skipped (WhatsApp not configured)";
   const env = envIn as Required<WaEnv>;
   const keep = (r: Record<string, unknown>) => { const id = messageId(r); if (id && out) out.messageIds.push(id); };
-  try {
-    keep(await sendTemplate(cfg, env, params, fetchImpl));
-    return "sent (template)";
-  } catch (e1) {
+  let last = "";
+  for (const tpl of TEMPLATES) {
     try {
-      keep(await sendText(cfg, env, `Harness update: ${params[0]}\n\n${params[1]}\n\nWatch and review: ${params[2]}`, fetchImpl));
-      return `sent (text; template failed: ${(e1 as Error).message.slice(0, 120)})`;
-    } catch (e2) {
-      return `failed: ${(e2 as Error).message.slice(0, 200)}`;
-    }
+      keep(await sendTemplate(cfg, env, params, fetchImpl, tpl));
+      return `sent (template ${tpl.name})`;
+    } catch (e) { last = (e as Error).message; } // e.g. the new one is still in Meta's review: try the next
+  }
+  try {
+    keep(await sendText(cfg, env, `Harness update: ${params[0]}\n\n${params[1]}\n\nWatch and review: ${params[2]}`, fetchImpl));
+    return `sent (text; templates failed: ${last.slice(0, 120)})`;
+  } catch (e2) {
+    return `failed: ${(e2 as Error).message.slice(0, 200)}`;
   }
 }
 

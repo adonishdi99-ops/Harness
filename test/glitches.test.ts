@@ -23,3 +23,12 @@ test("R1: a one-frame glitch is repaired; a hard cut and a sliding box are not t
   assert.deepEqual(r.repaired, [15]);
   assert.deepEqual(fix(join(d, "out.mp4"), join(d, "again.mp4")).repaired, [], "nothing left after the repair");
 });
+
+test("R1: a glitch in one part of the frame only (Kobi vanishing for a frame) is found too", () => {
+  const d = mkdtempSync(join(tmpdir(), "glitch-"));
+  // a dark figure in the bottom third that disappears on frame 20 only (9 Dec: the whole-frame average missed it)
+  ff("-f", "lavfi", "-i", "color=c=0xEEE9E0:s=270x480:r=30:d=2", "-vf",
+    "drawbox=x=95:y=362:w=80:h=110:c=0x2E7D5B:t=fill:enable='not(eq(n,20))',drawbox=x='20+t*20':y=60:w=40:h=40:c=black:t=fill",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", join(d, "in.mp4"));
+  assert.deepEqual(fix(join(d, "in.mp4"), join(d, "out.mp4")).repaired, [20]);
+});

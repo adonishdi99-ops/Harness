@@ -41,7 +41,12 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   "without X, Y happens"); security-txt topic: honest angle + securitytxt.org + RFC from its location section
   (`topics-check` input `show` prints a topic's source text); kobi job limit 55 min (the 14:23 Lagos run was killed
   at 40 two days running) and `[llm n]`, `[voice]`, `[render]` progress lines in the Actions log.
-- Tests: `npm test` 173 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
+- 9 Dec fixes (Adonis on vid_0060: "it underlines the first two letters, then the last letter… slop"): the card
+  highlighter grew with a stroke dash (pathLength=1) on a stretched non-scaling stroke, which Chrome draws in broken
+  pieces on long words; now the full line is uncovered by a clip (`cards.tsx Marked`, test guards it). R1 now compares
+  frames band by band: single frames where Kobi vanished or a card was half-drawn (18 in vid_0060's re-render) changed
+  the whole frame too little to be caught. vid_0058 and vid_0060 re-rendered (kobi-edit "look" = same draft + voice).
+- Tests: `npm test` 175 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
 ## 2. The pipeline (GitHub Actions; repo is PRIVATE)
 

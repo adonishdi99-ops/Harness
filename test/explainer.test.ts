@@ -433,3 +433,10 @@ test("Phase 2c timing: a merged PR flips after its last diff line; a settings ro
   assert.equal(settingsFlipAt({ flip: 1 }, 8, [0.1]), 0.7, "not before the card has landed");
   assert.ok(urlDoneAt({ url: "yoursite.com/a" }) < 1, "a short url types in well under a second");
 });
+
+test("the card highlighter is one unbroken line (9 Dec: a stroke dash on a stretched line came out in pieces)", () => {
+  const src = readFileSync(`${repo}src/remotion/explainer/cards.tsx`, "utf8");
+  const marked = src.slice(src.indexOf("const Marked"), src.indexOf("export const CardView"));
+  assert.ok(marked.includes("clipPath"), "the underline is uncovered by a clip");
+  assert.ok(!/(pathLength|strokeDash\w*)=\{/.test(marked), "no dash-based drawing: Chrome breaks it on non-scaling strokes");
+});

@@ -225,16 +225,38 @@ test("WhatsApp alert: template first, text fallback, never breaks a run", async 
   const cfg = { phoneNumberId: "1", wabaId: "2", apiVersion: "v24.0" };
   const sent: { url: string; body: Record<string, unknown> }[] = [];
   const ok = (async (url: unknown, init?: RequestInit) => { sent.push({ url: String(url), body: JSON.parse(String(init!.body)) }); return Response.json({ messages: [{ id: "x" }] }); }) as typeof fetch;
-  assert.equal(await notify(cfg, { token: "t", to: "234" }, ["Ready", "line1\nline2", "https://x"], ok), "sent (template)");
+  assert.equal(await notify(cfg, { token: "t", to: "234" }, ["Ready", "line1\nline2", "https://x"], ok), "sent (template harness_review_notice)");
   assert.equal(sent[0].url, "https://graph.facebook.com/v24.0/1/messages");
   assert.equal((sent[0].body as { to: string }).to, "234");
   assert.equal(cleanParam("a\nb"), "a · b"); // Meta rejects newlines in template params
+  assert.equal((sent[0].body as { template: { name: string } }).template.name, "harness_review_notice", "the utility notice goes first");
+  // the new notice still in Meta's review → the old approved template goes out instead
+  const tried: string[] = [];
+  const firstPending = (async (_u: unknown, init?: RequestInit) => {
+    const name = (JSON.parse(String(init!.body)) as { template: { name: string } }).template.name; tried.push(name);
+    return name === "harness_review_notice" ? new Response('{"error":"template not approved"}', { status: 400 }) : Response.json({ messages: [{ id: "y" }] });
+  }) as typeof fetch;
+  assert.equal(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], firstPending), "sent (template video_ready)");
+  assert.deepEqual(tried, ["harness_review_notice", "video_ready"]);
   let n = 0;
-  const templateFails = (async () => (++n === 1 ? new Response('{"error":"template not approved"}', { status: 400 }) : Response.json({}))) as typeof fetch;
+  const templateFails = (async () => (++n <= 2 ? new Response('{"error":"template not approved"}', { status: 400 }) : Response.json({}))) as typeof fetch;
   assert.match(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], templateFails), /^sent \(text/);
   const down = (async () => new Response("no", { status: 500 })) as typeof fetch;
   assert.match(await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], down), /^failed/);
   assert.equal(await notify(cfg, {}, ["a", "b", "c"], ok), "skipped (WhatsApp not configured)");
+});
+
+test("WhatsApp templates follow Meta's format rules (else review rejects them)", async () => {
+  const { TEMPLATES } = await import("../src/harness/whatsapp.ts");
+  assert.equal(new Set(TEMPLATES.map((t) => t.name)).size, TEMPLATES.length);
+  for (const t of TEMPLATES) {
+    assert.match(t.name, /^[a-z0-9_]{1,512}$/, t.name);
+    const vars = [...t.body.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
+    assert.deepEqual(vars, vars.map((_, i) => i + 1), `${t.name}: variables in order {{1}}, {{2}}…`);
+    assert.equal(t.example.length, vars.length, `${t.name}: one example per variable`);
+    assert.doesNotMatch(t.body.trim(), /^\{\{|\}\}$/, `${t.name}: can't start or end with a variable`);
+    assert.ok(t.body.length <= 1024, `${t.name}: body ≤ 1024 chars`);
+  }
 });
 
 test("accuracy below 4 forces a rewrite, and fails the run if the rewrite is still inaccurate", async () => {

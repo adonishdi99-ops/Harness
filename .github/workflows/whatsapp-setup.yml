@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       send_tests:
-        description: "Also send test messages (otherwise just show the template status)"
+        description: "Also send test messages (otherwise just submit missing templates and show their status)"
         type: boolean
         default: false
       subscribe:

@@ -92,9 +92,13 @@ const Marked: React.FC<{ text: string }> = ({ text }) => {
       {parts.slice(0, hit).join("")}
       <span style={{ position: "relative", display: "inline-block" }}>
         {parts[hit]}
-        {m.t >= at && <svg viewBox="0 0 100 12" preserveAspectRatio="none" style={{ position: "absolute", left: "-4%", bottom: "-0.12em", width: "108%", height: "0.26em", overflow: "visible" }}>
-          <path d="M2 7 C 25 3, 50 10, 75 5 S 96 6, 98 6" fill="none" stroke={m.P.accent} strokeWidth={9} strokeLinecap="round" vectorEffect="non-scaling-stroke"
-            pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} />
+        {/* Fix (9 Dec, Adonis: "it underlines the first two letters, then the last letter… looks like slop"): the line
+            used to grow with a stroke dash (pathLength=1). On a stretched, non-scaling stroke Chrome measures that dash
+            wrongly, so long words got broken pieces of line. Now the whole line is always drawn and a clip uncovers it
+            left to right: one unbroken stroke at every frame. */}
+        {m.t >= at && <svg viewBox="0 0 100 12" preserveAspectRatio="none" style={{ position: "absolute", left: "-4%", bottom: "-0.12em", width: "108%", height: "0.26em",
+          overflow: "visible", clipPath: `inset(-60% ${((1 - k) * 100).toFixed(2)}% -60% -10%)` }}>
+          <path d="M2 7 C 25 3, 50 10, 75 5 S 96 6, 98 6" fill="none" stroke={m.P.accent} strokeWidth={9} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>}
       </span>
       {parts.slice(hit + 1).join("")}

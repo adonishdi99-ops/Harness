@@ -5,6 +5,7 @@ Why (6 Dec): when Remotion renders several frames at once, Chrome now and then d
 lens smeared into strips of hair, a caption repeated in tiles). One tab at a time is clean but far too slow.
 
 A glitched frame (or two in a row) looks very different from the frame before AND the frame after, while those two
+(compared band by band since 9 Dec: Kobi vanishing for one frame only changes the bottom third)
 look alike. Real motion never does that: across a cut, a wipe or a pop-in, the frames on either side of a frame
 differ at least as much as the frame does from each of them. Such a frame is replaced by the one before it
 (1/30 s, invisible). Prints JSON: {"repaired": [frame numbers], "frames": n}.
@@ -28,8 +29,14 @@ def frames(path):
     return [raw[i:i + n:3] for i in range(0, len(raw) - n + 1, n)]
 
 
+BANDS = 4      # the frame is compared band by band (top to bottom), so a glitch in one part is not diluted by the rest
+
+
 def diff(a, b):
-    return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+    # 9 Dec: a frame where only Kobi vanished (bottom third) changed the whole frame by ~8, under JUMP, and was missed.
+    # Each band is compared on its own and the biggest change counts.
+    step = len(a) // BANDS
+    return max(sum(abs(x - y) for x, y in zip(a[k * step:(k + 1) * step], b[k * step:(k + 1) * step])) / step for k in range(BANDS))
 
 
 def find(F):

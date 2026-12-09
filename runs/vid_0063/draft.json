@@ -1,0 +1,109 @@
+{
+  "topic": "Make Claude plan before it codes",
+  "keyword": "plan mode",
+  "beats": [
+    {
+      "say": "You asked Claude to fix one small bug, and it rewrote three files you did not touch. Turn on plan mode instead.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop AI code rewrites",
+        "kicker": "Claude Code workflow"
+      },
+      "kobi": "auto",
+      "keys": [
+        "plan",
+        "mode"
+      ]
+    },
+    {
+      "say": "Press Shift+Tab or prefix your prompt with slash plan before hitting enter.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude --permission-mode plan",
+          "$ /plan refactor authentication"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Shift+Tab",
+        "plan"
+      ],
+      "chapter": "HOW TO USE IT"
+    },
+    {
+      "say": "Claude reads your files and proposes an approach without editing your source code.",
+      "card": {
+        "kind": "concept",
+        "icon": "file",
+        "word": "READ ONLY",
+        "sub": "No code changes made",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "reads",
+        "proposes"
+      ],
+      "then": {
+        "stamp": "NO SOURCE EDITS"
+      }
+    },
+    {
+      "say": "Once it presents the plan, you approve it or keep planning until it gets it right.",
+      "card": {
+        "kind": "checklist",
+        "title": "Plan mode choices",
+        "items": [
+          "Yes, and use auto mode",
+          "Yes, manually approve edits",
+          "No, keep planning"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "approve",
+        "planning"
+      ],
+      "chapter": "THE REVIEW"
+    },
+    {
+      "say": "To make plan mode the default for a project, set defaultMode to plan in settings.",
+      "card": {
+        "kind": "code",
+        "file": ".claude/settings.json",
+        "lines": [
+          "{",
+          "  \"defaultMode\": \"plan\"",
+          "}"
+        ],
+        "highlight": 2,
+        "badge": "project default"
+      },
+      "kobi": "auto",
+      "keys": [
+        "defaultMode",
+        "settings"
+      ],
+      "chapter": "DEFAULT MODE"
+    },
+    {
+      "say": "Catching a bad approach early costs a plan, not a rewrite. Save this for your next session.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next session"
+      },
+      "kobi": "auto",
+      "keys": [
+        "costs",
+        "Save"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Use plan mode in Claude Code before it edits your files.\nTurn on plan mode and review proposed changes before edits happen.\nSave this for your next session 👇\n#claudecode #vibecoding #codingtips #devtools",
+    "instagram": "Use plan mode in Claude Code before it edits your files.\nReview proposed code changes before your files get touched.\nSave this for your next project.\n#claudecode #vibecoding #codingtips #devtools",
+    "x": "How to use plan mode in Claude Code before it edits your source files:\nPrefix your prompt with /plan, review the proposed approach, and set defaultMode to plan in your settings file."
+  }
+}

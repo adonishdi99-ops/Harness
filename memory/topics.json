@@ -545,6 +545,15 @@
       "at": "2026-12-09T21:50:53.125Z",
       "status": "awaiting-review",
       "pillar": "design"
+    },
+    {
+      "id": "plan-first",
+      "title": "Make Claude plan before it codes",
+      "kind": "evergreen",
+      "runId": "vid_0063",
+      "at": "2026-12-09T23:31:21.551Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

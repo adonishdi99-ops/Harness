@@ -1,0 +1,280 @@
+{
+  "id": "vid_0063",
+  "briefId": "plan-first",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-09T23:31:21.551Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "plan-first",
+    "title": "Make Claude plan before it codes",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode",
+      "title": "Make Claude plan before it codes",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 16,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48431042506",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude --permission-mode plan",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/plan refactor authentication",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plan\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Press Shift+Tab or prefix a prompt with /plan to enter plan mode (card: `claude --permission-mode plan`, `/plan refactor authentication`)",
+        "verdict": "supported",
+        "why": "Source: 'Enter plan mode by pressing Shift+Tab or prefixing a single prompt with /plan' and 'claude --permission-mode plan' starts the CLI in plan mode. Command lab marked these 'not run' (only git commands run), so no contradiction."
+      },
+      {
+        "claim": "In plan mode Claude reads files and proposes an approach without editing source code (card: 'READ ONLY / No code changes made')",
+        "verdict": "supported",
+        "why": "Source: 'Claude reads files, runs shell commands to explore, and writes a plan, but does not edit your source... edits stay blocked until you approve the plan.' (Caveat: in bypass-permissions sessions edits aren't blocked, but the draft's general claim matches the documented default.)"
+      },
+      {
+        "claim": "After the plan is presented you can approve it or keep planning (card checklist: 'Yes, and use auto mode', 'Yes, manually approve edits', 'No, keep planning')",
+        "verdict": "supported",
+        "why": "Source lists exactly these approve options: 'Yes, and use auto mode', 'Yes, manually approve edits', 'No, keep planning' (with session-dependent label variants)."
+      },
+      {
+        "claim": "Set defaultMode to plan in .claude/settings.json to make plan mode the project default (card shows {\"defaultMode\": \"plan\"})",
+        "verdict": "supported",
+        "why": "Source: 'set defaultMode to plan in .claude/settings.json' to make plan mode the default for a project's terminal sessions."
+      },
+      {
+        "claim": "A wrong direction in plan mode costs a plan, not a rewrite (CTA / hook framing)",
+        "verdict": "supported",
+        "why": "Follows from the source: in plan mode edits stay blocked until the plan is approved, so an unapproved approach produces no source edits. The 'rewrote three files' hook is narrative, not a checkable claim."
+      },
+      {
+        "claim": "Social posts: prefix prompt with /plan, review the proposed approach, set defaultMode to plan in settings",
+        "verdict": "supported",
+        "why": "Each element matches the source: /plan prefix, plan review/approval flow, and defaultMode: plan in .claude/settings.json."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"plan mode\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"reads your files\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"proposes a plan\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"keep planning\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"Save this\" is not a word in its \"say\" line",
+          "E3: posts.x: number \"1\" is not in facts.md \"Allowed numbers\"",
+          "E3: posts.x: number \"2\" is not in facts.md \"Allowed numbers\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.18,
+    "transcriptMatch": 0.989,
+    "transcript": "You asked Claude to fix one small bug, and it rewrote three files you did not touch. Turn on plan mode instead. Press shift tab or prefix your prompt with slash plan before hitting enter. Claude reads your files and proposes an approach without editing your source code. Once it presents the plan, you approve it or keep planning until it gets it right. To make plan mode the default for a project, set default mode to plan in settings. Catching a bad approach early costs a plan, not a rewrite. Save this for your next session."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0063/video.mp4",
+    "runs/vid_0063/preview.mp4",
+    "runs/vid_0063/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQ2RjgzNDk0MDZENUMzQUQ1NQA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjgyQ0VBM0ZCODA3REY2ODdEQQA="
+  ]
+}

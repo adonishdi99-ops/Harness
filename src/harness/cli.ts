@@ -156,16 +156,19 @@ async function main(): Promise<number> {
       return r.status === "awaiting-review" ? 0 : 1;
     }
     case "whatsapp": {
-      // whatsapp setup  → submit the "video_ready" template for Meta's review, show its status, send a test
-      const { createTemplate, notify, sendHelloWorld, subscribedApps, templateStatus } = await import("./whatsapp.ts");
+      // whatsapp setup → submit any template Meta doesn't have yet, show every template's status, send a test
+      //   --status: no test messages; still submits a missing template (idempotent, sends nothing to anyone)
+      const { createTemplate, notify, sendHelloWorld, subscribedApps, templateStatus, TEMPLATES } = await import("./whatsapp.ts");
       const cfg = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp: import("./whatsapp.ts").WaConfig }).whatsapp;
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       if (!token || !to) { console.error("WHATSAPP_TOKEN and WHATSAPP_TO must be set (GitHub Secrets)"); return 2; }
       console.log("apps receiving this WABA's messages:", await subscribedApps(cfg, token, args.includes("--subscribe")));
-      if (args.includes("--status")) { console.log("template status:", await templateStatus(cfg, token)); return 0; }
+      for (const tpl of TEMPLATES) {
+        if ((await templateStatus(cfg, token, fetch, tpl)) === "not created") console.log(`${tpl.name}: ${await createTemplate(cfg, token, fetch, tpl)}`);
+        console.log(`${tpl.name} status:`, await templateStatus(cfg, token, fetch, tpl));
+      }
+      if (args.includes("--status")) return 0;
       console.log("hello_world:", JSON.stringify(await sendHelloWorld(cfg, { token, to }).catch((e: Error) => e.message)).slice(0, 300));
-      console.log("template:", await createTemplate(cfg, token));
-      console.log("template status:", await templateStatus(cfg, token));
       console.log("test message:", await notify(cfg, { token, to }, ["WhatsApp is connected", "This is a test from the Harness setup workflow.", "https://github.com/adonishdi99-ops/Harness/actions"]));
       return 0;
     }

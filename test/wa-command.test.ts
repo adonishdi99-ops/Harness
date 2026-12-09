@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
 import { handleCommand, parseRules } from "../src/harness/wa-command.ts";
 import { messageId, notify, sendVideo } from "../src/harness/whatsapp.ts";
-import { handleGet, handlePost, verifySignature } from "../relay/api/whatsapp.ts";
+import { failedDeliveries, handleGet, handlePost, verifySignature } from "../relay/api/whatsapp.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
 const KEYS = { GROQ_API_KEY: "k" };
@@ -186,6 +186,30 @@ test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command"
 
   const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
   assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 500, "GitHub down → 500 so Meta retries");
+});
+
+test("relay: a failed delivery is logged with Meta's reason, no phone number; receipts dispatch nothing", async () => {
+  const statuses = [
+    { id: "wamid.T", status: "failed", recipient_id: "2348012345678", errors: [{ code: 131049, title: "This message was not delivered to maintain healthy ecosystem engagement.", error_data: { details: "marketing limit" } }] },
+    { id: "wamid.U", status: "delivered", recipient_id: "2348012345678" },
+    { id: "wamid.V", status: "failed" },
+  ];
+  const lines = failedDeliveries(statuses);
+  assert.deepEqual(lines, [
+    "delivery failed: wamid.T · 131049 · This message was not delivered to maintain healthy ecosystem engagement. · marketing limit",
+    "delivery failed: wamid.V · no reason given",
+  ]);
+  assert.ok(lines.every((l) => !l.includes("2348012345678")), "never logs the number");
+
+  const raw = JSON.stringify({ entry: [{ changes: [{ value: { statuses } }] }] });
+  const logged: string[] = [];
+  const log = console.log;
+  console.log = (...a: unknown[]) => { logged.push(a.join(" ")); };
+  let calls = 0;
+  const gh = (async () => { calls++; return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
+  try { assert.equal((await handlePost(raw, sign(raw), ENV, gh)).status, 200); } finally { console.log = log; }
+  assert.equal(calls, 0, "a receipt is not a command");
+  assert.ok(logged.some((l) => l.includes("131049")));
 });
 
 test("a model-read 'make' waits for yes (\"I said okay\" once started a render)", async () => {

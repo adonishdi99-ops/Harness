@@ -509,6 +509,15 @@
       "at": "2026-12-09T02:47:28.481Z",
       "status": "awaiting-review",
       "pillar": "design"
+    },
+    {
+      "id": "security-headers",
+      "title": "Headers your site is missing",
+      "kind": "evergreen",
+      "runId": "vid_0059",
+      "at": "2026-12-09T08:43:01.426Z",
+      "status": "failed",
+      "pillar": "after-launch"
     }
   ]
 }

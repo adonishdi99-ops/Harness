@@ -1,0 +1,215 @@
+{
+  "id": "vid_0059",
+  "briefId": "security-headers",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-09T08:43:01.426Z",
+  "status": "failed",
+  "topic": {
+    "id": "security-headers",
+    "title": "Headers your site is missing",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "format": "list",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+      "title": "Headers your site is missing",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 24,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48263304907",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "HTTP response headers can stop common attacks (XSS, clickjacking, information disclosure)",
+        "verdict": "supported",
+        "why": "Source states: 'Proper HTTP response headers can help prevent security vulnerabilities like Cross-Site Scripting, Clickjacking, Information disclosure and more.'"
+      },
+      {
+        "claim": "X-Frame-Options stops other sites from embedding pages in an iframe to prevent clickjacking",
+        "verdict": "supported",
+        "why": "Source: 'The X-Frame-Options HTTP response header can be used to indicate whether or not a browser should be allowed to render a page in a <frame>, <iframe>, <embed> or <object>. Sites can use this to avoid clickjacking attacks, by ensuring that their content is not embedded into other sites.'"
+      },
+      {
+        "claim": "X-Frame-Options card: 'Stops iframe clickjacking attacks'",
+        "verdict": "supported",
+        "why": "Same as above; the header prevents rendering in iframes to stop clickjacking."
+      },
+      {
+        "claim": "X-Content-Type-Options set to nosniff forces browsers to respect MIME types instead of sniffing them",
+        "verdict": "supported",
+        "why": "Source: 'The X-Content-Type-Options response HTTP header is used by the server to indicate to the browsers that the MIME types advertised in the Content-Type headers should be followed and not guessed. This header is used to block browsers' MIME type sniffing.' Recommendation: 'X-Content-Type-Options: nosniff'."
+      },
+      {
+        "claim": "X-Content-Type-Options card: 'Blocks browser MIME type sniffing'",
+        "verdict": "supported",
+        "why": "Source explicitly says the header is 'used to block browsers' MIME type sniffing'."
+      },
+      {
+        "claim": "Referrer-Policy controls how much referrer path data gets sent when users navigate to external sites",
+        "verdict": "supported",
+        "why": "Source: 'The Referrer-Policy HTTP header controls how much referrer information (sent via the Referer header) should be included with requests.' It notes cross-origin (external) requests include only the origin by default."
+      },
+      {
+        "claim": "Referrer-Policy card: 'Controls referrer info sent on requests'",
+        "verdict": "supported",
+        "why": "Source confirms the header controls how much referrer information is included with requests."
+      },
+      {
+        "claim": "Cache-Control no-store on sensitive responses prevents intermediate caches from saving private user data",
+        "verdict": "supported",
+        "why": "Source: 'Use no-store for sensitive responses to prohibit storage in compliant HTTP caches.' The header defines caching by 'browsers and intermediate caches', so no-store prohibits storage in intermediate (compliant HTTP) caches."
+      },
+      {
+        "claim": "Cache-Control card: 'Prevents caching sensitive responses'",
+        "verdict": "supported",
+        "why": "Source recommends no-store for sensitive responses to prohibit storage in caches."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "failure": "judge after rewrite: average 3.86/5 is under the 4 bar: Hook is functional but generic; could name one concrete attack (clickjacking, MIME sniffing) to stop the scroll faster.; Voice is correct but flat — no relatable opener or dry line that makes a dev smile; reads like a checklist, not a person.; Visuals are all text-list cards with icons; no picture of an iframe embed, a network panel showing Referrer header, or a cache being denied — would be stronger with one real UI frame per header.; CTA is a plain 'save this' ask; a question like 'Which header do you always forget?' would drive more comments and saves.; Chapter label 'THE HEADERS' reads like an outline, not a viewer-facing card; use a natural phrase like 'The 4 headers'.",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjc1RjEwNDE4RDU5Mjc0MkVGNQA="
+  ]
+}

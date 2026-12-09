@@ -1,0 +1,209 @@
+{
+  "id": "vid_0062",
+  "briefId": "app-polish-details",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-09T21:50:53.125Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "app-polish-details",
+    "title": "Small details that make an app feel expensive",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "countdown",
+    "source": {
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "title": "Small details that make an app feel expensive",
+      "site": "react.dev"
+    },
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react/useOptimistic",
+        "site": "react.dev"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "site": "docs.stripe.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 0,
+  "llmLog": [],
+  "actionsRunId": "48412495530",
+  "editOf": {
+    "runId": "vid_0058",
+    "note": "restyle: sand",
+    "voiceReused": true
+  },
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "useOptimistic updates UI instantly before server response",
+        "verdict": "supported",
+        "why": "React's useOptimistic hook lets you optimistically update state during an Action, showing the optimistic value while the server request is pending."
+      },
+      {
+        "claim": "If the request fails, React rolls back the optimistic update",
+        "verdict": "supported",
+        "why": "The optimistic state equals the actual value unless an Action is pending; when the Action settles, the optimistic state reverts to the real value."
+      },
+      {
+        "claim": "useOptimistic is built into React",
+        "verdict": "supported",
+        "why": "useOptimistic is a React hook from the 'react' package, documented on react.dev."
+      },
+      {
+        "claim": "View Transition API animates smooth transitions between pages",
+        "verdict": "supported",
+        "why": "MDN states the View Transition API provides animated transitions between DOM states in SPAs and across document navigations in MPAs."
+      },
+      {
+        "claim": "View Transition API is a native browser API (built in)",
+        "verdict": "supported",
+        "why": "It is a standard Web API implemented in browsers."
+      },
+      {
+        "claim": "font-variant-numeric with tabular-nums keeps equal width numbers so layout stays still",
+        "verdict": "supported",
+        "why": "MDN lists tabular-nums as a value that forces tabular (fixed-width) spacing for numbers."
+      },
+      {
+        "claim": "Standard numbers have different widths causing jiggle; tabular figures fix that",
+        "verdict": "supported",
+        "why": "Proportional numbers vary in width; tabular-nums enforces uniform width, preventing layout shift."
+      },
+      {
+        "claim": "font-variant-numeric is built into CSS",
+        "verdict": "supported",
+        "why": "It is a standard CSS property widely available across browsers."
+      },
+      {
+        "claim": "text-wrap: balance or pretty balances headline text and fixes orphan words",
+        "verdict": "supported",
+        "why": "MDN says balance balances line lengths, and pretty avoids short last lines (orphans)."
+      },
+      {
+        "claim": "text-wrap is built into CSS",
+        "verdict": "supported",
+        "why": "It is a standard CSS property with wide browser support."
+      },
+      {
+        "claim": "Idempotent requests with an idempotency key guarantee Stripe only charges once on double click",
+        "verdict": "supported",
+        "why": "Stripe's API supports idempotency keys to safely retry requests without performing the same operation twice."
+      },
+      {
+        "claim": "Idempotent requests are a built-in feature of Stripe",
+        "verdict": "supported",
+        "why": "Idempotency is a documented feature of the Stripe API."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "none",
+    "model": "restyle",
+    "attempts": []
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 62.55,
+    "transcriptMatch": 0.98,
+    "transcript": "You built an app with AI, but it feels like a prototype. Five small details make your app feel expensive, and the last one most people miss. 5. Use Optimistic. Update the UI the second a user clicks, before the server answers. If the request fails, React rolls it back. 4. View Transition API. Instead of abrupt page cuts, morph elements smoothly between routes using native browser animations. Three, font variant numeric with tabular numbers. Standard numbers have different widths, so counters jiggle as they change. Tabular figures fix that. Two, text wrap set to balance or pretty. Stop leaving one lonely word hanging on your headlines. CSS balances the line lengths automatically. And the last one, item potent requests. When a user double clicks payment, sending an item potency key guarantees Stripe only charges them once. Save this checklist for your next build and tell me which detail you notice first in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0062/video.mp4",
+    "runs/vid_0062/preview.mp4",
+    "runs/vid_0062/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjhBRjM5MUQwMTkxODY0MTNDRQA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkI5RTVFMkUxOEVDQzQ3QTk2QwA="
+  ],
+  "restyleOf": "vid_0058"
+}

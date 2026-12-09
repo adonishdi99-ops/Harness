@@ -536,6 +536,15 @@
       "at": "2026-12-09T21:45:14.099Z",
       "status": "awaiting-review",
       "pillar": "after-launch"
+    },
+    {
+      "id": "app-polish-details",
+      "title": "Small details that make an app feel expensive",
+      "kind": "evergreen",
+      "runId": "vid_0062",
+      "at": "2026-12-09T21:50:53.125Z",
+      "status": "awaiting-review",
+      "pillar": "design"
     }
   ]
 }

@@ -491,6 +491,15 @@
       "at": "2026-12-08T03:41:20.631Z",
       "status": "approved",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "app-polish-details",
+      "title": "Small details that make an app feel expensive",
+      "kind": "evergreen",
+      "runId": "vid_0057",
+      "at": "2026-12-09T00:53:21.541Z",
+      "status": "failed",
+      "pillar": "design"
     }
   ]
 }

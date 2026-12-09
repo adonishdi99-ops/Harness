@@ -1,0 +1,251 @@
+{
+  "id": "vid_0057",
+  "briefId": "app-polish-details",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-09T00:53:21.541Z",
+  "status": "failed",
+  "topic": {
+    "id": "app-polish-details",
+    "title": "Small details that make an app feel expensive",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "countdown",
+    "source": {
+      "url": "https://react.dev/reference/react/useOptimistic",
+      "title": "Small details that make an app feel expensive",
+      "site": "react.dev"
+    },
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react/useOptimistic",
+        "site": "react.dev"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "site": "docs.stripe.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6776 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    }
+  ],
+  "actionsRunId": "48199852548",
+  "length": "long",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "tabular-nums uses alternate glyphs so numbers don't jiggle",
+        "verdict": "supported",
+        "why": "Source 3 (MDN font-variant-numeric) shows tabular-nums as a value that controls numeric spacing using alternate glyphs, preventing width changes that cause jiggling."
+      },
+      {
+        "claim": "text-wrap: balance balances character count across line breaks",
+        "verdict": "supported",
+        "why": "Source 4 (MDN text-wrap) states the balance value wraps text to best balance the number of characters on each line."
+      },
+      {
+        "claim": "View Transition API animates transitions between views with ease",
+        "verdict": "supported",
+        "why": "Source 2 (MDN View Transition API) describes the API as providing a mechanism for easily creating animated transitions between views in SPAs and MPAs."
+      },
+      {
+        "claim": "useOptimistic updates UI immediately while server responds",
+        "verdict": "supported",
+        "why": "Source 1 (React useOptimistic reference) says the hook lets you optimistically update the UI, returning optimistic state that reflects the update during a pending Action."
+      },
+      {
+        "claim": "Idempotent requests safely retry requests without double charges",
+        "verdict": "supported",
+        "why": "Source 5 (Stripe Idempotent requests) states the API supports idempotency for safely retrying requests without accidentally performing the same operation twice."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge after rewrite: hook 2 under the minimum 3 (average 4.14): Hook doesn't promise the last pick is the one most people miss (required for COUNTDOWN format).; Pick cards are static text lists (name + does); add visual demos: jiggling vs tabular numbers, lonely word vs balanced, pop vs transition, waiting vs optimistic, double charge vs idempotent.; Chapter label 'THE DETAILS' appears only on first pick; either show on all or none for consistency.; Second beat says 'five tiny details' but doesn't cue the countdown ('counting down from five…').",
+  "whatsapp": "sent (template)",
+  "whatsappMessageIds": [
+    "wa_059ed7817875b6496538e671"
+  ]
+}

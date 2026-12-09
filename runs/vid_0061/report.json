@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-09T21:45:14.099Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "security-headers",
     "title": "Headers your site is missing",
@@ -162,5 +162,10 @@
     "wa_24a7cee9600de48ebf475a3d",
     "wa_06c022251aa96d58c08a2351"
   ],
-  "restyleOf": "vid_0060"
+  "restyleOf": "vid_0060",
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-09T23:53:53.780Z"
+  }
 }

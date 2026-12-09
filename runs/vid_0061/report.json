@@ -1,0 +1,166 @@
+{
+  "id": "vid_0061",
+  "briefId": "security-headers",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-09T21:45:14.099Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "security-headers",
+    "title": "Headers your site is missing",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "format": "list",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+      "title": "Headers your site is missing",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 0,
+  "llmLog": [],
+  "actionsRunId": "48412490202",
+  "editOf": {
+    "runId": "vid_0060",
+    "note": "restyle: sand",
+    "voiceReused": true
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "X-Frame-Options stops clickjacking by telling browsers not to let other sites embed your page inside an iframe",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet states X-Frame-Options can be used to avoid clickjacking attacks by ensuring content is not embedded into other sites via frame, iframe, embed, or object."
+      },
+      {
+        "claim": "X-Content-Type-Options set to nosniff stops browsers from sniffing MIME types and running uploaded files as code",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet says X-Content-Type-Options blocks browsers' MIME type sniffing which can transform non-executable MIME types into executable MIME types (MIME Confusion Attacks)."
+      },
+      {
+        "claim": "Referrer-Policy controls how much referrer data gets sent to other sites when users click links",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet states Referrer-Policy controls how much referrer information (sent via the Referer header) should be included with requests."
+      },
+      {
+        "claim": "X-Frame-Options: Stops clickjacking by blocking iframe embedding",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet states X-Frame-Options can be used to avoid clickjacking attacks by ensuring content is not embedded into other sites."
+      },
+      {
+        "claim": "X-Content-Type-Options: Blocks MIME type sniffing attacks with nosniff",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet says X-Content-Type-Options blocks browsers' MIME type sniffing which can transform non-executable MIME types into executable MIME types."
+      },
+      {
+        "claim": "Referrer-Policy: Controls referrer info sent to other sites",
+        "verdict": "supported",
+        "why": "OWASP cheat sheet states Referrer-Policy controls how much referrer information should be included with requests."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "none",
+    "model": "restyle",
+    "attempts": []
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 3,
+      "save": 5
+    },
+    "issues": [
+      "Hook could be punchier to grab scroll faster",
+      "CTA could ask a question to boost engagement (e.g., \"Which header are you missing?\")"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.05,
+    "transcriptMatch": 0.967,
+    "transcript": "You launched your site, but your HTTP response headers might be missing. Here are three headers you should add to block common attacks. First, X-Frame options. This stops clickjacking by telling browsers not to let other sites embed your page inside an iframe. Two, X-Content-Type options. Setting this to no-sniff stops browsers from sniffing mime types and running uploaded files as code. Three, referrer policy. This controls how much referrer data gets sent to other sites when users click links. Save this for your next deploy and check your headers before going live."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0061/video.mp4",
+    "runs/vid_0061/preview.mp4",
+    "runs/vid_0061/thumb.jpg"
+  ],
+  "whatsapp": "sent (template) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_24a7cee9600de48ebf475a3d",
+    "wa_06c022251aa96d58c08a2351"
+  ],
+  "restyleOf": "vid_0060"
+}

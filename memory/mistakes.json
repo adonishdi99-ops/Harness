@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 386,
-    "last": "E1: beats.4.card.name: Too big: expected string to have <=24 characters"
+    "count": 397,
+    "last": "E3: posts.x: number \"2\" is not in facts.md \"Allowed numbers\""
   },
   "json": {
     "count": 15,

@@ -41,9 +41,63 @@
       "id": "claude-code-git-plugin-install",
       "status": "added",
       "at": "2026-12-06T17:42:42.485Z"
+    },
+    {
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "id": "opt-out-data-brokers-script",
+      "status": "proposed",
+      "at": "2026-12-09T22:25:33.894Z"
+    },
+    {
+      "url": "https://github.com/SemyonSinchenko/sem-skills",
+      "id": "guide-me-skill-manual-work",
+      "status": "proposed",
+      "at": "2026-12-09T22:25:33.894Z"
     }
   ],
-  "lastScoutAt": "2026-12-06T16:22:01.527Z",
-  "lastChangelogVersion": "2.1.337",
-  "batch": null
+  "lastScoutAt": "2026-12-09T22:25:33.894Z",
+  "lastChangelogVersion": "2.1.341",
+  "batch": {
+    "at": "2026-12-09T22:25:33.894Z",
+    "ideas": [
+      {
+        "n": 1,
+        "id": "opt-out-data-brokers-script",
+        "title": "Remove your data from brokers with one script",
+        "angle": "Run this MIT-licensed Python script to send opt-out and deletion requests to data brokers on your behalf. It is a free, open-source tool that handles the process for you.",
+        "pillar": "free-tools",
+        "list": false,
+        "save": 5,
+        "why": "Concrete privacy action for solo devs; fits 'free-tools' pillar which is low on topics.",
+        "url": "https://github.com/gary23w/f-ck_data_brokers"
+      },
+      {
+        "n": 2,
+        "id": "guide-me-skill-manual-work",
+        "title": "Use GuideMe to keep 10-20% of code manual",
+        "angle": "Install this GPL-3.0 skill to force your AI harness to analyze problems you solve by hand. It helps you maintain codebase ownership while keeping AI speed, acting like onboarding a new engineer.",
+        "pillar": "ai-workflow",
+        "list": false,
+        "save": 4,
+        "why": "Answers S8 'fix your vibe-coded brain' with a specific workflow tool to prevent skill atrophy.",
+        "url": "https://github.com/SemyonSinchenko/sem-skills"
+      }
+    ],
+    "asked": [
+      {
+        "title": "He got GTA 6 running on PC in under a week with Claude code",
+        "where": "YouTube (CarterPCs)",
+        "engagement": "4,684,955 views",
+        "url": "https://www.youtube.com/watch?v=5fALfyX7tno",
+        "note": "How to structure a large, complex project (like a game engine) for AI coding without it breaking."
+      },
+      {
+        "title": "Seriously, Watch This Before You Design Anything With Claude Again",
+        "where": "YouTube (Chase AI)",
+        "engagement": "238,204 views",
+        "url": "https://www.youtube.com/watch?v=N-vO8lhdxS4",
+        "note": "Specific design prompts or skills to stop Claude from generating generic 'AI-looking' UIs."
+      }
+    ]
+  }
 }

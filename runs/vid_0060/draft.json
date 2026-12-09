@@ -1,0 +1,94 @@
+{
+  "topic": "Headers your site is missing",
+  "keyword": "HTTP response headers",
+  "beats": [
+    {
+      "say": "You launched your site, but your HTTP response headers might be missing. Here are three headers you should add to block common attacks.",
+      "card": {
+        "kind": "hook",
+        "title": "3 HTTP headers your site is missing",
+        "kicker": "Web security basics"
+      },
+      "kobi": "auto",
+      "keys": [
+        "HTTP",
+        "response",
+        "headers"
+      ]
+    },
+    {
+      "say": "First. X-Frame-Options. This stops clickjacking by telling browsers not to let other sites embed your page inside an iframe.",
+      "card": {
+        "kind": "pick",
+        "name": "X-Frame-Options",
+        "does": "Stops clickjacking by blocking iframe embedding",
+        "icon": "shield"
+      },
+      "kobi": "auto",
+      "keys": [
+        "X-Frame-Options",
+        "clickjacking"
+      ],
+      "chapter": "THE HEADERS",
+      "then": {
+        "stamp": "STOPS FRAMING"
+      }
+    },
+    {
+      "say": "Two. X-Content-Type-Options. Setting this to nosniff stops browsers from sniffing MIME types and running uploaded files as code.",
+      "card": {
+        "kind": "pick",
+        "name": "X-Content-Type-Options",
+        "does": "Blocks MIME type sniffing attacks with nosniff",
+        "icon": "file"
+      },
+      "kobi": "auto",
+      "keys": [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      "then": {
+        "stamp": "STOPS SNIFFING"
+      }
+    },
+    {
+      "say": "Three. Referrer-Policy. This controls how much referrer data gets sent to other sites when users click links.",
+      "card": {
+        "kind": "pick",
+        "name": "Referrer-Policy",
+        "does": "Controls referrer info sent to other sites",
+        "icon": "eye"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Referrer-Policy",
+        "referrer"
+      ],
+      "then": {
+        "chips": [
+          "limits referrer",
+          "protects origin"
+        ]
+      }
+    },
+    {
+      "say": "Save this for your next deploy, and check your headers before going live.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next deploy"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "deploy"
+      ],
+      "chapter": "DEPLOY CHECK"
+    }
+  ],
+  "posts": {
+    "tiktok": "HTTP response headers your site is missing.\nThree essential security headers to block common attacks.\nSave this for your next deploy 👇\n#webdev #codingtips #frontend #httpheaders #securityheaders",
+    "instagram": "HTTP response headers your site is missing.\nThree response headers that protect your site against common browser attacks.\nSave this for your next deploy.\n#webdev #codingtips #frontend #httpheaders #securityheaders",
+    "x": "HTTP response headers your site is missing:\n- X-Frame-Options\n- X-Content-Type-Options\n- Referrer-Policy"
+  }
+}

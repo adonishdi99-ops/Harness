@@ -1,0 +1,218 @@
+{
+  "id": "vid_0064",
+  "briefId": "github-portfolio",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-10T01:36:32.061Z",
+  "status": "failed",
+  "topic": {
+    "id": "github-portfolio",
+    "title": "Turn your GitHub into a portfolio",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "source": {
+      "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+      "title": "Turn your GitHub into a portfolio",
+      "site": "docs.github.com"
+    },
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+        "site": "docs.github.com"
+      },
+      {
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile",
+        "site": "docs.github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 23,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue requests limit reached (current=264, limit=264)\",\"type\":\"Overloaded\",\""
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48449617610",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Create a new public repository named exactly with your GitHub username",
+        "verdict": "supported",
+        "why": "Source 1 says: 'Under \"Repository name\", type a repository name that matches your GitHub username.' and 'Select Public.'"
+      },
+      {
+        "claim": "Enable 'Add a README file' when creating the repository",
+        "verdict": "supported",
+        "why": "Source 1 says: 'Toggle Add README to On.'"
+      },
+      {
+        "claim": "Place a README.md file in the repository root",
+        "verdict": "supported",
+        "why": "Source 1 lists as a prerequisite: 'The repository contains a file named README.md in its root.'"
+      },
+      {
+        "claim": "GitHub automatically displays that README on your profile page as a personal header",
+        "verdict": "supported",
+        "why": "Source 1: 'GitHub will display your profile README on your profile page if all of the following are true.'"
+      },
+      {
+        "claim": "Click 'Customize your pins' on your profile to manage pinned items",
+        "verdict": "supported",
+        "why": "Source 2: 'At the top of the \"Popular repositories\" or \"Pinned\" section, click Customize your pins.'"
+      },
+      {
+        "claim": "You can select repositories and gists to pin",
+        "verdict": "supported",
+        "why": "Source 2: 'You can pin gists and repositories to your profile' and 'Optionally, to change which items are included in the searchable list, next to \"Show\", select or deselect Repositories and Gists.'"
+      },
+      {
+        "claim": "You can drag pinned items to reorder them",
+        "verdict": "supported",
+        "why": "Source 2: 'In the upper-right corner of a pin, click and drag the pin to a new location.'"
+      },
+      {
+        "claim": "You can pin up to six items total (repositories and gists combined)",
+        "verdict": "supported",
+        "why": "Source 2: 'Select up to six repositories and gists, combined.'"
+      },
+      {
+        "claim": "The pinned items include both gists and repositories",
+        "verdict": "supported",
+        "why": "Source 2: 'You can pin gists and repositories to your profile.'"
+      },
+      {
+        "claim": "Drag to reorder pins to put best projects on top",
+        "verdict": "supported",
+        "why": "Source 2 describes drag-and-drop reordering; the draft's 'best projects on top' is a user action consistent with the feature."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge: accuracy 2/5 after rewrite: The hook is a sensible setup but not a sharp scroll-stopper; lead with the concrete profile transformation or stronger first-impression stakes.; Replace the unsupported 'personal header' claim with 'GitHub displays it on your profile,' and specify a non-empty README.md in the repository root.; The pinning tutorial skips 'Save pins,' leaving the steps incomplete; briefly explain 'gists' on first use too.; Use github.com/new instead of example.com/new and make the create-repository card resemble GitHub's actual controls.; The middle sounds like documentation; add one light, dry line about your GitHub first impression without slowing the lesson.; The ending stacks a save request and a comment request; keep the specific 'What project are you pinning?' question as the single ask.",
+  "whatsapp": "sent (template video_ready)",
+  "whatsappMessageIds": [
+    "wa_0e9cfed0cbd1fcad050e955f"
+  ]
+}

@@ -554,6 +554,15 @@
       "at": "2026-12-09T23:31:21.551Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "github-portfolio",
+      "title": "Turn your GitHub into a portfolio",
+      "kind": "evergreen",
+      "runId": "vid_0064",
+      "at": "2026-12-10T01:36:32.061Z",
+      "status": "failed",
+      "pillar": "clients"
     }
   ]
 }

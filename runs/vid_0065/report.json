@@ -1,0 +1,206 @@
+{
+  "id": "vid_0065",
+  "briefId": "github-portfolio",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-10T05:08:47.083Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "github-portfolio",
+    "title": "Turn your GitHub into a portfolio",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "source": {
+      "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+      "title": "Turn your GitHub into a portfolio",
+      "site": "docs.github.com"
+    },
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme",
+        "site": "docs.github.com"
+      },
+      {
+        "url": "https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile",
+        "site": "docs.github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 6,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48477107410",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Create a public repository whose name exactly matches your GitHub username.",
+        "verdict": "supported",
+        "why": "Source 1 lists a public, username-matching repository as a prerequisite and includes these steps for adding a profile README."
+      },
+      {
+        "claim": "Adding a README.md file makes GitHub render it on your profile.",
+        "verdict": "supported",
+        "why": "Source 1 says GitHub displays the profile README when the public username-matching repository contains a README.md in its root and that file has content."
+      },
+      {
+        "claim": "You can pin up to six repositories or gists so visitors can quickly see your best work.",
+        "verdict": "supported",
+        "why": "Source 2 says repositories and gists can be pinned to show your best work, with a limit of six repositories and gists combined."
+      },
+      {
+        "claim": "The pin customization UI provides Repositories and Gists options.",
+        "verdict": "supported",
+        "why": "Source 2 describes the Show control for selecting or deselecting Repositories and Gists in the searchable list."
+      },
+      {
+        "claim": "You can drag pins to reorder them.",
+        "verdict": "supported",
+        "why": "Source 2 says items in the Pinned section can be reordered by dragging a pin to a new location, then saving the pins."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "moonshotai/kimi-k3.1-pro"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E3: beat 3 sub: number \"6\" is not in facts.md \"Allowed numbers\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook card title is generic; could mirror the spoken question for mute viewers.",
+      "Concept card uses a folder icon for pinning — a pin icon would be clearer.",
+      "Settings card shows toggles as static rows; a quick drag-reorder animation cue would match the 'drag anytime' line.",
+      "Voice is clean but could use one relatable aside (e.g., 'I did this before a job hunt and it worked') to hit a 5."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 31.92,
+    "transcriptMatch": 1,
+    "transcript": "When a client or recruiter opens your GitHub profile, do they see a blank page or your best work? First, create a public repo with a name matching your exact GitHub username. Add a readme file and GitHub renders it right on your profile. Next, highlight your top projects. You can pin up to six repositories or gists so visitors see your sharpest work first. You can drag and reorder them anytime. That turns a standard profile into a clean portfolio in minutes. Save this for when you polish your GitHub and tell me what you're building below."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0065/video.mp4",
+    "runs/vid_0065/preview.mp4",
+    "runs/vid_0065/thumb.jpg"
+  ],
+  "whatsapp": "sent (template video_ready) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_581a050a97edaefa0f3c34ed",
+    "wa_8b8cdb47d15e4c40d4be4cbc"
+  ]
+}

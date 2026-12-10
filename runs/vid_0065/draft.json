@@ -1,0 +1,93 @@
+{
+  "topic": "Turn your GitHub into a portfolio",
+  "keyword": "GitHub",
+  "beats": [
+    {
+      "say": "When a client or recruiter opens your GitHub profile, do they see a blank page or your best work?",
+      "card": {
+        "kind": "hook",
+        "title": "Turn GitHub into a portfolio",
+        "kicker": "Profile tips"
+      },
+      "kobi": "auto",
+      "keys": [
+        "GitHub",
+        "profile"
+      ]
+    },
+    {
+      "say": "First, create a public repo with a name matching your exact GitHub username. Add a README file, and GitHub renders it right on your profile.",
+      "card": {
+        "kind": "steps",
+        "title": "Create a Profile README",
+        "items": [
+          "New public repository",
+          "Name matches username",
+          "Add a README.md file"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "public",
+        "username"
+      ],
+      "chapter": "PROFILE README"
+    },
+    {
+      "say": "Next, highlight your top projects. You can pin up to six repositories or gists so visitors see your sharpest work first.",
+      "card": {
+        "kind": "concept",
+        "icon": "folder",
+        "word": "PIN BEST WORK",
+        "sub": "Pick your top repos or gists",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "six",
+        "repositories"
+      ],
+      "chapter": "PINNED REPOS"
+    },
+    {
+      "say": "You can drag and reorder them anytime. That turns a standard profile into a clean portfolio in minutes.",
+      "card": {
+        "kind": "settings",
+        "title": "Customize Pins",
+        "rows": [
+          {
+            "label": "Repositories and Gists",
+            "on": true
+          },
+          {
+            "label": "Drag to reorder pins",
+            "on": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "reorder",
+        "portfolio"
+      ]
+    },
+    {
+      "say": "Save this for when you polish your GitHub, and tell me what you're building below.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What project are you pinning?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "polish",
+        "building"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to turn your GitHub profile into a clean portfolio.\nShow your best work first with a profile README and pinned repos. What project are you pinning?\n#githubtips #webdev #learntocode #softwareengineering",
+    "instagram": "How to turn your GitHub profile into a clean portfolio.\nShow your best work first with a profile README and pinned repos. What project are you pinning?\n#githubtips #webdev #learntocode #softwareengineering",
+    "x": "How to turn your GitHub profile into a clean portfolio.\nShow your best work with a profile README and pinned repos."
+  }
+}

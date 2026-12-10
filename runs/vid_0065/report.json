@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-10T05:08:47.083Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "github-portfolio",
     "title": "Turn your GitHub into a portfolio",
@@ -202,5 +202,10 @@
   "whatsappMessageIds": [
     "wa_581a050a97edaefa0f3c34ed",
     "wa_8b8cdb47d15e4c40d4be4cbc"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-10T05:46:26.830Z"
+  }
 }

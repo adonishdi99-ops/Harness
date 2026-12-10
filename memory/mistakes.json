@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 402,
-    "last": "E13: beat 2: \"github.com\" isn't a placeholder (yoursite.com, yourapp.com, yourdomain.com, example.com, localhost, 127.0.0.1) or a site the sources name: use a placeholder"
+    "count": 403,
+    "last": "E3: beat 3 sub: number \"6\" is not in facts.md \"Allowed numbers\""
   },
   "json": {
     "count": 15,

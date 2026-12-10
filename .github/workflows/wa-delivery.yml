@@ -1,0 +1,60 @@
+# wa-delivery — Meta said a WhatsApp alert was NOT delivered (the relay forwards the "failed" receipt here).
+# Saves it to memory/wa-delivery.json and the video's report, so "status" on WhatsApp can tell Adonis.
+# Only the message id, Meta's error code and reason come in: no phone number, no message text.
+name: wa-delivery
+on:
+  workflow_dispatch:
+    inputs:
+      message_id:
+        description: "(set by the relay) id of the message Meta couldn't deliver (wamid…)"
+        required: true
+        type: string
+      code:
+        description: "(set by the relay) Meta's error code, e.g. 131049"
+        required: false
+        type: string
+      reason:
+        description: "(set by the relay) Meta's reason"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+# No concurrency group: GitHub keeps only ONE waiting run per group, so sharing wa-command's group could
+# cancel a command of Adonis's, and a group of its own would drop receipts that arrive together. Pushes that
+# race other workflows are retried with a rebase instead.
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Save the failure and commit it
+        env: # inputs go through env, never pasted into the script (prevents injection)
+          WA_STATUS_ID: ${{ inputs.message_id }}
+          WA_ERROR_CODE: ${{ inputs.code }}
+          WA_ERROR_REASON: ${{ inputs.reason }}
+        # Two receipts often arrive together (template + preview video) and edit the same files, so a rebase
+        # could conflict. Each try starts from the latest main and saves again instead.
+        run: |
+          git config user.name "harness-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            npx tsx src/harness/cli.ts wa-delivery
+            git add memory runs
+            git diff --cached --quiet && exit 0
+            git commit -q -m "wa-delivery: alert not delivered [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 4))
+          done
+          exit 1

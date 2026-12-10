@@ -19,6 +19,7 @@
  *
  * Nothing here posts anywhere. "post" records his approval (pipeline.review), the same as the review workflow.
  */
+import { deliveryNote } from "./wa-delivery.ts";
 import { existsSync, readdirSync } from "node:fs";
 import { extractJson, LlmClient, type HarnessConfig, type ImageInput } from "./llm.ts";
 import { screenshotToIdea } from "./screenshot.ts";
@@ -205,7 +206,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   }
 
   if (intent.action === "help") return { reply: HELP, did: "help" };
-  if (intent.action === "status") return { reply: statusText(runs), did: "status" };
+  if (intent.action === "status") return { reply: [statusText(runs), deliveryNote(store, now)].filter(Boolean).join("\n\n"), did: "status" };
   if (intent.action === "queue") return { reply: queueText(store, runs), did: "queue" };
   if (["drop", "move-up", "move-down", "next", "undo"].includes(intent.action)) return queueEdit(store, runs, intent, now);
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);

@@ -346,6 +346,20 @@ async function main(): Promise<number> {
       console.log(`did: ${r.did}\n\nWhatsApp reply would be:\n${r.reply}\n\nmodel calls: ${llm.log.map((a) => `${a.provider}/${a.model}=${a.status.slice(0, 40)}`).join(" | ")}`);
       return 0;
     }
+    case "wa-delivery": {
+      // Meta reported an alert as not delivered (relay → wa-delivery workflow): save it so "status" can say so.
+      // Values come through env, never the command line.
+      const { recordDeliveryFailure } = await import("./wa-delivery.ts");
+      const { listRuns } = await import("./wa-command.ts");
+      const { Store } = await import("./store.ts");
+      const messageId = process.env.WA_STATUS_ID ?? "";
+      if (!messageId) { console.error("WA_STATUS_ID is empty"); return 2; }
+      const code = Number(process.env.WA_ERROR_CODE) || undefined;
+      const store = new Store(root);
+      const f = recordDeliveryFailure(store, listRuns(store), { at: new Date().toISOString(), messageId, code, reason: process.env.WA_ERROR_REASON ?? "" });
+      console.log("saved:", JSON.stringify(f));
+      return 0;
+    }
     case "wa-command": {
       // one WhatsApp message from Adonis (via the Vercel relay → whatsapp-command workflow) → act → reply
       // Text comes through env (WA_TEXT), never the command line, so quotes/newlines in his message can't break anything.

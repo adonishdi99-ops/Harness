@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-09T23:31:21.551Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "plan-first",
     "title": "Make Claude plan before it codes",
@@ -276,5 +276,10 @@
   "whatsappMessageIds": [
     "wa_317ee3792f7b20f9f964e464",
     "wa_5af6c6da98705d7a5521c832"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-10T06:26:31.916Z"
+  }
 }

@@ -6,7 +6,9 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
-import { handleCommand, parseRules } from "../src/harness/wa-command.ts";
+import { handleCommand, listRuns, parseRules } from "../src/harness/wa-command.ts";
+import { DELIVERY_LOG, recordDeliveryFailure } from "../src/harness/wa-delivery.ts";
+import { Store } from "../src/harness/store.ts";
 import { messageId, notify, sendVideo } from "../src/harness/whatsapp.ts";
 import { failedDeliveries, handleGet, handlePost, verifySignature } from "../relay/api/whatsapp.ts";
 
@@ -205,11 +207,37 @@ test("relay: a failed delivery is logged with Meta's reason, no phone number; re
   const logged: string[] = [];
   const log = console.log;
   console.log = (...a: unknown[]) => { logged.push(a.join(" ")); };
-  let calls = 0;
-  const gh = (async () => { calls++; return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
+  const sent: { url: string; body: { inputs: Record<string, string> } }[] = [];
+  const gh = (async (url: unknown, init?: RequestInit) => { sent.push({ url: String(url), body: JSON.parse(String(init?.body)) }); return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
   try { assert.equal((await handlePost(raw, sign(raw), ENV, gh)).status, 200); } finally { console.log = log; }
-  assert.equal(calls, 0, "a receipt is not a command");
   assert.ok(logged.some((l) => l.includes("131049")));
+  // each failure (not the "delivered" one) goes to wa-delivery to be saved; never to whatsapp-command
+  assert.equal(sent.length, 2);
+  assert.ok(sent.every((x) => /actions\/workflows\/wa-delivery\.yml\/dispatches$/.test(x.url)));
+  assert.deepEqual(sent[0].body.inputs, { message_id: "wamid.T", code: "131049", reason: "This message was not delivered to maintain healthy ecosystem engagement. · marketing limit" });
+  assert.ok(!JSON.stringify(sent).includes("2348012345678"), "no phone number leaves the relay");
+  // GitHub down: still 200 (a receipt isn't worth a Meta retry)
+  const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
+  console.log = () => {};
+  try { assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 200); } finally { console.log = log; }
+});
+
+test("wa-delivery: a failed alert is saved on its video, once, and \"status\" mentions it for 48 h", async () => {
+  const dir = sandbox([{ id: "vid_0001", wamids: ["wamid.A", "wamid.B"] }, { id: "vid_0002" }]);
+  const store = new Store(dir);
+  const f = recordDeliveryFailure(store, listRuns(store), { at: "2026-11-26T17:00:00Z", messageId: "wamid.B", code: 131049, reason: "healthy ecosystem" });
+  assert.equal(f.runId, "vid_0001");
+  const report = JSON.parse(readFileSync(join(dir, "runs/vid_0001/report.json"), "utf8"));
+  assert.deepEqual(report.whatsappFailed, { at: "2026-11-26T17:00:00Z", messageId: "wamid.B", code: 131049, reason: "healthy ecosystem" });
+  assert.equal(report.status, "awaiting-review", "the rest of the report is kept");
+  recordDeliveryFailure(store, listRuns(store), { at: "2026-11-26T17:01:00Z", messageId: "wamid.B", code: 131049, reason: "again" });
+  assert.equal(JSON.parse(readFileSync(join(dir, DELIVERY_LOG), "utf8")).length, 1, "Meta's resent receipt is ignored");
+
+  const r = await handleCommand({ root: dir, text: "status", env: KEYS, now: NOW, dispatch: async () => {} });
+  assert.match(r.reply!, /Waiting for you:/);
+  assert.match(r.reply!, /Missed alert: the one for vid_0001 wasn't delivered, 11-26 17:00 UTC: Meta held back a marketing message \(131049\)\./);
+  const later = await handleCommand({ root: dir, text: "status", env: KEYS, now: () => new Date("2026-11-29T18:00:00Z"), dispatch: async () => {} });
+  assert.doesNotMatch(later.reply!, /Missed alert/, "older than 48 h: not mentioned");
 });
 
 test("a model-read 'make' waits for yes (\"I said okay\" once started a render)", async () => {

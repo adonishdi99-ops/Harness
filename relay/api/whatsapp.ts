@@ -75,7 +75,21 @@ export async function handlePost(raw: string, signature: string | null, env: Env
   try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
   const values = (body.entry ?? []).flatMap((e) => (e.changes ?? []).map((c) => c.value ?? {}));
   const messages = values.flatMap((v) => v.messages ?? []);
-  for (const line of failedDeliveries(values.flatMap((v) => v.statuses ?? []))) console.log(line);
+  const statuses = values.flatMap((v) => v.statuses ?? []);
+  for (const line of failedDeliveries(statuses)) console.log(line);
+  // Vercel keeps logs 1 h, so each failure also goes to the wa-delivery workflow, which saves it in the repo.
+  // Best-effort: a receipt that can't be saved isn't worth making Meta retry the whole webhook.
+  for (const s of statuses.filter((x) => x.status === "failed" && x.id)) {
+    const e = s.errors?.[0];
+    const r = await fetchImpl(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/wa-delivery.yml/dispatches`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "harness-relay" },
+      body: JSON.stringify({ ref: "main", inputs: { message_id: s.id, code: String(e?.code ?? ""),
+        reason: [e?.title ?? e?.message, e?.error_data?.details].filter(Boolean).join(" · ").slice(0, 300) } }),
+      signal: AbortSignal.timeout(8000),
+    }).catch((err: Error) => ({ ok: false, status: err.name }) as const);
+    if (!r.ok) console.log(`wa-delivery dispatch failed: ${r.status}`);
+  }
   const mine = messages.filter((m) => digits(m.from) === digits(env.ALLOWED_FROM!));
   // Receipts (failed ones are logged above) and strangers: nothing to do, but answer 200 so Meta doesn't retry.
   // One log line per webhook (no message text, no numbers) so Vercel's logs show whether Meta is calling at all.

@@ -83,9 +83,11 @@ GitHub's own crons in kobi.yml stay as a backup (they fire hours late; harmless 
 Alerts try template `harness_review_notice` (dry account-notice wording, submitted 9 Dec so Meta files it as
 UTILITY), then `video_ready` (approved, but Meta re-filed it as MARKETING, which it silently drops or caps even when
 the API says sent), then plain text (only within 24 h of his last message: if alerts stop, he must message the bot).
-The report line names the template that went out. Failed deliveries are logged by the relay with Meta's code and
-reason (`delivery failed: wamid… · 131049 · …`, Vercel → harness → Logs); 131049 = marketing limit, 131047 = outside
-the 24 h window. Actions → `whatsapp-setup` shows each template's status (and submits a missing one). Two manual runs waiting at once (e.g. an edit and a redo while a video renders) still
+The report line names the template that went out. Meta reports a dropped alert afterwards as a "failed" receipt:
+the relay logs it (Vercel keeps logs only 1 h) and starts `wa-delivery.yml`, which saves it to
+`memory/wa-delivery.json` and `whatsappFailed` on the video's report (`src/harness/wa-delivery.ts`). "status" on
+WhatsApp then says "Missed alert: …" for 48 h. 131049 = Meta held back a marketing message, 131047 = outside the
+24 h window. Actions → `whatsapp-setup` shows each template's status (and submits a missing one). Two manual runs waiting at once (e.g. an edit and a redo while a video renders) still
 cancel the older one (GitHub keeps one waiting run per concurrency group): tell him to send one at a time.
 
 ## 4. Content system

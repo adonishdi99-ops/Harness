@@ -236,6 +236,8 @@ export type KobiReport = {
   factCheck?: FactCheck;
   /** Ids of the WhatsApp messages about this video: a swipe-reply to any of them means "this video". */
   whatsappMessageIds?: string[];
+  /** Meta said this video's alert was not delivered (saved by the wa-delivery workflow, see wa-delivery.ts). */
+  whatsappFailed?: { at: string; messageId: string; code?: number; reason: string };
   /** GitHub Actions run that produced it (its artifact holds video + voice). */
   actionsRunId?: string;
   /** Set on an edited version: the run it was made from and Adonis's note. */

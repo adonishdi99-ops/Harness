@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-11T04:32:29.105Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "skills-not-claude-md",
     "title": "Move this out of your CLAUDE.md",
@@ -231,5 +231,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjlFMTA3MDUzNzdCQTIyNDYwMgA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjhEMjgwNkY3QjM0QTFDRDU2RAA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-11T06:21:39.993Z"
+  }
 }

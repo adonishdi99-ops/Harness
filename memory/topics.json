@@ -581,6 +581,15 @@
       "at": "2026-12-11T01:40:30.244Z",
       "status": "approved",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "skills-not-claude-md",
+      "title": "Move this out of your CLAUDE.md",
+      "kind": "evergreen",
+      "runId": "vid_0067",
+      "at": "2026-12-11T04:32:29.105Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

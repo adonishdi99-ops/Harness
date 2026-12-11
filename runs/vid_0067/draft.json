@@ -1,0 +1,104 @@
+{
+  "topic": "Move workflow instructions out of CLAUDE.md into skills",
+  "keyword": "CLAUDE.md",
+  "beats": [
+    {
+      "say": "Your CLAUDE.md file loads at the start of every single session. But if you stuff it with detailed instructions, you waste tokens before you even type.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop stuffing your CLAUDE.md",
+        "kicker": "Claude Code context tip"
+      },
+      "kobi": "auto",
+      "keys": [
+        "CLAUDE.md",
+        "every",
+        "session",
+        "tokens"
+      ]
+    },
+    {
+      "say": "Things like PR review steps or database migration rules sit in your context window even when you're doing unrelated work.",
+      "card": {
+        "kind": "concept",
+        "icon": "file",
+        "word": "CLAUDE.md",
+        "sub": "Loads on every session start",
+        "tone": "bad"
+      },
+      "kobi": "shocked",
+      "keys": [
+        "PR",
+        "migration",
+        "context"
+      ],
+      "chapter": "THE PROBLEM",
+      "then": {
+        "stamp": "WASTES TOKENS"
+      }
+    },
+    {
+      "say": "The fix is to move those workflow instructions into skills instead. Skills load on-demand only when you actually invoke them.",
+      "card": {
+        "kind": "compare",
+        "bad": "Detailed workflows inside CLAUDE.md",
+        "good": "Specialized workflows inside skills",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "skills",
+        "on-demand"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Keep your base CLAUDE.md lean with only project essentials, and let skills handle the specialized tasks.",
+      "card": {
+        "kind": "verdict",
+        "title": "Context cleanup",
+        "items": [
+          {
+            "text": "CLAUDE.md: essentials",
+            "ok": true
+          },
+          {
+            "text": "Skills: load on demand",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "CLAUDE.md",
+        "essentials",
+        "skills"
+      ],
+      "then": {
+        "chips": [
+          "loads on demand",
+          "smaller context"
+        ]
+      }
+    },
+    {
+      "say": "What's eating up your tokens right now? Drop a comment below.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What's eating your tokens?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "tokens",
+        "comment"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop stuffing your CLAUDE.md file with workflow rules.\nMove PR reviews and migration steps into skills so they only load when invoked.\nWhat's eating your tokens? Drop a comment below 👇\n#claudecode #aicoding #webdev #devtools",
+    "instagram": "Stop stuffing your CLAUDE.md file with workflow instructions.\nCLAUDE.md loads every session, but skills load on-demand to keep your context small.\nWhat's eating your tokens? Tell me in the comments.\n#claudecode #aicoding #webdev #devtools",
+    "x": "Stop stuffing your CLAUDE.md file with workflow rules. Move PR reviews and migrations into skills so they load on-demand. #claudecode"
+  }
+}

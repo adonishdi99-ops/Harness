@@ -579,7 +579,7 @@
       "kind": "evergreen",
       "runId": "vid_0066",
       "at": "2026-12-11T01:40:30.244Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "ship-safe"
     }
   ]

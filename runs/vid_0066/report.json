@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-11T01:40:30.244Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "client-side-checks",
     "title": "Hiding a button isn't security",
@@ -226,5 +226,10 @@
   "whatsappMessageIds": [
     "wa_0f61edda33adc7b4df48fd7b",
     "wa_ebcfe798b6039c3484bb2272"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-11T03:21:29.040Z"
+  }
 }

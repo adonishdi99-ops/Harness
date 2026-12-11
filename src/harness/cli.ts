@@ -87,7 +87,9 @@ async function main(): Promise<number> {
       const file = flag("--file"), out = flag("--out") ?? "runs/takes";
       if (!file) { console.error("usage: takes --file <takes.txt> [--out runs/takes]"); return 2; }
       const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
-      const r = await makeTakes({ root, takes: parseTakes(readFileSync(join(root, file), "utf8")), outDir: out, cfg: cfg.voice });
+      // --voice NAME reads the takes with another Gemini voice (e.g. Adonis's own promo), not Kobi's Mako.
+      const voice = flag("--voice"), vcfg = voice ? { ...cfg.voice, voiceName: voice } : cfg.voice;
+      const r = await makeTakes({ root, takes: parseTakes(readFileSync(join(root, file), "utf8")), outDir: out, cfg: vcfg });
       console.log(JSON.stringify(r, null, 2));
       return 0;
     }

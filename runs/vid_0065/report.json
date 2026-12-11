@@ -227,7 +227,7 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "metricsAt": "2026-12-11T08:42:10.529Z",
+        "metricsAt": "2026-12-11T13:28:33.769Z",
         "sentAt": "2026-12-11T02:56:45.902Z",
         "link": "https://tiktok.com/@kobiexplains/video/7717874586821381382"
       },
@@ -238,7 +238,19 @@
         "status": "sent",
         "dueAt": "2026-12-11T02:55:24.592Z",
         "sentAt": "2026-12-11T02:58:24.641Z",
-        "link": "https://www.instagram.com/reel/DgytKt5sDOj/"
+        "link": "https://www.instagram.com/reel/DgytKt5sDOj/",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 4.31,
+          "views": 127,
+          "shares": 5,
+          "saves": 0,
+          "totalTimeWatched": 13.61,
+          "averageTimeWatched": 6.86,
+          "reach": 116
+        },
+        "metricsAt": "2026-12-11T13:28:33.769Z"
       },
       {
         "service": "youtube",
@@ -252,7 +264,7 @@
           "engagementRate": 0.91,
           "views": 219
         },
-        "metricsAt": "2026-12-11T08:42:10.529Z",
+        "metricsAt": "2026-12-11T13:28:33.769Z",
         "sentAt": "2026-12-11T02:55:42.444Z",
         "link": "https://www.youtube.com/shorts/1nqI57oH8c0"
       }

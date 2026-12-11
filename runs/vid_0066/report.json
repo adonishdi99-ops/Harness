@@ -1,0 +1,230 @@
+{
+  "id": "vid_0066",
+  "briefId": "client-side-checks",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-11T01:40:30.244Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "client-side-checks",
+    "title": "Hiding a button isn't security",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "title": "Hiding a button isn't security",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48691872238",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Hiding a button in the frontend is not security.",
+        "verdict": "supported",
+        "why": "The source emphasizes that authorization must be enforced server-side on every request and that client-side controls can be bypassed (e.g., 'Permission should be validated correctly on every request, regardless of whether the request was initiated by an AJAX script, server-side, or any other source')."
+      },
+      {
+        "claim": "Anyone can inspect the page, unhide the element, or send the delete API request directly from the browser terminal.",
+        "verdict": "supported",
+        "why": "The source states that both unauthenticated and authenticated users can exploit authorization weaknesses and that horizontal privilege escalation is common, implying client-side UI hiding offers no real barrier."
+      },
+      {
+        "claim": "Client-side checks can be bypassed (they can be skipped).",
+        "verdict": "supported",
+        "why": "The source explicitly says permission must be validated on every request regardless of source, and that relying on client-side checks is insufficient."
+      },
+      {
+        "claim": "Anything running in the user's browser can be bypassed.",
+        "verdict": "supported",
+        "why": "The source's 'Validate the Permissions on Every Request' section stresses that checks must work for any request origin, implying browser-only code is not trustworthy."
+      },
+      {
+        "claim": "Client-side checks are just interface polish, not authorization.",
+        "verdict": "supported",
+        "why": "The source distinguishes authorization (server-side enforcement) from UI presentation and recommends server-side middleware/filters for consistent checks."
+      },
+      {
+        "claim": "Check permissions on every server request.",
+        "verdict": "supported",
+        "why": "Directly supported by the 'Validate the Permissions on Every Request' section: 'Permission should be validated correctly on every request'."
+      },
+      {
+        "claim": "Deny access by default.",
+        "verdict": "supported",
+        "why": "Explicitly stated in the 'Deny by Default' section: 'For security purposes an application should be configured to deny access by default.'"
+      },
+      {
+        "claim": "Verify authorization on the backend every single time.",
+        "verdict": "supported",
+        "why": "The source lists server-side technologies (Java filters, Django middleware, .NET Core filters, Laravel middleware) for global, application-wide permission validation on every request."
+      },
+      {
+        "claim": "Hiding a button in the frontend is a 'Don't'; verifying permissions on the server is a 'Do'.",
+        "verdict": "supported",
+        "why": "This compare card summarizes the source's core recommendations: client-side hiding is insufficient, server-side verification with deny-by-default is required."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.1.then.stamp: Too big: expected string to have <=16 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Could name-drop one concrete pattern (e.g., middleware/filters) from the OWASP list to make the save more actionable",
+      "Beat 2 card has a mysterious 'bad: 2' field that might be a typo"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.5,
+    "transcriptMatch": 0.989,
+    "transcript": "You hit the admin delete button in your app, so regular users can't see it. But hiding a button is not security. Anyone can inspect your page, unhide the element, or just send the delete API request straight from their browser terminal. Anything running in the user's browser can be bypassed. Client-side checks are just interface polish, not authorization. So, check permissions on every server request, deny access by default, and verify authorization on the backend every single time. Ever found a backend route with missing permission checks? Tell me in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0066/video.mp4",
+    "runs/vid_0066/preview.mp4",
+    "runs/vid_0066/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_0f61edda33adc7b4df48fd7b",
+    "wa_ebcfe798b6039c3484bb2272"
+  ]
+}

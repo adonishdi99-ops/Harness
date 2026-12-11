@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 403,
-    "last": "E3: beat 3 sub: number \"6\" is not in facts.md \"Allowed numbers\""
+    "count": 404,
+    "last": "E1: beats.1.then.stamp: Too big: expected string to have <=16 characters"
   },
   "json": {
     "count": 15,

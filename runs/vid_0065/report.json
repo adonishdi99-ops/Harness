@@ -215,8 +215,8 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1a3cd4daef79825d7e88f5",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T19:00:00.000Z",
+        "status": "sending",
+        "dueAt": "2026-12-11T02:55:02.160Z",
         "metrics": {
           "reactions": 0,
           "comments": 0,
@@ -227,31 +227,35 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "metricsAt": "2026-12-10T23:28:58.355Z"
+        "metricsAt": "2026-12-11T02:56:15.150Z"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b1a3cd5c0e3979f17ca4740",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T19:00:00.000Z"
+        "status": "sending",
+        "dueAt": "2026-12-11T02:55:24.592Z"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1a3cd6263843d08b42bc65",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T19:00:00.000Z",
+        "status": "sent",
+        "dueAt": "2026-12-11T02:55:40.673Z",
         "metrics": {
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-10T23:28:58.355Z"
+        "metricsAt": "2026-12-11T02:56:15.150Z",
+        "sentAt": "2026-12-11T02:55:42.444Z",
+        "link": "https://www.youtube.com/watch?v=1nqI57oH8c0"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0065-ujiINXB0KM1W9gVFBCqowopxNrT9HP.mp4",
-    "notified": []
+    "notified": [
+      "youtube:sent"
+    ]
   }
 }

@@ -223,29 +223,43 @@
         "sentAt": "2026-12-09T23:58:07.392Z",
         "link": "https://www.tiktok.com/@kobiexplains/video/7717457369218960646?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
         "metrics": {
-          "reactions": 6,
+          "reactions": 11,
           "comments": 0,
-          "engagementRate": 5.61,
-          "views": 107,
+          "engagementRate": 6.43,
+          "views": 171,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 12.57,
-          "averageTimeWatched": 5.72
+          "totalTimeWatched": 25.4,
+          "averageTimeWatched": 7.03
         },
-        "metricsAt": "2026-12-10T23:28:58.355Z"
+        "metricsAt": "2026-12-11T02:56:15.150Z"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b19ea51c48a8497396557ab",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-11T00:00:00.000Z",
+        "sentAt": "2026-12-11T00:04:03.845Z",
+        "link": "https://www.instagram.com/reel/DgyZTZZB8Mt/",
+        "metrics": {
+          "reactions": 5,
+          "comments": 0,
+          "engagementRate": 7,
+          "views": 115,
+          "shares": 0,
+          "saves": 2,
+          "totalTimeWatched": 16.98,
+          "averageTimeWatched": 10.09,
+          "reach": 100
+        },
+        "metricsAt": "2026-12-11T02:56:15.150Z"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b19ea5298a36609c6cc56fd",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-11T00:00:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -253,12 +267,17 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-10T23:28:58.355Z"
+        "metricsAt": "2026-12-11T02:56:15.150Z",
+        "sentAt": "2026-12-11T00:01:37.092Z",
+        "link": "https://www.youtube.com/shorts/GYfdEJm8BWY"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0062-uaLf48Elb6r2tyGzmTnar0QNy73enZ.mp4",
     "notified": [
-      "tiktok:sent"
-    ]
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:sent"
+    ],
+    "blobDeleted": true
   }
 }

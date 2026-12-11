@@ -4,6 +4,13 @@
 name: voice-takes
 on:
   workflow_dispatch:
+    inputs:
+      file:
+        description: "Takes file"
+        default: fixtures/voice/takes.txt
+      voice:
+        description: "Gemini voice (empty = the config voice, Mako)"
+        default: ""
 
 permissions:
   contents: write
@@ -31,7 +38,7 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx tsx src/harness/cli.ts takes --file fixtures/voice/takes.txt --out runs/takes
+        run: npx tsx src/harness/cli.ts takes --file "${{ inputs.file }}" --out runs/takes ${{ inputs.voice && format('--voice {0}', inputs.voice) || '' }}
       - name: Upload
         if: always()
         uses: actions/upload-artifact@v4
@@ -50,3 +57,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add memory/voice-usage.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "voice-takes: usage [skip ci]" && git pull --rebase -q && git push)
+      - name: Keep the takes on the promo-voice branch (readable without the artifact store)
+        if: success() && inputs.voice != ''
+        run: |
+          mkdir -p /tmp/keep && cp runs/takes/*.wav runs/takes/takes.json /tmp/keep/
+          git switch -C promo-voice-out
+          rm -rf promo-voice-takes && mkdir -p promo-voice-takes && cp /tmp/keep/* promo-voice-takes/
+          git add -f promo-voice-takes
+          git commit -qm "promo voice takes (${{ inputs.voice }}) [skip ci]"
+          git push -q -f origin promo-voice-out:promo-voice-takes

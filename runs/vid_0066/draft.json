@@ -1,0 +1,109 @@
+{
+  "topic": "Hiding a button isn't security",
+  "keyword": "Hiding a button",
+  "beats": [
+    {
+      "say": "You hid the admin delete button in your app, so regular users can't see it. But hiding a button is not security.",
+      "card": {
+        "kind": "hook",
+        "title": "Hiding a button isn't security",
+        "kicker": "Frontend authorization myth"
+      },
+      "kobi": "auto",
+      "keys": [
+        "hiding",
+        "button",
+        "security"
+      ]
+    },
+    {
+      "say": "Anyone can inspect your page, unhide the element, or just send the delete API request straight from their browser terminal.",
+      "card": {
+        "kind": "flow",
+        "title": "Skipping browser UI",
+        "nodes": [
+          {
+            "icon": "user",
+            "label": "user"
+          },
+          {
+            "icon": "terminal",
+            "label": "dev tools"
+          },
+          {
+            "icon": "server",
+            "label": "server"
+          }
+        ],
+        "bad": 2
+      },
+      "kobi": "shocked",
+      "keys": [
+        "inspect",
+        "request",
+        "browser"
+      ],
+      "chapter": "THE PROBLEM",
+      "then": {
+        "stamp": "CAN BE SKIPPED"
+      }
+    },
+    {
+      "say": "Anything running in the user's browser can be bypassed. Client side checks are just interface polish, not authorization.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "BROWSER ONLY",
+        "sub": "Client checks can be bypassed",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "bypassed",
+        "authorization"
+      ],
+      "chapter": "WHY IT FAILS",
+      "then": {
+        "chips": [
+          "client checks fail",
+          "ui is not safety"
+        ]
+      }
+    },
+    {
+      "say": "So check permissions on every server request. Deny access by default, and verify authorization on the backend every single time.",
+      "card": {
+        "kind": "compare",
+        "bad": "Hide button in frontend",
+        "good": "Verify permissions on server",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "server",
+        "permissions",
+        "backend"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Ever found a backend route with missing permission checks? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever found a missing check?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "permission",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Hiding a button in your app is not real security.\nAnything in the browser can be bypassed. Always check permissions on the server.\nEver found a missing permission check? Tell me below 👇\n#webdev #softwareengineering #appsecurity #codingtips",
+    "instagram": "Hiding a button in your frontend is not security.\nClient side checks are just UI polish. Verify every action on the server.\nEver found a missing permission check? Tell me in the comments.\n#webdev #softwareengineering #appsecurity #codingtips",
+    "x": "Hiding a button in your frontend code is not security.\nAny user can open dev tools and trigger the request anyway. Verify permissions on every server endpoint."
+  }
+}

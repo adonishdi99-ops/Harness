@@ -1,0 +1,235 @@
+{
+  "id": "vid_0067",
+  "briefId": "skills-not-claude-md",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-11T04:32:29.105Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "skills-not-claude-md",
+    "title": "Move this out of your CLAUDE.md",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://code.claude.com/docs/en/costs.md#move-instructions-from-claude-md-to-skills",
+      "title": "Move this out of your CLAUDE.md",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/costs.md#move-instructions-from-claude-md-to-skills",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48713788841",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "CLAUDE.md loads at the start of every session",
+        "verdict": "supported",
+        "why": "Source states: 'Your CLAUDE.md file is loaded into context at session start.'"
+      },
+      {
+        "claim": "Detailed workflow instructions in CLAUDE.md waste tokens / are present even when doing unrelated work",
+        "verdict": "supported",
+        "why": "Source states: 'If it contains detailed instructions for specific workflows... those tokens are present even when you're doing unrelated work' (in a costs doc, implying token usage)."
+      },
+      {
+        "claim": "PR review steps or database migration rules in CLAUDE.md sit in your context window during unrelated work",
+        "verdict": "supported",
+        "why": "Source explicitly names 'PR reviews or database migrations' as examples of detailed instructions whose tokens are present during unrelated work."
+      },
+      {
+        "claim": "Moving workflow instructions into skills is the fix / keeps base context smaller",
+        "verdict": "supported",
+        "why": "Source states: 'moving specialized instructions into skills keeps your base context smaller.'"
+      },
+      {
+        "claim": "Skills load on-demand only when invoked",
+        "verdict": "supported",
+        "why": "Source states: 'Skills load on-demand only when invoked.'"
+      },
+      {
+        "claim": "Keep CLAUDE.md lean with only project essentials",
+        "verdict": "supported",
+        "why": "Source states: 'Aim to keep CLAUDE.md under 200 lines by including only essentials.'"
+      },
+      {
+        "claim": "Skills handle specialized tasks (PR reviews, migrations) so they only load when needed",
+        "verdict": "supported",
+        "why": "Source recommends moving 'specialized instructions' like PR reviews and migrations into skills which load on-demand."
+      },
+      {
+        "claim": "CLAUDE.md loads every session (social posts)",
+        "verdict": "supported",
+        "why": "Source: 'loaded into context at session start.'"
+      },
+      {
+        "claim": "Skills load on-demand to keep context small (social posts)",
+        "verdict": "supported",
+        "why": "Source: 'Skills load on-demand only when invoked, so moving specialized instructions into skills keeps your base context smaller.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.3.then.chips.1: Too big: expected string to have <=18 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 5: key \"comments\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.96,
+    "transcriptMatch": 0.978,
+    "transcript": "Your claw.md file loads at the start of every single session, but if you stuff it with detailed instructions, you waste tokens before you even type. Things like PR review steps or database migration rules sit in your context window, even when you're doing unrelated work. The fix is to move those workflow instructions into skills instead. Skills load on demand only when you actually invoke them. Keep your base claw.md lean with only project essentials and let skills handle the specialized tasks. What's eating up your tokens right now? Drop a comment below."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0067/video.mp4",
+    "runs/vid_0067/preview.mp4",
+    "runs/vid_0067/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_2de9035db580ca9ce9ac8a23",
+    "wa_1a813786fb12243ecc24eead"
+  ]
+}

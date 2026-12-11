@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 404,
-    "last": "E1: beats.1.then.stamp: Too big: expected string to have <=16 characters"
+    "count": 406,
+    "last": "E2: beat 5: key \"comments\" is not a word in its \"say\" line"
   },
   "json": {
     "count": 15,

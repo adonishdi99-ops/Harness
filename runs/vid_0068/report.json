@@ -1,0 +1,309 @@
+{
+  "id": "vid_0068",
+  "briefId": "free-tier-bills",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-12T01:38:26.747Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "free-tier-bills",
+    "title": "Free tiers that turn into bills",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://vercel.com/docs/spend-management",
+      "title": "Free tiers that turn into bills",
+      "site": "vercel.com"
+    },
+    "sources": [
+      {
+        "url": "https://vercel.com/docs/spend-management",
+        "site": "vercel.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 23,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48914011935",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "On Pro plans, go to Settings, then Billing and Spend Management to set a budget.",
+        "verdict": "supported",
+        "why": "Source says: 'From your team's dashboard, open Settings in the sidebar, then select Billing and Spend Management.'"
+      },
+      {
+        "claim": "You can set a team or project budget.",
+        "verdict": "supported",
+        "why": "Source lists Team, Project, Product, and Organization as budget scopes."
+      },
+      {
+        "claim": "Product budgets cannot pause deployments.",
+        "verdict": "supported",
+        "why": "Source explicitly states: 'Product and organization budgets can't pause deployments.'"
+      },
+      {
+        "claim": "Pausing stops production traffic.",
+        "verdict": "supported",
+        "why": "Source: 'While paused, your production deployments stop serving traffic... visitors will see a 503 DEPLOYMENT_PAUSED error.'"
+      },
+      {
+        "claim": "Pausing stops new builds.",
+        "verdict": "supported",
+        "why": "Source: 'Pausing does stop builds. While a project is paused, Vercel blocks every new deployment to it... Blocked deployments don't build.'"
+      },
+      {
+        "claim": "Pausing does not stop AI Gateway spend.",
+        "verdict": "supported",
+        "why": "Source: 'Pausing does not stop AI Gateway API key usage or v0 usage billed to your team.'"
+      },
+      {
+        "claim": "Pausing does not stop storage charges.",
+        "verdict": "supported",
+        "why": "Source: 'Stored resources are not deleted, so any storage-related charges will continue to be billed to your team.'"
+      },
+      {
+        "claim": "Vercel checks spend every few minutes, not constantly.",
+        "verdict": "supported",
+        "why": "Source: 'Vercel checks your metered resource usage often... This check happens every few minutes.'"
+      },
+      {
+        "claim": "Set your limit slightly below your actual maximum to stay safe.",
+        "verdict": "supported",
+        "why": "Source: 'Plan for this delay... and consider setting your budget amount below the absolute maximum you are willing to spend.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"Vercel budget\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"pause production deployments\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"every few minutes\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"budget ceiling\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Add a quick visual cue (screenshot) for the Settings → Billing → Spend Management path to aid mute viewers",
+      "The \"PRO TEAMS ONLY\" stamp is redundant – the script already mentions Pro plans; consider removing or clarifying",
+      "Ensure the settings card visually distinguishes team vs. project budgets (e.g., toggle icons) to avoid confusion"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.89,
+    "transcriptMatch": 1,
+    "transcript": "You wake up to a massive bill because your app blew past the free tier. Here's how to set a Vercel budget before that happens. On Pro Plans, go to Settings, then Billing and Spend Management. Set a team or project budget because product budgets cannot pause deployments. Turn on Project Pausing. But keep in mind, pausing won't stop storage charges or AI gateway spend. Vercel checks spend every few minutes, not constantly. Set your limit slightly below your actual maximum to stay safe. Go cap your projects before your next traffic spike. What's your budget ceiling on side projects?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0068/video.mp4",
+    "runs/vid_0068/preview.mp4",
+    "runs/vid_0068/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_639164e997514672c9ffbf71",
+    "wa_c13116cdad3f48d8896a9151"
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "vid_0069",
+  "briefId": "less-flat-backgrounds",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-12T04:22:11.333Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "less-flat-backgrounds",
+    "title": "Your site looks flat. Fix the background",
+    "kind": "evergreen",
+    "pillar": "design",
+    "format": "list",
+    "source": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
+      "title": "Your site looks flat. Fix the background",
+      "site": "developer.mozilla.org"
+    },
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient",
+        "site": "developer.mozilla.org"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter",
+        "site": "developer.mozilla.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 24,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "48930211230",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "<feTurbulence> creates SVG noise textures using Perlin noise",
+        "verdict": "supported",
+        "why": "MDN states <feTurbulence> creates an image using the Perlin turbulence function for synthetic textures like clouds or marble."
+      },
+      {
+        "claim": "Add <feTurbulence> to an SVG filter for subtle grain",
+        "verdict": "supported",
+        "why": "MDN shows <feTurbulence> as a filter primitive used inside an SVG <filter> element."
+      },
+      {
+        "claim": "<feTurbulence> is built in (widely available in browsers)",
+        "verdict": "supported",
+        "why": "MDN notes Baseline widely available since July 2015."
+      },
+      {
+        "claim": "repeating-linear-gradient() repeats color stops infinitely across an element",
+        "verdict": "supported",
+        "why": "MDN says it repeats color stops infinitely in all directions to cover its container."
+      },
+      {
+        "claim": "repeating-linear-gradient() is perfect for blueprint lines and grid patterns",
+        "verdict": "supported",
+        "why": "MDN examples show repeating gradients creating grid-like patterns; the function is suited for such patterns."
+      },
+      {
+        "claim": "repeating-linear-gradient() is built in (widely available in browsers)",
+        "verdict": "supported",
+        "why": "MDN notes Baseline widely available since July 2015."
+      },
+      {
+        "claim": "backdrop-filter blurs whatever is painted behind an element",
+        "verdict": "supported",
+        "why": "MDN says backdrop-filter applies graphical effects such as blurring to the area behind an element."
+      },
+      {
+        "claim": "To see backdrop-filter effect, the element needs a semi-transparent background",
+        "verdict": "supported",
+        "why": "MDN explicitly states the element or its background must be transparent or partially transparent for the effect to be visible."
+      },
+      {
+        "claim": "backdrop-filter is built in (available in modern browsers)",
+        "verdict": "supported",
+        "why": "MDN notes Baseline 2024, newly available since September 2024 across latest devices and browser versions."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.3.then.chips.0: Too big: expected string to have <=18 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.2.card.name: Too big: expected string to have <=24 characters"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 4,
+      "voice": 5,
+      "visuals": 3,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Pick 2 name 'repeating gradient' must match source exactly: 'repeating-linear-gradient()' (or 'repeating-linear-gradient')",
+      "Topic asks to 'show the one line that makes each' — no code snippets appear on any pick card",
+      "Only first pick gets a 'KEEP IT SUBTLE' stamp; the readability reminder should apply to all three techniques",
+      "Visuals are text-heavy; cards would be stronger with a tiny code line or a before/after thumbnail per technique"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.26,
+    "transcriptMatch": 0.989,
+    "transcript": "Your site looks flat because your background is just plain white. Here are three quick tricks to give it depth. First, FE Turbulence creates SVG noise textures using Perlin Noise. Add it to an SVG filter for subtle grain. Two, Repeating Linear Gradient repeats color stops infinitely across an element, perfect for blueprint lines and grid patterns. Three, Backdrop Filter blurs whatever is painted behind an element. Just give the element a semi-transparent background first. Your plain white container called. It wants some depth back. Save this for your next front end build."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0069/video.mp4",
+    "runs/vid_0069/preview.mp4",
+    "runs/vid_0069/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_964efbd995eda851bfd008bb",
+    "wa_7699b84a506814580a0f9ca5"
+  ]
+}

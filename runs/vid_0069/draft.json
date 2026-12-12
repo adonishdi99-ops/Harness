@@ -1,0 +1,93 @@
+{
+  "topic": "Your site looks flat. Fix the background",
+  "keyword": "background",
+  "beats": [
+    {
+      "say": "Your site looks flat because your background is just plain white. Here are three quick tricks to give it depth.",
+      "card": {
+        "kind": "hook",
+        "title": "Fix your flat background",
+        "kicker": "3 CSS & SVG background tricks"
+      },
+      "kobi": "auto",
+      "keys": [
+        "flat",
+        "background"
+      ]
+    },
+    {
+      "say": "First. `<feTurbulence>` creates SVG noise textures using Perlin noise. Add it to an SVG filter for subtle grain.",
+      "card": {
+        "kind": "pick",
+        "name": "<feTurbulence>",
+        "does": "Creates SVG grain textures using Perlin noise",
+        "icon": "sparkles",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "feTurbulence",
+        "grain"
+      ],
+      "chapter": "SVG NOISE",
+      "then": {
+        "stamp": "KEEP IT SUBTLE"
+      }
+    },
+    {
+      "say": "Two. `repeating-linear-gradient()` repeats color stops infinitely across an element. Perfect for blueprint lines and grid patterns.",
+      "card": {
+        "kind": "pick",
+        "name": "repeating gradient",
+        "does": "Repeats color stops infinitely for grid patterns",
+        "icon": "code",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "repeating-linear-gradient",
+        "grid"
+      ],
+      "chapter": "GRID PATTERNS"
+    },
+    {
+      "say": "Three. `backdrop-filter` blurs whatever is painted behind an element. Just give the element a semi-transparent background first.",
+      "card": {
+        "kind": "pick",
+        "name": "backdrop-filter",
+        "does": "Blurs content painted behind semi-transparent UI",
+        "icon": "eye",
+        "tag": "built in"
+      },
+      "kobi": "auto",
+      "keys": [
+        "backdrop-filter",
+        "blurs"
+      ],
+      "chapter": "FROSTED GLASS",
+      "then": {
+        "chips": [
+          "translucent bg"
+        ]
+      }
+    },
+    {
+      "say": "Your plain white container called, it wants some depth back. Save this for your next frontend build.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next build"
+      },
+      "kobi": "auto",
+      "keys": [
+        "depth",
+        "Save"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Fix your flat background with three quick CSS and SVG tricks.\nSave this for your next UI build.\n#webdev #uidesign #frontend #css",
+    "instagram": "Fix your flat background with three quick CSS and SVG tricks.\nSave this for your next frontend build.\n#frontend #uidesign #webdev #css",
+    "x": "Fix your flat background with 3 quick CSS and SVG tricks:"
+  }
+}

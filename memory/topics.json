@@ -590,6 +590,15 @@
       "at": "2026-12-11T04:32:29.105Z",
       "status": "approved",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "free-tier-bills",
+      "title": "Free tiers that turn into bills",
+      "kind": "evergreen",
+      "runId": "vid_0068",
+      "at": "2026-12-12T01:38:26.747Z",
+      "status": "awaiting-review",
+      "pillar": "after-launch"
     }
   ]
 }

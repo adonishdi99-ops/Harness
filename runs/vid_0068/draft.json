@@ -1,0 +1,126 @@
+{
+  "topic": "Free tiers that turn into bills",
+  "keyword": "Vercel budget",
+  "beats": [
+    {
+      "say": "You wake up to a massive bill because your app blew past the free tier. Here's how to set a Vercel budget before that happens.",
+      "card": {
+        "kind": "hook",
+        "title": "Set a Vercel budget",
+        "kicker": "Avoid surprise bills"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Vercel",
+        "budget"
+      ]
+    },
+    {
+      "say": "On Pro plans, go to Settings, then Billing and Spend Management. Set a team or project budget, because product budgets cannot pause deployments.",
+      "card": {
+        "kind": "settings",
+        "title": "Spend Management",
+        "rows": [
+          {
+            "label": "Team budget",
+            "hint": "Can pause deployments",
+            "on": true
+          },
+          {
+            "label": "Product budget",
+            "hint": "Notifications only",
+            "on": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Settings",
+        "Billing"
+      ],
+      "chapter": "DASHBOARD SETUP",
+      "then": {
+        "stamp": "PRO TEAMS ONLY"
+      }
+    },
+    {
+      "say": "Turn on project pausing. But keep in mind, pausing won't stop storage charges or AI Gateway spend.",
+      "card": {
+        "kind": "verdict",
+        "title": "What pausing stops",
+        "items": [
+          {
+            "text": "Production traffic",
+            "ok": true
+          },
+          {
+            "text": "New builds",
+            "ok": true
+          },
+          {
+            "text": "AI Gateway spend",
+            "ok": false
+          },
+          {
+            "text": "Storage charges",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "pausing",
+        "storage"
+      ]
+    },
+    {
+      "say": "Vercel checks spend every few minutes, not constantly. Set your limit slightly below your actual maximum to stay safe.",
+      "card": {
+        "kind": "flow",
+        "title": "Check delay",
+        "nodes": [
+          {
+            "icon": "money",
+            "label": "budget hit"
+          },
+          {
+            "icon": "clock",
+            "label": "check delay"
+          },
+          {
+            "icon": "blocked",
+            "label": "paused"
+          }
+        ],
+        "bad": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "minutes",
+        "limit"
+      ],
+      "chapter": "THE DELAY",
+      "then": {
+        "stamp": "SET BELOW MAX"
+      }
+    },
+    {
+      "say": "Go cap your projects before your next traffic spike. What's your budget ceiling on side projects?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What's your budget ceiling?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "budget",
+        "ceiling"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to set a Vercel budget before traffic spikes\nPrevent surprise server bills by capping spend on Pro plans.\nWhat's your budget ceiling on side projects? 👇\n#webdev #buildinpublic #vercel #cloudcosts",
+    "instagram": "How to set a Vercel budget before traffic spikes\nPrevent surprise server bills by capping spend on Pro plans.\nWhat's your budget ceiling on side projects?\n#webdev #buildinpublic #vercel #cloudcosts",
+    "x": "How to set a Vercel budget before traffic spikes\nPrevent surprise server bills by capping spend on Pro plans:"
+  }
+}

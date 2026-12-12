@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 416,
-    "last": "E2: beat 5: key \"budget ceiling\" is not a word in its \"say\" line"
+    "count": 420,
+    "last": "E1: beats.2.card.name: Too big: expected string to have <=24 characters"
   },
   "json": {
     "count": 15,

@@ -597,7 +597,7 @@
       "kind": "evergreen",
       "runId": "vid_0068",
       "at": "2026-12-12T01:38:26.747Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "after-launch"
     },
     {

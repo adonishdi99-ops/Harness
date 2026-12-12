@@ -182,14 +182,14 @@
         "metrics": {
           "reactions": 10,
           "comments": 0,
-          "engagementRate": 5.24,
-          "views": 191,
+          "engagementRate": 5.13,
+          "views": 195,
           "shares": 0,
-          "reach": 0,
-          "totalTimeWatched": 24.25,
-          "averageTimeWatched": 5.99
+          "reach": 1,
+          "totalTimeWatched": 24.9,
+          "averageTimeWatched": 6
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z"
+        "metricsAt": "2026-12-12T08:42:14.287Z"
       },
       {
         "service": "instagram",
@@ -202,15 +202,15 @@
         "metrics": {
           "reactions": 3,
           "comments": 0,
-          "engagementRate": 5.6,
-          "views": 145,
-          "shares": 1,
+          "engagementRate": 5.1,
+          "views": 179,
+          "shares": 2,
           "saves": 3,
-          "totalTimeWatched": 17.3,
-          "averageTimeWatched": 7.81,
-          "reach": 125
+          "totalTimeWatched": 22.87,
+          "averageTimeWatched": 8.32,
+          "reach": 157
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z"
+        "metricsAt": "2026-12-12T08:42:14.287Z"
       },
       {
         "service": "youtube",
@@ -221,10 +221,10 @@
         "metrics": {
           "reactions": 1,
           "comments": 0,
-          "engagementRate": 1.64,
-          "views": 61
+          "engagementRate": 1.3,
+          "views": 77
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z",
+        "metricsAt": "2026-12-12T08:42:14.287Z",
         "sentAt": "2026-12-10T19:02:59.328Z",
         "link": "https://www.youtube.com/shorts/FOiqk1RAPK0"
       }

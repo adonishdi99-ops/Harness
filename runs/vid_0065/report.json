@@ -218,16 +218,16 @@
         "status": "sent",
         "dueAt": "2026-12-11T02:55:02.160Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 13,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0,
-          "shares": 0,
+          "engagementRate": 8.28,
+          "views": 169,
+          "shares": 1,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 26.38,
+          "averageTimeWatched": 7.84
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z",
+        "metricsAt": "2026-12-12T08:42:14.287Z",
         "sentAt": "2026-12-11T02:56:45.902Z",
         "link": "https://tiktok.com/@kobiexplains/video/7717874586821381382"
       },
@@ -240,17 +240,17 @@
         "sentAt": "2026-12-11T02:58:24.641Z",
         "link": "https://www.instagram.com/reel/DgytKt5sDOj/",
         "metrics": {
-          "reactions": 0,
+          "reactions": 1,
           "comments": 0,
-          "engagementRate": 4.31,
-          "views": 127,
-          "shares": 5,
+          "engagementRate": 5.93,
+          "views": 129,
+          "shares": 6,
           "saves": 0,
-          "totalTimeWatched": 13.61,
-          "averageTimeWatched": 6.86,
-          "reach": 116
+          "totalTimeWatched": 13.97,
+          "averageTimeWatched": 6.87,
+          "reach": 118
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z"
+        "metricsAt": "2026-12-12T08:42:14.287Z"
       },
       {
         "service": "youtube",
@@ -259,12 +259,12 @@
         "status": "sent",
         "dueAt": "2026-12-11T02:55:40.673Z",
         "metrics": {
-          "reactions": 2,
+          "reactions": 5,
           "comments": 0,
-          "engagementRate": 0.91,
-          "views": 219
+          "engagementRate": 1.52,
+          "views": 330
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z",
+        "metricsAt": "2026-12-12T08:42:14.287Z",
         "sentAt": "2026-12-11T02:55:42.444Z",
         "link": "https://www.youtube.com/shorts/1nqI57oH8c0"
       }

@@ -289,43 +289,65 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b1a463c263843d08b457560",
-        "status": "scheduled",
+        "status": "sent",
         "dueAt": "2026-12-11T19:00:00.000Z",
         "metrics": {
-          "reactions": 0,
+          "reactions": 6,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0,
+          "engagementRate": 10.34,
+          "views": 58,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 8.53,
+          "averageTimeWatched": 8.69
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z"
+        "metricsAt": "2026-12-12T08:42:14.287Z",
+        "sentAt": "2026-12-11T19:04:36.864Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7718124203177807124"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b1a463c263843d08b457561",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-11T19:00:00.000Z",
+        "sentAt": "2026-12-11T19:04:41.165Z",
+        "link": "https://www.instagram.com/reel/Dg0b8k_JTDs/",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 1.94,
+          "views": 125,
+          "shares": 2,
+          "saves": 0,
+          "totalTimeWatched": 12.7,
+          "averageTimeWatched": 6.8,
+          "reach": 103
+        },
+        "metricsAt": "2026-12-12T08:42:14.287Z"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1a463c563a660e27a10724",
-        "status": "scheduled",
-        "dueAt": "2026-12-11T19:00:00.000Z",
+        "status": "error",
+        "dueAt": "2026-12-12T02:00:19.576Z",
         "metrics": {
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-11T15:43:25.531Z"
+        "metricsAt": "2026-12-12T08:42:14.287Z",
+        "error": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0063-DYxdiqnI6B76ZIYpkLy3Rhj2AuGWed.mp4",
-    "notified": []
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:error"
+    ],
+    "blobDeleted": true
   }
 }

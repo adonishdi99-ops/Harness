@@ -45,93 +45,29 @@
     {
       "url": "https://github.com/gary23w/f-ck_data_brokers",
       "id": "opt-out-data-brokers-script",
-      "status": "proposed",
-      "at": "2026-12-09T22:25:33.894Z"
+      "status": "added",
+      "at": "2026-12-13T05:44:44.605Z"
     },
     {
       "url": "https://github.com/SemyonSinchenko/sem-skills",
       "id": "guide-me-skill-manual-work",
-      "status": "proposed",
-      "at": "2026-12-09T22:25:33.894Z"
+      "status": "added",
+      "at": "2026-12-13T05:44:44.605Z"
     },
     {
       "url": "https://github.com/MaryCache/imozuru",
       "id": "imozuru-research-skill",
-      "status": "proposed",
-      "at": "2026-12-12T23:04:54.317Z"
+      "status": "added",
+      "at": "2026-12-13T05:44:44.605Z"
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-345",
       "id": "resume-claude-workflows",
-      "status": "proposed",
-      "at": "2026-12-12T23:04:54.317Z"
+      "status": "added",
+      "at": "2026-12-13T05:44:44.605Z"
     }
   ],
   "lastScoutAt": "2026-12-12T23:04:54.317Z",
   "lastChangelogVersion": "2.1.346",
-  "batch": {
-    "at": "2026-12-12T23:04:54.317Z",
-    "ideas": [
-      {
-        "n": 1,
-        "id": "opt-out-data-brokers-script",
-        "title": "Remove your data from brokers with one script",
-        "angle": "Run this MIT-licensed Python script to send opt-out and deletion requests to data brokers on your behalf. It is a free, open-source tool that handles the process for you.",
-        "pillar": "free-tools",
-        "list": false,
-        "save": 5,
-        "why": "Concrete privacy action for solo devs; fits 'free-tools' pillar which is low on topics.",
-        "url": "https://github.com/gary23w/f-ck_data_brokers"
-      },
-      {
-        "n": 2,
-        "id": "guide-me-skill-manual-work",
-        "title": "Use GuideMe to keep 10-20% of code manual",
-        "angle": "Install this GPL-3.0 skill to force your AI harness to analyze problems you solve by hand. It helps you maintain codebase ownership while keeping AI speed, acting like onboarding a new engineer.",
-        "pillar": "ai-workflow",
-        "list": false,
-        "save": 4,
-        "why": "Answers S8 'fix your vibe-coded brain' with a specific workflow tool to prevent skill atrophy.",
-        "url": "https://github.com/SemyonSinchenko/sem-skills"
-      },
-      {
-        "n": 3,
-        "id": "imozuru-research-skill",
-        "title": "Imozuru: Claude skill for deep research",
-        "angle": "Install the imozuru skill to make Claude dig into topics until it finds original sources. It creates a report and dashboard, and works with Claude Code, Codex, and Antigravity.",
-        "pillar": "skills-plugins",
-        "list": false,
-        "save": 5,
-        "why": "S3 shows high demand for this specific skill; it solves the 'AI hallucination' problem by forcing source verification.",
-        "url": "https://github.com/MaryCache/imozuru"
-      },
-      {
-        "n": 4,
-        "id": "resume-claude-workflows",
-        "title": "Resume failed Claude workflows with one key",
-        "angle": "If a Claude Code workflow fails or you stop it, press 'p' in /workflows to resume it. Finished agents don't run again, saving you time and tokens.",
-        "pillar": "ai-workflow",
-        "list": false,
-        "save": 4,
-        "why": "Practical workflow fix for a common pain point (long-running tasks failing); directly actionable today.",
-        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-345"
-      }
-    ],
-    "asked": [
-      {
-        "title": "Seriously, Watch This Before You Design Anything With Claude Again",
-        "where": "YouTube (Chase AI)",
-        "engagement": "251,799 views",
-        "url": "https://www.youtube.com/watch?v=N-vO8lhdxS4",
-        "note": "How to stop Claude from generating 'sloppy' or generic designs; likely needs a design-specific skill or prompt structure."
-      },
-      {
-        "title": "The Secret Workflow That Makes Claude a 3D Genius",
-        "where": "YouTube (Chase AI)",
-        "engagement": "137,492 views",
-        "url": "https://www.youtube.com/watch?v=H5YzNSF2j0U",
-        "note": "Specific workflow for 3D generation with Claude; current candidates don't cover 3D assets."
-      }
-    ]
-  }
+  "batch": null
 }

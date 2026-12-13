@@ -191,3 +191,35 @@ test("two-parters: nothing posts until both parts are approved; then Part 1 firs
   const titles = (b.created as any[]).filter((i) => i.metadata?.youtube).map((i) => i.metadata.youtube.title);
   assert.deepEqual(titles, ["Stop wasting Claude tokens (Part 1)", "Stop wasting Claude tokens (Part 2)"]);
 });
+
+test("YouTube spacing: never 3 YouTube posts within 24 h 30 min (Buffer free plan: 2 per 24 h)", async () => {
+  const { youtubeSlot, YT_GAP_MS } = await import("../src/harness/publish.ts");
+  const H = 3600000, T = (s: string) => Date.parse(s);
+  // the 13 Dec failure: sent 12 Dec 00:01 and 19:05, then 13 Dec 00:00 asked for → moved to 24.5 h after 00:01
+  assert.equal(new Date(youtubeSlot(T("2026-12-13T00:00:00Z"), [T("2026-12-12T00:01:45Z"), T("2026-12-12T19:05:03Z")])).toISOString(), "2026-12-13T00:31:45.000Z");
+  // room already: the shared slot is kept
+  assert.equal(youtubeSlot(T("2026-12-15T19:00:00Z"), [T("2026-12-14T16:45:00Z"), T("2026-12-14T20:30:00Z")]), T("2026-12-15T19:00:00Z") > T("2026-12-14T16:45:00Z") + YT_GAP_MS ? T("2026-12-15T19:00:00Z") : NaN);
+  // a later post already queued counts too: t must not make a triple with posts after it
+  const later = [T("2026-12-20T10:00:00Z"), T("2026-12-20T20:00:00Z")];
+  const t = youtubeSlot(T("2026-12-20T00:00:00Z"), later);
+  const all = [...later, t].sort((a, b) => a - b);
+  assert.ok(all[2] - all[0] >= YT_GAP_MS);
+  // an old clash between other posts doesn't block the search
+  assert.equal(youtubeSlot(T("2026-12-25T19:00:00Z"), [T("2026-12-20T01:00:00Z"), T("2026-12-20T02:00:00Z"), T("2026-12-20T03:00:00Z")]), T("2026-12-25T19:00:00Z"));
+  assert.ok(24 * H < YT_GAP_MS);
+});
+
+test("publish: YouTube moves off the shared slot when it would be a third YouTube post in 24 h (live Buffer times win)", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  // two YouTube posts from other videos: the report says one is far away, but it was moved by hand in Buffer
+  mkdirSync(join(dir, "runs/vid_0007"), { recursive: true });
+  writeFileSync(join(dir, "runs/vid_0007/report.json"), JSON.stringify({ id: "vid_0007", publish: { at: "", posts: [
+    { service: "youtube", postId: "y1", status: "sent", sentAt: "2026-11-30T00:05:00.000Z" },
+    { service: "youtube", postId: "y2", status: "scheduled", dueAt: "2026-12-05T00:00:00.000Z" }] } }));
+  const b = fakeBuffer({ posts: { y1: { id: "y1", status: "sent", sentAt: "2026-11-30T00:05:00.000Z" }, y2: { id: "y2", status: "scheduled", dueAt: "2026-11-30T12:00:00.000Z" } } });
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: b.f, now: NOW });
+  const by = (c: string) => (b.created.find((x: any) => x.channelId === c) as any).dueAt;
+  assert.equal(by("c-tt"), "2026-12-01T00:00:00.000Z", "TikTok keeps 19:00 New York");
+  assert.equal(by("c-ig"), "2026-12-01T00:00:00.000Z");
+  assert.equal(by("c-yt"), "2026-12-01T00:35:00.000Z", "YouTube waits until 24.5 h after the post two back");
+});

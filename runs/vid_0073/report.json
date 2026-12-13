@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-13T06:56:45.001Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "opt-out-data-brokers-script",
     "title": "Remove your data from brokers with one script",
@@ -330,5 +330,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjVCMjBDOEU1M0RFRjdDRTI5RgA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkYxNTUyOTlCOEM2MjU2MzhFQwA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-13T07:15:08.276Z"
+  }
 }

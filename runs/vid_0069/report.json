@@ -350,7 +350,7 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "metricsAt": "2026-12-13T04:52:29.819Z"
+        "metricsAt": "2026-12-13T08:42:08.359Z"
       },
       {
         "service": "instagram",
@@ -364,14 +364,14 @@
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1d056be4127730e14d3b4c",
         "status": "scheduled",
-        "dueAt": "2026-12-13T19:00:00.000Z",
+        "dueAt": "2026-12-13T19:45:00.000Z",
         "metrics": {
           "reactions": 0,
           "comments": 0,
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-13T04:52:29.819Z"
+        "metricsAt": "2026-12-13T08:42:08.359Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0069-3mRiqmWB9p1zpU32K6RzKYzVBsuEBR.mp4",

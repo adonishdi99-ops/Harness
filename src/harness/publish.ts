@@ -77,6 +77,46 @@ function takenSlots(store: Store, exceptRunId: string): Set<number> {
   return taken;
 }
 
+/**
+ * YouTube spacing (13 Dec): Buffer's free plan lets a YouTube channel take only 2 posts per 24 hours, counted from
+ * when posts really go out (a few minutes after their time). The shared 19:00 / 00:00 UTC slots put a third YouTube
+ * post inside 24 h every other day, and Buffer refused it ("daily posting limit reached"). So YouTube gets its own
+ * time: the first one at or after the shared slot where no 3 YouTube posts fall within YT_GAP_MS (24 h + 30 min margin).
+ */
+export const YT_GAP_MS = 24.5 * 3600000;
+export function youtubeSlot(base: number, others: number[], gap = YT_GAP_MS): number {
+  // only the triples that include t: an old clash among other posts must not block every time
+  const ok = (t: number) => {
+    const all = [...others, t].sort((a, b) => a - b), k = all.indexOf(t);
+    for (let i = Math.max(0, k - 2); i <= k && i + 2 < all.length; i++) if (all[i + 2] - all[i] < gap) return false;
+    return true;
+  };
+  const candidates = [base, ...others.map((o) => o + gap)].filter((t) => t >= base).sort((a, b) => a - b);
+  for (const t of candidates) if (ok(t)) return t;
+  return Math.max(base, ...others) + gap; // never reached: the last candidate always fits
+}
+
+/** Other videos' YouTube posts (sent or still waiting, not failed), read live from Buffer when possible, since a
+ *  time moved by hand in Buffer isn't in the report until the next status check. Only the last 3 days matter. */
+async function youtubeTimes(store: Store, exceptRunId: string, now: Date, o: { key: string; fetchImpl?: FetchLike }): Promise<number[]> {
+  let ids: string[] = [];
+  try { ids = readdirSync(store.p("runs")).filter((n) => /^vid_\d+$/.test(n) && n !== exceptRunId); } catch { return []; }
+  const since = now.getTime() - 3 * 86400000, out: number[] = [];
+  for (const id of ids) {
+    let r: { publish?: PublishState };
+    try { r = store.readJson<{ publish?: PublishState }>(`runs/${id}/report.json`); } catch { continue; }
+    for (const p of r.publish?.posts ?? []) {
+      if (p.service !== "youtube" || !p.postId) continue;
+      const known = Date.parse(p.sentAt ?? p.dueAt ?? "");
+      if (!(known >= since)) continue; // long gone
+      let status = p.status, t = known;
+      try { const b = await getPost(p.postId, o); if (b) { status = b.status; t = Date.parse(b.sentAt ?? b.dueAt ?? "") || t; } } catch { /* keep what the report says */ }
+      if (status !== "error" && t >= since) out.push(t);
+    }
+  }
+  return out;
+}
+
 const FINAL = new Set(["sent", "error", "no-channel", "failed-to-queue"]);
 const METRICS_DAYS = 30;
 
@@ -142,7 +182,7 @@ export async function publishRun(opts: {
   let dueAt: string | undefined;
   if (cfg.slots?.length) {
     const tz = cfg.audienceTimezone ?? "America/New_York";
-    const have = state.posts.find((p) => p.postId && p.dueAt && Date.parse(p.dueAt) > now.getTime() + 10 * 60000)?.dueAt;
+    const have = state.posts.find((p) => p.service !== "youtube" && p.postId && p.dueAt && Date.parse(p.dueAt) > now.getTime() + 10 * 60000)?.dueAt;
     dueAt = have ?? nextSlot(now, tz, cfg.slots, takenSlots(store, opts.runId), after).toISOString();
   }
   const o = { key, fetchImpl: opts.fetchImpl };
@@ -153,11 +193,14 @@ export async function publishRun(opts: {
     state.posts = state.posts.filter((p) => p.service !== service); // drop an earlier failed try
     const ch = chans.find((c) => c.service === service && !c.isDisconnected && !c.isLocked);
     if (!ch) { state.posts.push({ service, status: "no-channel", error: `no connected ${service} channel in Buffer` }); continue; }
+    // YouTube: its own time when the shared one would be a third YouTube post within 24 h (Buffer free-plan limit)
+    let due = dueAt;
+    if (service === "youtube" && dueAt) due = new Date(youtubeSlot(Date.parse(dueAt), await youtubeTimes(store, opts.runId, now, o))).toISOString();
     try {
-      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl, dueAt, titleSuffix), o);
+      const r = await createPost(postInput(service, ch.id, draft, state.blobUrl, due, titleSuffix), o);
       if (r.post) state.posts.push({ service, channelId: ch.id, postId: r.post.id, status: r.post.status,
         // Buffer's answer if it gives one, otherwise the time we asked for
-        dueAt: r.post.dueAt ?? dueAt,
+        dueAt: r.post.dueAt ?? due,
         // Buffer: "a paused queue means scheduled posts won't be published" (custom-time posts included)
         ...(ch.isQueuePaused ? { error: "this channel's Buffer queue is paused: it won't go out until you resume it" } : {}) });
       else state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: r.error });

@@ -644,6 +644,15 @@
       "at": "2026-12-13T06:56:45.001Z",
       "status": "approved",
       "pillar": "free-tools"
+    },
+    {
+      "id": "claude-md-short",
+      "title": "Your CLAUDE.md is too long",
+      "kind": "evergreen",
+      "runId": "vid_0074",
+      "at": "2026-12-13T16:02:14.219Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
     }
   ]
 }

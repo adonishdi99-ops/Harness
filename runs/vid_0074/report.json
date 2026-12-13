@@ -1,0 +1,234 @@
+{
+  "id": "vid_0074",
+  "briefId": "claude-md-short",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-13T16:02:14.219Z",
+  "status": "failed",
+  "topic": {
+    "id": "claude-md-short",
+    "title": "Your CLAUDE.md is too long",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+      "title": "Your CLAUDE.md is too long",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49131346281",
+  "editOf": {
+    "runId": "vid_0071",
+    "note": "Show the command on screen at the end. Split the last beat in two, keeping every spoken word exactly the same: the sentence 'You can also run slash doctor prompt audit to find outdated instructions.' gets a terminal card showing $ /doctor prompt-audit (the real command, with a hyphen), and 'What's bloating your config?' stays the last beat as the comment cta. Change nothing else.",
+    "voiceReused": true
+  },
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/doctor",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      },
+      {
+        "cmd": "/doctor prompt-audit",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Every single line in CLAUDE.md gets loaded into every session",
+        "verdict": "supported",
+        "why": "Source states: 'Claude Code loads CLAUDE.md into every session, which means every line in it takes a little of Claude's attention on every task, whether it's relevant or not.'"
+      },
+      {
+        "claim": "Long rules waste attention when fixing a simple bug",
+        "verdict": "supported",
+        "why": "Source states every line takes attention on every task whether relevant or not, implying wasted attention on unrelated tasks."
+      },
+      {
+        "claim": "Keep only what Claude can't figure out from code: test commands, misleading spots, team decisions",
+        "verdict": "supported",
+        "why": "Source lists exactly these categories: test/typecheck/lint commands, misleading patterns, decisions not in repo, things corrected twice."
+      },
+      {
+        "claim": "Test and lint commands, misleading patterns, unwritten team rules belong in CLAUDE.md; what code already shows does not",
+        "verdict": "supported",
+        "why": "Source explicitly lists the first three as what to keep and implies the fourth should be removed."
+      },
+      {
+        "claim": "Run /doctor to trim CLAUDE.md; it spots rules Claude can already work out from the repository",
+        "verdict": "supported",
+        "why": "Source: '/doctor suggests cuts for anything Claude can already work out from the code.'"
+      },
+      {
+        "claim": "The command sequence 'claude' then '/doctor' runs the doctor command in a session",
+        "verdict": "supported",
+        "why": "Source documents /doctor as a slash command available in a Claude Code session."
+      },
+      {
+        "claim": "Run /doctor prompt-audit to find outdated instructions",
+        "verdict": "supported",
+        "why": "Source: '/doctor prompt-audit flags instructions that were written for older models, point at files that no longer exist, or contradict each other.'"
+      },
+      {
+        "claim": "The command '/doctor prompt-audit' runs the prompt audit",
+        "verdict": "supported",
+        "why": "Source documents /doctor prompt-audit as a valid slash command."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.8,
+    "transcriptMatch": 0.954,
+    "transcript": "If your clod.md file keeps growing, clod code loses focus. Every single line in that file gets loaded into every session. That means long rules waste attention when you're just fixing a simple bug. Keep only what clod can't figure out from your code. Test commands, misleading spots, and team decisions. To trim it, run slash doctor inside your session. It spots rules clod can already work out from your repository. You can also run slash doctor slash prompt audit to find outdated instructions. What's bloating your config?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 6 is on screen 1.5 s (min 1.5 s: merge it or say more)"
+      ]
+    }
+  ],
+  "warnings": [],
+  "files": [],
+  "failure": "checks failed: E6 beat 6 is on screen 1.5 s (min 1.5 s: merge it or say more)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_294c6397e4d0272355cf1516"
+  ]
+}

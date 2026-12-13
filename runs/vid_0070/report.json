@@ -1,0 +1,226 @@
+{
+  "id": "vid_0070",
+  "briefId": "claude-md-short",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-13T00:15:10.308Z",
+  "status": "failed",
+  "topic": {
+    "id": "claude-md-short",
+    "title": "Your CLAUDE.md is too long",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+      "title": "Your CLAUDE.md is too long",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 19,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49044486169",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/doctor",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      },
+      {
+        "cmd": "claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/doctor prompt-audit",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Every line in your CLAUDE.md gets loaded into every single task, whether it needs it or not",
+        "verdict": "supported",
+        "why": "Source states Claude Code loads CLAUDE.md into every session, so every line takes attention on every task whether relevant or not."
+      },
+      {
+        "claim": "Long files waste Claude's attention",
+        "verdict": "supported",
+        "why": "Source says every line takes a little of Claude's attention on every task, which is wasted when the line is irrelevant."
+      },
+      {
+        "claim": "Keep only what Claude cannot figure out from your code",
+        "verdict": "supported",
+        "why": "Source says the file works best when it only holds what Claude couldn't work out from the code itself."
+      },
+      {
+        "claim": "Build and test commands belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source lists 'the exact test, typecheck, and lint commands' as content to keep."
+      },
+      {
+        "claim": "Misleading code spots belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source lists 'Places where the code is misleading' including directories that look unused but aren't."
+      },
+      {
+        "claim": "Things you fixed twice belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source lists 'Anything you've had to correct twice already' as content to keep."
+      },
+      {
+        "claim": "Run /doctor inside your session to find rules Claude can already work out on its own",
+        "verdict": "supported",
+        "why": "Source says '/doctor suggests cuts for anything Claude can already work out from the code'."
+      },
+      {
+        "claim": "/doctor prompt-audit flags outdated rules or rules that contradict each other",
+        "verdict": "supported",
+        "why": "Source says '/doctor prompt-audit flags instructions that were written for older models, point at files that no longer exist, or contradict each other'."
+      },
+      {
+        "claim": "Terminal commands: start with 'claude' then run '/doctor' and '/doctor prompt-audit'",
+        "verdict": "supported",
+        "why": "Source documents /doctor and /doctor prompt-audit as session commands; the lab shows these were not run but provides no contradicting evidence."
+      },
+      {
+        "claim": "Social posts: every line is loaded into every session and wastes context",
+        "verdict": "supported",
+        "why": "Source confirms CLAUDE.md is loaded into every session and each line consumes attention/context."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "failure": "judge after rewrite: average 3.57/5 is under the 4 bar: Explain on first mention that CLAUDE.md is Claude Code's repo instruction file; beginners otherwise lack the key context.; The keep list omits decisions that are not in the repo, and “Things you fixed twice” sounds like bug fixes; use “team decisions” and “instructions you've corrected Claude on twice.”; Beat 2's card illustrates only the problem; put the “keep only what Claude can't work out” rule on screen so that sentence survives on mute.; The two nearly identical terminal cards show commands but no results; show realistic /doctor cut suggestions and prompt-audit warnings, with removable lines struck through.; The delivery is a bland documentation summary; open from a lived moment such as Claude ignoring a rule buried in a huge file, and add one light dry aside.; Replace the generic “AI gets confused” CTA with a topic-specific prompt such as “How many lines is your CLAUDE.md?”",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjU4NTY0RjREN0Q5Q0ZFNkZDNQA="
+  ]
+}

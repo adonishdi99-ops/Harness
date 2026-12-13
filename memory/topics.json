@@ -635,6 +635,15 @@
       "at": "2026-12-13T05:42:03.615Z",
       "status": "failed",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "opt-out-data-brokers-script",
+      "title": "Remove your data from brokers with one script",
+      "kind": "evergreen",
+      "runId": "vid_0073",
+      "at": "2026-12-13T06:56:45.001Z",
+      "status": "awaiting-review",
+      "pillar": "free-tools"
     }
   ]
 }

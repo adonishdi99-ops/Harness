@@ -1,0 +1,334 @@
+{
+  "id": "vid_0073",
+  "briefId": "opt-out-data-brokers-script",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-13T06:56:45.001Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "opt-out-data-brokers-script",
+    "title": "Remove your data from brokers with one script",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "title": "Remove your data from brokers with one script",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/gary23w/f-ck_data_brokers",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 15,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'f238fb4a-8a45-473f-a81f-b7d30f56e2b0': DEGRADED function cann"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 400 {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 'f238fb4a-8a45-473f-a81f-b7d30f56e2b0': DEGRADED function cann"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49079115641",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "The script is MIT licensed",
+        "verdict": "supported",
+        "why": "The repository licence is listed as MIT in the source."
+      },
+      {
+        "claim": "The script is free",
+        "verdict": "supported",
+        "why": "The README describes the tool as free and open source."
+      },
+      {
+        "claim": "The script is open‑source",
+        "verdict": "supported",
+        "why": "The source code is publicly available on GitHub and the README calls it open‑source."
+      },
+      {
+        "claim": "The script runs locally on your computer",
+        "verdict": "supported",
+        "why": "The README states it runs on your computer and keeps your details on your computer."
+      },
+      {
+        "claim": "Your details stay with you (no data leaves your machine)",
+        "verdict": "supported",
+        "why": "The description says it runs locally and keeps your details on your computer."
+      },
+      {
+        "claim": "Running `python fuck_data_brokers.py` executes the tool",
+        "verdict": "supported",
+        "why": "The usage instructions in the README show `python fuck_data_brokers.py` as the command to start the script."
+      },
+      {
+        "claim": "The script writes letters for hundreds of companies",
+        "verdict": "supported",
+        "why": "The README notes it works with nearly 900 companies, i.e., hundreds."
+      },
+      {
+        "claim": "The script gets the list of data brokers",
+        "verdict": "supported",
+        "why": "The README says it gets the list of registered data brokers (600+)."
+      },
+      {
+        "claim": "The script writes legal deletion letters",
+        "verdict": "supported",
+        "why": "The README describes writing real legal deletion and opt‑out letters."
+      },
+      {
+        "claim": "The script can send letters from your email",
+        "verdict": "supported",
+        "why": "The README explains it can send through your own mailbox (Gmail, Outlook, Yahoo, iCloud) using an app password."
+      },
+      {
+        "claim": "The script can chase quiet brokers",
+        "verdict": "supported",
+        "why": "The README lists a “Chase the quiet ones” feature."
+      },
+      {
+        "claim": "The tool never sends your ID (it refuses ID requests)",
+        "verdict": "supported",
+        "why": "The “What it will never do” section explicitly says it will not send your ID."
+      },
+      {
+        "claim": "The tool handles broker excuses (reads replies and advises)",
+        "verdict": "supported",
+        "why": "The README says it reads what brokers write back, tells you the excuse, and suggests answers."
+      },
+      {
+        "claim": "The tool requires no AI",
+        "verdict": "supported",
+        "why": "The README states “No AI required.”"
+      },
+      {
+        "claim": "The tool requires no subscription",
+        "verdict": "supported",
+        "why": "The README emphasizes the tool is free and has no subscription."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: no chapter on the hook (the tracker shows only dots there)",
+          "E2: beat 1: key \"data brokers\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"sell it\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"everything\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"one Python script\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"deletion requests\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"stays with you\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"legal letters\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"handle excuses\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"just refuse\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"Save this\" is not a word in its \"say\" line",
+          "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 126 spoken words (allowed 75–125)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E2: beat 1: no chapter on the hook (the tracker shows only dots there)",
+          "E2: beat 1: key \"Data brokers\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"sell it\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"Python script\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"deletion requests\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"stay with you\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"legal letters\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"handle their excuses\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"just refuse\" is not a word in its \"say\" line",
+          "E2: beat 7: key \"Save this\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 4,
+      "save": 5
+    },
+    "issues": [
+      "Hook card is text-only; add a visual (e.g., '1000×' badge or broker logos) to stop the scroll faster.",
+      "Steps card (beat 5) is static; add a 'then' with chips or staggered items so it changes while Kobi talks.",
+      "Script name 'fuck_data_brokers.py' only appears in code card; say it once in voice for searchability."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.36,
+    "transcriptMatch": 0.99,
+    "transcript": "Data brokers have ramped up production almost a thousand times since GPT-4. They are collecting everything about you. They collect your name and address and then sell it to anyone with a credit card. But you can fight back with a Python script that sends legal requests on your behalf. It is free, open source, and runs locally. Your details stay with you. The script writes letters for hundreds of companies and even helps you handle their excuses. If a broker asks for your ID, just refuse. Do not give a seller of personal data even more of it. Save this for your next privacy cleanup."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0073/video.mp4",
+    "runs/vid_0073/preview.mp4",
+    "runs/vid_0073/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjVCMjBDOEU1M0RFRjdDRTI5RgA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkYxNTUyOTlCOEM2MjU2MzhFQwA="
+  ]
+}

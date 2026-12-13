@@ -36,6 +36,8 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - read-the-diff | Read what your AI changed | Accepting AI edits blindly breaks things you didn't touch; review the diff before you accept it. | https://git-scm.com/docs/git-diff
 - ai-code-review | Ask your AI to review its own code | A second prompt that asks for bugs and security issues catches a lot. | https://code.claude.com/docs/en/common-workflows.md
 - agent-autoloop-background | Let your CLI agent work in the background | Agent Autoloop runs a command-line agent on your own Windows, Mac or Linux machine, follows tasks through, and sends you a card only when it needs a decision. | https://github.com/KKKKhazix/agent-autoloop
+- guide-me-skill-manual-work | Use GuideMe to keep 10-20% of code manual | Install this GPL-3.0 skill to force your AI harness to analyze problems you solve by hand. It helps you maintain codebase ownership while keeping AI speed, acting like onboarding a new engineer. | https://github.com/SemyonSinchenko/sem-skills
+- resume-claude-workflows | Resume failed Claude workflows with one key | If a Claude Code workflow fails or you stop it, press 'p' in /workflows to resume it. Finished agents don't run again, saving you time and tokens. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-345
 
 ## pillar: design
 > Making sites look designed, not AI-made: typography, colour, layout, accessibility, design skills.
@@ -50,6 +52,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 ## pillar: free-tools
 > Free or open-source alternatives to paid tools (run locally or self-hosted), with their real licence limits.
 - free-voice-ai | Free alternatives to ElevenLabs | Free voice tools that run on your own machine: VoiceStudio, Kokoro and Piper. For each: what it does and its licence, and say plainly when model weights are non-commercial so nobody uses them for client work by mistake. | https://github.com/debpalash/VoiceStudio https://huggingface.co/hexgrad/Kokoro-82M/raw/main/README.md https://github.com/OHF-Voice/piper1-gpl | list
+- opt-out-data-brokers-script | Remove your data from brokers with one script | Run this MIT-licensed Python script to send opt-out and deletion requests to data brokers on your behalf. It is a free, open-source tool that handles the process for you. | https://github.com/gary23w/f-ck_data_brokers
 
 ## pillar: skills-plugins
 > Claude skills, plugins, MCP servers and new Claude Code features: what each makes Claude do instead.
@@ -62,6 +65,7 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - plugin-marketplaces | Where to find Claude Code plugins | Marketplaces are catalogs of plugins; the official one and how to browse and install from it. | https://code.claude.com/docs/en/discover-plugins.md
 - matt-pocock-agent-skills | Matt Pocock's agent skills for real engineering | Install Matt Pocock's MIT-licensed skills from his GitHub repo. They are small, composable, and designed for real engineering workflows rather than vibe coding, working with any model. | https://github.com/mattpocock/skills
 - claude-code-git-plugin-install | Install Claude Code plugins directly from Git URLs | Claude Code 2.1.337 adds `/plugin install` in the terminal. You can paste a `git@`, `https://`, or `owner/repo` address to install a plugin and use it immediately without manual setup steps. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337
+- imozuru-research-skill | Imozuru: Claude skill for deep research | Install the imozuru skill to make Claude dig into topics until it finds original sources. It creates a report and dashboard, and works with Claude Code, Codex, and Antigravity. | https://github.com/MaryCache/imozuru
 
 ## pillar: after-launch
 > What people forget after shipping: privacy policy, legal pages, security contact, bills, backups, monitoring.

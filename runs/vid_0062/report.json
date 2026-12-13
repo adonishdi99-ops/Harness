@@ -232,7 +232,7 @@
           "totalTimeWatched": 28.9,
           "averageTimeWatched": 7.51
         },
-        "metricsAt": "2026-12-13T08:42:08.359Z"
+        "metricsAt": "2026-12-13T13:28:30.336Z"
       },
       {
         "service": "instagram",
@@ -244,16 +244,16 @@
         "link": "https://www.instagram.com/reel/DgyZTZZB8Mt/",
         "metrics": {
           "reactions": 35,
-          "comments": 5,
-          "engagementRate": 10.89,
-          "views": 1363,
+          "comments": 6,
+          "engagementRate": 10.96,
+          "views": 1369,
           "shares": 14,
           "saves": 72,
-          "totalTimeWatched": 256.97,
-          "averageTimeWatched": 12.85,
-          "reach": 1166
+          "totalTimeWatched": 258.67,
+          "averageTimeWatched": 12.89,
+          "reach": 1168
         },
-        "metricsAt": "2026-12-13T08:42:08.359Z"
+        "metricsAt": "2026-12-13T13:28:30.336Z"
       },
       {
         "service": "youtube",
@@ -262,12 +262,12 @@
         "status": "sent",
         "dueAt": "2026-12-11T00:00:00.000Z",
         "metrics": {
-          "reactions": 1,
+          "reactions": 3,
           "comments": 0,
-          "engagementRate": 0.44,
-          "views": 229
+          "engagementRate": 1.2,
+          "views": 250
         },
-        "metricsAt": "2026-12-13T08:42:08.359Z",
+        "metricsAt": "2026-12-13T13:28:30.336Z",
         "sentAt": "2026-12-11T00:01:37.092Z",
         "link": "https://www.youtube.com/shorts/GYfdEJm8BWY"
       }

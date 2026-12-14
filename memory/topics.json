@@ -653,6 +653,15 @@
       "at": "2026-12-13T16:02:14.219Z",
       "status": "failed",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "error-messages",
+      "title": "Your error messages talk too much",
+      "kind": "evergreen",
+      "runId": "vid_0075",
+      "at": "2026-12-13T23:55:24.117Z",
+      "status": "awaiting-review",
+      "pillar": "ship-safe"
     }
   ]
 }

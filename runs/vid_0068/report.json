@@ -321,16 +321,16 @@
         "status": "sent",
         "dueAt": "2026-12-13T00:00:00.000Z",
         "metrics": {
-          "reactions": 1,
+          "reactions": 12,
           "comments": 0,
-          "engagementRate": 33.33,
-          "views": 3,
+          "engagementRate": 5.85,
+          "views": 205,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 0,
-          "averageTimeWatched": 0
+          "totalTimeWatched": 14.35,
+          "averageTimeWatched": 5.26
         },
-        "metricsAt": "2026-12-13T22:11:59.344Z",
+        "metricsAt": "2026-12-14T08:42:07.841Z",
         "sentAt": "2026-12-13T00:02:55.611Z",
         "link": "https://tiktok.com/@kobiexplains/video/7718571941644225812"
       },
@@ -353,7 +353,7 @@
           "averageTimeWatched": 7.42,
           "reach": 110
         },
-        "metricsAt": "2026-12-13T22:11:59.344Z"
+        "metricsAt": "2026-12-14T08:42:07.841Z"
       },
       {
         "service": "youtube",

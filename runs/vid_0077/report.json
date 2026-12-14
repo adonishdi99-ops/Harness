@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-14T17:21:39.102Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-md-short",
     "title": "Your CLAUDE.md is too long",
@@ -289,5 +289,10 @@
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFCRDMyOUNEQUQ4Njk3ODE5QwA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjhGNzFFRDcwMUE4NjIxQjgxNQA="
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-14T19:21:17.729Z"
+  }
 }

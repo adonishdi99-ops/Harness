@@ -1,0 +1,234 @@
+{
+  "id": "vid_0076",
+  "briefId": "claude-code-plugins",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-14T02:34:50.575Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-code-plugins",
+    "title": "Claude Code plugins, explained",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://code.claude.com/docs/en/plugins/overview.md",
+      "title": "Claude Code plugins, explained",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/plugins/overview.md",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49199222357",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "/plugin [Discover]  Installed",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "A plugin packages skills, subagents, hooks, and MCP servers into a single bundle",
+        "verdict": "supported",
+        "why": "Source: 'A Claude Code plugin is a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit.'"
+      },
+      {
+        "claim": "installs with one command",
+        "verdict": "supported",
+        "why": "Source: 'Install one to get a setup someone else built, with one command and updates from its marketplace.'"
+      },
+      {
+        "claim": "run /plugin in your terminal to try a plugin",
+        "verdict": "supported",
+        "why": "Source: 'To try a plugin now, run `/plugin` in a Claude Code terminal session...'"
+      },
+      {
+        "claim": "browse available plugins in the Discover tab",
+        "verdict": "supported",
+        "why": "Source: '...install one from the Discover tab, which lists the plugins from your marketplaces.'"
+      },
+      {
+        "claim": "terminal card shows '$ /plugin' with '[Discover] Installed' tabs",
+        "verdict": "supported",
+        "why": "Source describes the /plugin command with Discover and Installed tabs; COMMAND LAB marks this as 'not run' so provides no contrary evidence."
+      },
+      {
+        "claim": "plugins run with your full user permissions",
+        "verdict": "supported",
+        "why": "Source: 'what the plugin runs, it runs as you' and 'a plugin you install can run code with your user privileges.'"
+      },
+      {
+        "claim": "Posts: plugins bundle skills, agents/subagents, hooks, and MCP servers (or MCP tools) into one install/command",
+        "verdict": "supported",
+        "why": "Source lists skills, agents, hooks, and MCP servers as plugin components; MCP servers provide tools, so 'MCP tools' is consistent with the source description of .mcp.json adding 'an MCP server that gives Claude tools.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E11: beat 1: \"supercharge\" sounds like a chatbot; say it the way a friend would"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook card title 'Claude Code plugins explained' is generic; could promise the specific payoff (one-command bundle).",
+      "Beat 2 says 'subagents' while source uses 'agents' — keep terminology consistent with docs.",
+      "Beat 4 concept card uses tone: 'bad' which is unclear; a 'warning' tone or red accent would read better.",
+      "CTA says 'Slash plugin' but beat 3 uses '/plugin' — pick one notation for consistency."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.12,
+    "transcriptMatch": 0.978,
+    "transcript": "Tired of setting up skills and tools in Cloud Code one by one? You need Cloud Code plugins. A plugin packages skills, subagents, hooks, and MCP servers into a single bundle that installs with one command. To try one, just run slash plugin in your terminal. You can browse available plugins right in the Discover tab. Just remember, plugins run with your full user permissions. Only install plugins from sources and marketplaces you actually trust. Slash plugin to get started today. Have you tried installing a plugin yet? Tell me in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0076/video.mp4",
+    "runs/vid_0076/preview.mp4",
+    "runs/vid_0076/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkZBQTMxQjQyRUIyOTBEOTcwQwA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjlENTc4RjAzRDc4ODczOEJDMwA="
+  ]
+}

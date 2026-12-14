@@ -1,0 +1,102 @@
+{
+  "topic": "Claude Code plugins, explained",
+  "keyword": "Claude Code plugins",
+  "beats": [
+    {
+      "say": "Tired of setting up skills and tools in Claude Code one by one? You need Claude Code plugins.",
+      "card": {
+        "kind": "hook",
+        "title": "Claude Code plugins explained",
+        "kicker": "Claude Code tips"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "plugins"
+      ]
+    },
+    {
+      "say": "A plugin packages skills, subagents, hooks, and MCP servers into a single bundle that installs with one command.",
+      "card": {
+        "kind": "flow",
+        "title": "What a plugin bundles",
+        "nodes": [
+          {
+            "icon": "file",
+            "label": "skills"
+          },
+          {
+            "icon": "bot",
+            "label": "subagents"
+          },
+          {
+            "icon": "terminal",
+            "label": "hooks"
+          },
+          {
+            "icon": "server",
+            "label": "MCP servers"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "single",
+        "command"
+      ],
+      "chapter": "WHAT IT DOES"
+    },
+    {
+      "say": "To try one, just run slash plugin in your terminal. You can browse available plugins right in the Discover tab.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /plugin",
+          "  [Discover]  Installed"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "plugin",
+        "terminal"
+      ],
+      "chapter": "HOW TO GET THEM"
+    },
+    {
+      "say": "Just remember, plugins run with your full user permissions. Only install plugins from sources and marketplaces you actually trust.",
+      "card": {
+        "kind": "concept",
+        "icon": "shield",
+        "word": "TRUST",
+        "sub": "Plugins run with your permissions",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "permissions",
+        "trust"
+      ],
+      "chapter": "SECURITY",
+      "then": {
+        "stamp": "RUNS AS YOU"
+      }
+    },
+    {
+      "say": "Slash plugin to get started today. Have you tried installing a plugin yet? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Tried any Claude Code plugins?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to find and install Claude Code plugins.\nPlugins bundle skills, agents, hooks, and MCP tools into one install.\nHave you tried installing one? Tell me below 👇\n#claudecode #devtools #claudeai #vibecoding",
+    "instagram": "How to find and install Claude Code plugins.\nPlugins bundle skills, hooks, agents, and MCP servers into a single command. Always check your sources before installing.\nHave you tried installing a plugin yet? Tell me in the comments.\n#claudecode #devtools #claudeai #vibecoding",
+    "x": "Claude Code plugins bundle skills, subagents, hooks, and MCP servers in one command.\nHow to find and install them safely:\n#claudecode #devtools"
+  }
+}

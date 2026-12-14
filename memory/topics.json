@@ -662,6 +662,15 @@
       "at": "2026-12-13T23:55:24.117Z",
       "status": "awaiting-review",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "claude-code-plugins",
+      "title": "Claude Code plugins, explained",
+      "kind": "evergreen",
+      "runId": "vid_0076",
+      "at": "2026-12-14T02:34:50.575Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

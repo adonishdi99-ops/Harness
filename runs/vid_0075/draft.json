@@ -1,0 +1,121 @@
+{
+  "topic": "Your error messages talk too much",
+  "keyword": "error messages",
+  "beats": [
+    {
+      "say": "When your app crashes, raw error messages can spill your internal stack traces and server details right to the user.",
+      "card": {
+        "kind": "hook",
+        "title": "Your error messages talk too much",
+        "kicker": "Don't spill your stack"
+      },
+      "kobi": "auto",
+      "keys": [
+        "messages",
+        "stack"
+      ]
+    },
+    {
+      "say": "An unhandled exception might reveal your framework versions or site paths, giving attackers exact technical details to target.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "STACK LEAK",
+        "sub": "Exposing internal server details",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "exception",
+        "attackers"
+      ],
+      "chapter": "THE RISK"
+    },
+    {
+      "say": "Detailed SQL errors or exception reports help attackers map out injection points before they even start.",
+      "card": {
+        "kind": "verdict",
+        "title": "What raw errors leak",
+        "items": [
+          {
+            "text": "Framework versions",
+            "ok": false
+          },
+          {
+            "text": "Internal file paths",
+            "ok": false
+          },
+          {
+            "text": "Database details",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "errors",
+        "reports"
+      ]
+    },
+    {
+      "say": "Instead, catch unexpected exceptions, log the full error server side for debugging, and return a simple generic response.",
+      "card": {
+        "kind": "compare",
+        "bad": "Raw stack trace sent to client",
+        "good": "Generic error response to client",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "exceptions",
+        "server"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Set up a global error handler in your framework configuration so every unhandled crash fails safely.",
+      "card": {
+        "kind": "flow",
+        "title": "Safe error handling",
+        "nodes": [
+          {
+            "icon": "bug",
+            "label": "crash"
+          },
+          {
+            "icon": "server",
+            "label": "log on server"
+          },
+          {
+            "icon": "shield-ok",
+            "label": "generic reply"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "handler",
+        "safely"
+      ]
+    },
+    {
+      "say": "Check how your backend handles unhandled crashes, and save this for your next security review.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next security review"
+      },
+      "kobi": "auto",
+      "keys": [
+        "backend",
+        "save"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Fix raw error messages in your backend before shipping.\nUnhandled exceptions can reveal internal file paths and framework versions to attackers.\nSave this for your next security review 👇\n#webdev #softwareengineering #codingtips #errorhandling",
+    "instagram": "Fix raw error messages before they leak internal stack traces.\nLearn why raw exceptions reveal system details and how to set up a generic global error handler.\nSave this for your next security review.\n#webdev #softwareengineering #codingtips #errorhandling",
+    "x": "Raw error messages leak framework versions and stack traces to clients.\nCatch unexpected exceptions, log them server side, and return a generic response.\nSave this for your next security review:"
+  }
+}

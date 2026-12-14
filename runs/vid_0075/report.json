@@ -1,0 +1,241 @@
+{
+  "id": "vid_0075",
+  "briefId": "error-messages",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-13T23:55:24.117Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "error-messages",
+    "title": "Your error messages talk too much",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "title": "Your error messages talk too much",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49181487302",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Raw error messages can spill internal stack traces and server details to the user when an app crashes",
+        "verdict": "supported",
+        "why": "OWASP source shows a full Java stack trace rendered to the user in a 500 error, including framework versions (Struts2, Tomcat) and server details, and states unhandled errors can expose application details."
+      },
+      {
+        "claim": "An unhandled exception might reveal framework versions or site paths",
+        "verdict": "supported",
+        "why": "Source explicitly shows disclosure of Struts2 and Tomcat versions via exception and a SQL error revealing the site installation path 'D:\\app\\index_new.php on line 188'."
+      },
+      {
+        "claim": "Detailed SQL errors or exception reports help attackers map out injection points",
+        "verdict": "supported",
+        "why": "Source states error handling issues 'can also be used to identify injection points in the target's features' and provides a SQL error example described as usable to identify an injection point."
+      },
+      {
+        "claim": "Raw errors leak framework versions",
+        "verdict": "supported",
+        "why": "Source example shows 'Struts2 and Tomcat versions' disclosed via an exception rendered to the user."
+      },
+      {
+        "claim": "Raw errors leak internal file paths",
+        "verdict": "supported",
+        "why": "Source example shows the site installation path 'D:\\app\\index_new.php' disclosed in a SQL error warning."
+      },
+      {
+        "claim": "Raw errors leak database details",
+        "verdict": "supported",
+        "why": "Source shows a SQL query error (odbc_fetch_array warning) disclosed to the user, revealing database interaction details."
+      },
+      {
+        "claim": "Catch unexpected exceptions, log the full error server side, and return a generic response",
+        "verdict": "supported",
+        "why": "Source states the outcome should be 'a generic response is returned by the application but the error details are logged server side for investigation, and not returned to the user.'"
+      },
+      {
+        "claim": "Set up a global error handler in framework configuration so every unhandled crash fails safely",
+        "verdict": "supported",
+        "why": "Source shows how to 'configure a global error handler as part of your application's runtime configuration' for Java, Spring, and ASP.NET Core, causing unexpected errors to return generic responses."
+      },
+      {
+        "claim": "Flow: crash → log on server → generic reply",
+        "verdict": "supported",
+        "why": "Matches the source's target approach: log error details server side and return a generic response (e.g., RFC 7807 Problem Details) to the client."
+      },
+      {
+        "claim": "Social posts: raw error messages leak framework versions, stack traces, and internal file paths to attackers",
+        "verdict": "supported",
+        "why": "All three leak types are explicitly demonstrated in the OWASP source examples."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "mistralai/mistral-large-4-1t-a52b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"error messages\" is not a word in its \"say\" line",
+          "E2: beat 1: key \"stack traces\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"unhandled exception\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"technical details\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"SQL errors\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"injection points\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"server side\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"global error handler\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"fails safely\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"security review\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 4,
+      "cta": 4,
+      "save": 3
+    },
+    "issues": [
+      "Voice reads like a polite chatbot — no dry wit, no 'I've been there' line to make a dev smile",
+      "Beat 3 card is a plain text list; each leak type could be an icon + label for mute viewing",
+      "Save value is general — names the pattern (global error handler) but no framework-specific config snippet or RFC 7807 mention to copy today",
+      "Term 'global error handler' used in beat 5 without a one-phrase explanation for brand-new devs"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 38.52,
+    "transcriptMatch": 0.99,
+    "transcript": "When your app crashes, raw error messages can spill your internal stack traces and server details right to the user. An unhandled exception might reveal your framework versions or site paths, giving attackers exact technical details to target. Detailed SQL errors or exception reports help attackers map out injection points before they even start. Instead, catch unexpected exceptions, log the full error server side for debugging, and return a simple generic response. Set up a global error handler in your framework configuration so every unhandled crash fails safely. Check out your backend handles unhandled crashes and save this for your next security review."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0075/video.mp4",
+    "runs/vid_0075/preview.mp4",
+    "runs/vid_0075/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjVGMEUyQ0Q2REI1QUUzODQyOAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjYzQjMwQTMzNzEzNDBGMUUxNwA="
+  ]
+}

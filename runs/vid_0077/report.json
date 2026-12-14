@@ -190,7 +190,7 @@
       {
         "claim": "The command \"$ /doctor prompt-audit\" can be run in a Claude session",
         "verdict": "supported",
-        "why": "Source documents the /doctor prompt-audit sub‑command as a valid slash command."
+        "why": "Source documents the /doctor prompt-audit sub\u2011command as a valid slash command."
       }
     ],
     "problems": [],
@@ -285,7 +285,7 @@
     "runs/vid_0077/preview.mp4",
     "runs/vid_0077/thumb.jpg"
   ],
-  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsapp": "sent (template harness_review_notice) \u00b7 preview video sent",
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFCRDMyOUNEQUQ4Njk3ODE5QwA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjhGNzFFRDcwMUE4NjIxQjgxNQA="
@@ -302,15 +302,17 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b2041ce68a8dfded809c1da",
-        "status": "scheduled",
-        "dueAt": "2026-12-15T00:00:00.000Z"
+        "status": "error",
+        "dueAt": "2026-12-15T00:00:00.000Z",
+        "error": "deleted in Buffer by hand on 14 Dec (fixed version replaced it)"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b2041cf3eee9d3557c2741a",
-        "status": "scheduled",
-        "dueAt": "2026-12-15T00:00:00.000Z"
+        "status": "error",
+        "dueAt": "2026-12-15T00:00:00.000Z",
+        "error": "deleted in Buffer by hand on 14 Dec (fixed version replaced it)"
       },
       {
         "service": "youtube",
@@ -320,6 +322,10 @@
         "dueAt": "2026-12-15T00:00:00.000Z"
       }
     ],
-    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0077-2141zgzMhGcz7h940OYpXqAD7qF4CM.mp4"
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0077-2141zgzMhGcz7h940OYpXqAD7qF4CM.mp4",
+    "notified": [
+      "tiktok:error",
+      "instagram:error"
+    ]
   }
 }

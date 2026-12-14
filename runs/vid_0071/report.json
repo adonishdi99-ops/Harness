@@ -268,7 +268,7 @@
     "runs/vid_0071/preview.mp4",
     "runs/vid_0071/thumb.jpg"
   ],
-  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsapp": "sent (template harness_review_notice) \u00b7 preview video sent",
   "whatsappMessageIds": [
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkNGMkRERUREMDc0RTIxQzJERgA=",
     "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkMyMUQ4OTgwQjgzQjM0NTNDNgA="
@@ -326,7 +326,7 @@
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b1e45f5bee0e9daaec65e70",
-        "status": "scheduled",
+        "status": "error",
         "dueAt": "2026-12-14T20:30:00.000Z",
         "metrics": {
           "reactions": 0,
@@ -334,13 +334,15 @@
           "engagementRate": 0,
           "views": 0
         },
-        "metricsAt": "2026-12-14T14:51:44.234Z"
+        "metricsAt": "2026-12-14T14:51:44.234Z",
+        "error": "deleted in Buffer by hand on 14 Dec (fixed version replaced it)"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0071-v6W0iIlZV1Ls6SIdp2apgEdbzQZK8h.mp4",
     "notified": [
       "tiktok:sent",
-      "instagram:sent"
+      "instagram:sent",
+      "youtube:error"
     ]
   }
 }

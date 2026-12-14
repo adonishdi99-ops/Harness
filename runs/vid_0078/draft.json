@@ -1,0 +1,135 @@
+{
+  "topic": "Remove your data from brokers with one script",
+  "keyword": "data brokers",
+  "beats": [
+    {
+      "say": "Data brokers collect your name and address without asking, and sell it to anyone with a credit card.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop data brokers",
+        "kicker": "Protect your privacy"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Data",
+        "address"
+      ]
+    },
+    {
+      "say": "They collect your name and address, and then sell it to anyone with a credit card.",
+      "card": {
+        "kind": "concept",
+        "icon": "eye",
+        "word": "TRACKED",
+        "sub": "They sell your details",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "sell"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "But you can fight back with a Python script that sends legal requests on your behalf.",
+      "card": {
+        "kind": "code",
+        "file": "fuck_data_brokers.py",
+        "lines": [
+          "python fuck_data_brokers.py"
+        ],
+        "highlight": 1,
+        "badge": "MIT licensed"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Python",
+        "requests"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "It is free, open-source, and runs locally. Your details stay with you.",
+      "card": {
+        "kind": "verdict",
+        "title": "Why it works",
+        "items": [
+          {
+            "text": "Runs on your computer",
+            "ok": true
+          },
+          {
+            "text": "No AI required",
+            "ok": true
+          },
+          {
+            "text": "No subscription",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "locally"
+      ],
+      "then": {
+        "chips": [
+          "open source",
+          "local only"
+        ]
+      }
+    },
+    {
+      "say": "The script writes letters for hundreds of companies and even helps you handle their excuses.",
+      "card": {
+        "kind": "steps",
+        "title": "How it works",
+        "items": [
+          "Get broker list",
+          "Write legal letters",
+          "Send from your email",
+          "Chase quiet ones"
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "letters",
+        "excuses"
+      ]
+    },
+    {
+      "say": "If a broker asks for your ID, just refuse. Do not give a seller of personal data even more of it.",
+      "card": {
+        "kind": "compare",
+        "bad": "Give them your ID",
+        "good": "Refuse and keep writing",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "refuse"
+      ],
+      "then": {
+        "stamp": "DON'T DO IT"
+      }
+    },
+    {
+      "say": "Save this for your next privacy cleanup.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for later"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Remove your data from data brokers with one script.\nUse this open-source tool to send legal deletion requests for free. Save this for your next privacy cleanup.\n#opensource #webdev #privacypolicy",
+    "instagram": "How to remove your data from data brokers.\nRun this free Python script to send opt-out and deletion requests. Save this for when you need to clean up your digital footprint.\n#webdev #opensource #privacypolicy",
+    "x": "Stop data brokers from selling your info. Use this free open-source Python script to send legal deletion requests automatically.\n#opensource #privacypolicy"
+  }
+}

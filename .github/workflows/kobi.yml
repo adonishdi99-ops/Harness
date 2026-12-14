@@ -126,8 +126,14 @@ jobs:
           else
             npx tsx src/harness/cli.ts kobi
           fi
+      - name: Save video files on the kobi-media release (Actions storage is full until 1 Jan; see scripts/media-release.sh)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/media-release.sh save
       - name: Upload video
         if: always()
+        continue-on-error: true # Actions storage can be full (13 Dec); the release above is what publish reads first
         uses: actions/upload-artifact@v4
         with:
           name: kobi-${{ github.run_number }}

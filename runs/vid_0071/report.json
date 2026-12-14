@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-13T03:03:21.664Z",
-  "status": "approved",
+  "status": "edited",
   "topic": {
     "id": "claude-md-short",
     "title": "Your CLAUDE.md is too long",

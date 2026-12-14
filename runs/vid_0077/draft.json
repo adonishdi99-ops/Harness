@@ -1,0 +1,115 @@
+{
+  "topic": "Your CLAUDE.md is too long",
+  "keyword": "CLAUDE.md",
+  "beats": [
+    {
+      "say": "If your CLAUDE.md file keeps growing, Claude Code loses focus. Every single line in that file gets loaded into every session.",
+      "card": {
+        "kind": "hook",
+        "title": "Is your CLAUDE.md too long?",
+        "kicker": "Claude Code memory"
+      },
+      "kobi": "auto",
+      "keys": [
+        "CLAUDE.md",
+        "loaded"
+      ]
+    },
+    {
+      "say": "That means long rules waste attention when you're just fixing a simple bug.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "OVERLOADED",
+        "sub": "Every line loads on every task",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "waste",
+        "attention"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "Keep only what Claude can't figure out from your code: test commands, misleading spots, and team decisions.",
+      "card": {
+        "kind": "verdict",
+        "title": "What stays in CLAUDE.md?",
+        "items": [
+          {
+            "text": "Test and lint commands",
+            "ok": true
+          },
+          {
+            "text": "Misleading patterns",
+            "ok": true
+          },
+          {
+            "text": "Unwritten team rules",
+            "ok": true
+          },
+          {
+            "text": "What code already shows",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "misleading",
+        "decisions"
+      ],
+      "chapter": "WHAT STAYS"
+    },
+    {
+      "say": "To trim it, run slash doctor inside your session. It spots rules Claude can already work out from your repository.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude",
+          "$ /doctor"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "doctor",
+        "repository"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "stamp": "AUTO CUTS"
+      }
+    },
+    {
+      "say": "You can also run slash doctor prompt audit",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /doctor prompt-audit"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "prompt"
+      ]
+    },
+    {
+      "say": "to find outdated instructions. What's bloating your config?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What is bloating your CLAUDE.md?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "bloating"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Is your CLAUDE.md file too long in Claude Code?\nEvery line loads on every task. Here is how to trim it with /doctor.\nWhat's bloating your config? Tell me below 👇\n#claudecode #claudeai #vibecoding #codingtips #devtools",
+    "instagram": "Is your CLAUDE.md file getting too long?\nClaude Code loads every line into every session. Here's how to trim it with /doctor.\nWhat's bloating your file? Tell me in the comments.\n#claudecode #claudeai #webdev #codingtips #devtools",
+    "x": "Is your CLAUDE.md file getting too long?\nClaude Code loads every line into every session. Here is how to trim it with /doctor:"
+  }
+}

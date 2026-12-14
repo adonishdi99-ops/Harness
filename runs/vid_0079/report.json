@@ -1,0 +1,278 @@
+{
+  "id": "vid_0079",
+  "briefId": "opt-out-data-brokers-script",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-14T17:55:19.868Z",
+  "status": "failed",
+  "topic": {
+    "id": "opt-out-data-brokers-script",
+    "title": "Remove your data from brokers with one script",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "title": "Remove your data from brokers with one script",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/gary23w/f-ck_data_brokers",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 18,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49353513698",
+  "editOf": {
+    "runId": "vid_0078",
+    "note": "Beat 1 repeats beat 2 almost word for word. Change only beat 1's spoken words to: 'Data brokers are collecting everything they can about you.' Keep beat 2 and every other beat exactly as they are, and keep the code card's file name fuck_data_brokers.py.",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Data brokers collect your name and address, and then sell it to anyone with a credit card.",
+        "verdict": "supported",
+        "why": "Source states: 'They collect your name, your address, your phone number, your relatives and your habits, without asking. They sell all of it to anyone with a credit card.'"
+      },
+      {
+        "claim": "Python script that sends legal requests on your behalf / python fuck_data_brokers.py / MIT licensed",
+        "verdict": "supported",
+        "why": "Source states licence is MIT, the script sends opt-out and deletion requests, and gives the command `python fuck_data_brokers.py`."
+      },
+      {
+        "claim": "It is free, open-source, and runs locally. Your details stay with you.",
+        "verdict": "supported",
+        "why": "Source says: 'Free and open source', 'It runs on your computer, keeps your details on your computer'."
+      },
+      {
+        "claim": "Runs on your computer",
+        "verdict": "supported",
+        "why": "Source says it runs on your computer and keeps your details on your computer."
+      },
+      {
+        "claim": "No AI required",
+        "verdict": "supported",
+        "why": "Source says: 'That is all. No account, no subscription, no AI required.'"
+      },
+      {
+        "claim": "No subscription",
+        "verdict": "supported",
+        "why": "Source says: 'No account, no subscription, no AI required.'"
+      },
+      {
+        "claim": "open source",
+        "verdict": "supported",
+        "why": "Source says it is free and open source."
+      },
+      {
+        "claim": "local only",
+        "verdict": "supported",
+        "why": "Source says it runs on your computer and keeps your details on your computer."
+      },
+      {
+        "claim": "The script writes letters for hundreds of companies and even helps you handle their excuses.",
+        "verdict": "supported",
+        "why": "Source mentions it handles over 600-900 companies and deals with broker replies/excuses."
+      },
+      {
+        "claim": "Get broker list, Write legal letters, Send from your email, Chase quiet ones",
+        "verdict": "supported",
+        "why": "Source describes getting the broker list, writing deletion letters, sending them, and chasing quiet ones."
+      },
+      {
+        "claim": "If a broker asks for your ID, just refuse. Do not give a seller of personal data even more of it.",
+        "verdict": "supported",
+        "why": "Source states: 'If a form demands a photo of your ID, close the tab... Then tell the tool, so the request does not die there: python fuck_data_brokers.py noid req-1a2b3c4d'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "nvidia",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 3,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook uses a slightly generic phrasing ('Data brokers are collecting everything...') instead of a sharper, punchier dev-focused opening."
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 48.63,
+    "transcriptMatch": 1,
+    "transcript": "Director's Notes. Kobe is a young dev explaining tech to a friend. Relaxed, casual, and warm. Never a newsreader or ad voice. Statements land flat or go down at the end. Only real questions go up. Keep the energy steady and natural. Small pauses where a person would breathe. Data brokers are collecting everything they can about you. They collect your name and address and then sell it to anyone with a credit card. But you can fight back with a Python script that sends legal requests on your behalf. It is free, open source, and runs locally. Your details stay with you. The script writes letters for hundreds of companies and even helps you handle their excuses. If a broker asks for your ID, just refuse. Do not give a seller of personal data even more of it. Save this for your next privacy cleanup."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": false,
+      "details": [
+        "the voice read its director's notes out loud (\"is a young dev explaining…\"), twice"
+      ]
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 1 holds one card for 21.7 s (max 14 s: split it)"
+      ]
+    }
+  ],
+  "warnings": [
+    "voice is 49 s; target is 30–45 s"
+  ],
+  "files": [],
+  "failure": "checks failed: V3 the voice read its director's notes out loud (\"is a young dev explaining…\"), twice | E6 beat 1 holds one card for 21.7 s (max 14 s: split it)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjgzQ0JDQzA5N0VFOUYyNEM3MQA="
+  ]
+}

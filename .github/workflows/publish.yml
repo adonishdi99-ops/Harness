@@ -11,7 +11,7 @@ on:
         type: string
 permissions:
   contents: write
-  actions: read # to download the video from the run that made it
+  actions: read # older videos: download from the run that made it (new ones are on the kobi-media release)
 concurrency:
   group: publish
   cancel-in-progress: false
@@ -37,6 +37,7 @@ jobs:
           mkdir -p /tmp/art
           for ID in $(npx tsx src/harness/cli.ts publish-plan --run "$RUN_ID"); do
             [[ "$ID" =~ ^vid_[0-9]+$ ]] || continue
+            bash scripts/media-release.sh get "$ID" /tmp/art # the kobi-media release first (videos are kept there since 14 Dec)
             SRC=$(jq -r '.actionsRunId // empty' "runs/$ID/report.json")
             CANDIDATES="$SRC"
             [ -n "$SRC" ] || CANDIDATES=$(for w in kobi.yml kobi-edit.yml; do gh run list -R "$GITHUB_REPOSITORY" -w "$w" -L 15 --json databaseId -q '.[].databaseId' 2>/dev/null; done)
@@ -44,7 +45,7 @@ jobs:
               [ -n "$(find /tmp/art -path "*$ID/video.mp4" | head -1)" ] && break
               gh run download "$R" -R "$GITHUB_REPOSITORY" -D "/tmp/art/$R" 2>/dev/null || continue
             done
-            [ -n "$(find /tmp/art -path "*$ID/video.mp4" | head -1)" ] && echo "video for $ID found" || echo "no video.mp4 for $ID (artifacts expire after 90 days)"
+            [ -n "$(find /tmp/art -path "*$ID/video.mp4" | head -1)" ] && echo "video for $ID found" || echo "no video.mp4 for $ID (not on the kobi-media release or in an Actions artifact)"
           done
       - name: Queue on Buffer
         env:

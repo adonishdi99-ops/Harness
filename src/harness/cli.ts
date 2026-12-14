@@ -214,7 +214,7 @@ async function main(): Promise<number> {
         let allOk = true;
         for (const id of plan.runs) {
           const path = findVideo(id);
-          if (!path) throw new Error(`no video.mp4 for ${id} (its artifact may have expired)`);
+          if (!path) throw new Error(`no video.mp4 for ${id} (not on the kobi-media release or in an Actions artifact: it may never have been saved)`);
           const r = await publishRun({ root, runId: id, videoPath: path, env: process.env });
           console.log(r.summary); await tell(r.summary);
           allOk &&= r.state.posts.every((p) => p.postId);

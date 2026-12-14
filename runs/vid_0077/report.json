@@ -1,0 +1,293 @@
+{
+  "id": "vid_0077",
+  "briefId": "claude-md-short",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-14T17:21:39.102Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-md-short",
+    "title": "Your CLAUDE.md is too long",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+      "title": "Your CLAUDE.md is too long",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices.md#keep-claude-md-short",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 14,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49346425604",
+  "editOf": {
+    "runId": "vid_0071",
+    "note": "Show the command on screen at the end. Split the last beat in two, keeping every spoken word exactly the same and in the same order. Beat A says 'You can also run slash doctor prompt audit' and gets a terminal card showing $ /doctor prompt-audit (the real command, with a hyphen). Beat B says 'to find outdated instructions. What's bloating your config?' and stays the last beat, the comment cta with the same question. Change nothing else.",
+    "voiceReused": true
+  },
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/doctor",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      },
+      {
+        "cmd": "/doctor prompt-audit",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/doctor\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Every line in CLAUDE.md is loaded on every task/session",
+        "verdict": "supported",
+        "why": "Source states Claude Code loads CLAUDE.md into every session, so each line takes attention on every task."
+      },
+      {
+        "claim": "Test and lint commands belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source lists \"the exact test, typecheck, and lint commands\" as content that should stay in the file."
+      },
+      {
+        "claim": "Misleading patterns belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source says \"Places where the code is misleading\" should be kept in CLAUDE.md."
+      },
+      {
+        "claim": "Unwritten team decisions belong in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source includes \"Decisions that aren't in the repo\" as items to keep."
+      },
+      {
+        "claim": "Things the code already shows should NOT stay in CLAUDE.md",
+        "verdict": "supported",
+        "why": "Source advises to omit \"Anything Claude can already work out from the code\"."
+      },
+      {
+        "claim": "Running /doctor inside a session spots rules Claude can already work out from the repository",
+        "verdict": "supported",
+        "why": "Source describes \"/doctor suggests cuts for anything Claude can already work out from the code\"."
+      },
+      {
+        "claim": "Running /doctor prompt-audit finds outdated instructions and contradictory rules",
+        "verdict": "supported",
+        "why": "Source explains \"/doctor prompt-audit flags instructions that were written for older models, point at files that no longer exist, or contradict each other\"."
+      },
+      {
+        "claim": "The command \"$ /doctor\" can be run in a Claude session",
+        "verdict": "supported",
+        "why": "Source documents the /doctor command as a valid slash command."
+      },
+      {
+        "claim": "The command \"$ /doctor prompt-audit\" can be run in a Claude session",
+        "verdict": "supported",
+        "why": "Source documents the /doctor prompt-audit sub‑command as a valid slash command."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "nvidia",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 4,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "The split sentence between the prompt-audit command and its purpose creates a slightly disjointed rhythm at the end."
+    ],
+    "provider": "gemini",
+    "model": "gemma-4-26b-a4b-it"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.8,
+    "transcriptMatch": 0.954,
+    "transcript": "If your clod.md file keeps growing, clod code loses focus. Every single line in that file gets loaded into every session. That means long rules waste attention when you're just fixing a simple bug. Keep only what clod can't figure out from your code. Test commands, misleading spots, and team decisions. To trim it, run slash doctor inside your session. It spots rules clod can already work out from your repository. You can also run slash doctor slash prompt audit to find outdated instructions. What's bloating your config?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0077/video.mp4",
+    "runs/vid_0077/preview.mp4",
+    "runs/vid_0077/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFCRDMyOUNEQUQ4Njk3ODE5QwA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEjhGNzFFRDcwMUE4NjIxQjgxNQA="
+  ]
+}

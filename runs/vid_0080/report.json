@@ -1,0 +1,293 @@
+{
+  "id": "vid_0080",
+  "briefId": "backups",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-15T05:20:09.329Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "backups",
+    "title": "You have no backups",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://supabase.com/docs/guides/platform/backups",
+      "title": "You have no backups",
+      "site": "supabase.com"
+    },
+    "sources": [
+      {
+        "url": "https://supabase.com/docs/guides/platform/backups",
+        "site": "supabase.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 20,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 503 {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overlo"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49470001834",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "supabase db dump -f backup.sql",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"supabase\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "If you're on a free tier, there are no automatic backups.",
+        "verdict": "supported",
+        "why": "Source states automatic daily backups are for Pro, Team, and Enterprise plans only."
+      },
+      {
+        "claim": "Free tier projects must run the Supabase CLI db dump command and maintain off-site backups.",
+        "verdict": "supported",
+        "why": "Source explicitly recommends that free tier projects regularly export data using the Supabase CLI db dump command and maintain off-site backups."
+      },
+      {
+        "claim": "The command `supabase db dump -f backup.sql` creates a backup.",
+        "verdict": "supported",
+        "why": "Source says to use the Supabase CLI db dump command; the shown flags are a typical invocation and not contradicted by the lab (which did not run supabase commands)."
+      },
+      {
+        "claim": "Paid plans include automatic daily backups.",
+        "verdict": "supported",
+        "why": "Source: 'We automatically back up all Pro, Team, and Enterprise Plan projects on a daily basis.'"
+      },
+      {
+        "claim": "Enabling Point-in-Time Recovery disables daily backups.",
+        "verdict": "supported",
+        "why": "Source: 'If you enable PITR, we will no longer take Daily Backups.'"
+      },
+      {
+        "claim": "Database backups only store metadata about files; objects in Storage API are not included.",
+        "verdict": "supported",
+        "why": "Source: 'Database backups do not include objects you store via the Storage API, as the database only includes metadata about these objects.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": [
+          "E2: beat 1: no chapter on the hook (the tracker shows only dots there)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.57,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 4,
+      "save": 5
+    },
+    "issues": [
+      "Free tier beat says 'must run' CLI dump; source says 'recommend' — soften to 'should' or 'need to'.",
+      "PITR mentioned but not defined; a beginner won't know what it is. Add a 3-word gloss: 'Point-in-Time Recovery (seconds granularity)'.",
+      "Hook card title 'Do you have backups?' repeats the spoken question; use the card to show the stakes (e.g., 'Free tier = zero auto backups')."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 37.77,
+    "transcriptMatch": 0.99,
+    "transcript": "You shipped your project, but what happens if something wipes your database? If you haven't checked, you have no backups. If you're on a free tier, there are no automatic backups. You must run the Supabase CLI DB dump command and keep offsite backups. Paid plans include automatic daily backups, but if you enable point in time recovery, keep in mind it disables daily backups. Also, database backups only store metadata about your files. Objects in your storage API are not included in the backup. Save this before your next deploy and make sure your data is safe."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0080/video.mp4",
+    "runs/vid_0080/preview.mp4",
+    "runs/vid_0080/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkFBMzdFQkNFRjJBQTMzMjQwRAA=",
+    "wamid.HBgNMjM0OTEyNzE4MjM2NxUCABEYEkQ0MUZGN0MzRjQxNERGQzg3OAA="
+  ]
+}

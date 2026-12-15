@@ -1,0 +1,102 @@
+{
+  "topic": "You have no backups",
+  "keyword": "backups",
+  "beats": [
+    {
+      "say": "You shipped your project, but what happens if something wipes your database? If you haven't checked, you have no backups.",
+      "card": {
+        "kind": "hook",
+        "title": "Do you have backups?",
+        "kicker": "Vibe coders check this"
+      },
+      "kobi": "auto",
+      "keys": [
+        "backups",
+        "database"
+      ]
+    },
+    {
+      "say": "If you're on a free tier, there are no automatic backups. You must run the Supabase CLI db dump command and keep off-site backups.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ supabase db dump -f backup.sql",
+          "# maintain off-site backups"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "free",
+        "off-site"
+      ],
+      "chapter": "FREE TIER",
+      "then": {
+        "chips": [
+          "CLI db dump",
+          "off-site backups"
+        ]
+      }
+    },
+    {
+      "say": "Paid plans include automatic daily backups. But if you enable Point-in-Time Recovery, keep in mind it disables daily backups.",
+      "card": {
+        "kind": "settings",
+        "title": "Database Backups",
+        "rows": [
+          {
+            "label": "Daily Backups",
+            "hint": "Automatic on paid plans",
+            "on": false
+          },
+          {
+            "label": "Point-in-Time Recovery",
+            "hint": "Disables daily backups",
+            "on": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "disables",
+        "daily"
+      ],
+      "chapter": "PAID PLANS",
+      "then": {
+        "stamp": "DISABLES DAILY"
+      }
+    },
+    {
+      "say": "Also, database backups only store metadata about your files. Objects in your Storage API are not included in the backup.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "METADATA ONLY",
+        "sub": "Storage API objects excluded",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "metadata",
+        "Storage"
+      ]
+    },
+    {
+      "say": "Save this before your next deploy, and make sure your data is safe.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next deploy"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "deploy"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Do you have backups for your database?\nFree tier projects need CLI db dump and offsite storage. Plus, PITR replaces daily backups.\nSave this for your next deploy.\n#webdev #supabase #database #backups",
+    "instagram": "Do you have backups for your database?\nHere is what you need to know about CLI dumps, PITR, and storage files.\nSave this for your next deploy.\n#webdev #supabase #database #backups",
+    "x": "Do you have backups for your database?\nHere is how Supabase daily backups, PITR, and off-site dumps work."
+  }
+}

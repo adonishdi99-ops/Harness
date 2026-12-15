@@ -294,5 +294,31 @@
     "decision": "post",
     "reason": "",
     "at": "2026-12-15T17:52:31.124Z"
+  },
+  "publish": {
+    "at": "2026-12-15T17:52:55.509Z",
+    "posts": [
+      {
+        "service": "tiktok",
+        "channelId": "6b0c319e8541f09ecbe4a3ba",
+        "postId": "6b217e78e630cf8340fc1eff",
+        "status": "scheduled",
+        "dueAt": "2026-12-15T19:00:00.000Z"
+      },
+      {
+        "service": "instagram",
+        "channelId": "6b0c2f0b8541f09ecbe46d9f",
+        "postId": "6b217e79e69020f7d756cda0",
+        "status": "scheduled",
+        "dueAt": "2026-12-15T19:00:00.000Z"
+      },
+      {
+        "service": "youtube",
+        "channelId": "6b0c33cc8541f09ecbe4c103",
+        "status": "failed-to-queue",
+        "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
+      }
+    ],
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0080-BVkdxJoUhskAuf5lrygwkjvmFU05LT.mp4"
   }
 }

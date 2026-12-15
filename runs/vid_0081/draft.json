@@ -1,0 +1,98 @@
+{
+  "topic": "One skill that un-slops your UI",
+  "keyword": "frontend design skill",
+  "beats": [
+    {
+      "say": "When you ask Claude for UI, it defaults to Inter fonts and purple gradients. Here's the frontend design skill that fixes it.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop getting generic AI UI",
+        "kicker": "Claude Code prompt trick"
+      },
+      "kobi": "auto",
+      "keys": [
+        "frontend",
+        "design",
+        "skill"
+      ]
+    },
+    {
+      "say": "Without guidance, AI models pick the most generic visual defaults because that's what dominates web training data.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "GENERIC UI",
+        "sub": "Inter fonts & purple gradients",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "generic",
+        "defaults"
+      ],
+      "chapter": "THE DEFAULT"
+    },
+    {
+      "say": "Adding the frontend design skill makes Claude work like a designer. It makes a design plan first before writing code.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "Build a landing page with the frontend design skill."
+          },
+          {
+            "from": "ai",
+            "text": "I'll create a design plan first with a custom palette, high contrast fonts, and a bold hero section."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "design",
+        "plan"
+      ],
+      "chapter": "THE SKILL"
+    },
+    {
+      "say": "It avoids boring system fonts, picks custom color tokens, and skips generic SaaS cards for a distinct brand identity.",
+      "card": {
+        "kind": "compare",
+        "bad": "Inter font, purple gradient, generic cards",
+        "good": "Custom design plan, distinct fonts & colors",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "distinct",
+        "identity"
+      ],
+      "then": {
+        "chips": [
+          "design plan first",
+          "custom tokens"
+        ]
+      }
+    },
+    {
+      "say": "Drop the skill file in your Claude directory before your next build. Which font family do you reach for first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which font family do you reach for?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "font",
+        "family"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to use the frontend design skill to fix AI UI.\nMake Claude create distinct visual designs instead of generic defaults.\nWhich font family do you reach for first? Tell me below 👇\n#frontend #uidesign #claudecode #webdev #aicoding",
+    "instagram": "How to use the frontend design skill to fix AI UI.\nStop getting generic fonts and purple gradients from Claude.\nWhich font family do you reach for first? Tell me below 👇\n#frontend #uidesign #claudecode #webdev #aicoding",
+    "x": "How to use the frontend design skill to fix generic AI UI:\nMake Claude build custom palettes and intentional typography."
+  }
+}

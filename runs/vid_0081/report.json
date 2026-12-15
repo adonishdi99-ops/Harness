@@ -1,0 +1,206 @@
+{
+  "id": "vid_0081",
+  "briefId": "frontend-design-skill",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-15T08:43:51.456Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "frontend-design-skill",
+    "title": "One skill that un-slops your UI",
+    "kind": "evergreen",
+    "pillar": "design",
+    "source": {
+      "url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+      "title": "One skill that un-slops your UI",
+      "site": "claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+        "site": "claude.com"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 7,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49499904000",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "When you ask Claude for UI, it defaults to Inter fonts and purple gradients.",
+        "verdict": "supported",
+        "why": "Source 1 states: 'you will almost always conform to Inter fonts, purple gradients on white backgrounds, and minimal animations.'"
+      },
+      {
+        "claim": "Without guidance, AI models pick the most generic visual defaults because that's what dominates web training data.",
+        "verdict": "supported",
+        "why": "Source 1 explains: 'Safe design choices–those that work universally and offend no one–dominate web training data. Without direction, Claude samples from this high-probability center.'"
+      },
+      {
+        "claim": "Adding the frontend design skill makes Claude work like a designer. It makes a design plan first before writing code.",
+        "verdict": "supported",
+        "why": "Source 2 describes the process: 'Work in two passes. First, brainstorm a short design plan based on the client's design brief: create a compact token system with color, type, layout, and principles.'"
+      },
+      {
+        "claim": "It avoids boring system fonts, picks custom color tokens, and skips generic SaaS cards for a distinct brand identity.",
+        "verdict": "supported",
+        "why": "Source 1 lists fonts to avoid (Inter, Roboto, Open Sans, Lato, default system fonts) and suggests alternatives. Source 2 criticizes 'the SaaS-card kit' as a default and instructs: 'Color: describe the core base palette as 4–6 named hex values.'"
+      },
+      {
+        "claim": "Drop the skill file in your Claude directory before your next build.",
+        "verdict": "supported",
+        "why": "Source 1 describes skills as documents 'stored in a designated directory that Claude can access through simple file-reading tools.' Source 2 is the actual skill file from the anthropics/skills repository."
+      },
+      {
+        "claim": "The skill makes Claude create a custom palette, high contrast fonts, and a bold hero section.",
+        "verdict": "supported",
+        "why": "Source 2 instructs: 'Color: describe the core base palette as 4–6 named hex values', 'Choose your typefaces deliberately... use one family or two, and if two, make them clearly distinct', and 'the hero is the first thing viewers will see. Open with the most characteristic thing in the subject's world.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Hook card kicker says 'Claude Code prompt trick' but the skill is a markdown file loaded from a directory, not a prompt trick — could say 'Claude Code skill file' instead.",
+      "Beat 4 compare card has 'then' chips but the say is only one sentence; chips need a second sentence to land on (e.g., split into two sentences or drop the then-chips)."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.97,
+    "transcriptMatch": 0.99,
+    "transcript": "When you ask Claude for UI, it defaults to inter-fonts and purple gradients. Here's the front-end design skill that fixes it. Without guidance, AI models pick the most generic visual defaults because that's what dominates web training data. Adding the front-end design skill makes Claude work like a designer. It makes a design plan first before writing code. It avoids boring system fonts, picks custom color tokens, and skips generic SaaS cards for a distinct brand identity. drop the skill file in your claw directory before your next build. Which font family do you reach for first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0081/video.mp4",
+    "runs/vid_0081/preview.mp4",
+    "runs/vid_0081/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_f08f778e7b8a74f4085a89bb",
+    "wa_e6b6521b4cc6e67fc73153d5"
+  ]
+}

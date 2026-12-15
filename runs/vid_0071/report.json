@@ -268,7 +268,7 @@
     "runs/vid_0071/preview.mp4",
     "runs/vid_0071/thumb.jpg"
   ],
-  "whatsapp": "sent (template harness_review_notice) \u00b7 preview video sent",
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
   "whatsappMessageIds": [
     "wa_081609823bb92856954c86f1",
     "wa_ad82800a5d19384ecc38d785"
@@ -288,16 +288,16 @@
         "status": "sent",
         "dueAt": "2026-12-14T00:00:00.000Z",
         "metrics": {
-          "reactions": 4,
+          "reactions": 9,
           "comments": 0,
-          "engagementRate": 4.17,
-          "views": 96,
+          "engagementRate": 3.77,
+          "views": 239,
           "shares": 0,
           "reach": 0,
-          "totalTimeWatched": 6.57,
-          "averageTimeWatched": 5.48
+          "totalTimeWatched": 23.75,
+          "averageTimeWatched": 6.14
         },
-        "metricsAt": "2026-12-14T14:51:44.234Z",
+        "metricsAt": "2026-12-15T08:42:02.258Z",
         "sentAt": "2026-12-14T00:02:55.999Z",
         "link": "https://www.tiktok.com/@kobiexplains/video/7718943034963938567?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
@@ -310,17 +310,17 @@
         "sentAt": "2026-12-14T00:02:25.072Z",
         "link": "https://www.instagram.com/reel/Dg6HlbZhk34/",
         "metrics": {
-          "reactions": 9,
+          "reactions": 14,
           "comments": 0,
-          "engagementRate": 3.64,
-          "views": 390,
-          "shares": 0,
-          "saves": 3,
-          "totalTimeWatched": 46.11,
-          "averageTimeWatched": 8.18,
-          "reach": 330
+          "engagementRate": 3.15,
+          "views": 887,
+          "shares": 3,
+          "saves": 8,
+          "totalTimeWatched": 109.36,
+          "averageTimeWatched": 8.23,
+          "reach": 794
         },
-        "metricsAt": "2026-12-14T14:51:44.234Z"
+        "metricsAt": "2026-12-15T08:42:02.258Z"
       },
       {
         "service": "youtube",
@@ -343,6 +343,7 @@
       "tiktok:sent",
       "instagram:sent",
       "youtube:error"
-    ]
+    ],
+    "blobDeleted": true
   }
 }

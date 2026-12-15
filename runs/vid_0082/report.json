@@ -1,0 +1,181 @@
+{
+  "id": "vid_0082",
+  "briefId": "opt-out-data-brokers-script",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-15T19:44:58.121Z",
+  "status": "failed",
+  "topic": {
+    "id": "opt-out-data-brokers-script",
+    "title": "Remove your data from brokers with one script",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "title": "Remove your data from brokers with one script",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/gary23w/f-ck_data_brokers",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 11,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49630757761",
+  "editOf": {
+    "runId": "vid_0078",
+    "note": "Beat 1 repeats beat 2 almost word for word. Change only beat 1's spoken words to this one short sentence: 'Data brokers are collecting everything they can about you.' Keep beat 2 and every other beat exactly as they are, and keep the code card's file name fuck_data_brokers.py.",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Data brokers are collecting everything they can about you.",
+        "verdict": "supported",
+        "why": "Source states data brokers collect name, address, phone number, relatives, and habits without asking."
+      },
+      {
+        "claim": "They collect your name and address, and then sell it to anyone with a credit card.",
+        "verdict": "supported",
+        "why": "Source explicitly says 'They sell all of it to anyone with a credit card.'"
+      },
+      {
+        "claim": "You can fight back with a Python script that sends legal requests on your behalf.",
+        "verdict": "supported",
+        "why": "Source describes the script as sending opt-out and deletion requests to data brokers."
+      },
+      {
+        "claim": "The script is MIT licensed.",
+        "verdict": "supported",
+        "why": "Source shows licence MIT badge and repository licence is MIT."
+      },
+      {
+        "claim": "The script is free, open-source, and runs locally.",
+        "verdict": "supported",
+        "why": "Source says 'Free and open source, for anyone to use' and 'It runs on your computer, keeps your details on your computer.'"
+      },
+      {
+        "claim": "Your details stay with you.",
+        "verdict": "supported",
+        "why": "Source states the tool keeps your details on your computer."
+      },
+      {
+        "claim": "Runs on your computer.",
+        "verdict": "supported",
+        "why": "Source says 'It runs on your computer.'"
+      },
+      {
+        "claim": "No AI required.",
+        "verdict": "supported",
+        "why": "Source lists 'no AI required' under what you need."
+      },
+      {
+        "claim": "No subscription.",
+        "verdict": "supported",
+        "why": "Source says 'No account, no subscription, no AI required.'"
+      },
+      {
+        "claim": "The script writes letters for hundreds of companies.",
+        "verdict": "supported",
+        "why": "Source mentions 'nearly 900 companies' and writes a letter for each."
+      },
+      {
+        "claim": "The script helps you handle their excuses.",
+        "verdict": "supported",
+        "why": "Source says it reads replies and tells you which excuse it is and what to answer."
+      },
+      {
+        "claim": "Steps: Get broker list, Write legal letters, Send from your email, Chase quiet ones.",
+        "verdict": "supported",
+        "why": "Source describes getting the list, writing letters, sending from your mailbox, and chasing quiet ones."
+      },
+      {
+        "claim": "If a broker asks for your ID, just refuse.",
+        "verdict": "unsupported",
+        "why": "Source does not mention ID requests or advise refusing them; it only says letters are firm, correct, and legal."
+      },
+      {
+        "claim": "Running `python fuck_data_brokers.py` starts the tool.",
+        "verdict": "supported",
+        "why": "Source shows this exact command under 'Use it without AI'."
+      }
+    ],
+    "problems": [
+      "not in the source: \"If a broker asks for your ID, just refuse.\" (Source does not mention ID requests or advise refusing them; it only says letters are firm, correct, and legal.)"
+    ],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"If a broker asks for your ID, just refuse.\" (Source does not mention ID requests or advise refusing them; it only says letters are firm, correct, and legal.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_fd7c7b9e356d0ac0b2762bce"
+  ]
+}

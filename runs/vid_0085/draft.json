@@ -1,0 +1,111 @@
+{
+  "topic": "That package might not be safe",
+  "keyword": "package",
+  "beats": [
+    {
+      "say": "You asked AI to install a package, and it gave you a quick command. But that package might not be safe.",
+      "card": {
+        "kind": "hook",
+        "title": "Is that package safe?",
+        "kicker": "Check before installing"
+      },
+      "kobi": "auto",
+      "keys": [
+        "package",
+        "safe"
+      ]
+    },
+    {
+      "say": "Attackers register malicious packages with names almost identical to popular ones, hoping you mistype them or accept AI suggestions.",
+      "card": {
+        "kind": "compare",
+        "bad": "Malicious typosquat package",
+        "good": "Verified official package",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "shocked",
+      "keys": [
+        "malicious",
+        "packages"
+      ],
+      "chapter": "THE THREAT",
+      "then": {
+        "chips": [
+          "typosquatting risk",
+          "check the name"
+        ]
+      }
+    },
+    {
+      "say": "To protect your app, use scoped packages for private code so attackers can't substitute a malicious public package.",
+      "card": {
+        "kind": "code",
+        "file": "package.json",
+        "lines": [
+          "{",
+          "  \"dependencies\": {",
+          "    \"@myorg/auth\": \"^1.0.0\"",
+          "  }",
+          "}"
+        ],
+        "highlight": 3,
+        "badge": "use scoped packages"
+      },
+      "kobi": "auto",
+      "keys": [
+        "scoped",
+        "packages"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "stamp": "USE SCOPES"
+      }
+    },
+    {
+      "say": "npm scans packages for bad behavior, but always verify package details yourself before you run install.",
+      "card": {
+        "kind": "verdict",
+        "title": "Before running install",
+        "items": [
+          {
+            "text": "Check package name",
+            "ok": true
+          },
+          {
+            "text": "Use scoped packages",
+            "ok": true
+          },
+          {
+            "text": "Trust unverified names",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "verify",
+        "install"
+      ],
+      "chapter": "VERIFY"
+    },
+    {
+      "say": "Check your dependencies today. Have you ever installed the wrong package by mistake? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever installed the wrong package?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "dependencies",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to make sure an npm package is safe before installing.\nAttackers register fake packages with similar names to trick you. Here is how to protect your code.\nHave you ever installed the wrong package? Tell me below 👇\n#webdev #npm #aicoding #softwareengineering",
+    "instagram": "How to make sure an npm package is safe before installing.\nAttackers target developers using typosquatting and dependency confusion. Here is what to watch out for.\nEver installed the wrong package? Tell me in the comments.\n#webdev #aicoding #softwareengineering #codingtips",
+    "x": "How to make sure an npm package is safe before installing:\nAttackers use typosquatting to trick you into downloading malicious code. Check your dependencies."
+  }
+}

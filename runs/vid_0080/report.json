@@ -302,15 +302,42 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b217e78e630cf8340fc1eff",
-        "status": "scheduled",
-        "dueAt": "2026-12-15T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-15T19:00:00.000Z",
+        "sentAt": "2026-12-15T19:01:28.895Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7719607746915716373",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 11,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0.82,
+          "averageTimeWatched": 3.31
+        },
+        "metricsAt": "2026-12-16T08:42:16.514Z"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b217e79e69020f7d756cda0",
-        "status": "scheduled",
-        "dueAt": "2026-12-15T19:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-15T19:00:00.000Z",
+        "sentAt": "2026-12-15T19:02:03.742Z",
+        "link": "https://www.instagram.com/reel/Dg-uyfzunQM/",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 3.08,
+          "views": 74,
+          "shares": 0,
+          "saves": 1,
+          "totalTimeWatched": 4.99,
+          "averageTimeWatched": 4.4,
+          "reach": 65
+        },
+        "metricsAt": "2026-12-16T08:42:16.514Z"
       },
       {
         "service": "youtube",
@@ -319,6 +346,11 @@
         "error": "You have already scheduled the maximum number of posts YouTube allows in a day (1). Please consider scheduling this post for another day."
       }
     ],
-    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0080-BVkdxJoUhskAuf5lrygwkjvmFU05LT.mp4"
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0080-BVkdxJoUhskAuf5lrygwkjvmFU05LT.mp4",
+    "blobDeleted": true,
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent"
+    ]
   }
 }

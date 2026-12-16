@@ -323,12 +323,12 @@
         "sentAt": "2026-12-15T00:00:43.778Z",
         "link": "https://www.youtube.com/shorts/Xc_yw7wJNec",
         "metrics": {
-          "reactions": 0,
+          "reactions": 2,
           "comments": 0,
-          "engagementRate": 0,
-          "views": 0
+          "engagementRate": 0.72,
+          "views": 278
         },
-        "metricsAt": "2026-12-15T14:23:54.175Z"
+        "metricsAt": "2026-12-16T08:42:16.514Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0077-2141zgzMhGcz7h940OYpXqAD7qF4CM.mp4",

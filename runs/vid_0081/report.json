@@ -215,24 +215,53 @@
         "service": "tiktok",
         "channelId": "6b0c319e8541f09ecbe4a3ba",
         "postId": "6b21b9eb47f497f32759e846",
-        "status": "scheduled",
-        "dueAt": "2026-12-16T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-16T00:00:00.000Z",
+        "sentAt": "2026-12-16T00:01:40.711Z",
+        "link": "https://tiktok.com/@kobiexplains/video/7719684957123202356",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0
+        },
+        "metricsAt": "2026-12-16T08:42:16.514Z"
       },
       {
         "service": "instagram",
         "channelId": "6b0c2f0b8541f09ecbe46d9f",
         "postId": "6b21b9eb47f497f32759e84f",
-        "status": "scheduled",
-        "dueAt": "2026-12-16T00:00:00.000Z"
+        "status": "sent",
+        "dueAt": "2026-12-16T00:00:00.000Z",
+        "sentAt": "2026-12-16T00:01:39.567Z",
+        "link": "https://www.instagram.com/reel/Dg_RFg7N7B4/"
       },
       {
         "service": "youtube",
         "channelId": "6b0c33cc8541f09ecbe4c103",
         "postId": "6b21b9ed7e872e8eb91cb76a",
-        "status": "scheduled",
-        "dueAt": "2026-12-16T00:00:00.000Z"
+        "status": "error",
+        "dueAt": "2026-12-16T00:00:00.000Z",
+        "error": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0,
+          "views": 0
+        },
+        "metricsAt": "2026-12-16T08:42:16.514Z"
       }
     ],
-    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0081-gDUH5gzUEk0Wluvrj4yuauJXL5NtRH.mp4"
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0081-gDUH5gzUEk0Wluvrj4yuauJXL5NtRH.mp4",
+    "blobDeleted": true,
+    "notified": [
+      "tiktok:sent",
+      "instagram:sent",
+      "youtube:error"
+    ]
   }
 }

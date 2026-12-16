@@ -1,0 +1,149 @@
+{
+  "id": "vid_0084",
+  "briefId": "dependencies",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-16T05:07:03.537Z",
+  "status": "failed",
+  "topic": {
+    "id": "dependencies",
+    "title": "That package might not be safe",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://docs.npmjs.com/threats-and-mitigations",
+      "title": "That package might not be safe",
+      "site": "docs.npmjs.com"
+    },
+    "sources": [
+      {
+        "url": "https://docs.npmjs.com/threats-and-mitigations",
+        "site": "docs.npmjs.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 12,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49723541917",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "When you install an npm package, an attacker might be trying to trick you with a similar name.",
+        "verdict": "supported",
+        "why": "The source describes typosquatting: attackers register packages with names similar to popular ones hoping users will mistype or confuse them."
+      },
+      {
+        "claim": "This is called typosquatting. Attackers register packages with names similar to popular ones, hoping you mistype them.",
+        "verdict": "supported",
+        "why": "The source explicitly defines typosquatting this way."
+      },
+      {
+        "claim": "Attackers can also register a public package with your private package name.",
+        "verdict": "supported",
+        "why": "The source describes a variant of typosquatting called dependency confusion where a public package is registered with the same name as a private package."
+      },
+      {
+        "claim": "npm strongly encourages using scoped packages so public ones don't substitute private ones.",
+        "verdict": "supported",
+        "why": "The source states: 'We strongly encourage using scoped packages to ensure that a private package isn't being substituted with one from the public registry.'"
+      },
+      {
+        "claim": "Attackers even crawl public metadata to find expired email domains, taking over accounts without two-factor authentication.",
+        "verdict": "supported",
+        "why": "The source says attackers can use public metadata (which includes the email at time of publish) to identify accounts susceptible to expired domain takeover, and that accounts without 2FA can be taken over via password reset."
+      },
+      {
+        "claim": "Mistyping popular package names is a risk (bad) vs using exact package names (good).",
+        "verdict": "supported",
+        "why": "The source explains typosquatting relies on users mistyping popular package names."
+      },
+      {
+        "claim": "Use scoped packages for private code.",
+        "verdict": "supported",
+        "why": "The source strongly encourages scoped packages to prevent substitution of private packages with public ones."
+      },
+      {
+        "claim": "Expired email -> package info -> takeover flow.",
+        "verdict": "supported",
+        "why": "The source describes the chain: expired email domain, public metadata in package info, and account takeover via password reset if 2FA is not enabled."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge after rewrite: average 3.86/5 is under the 4 bar: Hook card is text-only; show a terminal with a mistyped `npm install` command to visualize the threat.; Typosquatting compare card uses only text labels; display two similar package names (e.g., `lodash` vs `lodashh`) so viewers see the trick.; Scoped packages concept card never shows what a scoped name looks like (e.g., `@myorg/utils`); beginners won't know the syntax.; Voice reads like a textbook — add a relatable line like \"Ever typed `npm i reactt` and wondered why it broke?\" to sound human.",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_7525ac1b77918c3869969688"
+  ]
+}

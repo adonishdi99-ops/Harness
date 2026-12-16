@@ -734,6 +734,15 @@
       "at": "2026-12-16T03:48:28.307Z",
       "status": "failed",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "dependencies",
+      "title": "That package might not be safe",
+      "kind": "evergreen",
+      "runId": "vid_0084",
+      "at": "2026-12-16T05:07:03.537Z",
+      "status": "failed",
+      "pillar": "ship-safe"
     }
   ]
 }

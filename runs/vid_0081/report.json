@@ -229,7 +229,7 @@
           "totalTimeWatched": 0,
           "averageTimeWatched": 0
         },
-        "metricsAt": "2026-12-16T08:42:16.514Z"
+        "metricsAt": "2026-12-16T13:28:31.260Z"
       },
       {
         "service": "instagram",
@@ -238,7 +238,19 @@
         "status": "sent",
         "dueAt": "2026-12-16T00:00:00.000Z",
         "sentAt": "2026-12-16T00:01:39.567Z",
-        "link": "https://www.instagram.com/reel/Dg_RFg7N7B4/"
+        "link": "https://www.instagram.com/reel/Dg_RFg7N7B4/",
+        "metrics": {
+          "reactions": 0,
+          "comments": 0,
+          "engagementRate": 0.92,
+          "views": 122,
+          "shares": 0,
+          "saves": 1,
+          "totalTimeWatched": 13.86,
+          "averageTimeWatched": 7.7,
+          "reach": 109
+        },
+        "metricsAt": "2026-12-16T13:28:31.260Z"
       },
       {
         "service": "youtube",

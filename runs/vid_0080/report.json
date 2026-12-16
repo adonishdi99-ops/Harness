@@ -316,7 +316,7 @@
           "totalTimeWatched": 0.82,
           "averageTimeWatched": 3.31
         },
-        "metricsAt": "2026-12-16T08:42:16.514Z"
+        "metricsAt": "2026-12-16T13:28:31.260Z"
       },
       {
         "service": "instagram",
@@ -329,15 +329,15 @@
         "metrics": {
           "reactions": 0,
           "comments": 0,
-          "engagementRate": 3.08,
-          "views": 74,
+          "engagementRate": 1.98,
+          "views": 108,
           "shares": 0,
           "saves": 1,
-          "totalTimeWatched": 4.99,
-          "averageTimeWatched": 4.4,
-          "reach": 65
+          "totalTimeWatched": 7.51,
+          "averageTimeWatched": 4.33,
+          "reach": 101
         },
-        "metricsAt": "2026-12-16T08:42:16.514Z"
+        "metricsAt": "2026-12-16T13:28:31.260Z"
       },
       {
         "service": "youtube",

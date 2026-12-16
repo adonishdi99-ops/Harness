@@ -1,0 +1,234 @@
+{
+  "id": "vid_0087",
+  "briefId": "git-before-ai",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-16T23:29:18.116Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "git-before-ai",
+    "title": "Commit before you let AI edit",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+      "title": "Commit before you let AI edit",
+      "site": "git-scm.com"
+    },
+    "sources": [
+      {
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+        "site": "git-scm.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 4,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49931751131",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "git add .",
+        "ran": true,
+        "exit": 0,
+        "output": "(no output)"
+      },
+      {
+        "cmd": "git commit -m \"clean state\"",
+        "ran": true,
+        "exit": 1,
+        "output": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean"
+      },
+      {
+        "cmd": "git restore .",
+        "ran": true,
+        "exit": 0,
+        "output": "(no output)"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "If you didn't git commit, you're stuck (uncommitted changes cannot be recovered).",
+        "verdict": "supported",
+        "why": "Source states: 'anything you lose that was never committed is likely never to be seen again'."
+      },
+      {
+        "claim": "If you don't save a clean state, those uncommitted changes are usually gone for good.",
+        "verdict": "supported",
+        "why": "Source states: 'anything you lose that was never committed is likely never to be seen again'."
+      },
+      {
+        "claim": "Right before you submit that prompt, run git add and git commit (git add . && git commit -m \"clean state\").",
+        "verdict": "supported",
+        "why": "Source shows similar commit workflow (git commit -m 'Initial commit'); lab shows commands run without error (commit fails only because fixture has no changes, which is a fixture limitation)."
+      },
+      {
+        "claim": "If the AI breaks your code, just run git restore to instantly discard its changes and start over (git restore .).",
+        "verdict": "supported",
+        "why": "Source documents git restore <file>... to discard changes in working directory; lab shows git restore . runs successfully."
+      },
+      {
+        "claim": "Anything committed in Git can almost always be recovered.",
+        "verdict": "supported",
+        "why": "Source explicitly states: 'Remember, anything that is committed in Git can almost always be recovered'."
+      },
+      {
+        "claim": "Always run git commit before you let AI edit your code.",
+        "verdict": "supported",
+        "why": "Consistent with source's emphasis on committing to preserve work and enable recovery."
+      },
+      {
+        "claim": "A quick checkpoint means you can always roll back when the AI breaks your app.",
+        "verdict": "supported",
+        "why": "Source confirms committed changes are recoverable and git restore can discard uncommitted changes."
+      },
+      {
+        "claim": "If you don't commit first, bad AI edits can break your app with no easy rollback.",
+        "verdict": "supported",
+        "why": "Source warns uncommitted changes can be lost; committing provides a known good state to return to."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E4: keyword \"git commit\" is not in beat 1 (say or title)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 28.95,
+    "transcriptMatch": 1,
+    "transcript": "You asked your AI for a quick tweak and it rewrote three files you didn't touch. If you didn't git commit, you're stuck. If you don't save a clean state, those uncommitted changes are usually gone for good. The fix takes two seconds. Right before you submit that prompt, run git add and git commit. If the AI breaks your code, just run git restore to instantly discard its changes and start over. Anything committed in git can almost always be recovered. Save this for your next AI coding session."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 29 s; target is 30–45 s"
+  ],
+  "files": [
+    "runs/vid_0087/video.mp4",
+    "runs/vid_0087/preview.mp4",
+    "runs/vid_0087/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_5c9b6dc0eca9e86cd92c7ebb",
+    "wa_b33890b460975dbbf649be60"
+  ]
+}

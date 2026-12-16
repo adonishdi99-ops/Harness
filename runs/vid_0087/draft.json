@@ -1,0 +1,87 @@
+{
+  "topic": "Commit before you let AI edit",
+  "keyword": "git commit",
+  "beats": [
+    {
+      "say": "You asked your AI for a quick tweak, and it rewrote three files you didn't touch. If you didn't git commit, you're stuck.",
+      "card": {
+        "kind": "hook",
+        "title": "Git commit before AI edits",
+        "kicker": "Vibe coding rule"
+      },
+      "kobi": "shocked",
+      "keys": [
+        "git",
+        "commit"
+      ]
+    },
+    {
+      "say": "If you don't save a clean state, those uncommitted changes are usually gone for good.",
+      "card": {
+        "kind": "concept",
+        "icon": "trash",
+        "word": "LOST WORK",
+        "sub": "Uncommitted changes can be lost",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "uncommitted",
+        "gone"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "The fix takes two seconds. Right before you submit that prompt, run git add and git commit.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ git add .",
+          "$ git commit -m \"clean state\""
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "git",
+        "commit"
+      ],
+      "chapter": "THE HABIT"
+    },
+    {
+      "say": "If the AI breaks your code, just run git restore to instantly discard its changes and start over.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ git restore ."
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "git",
+        "restore"
+      ],
+      "chapter": "THE ROLLBACK",
+      "then": {
+        "stamp": "INSTANT ROLLBACK"
+      }
+    },
+    {
+      "say": "Anything committed in Git can almost always be recovered. Save this for your next AI coding session.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next AI prompt"
+      },
+      "kobi": "auto",
+      "keys": [
+        "committed",
+        "recovered"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Always run git commit before you let AI edit your code.\nA quick checkpoint means you can always roll back when the AI breaks your app.\nSave this for your next prompt session 👇\n#claudecode #aicoding #webdev #git",
+    "instagram": "Always run git commit before you let AI edit your code.\nIf you don't commit first, bad AI edits can break your app with no easy rollback.\nSave this for your next prompt session.\n#claudecode #aicoding #webdev #git",
+    "x": "Always run git commit before you let AI edit your code.\nRun git add and git commit right before you prompt."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 487,
-    "last": "E1: beats.1.card.lines.1: Too big: expected string to have <=34 characters"
+    "count": 488,
+    "last": "E4: keyword \"git commit\" is not in beat 1 (say or title)"
   },
   "json": {
     "count": 15,

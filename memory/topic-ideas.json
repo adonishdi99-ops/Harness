@@ -65,9 +65,63 @@
       "id": "resume-claude-workflows",
       "status": "added",
       "at": "2026-12-13T05:44:44.605Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-348",
+      "id": "claude-code-restore-config",
+      "status": "proposed",
+      "at": "2026-12-16T02:56:07.114Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-347",
+      "id": "claude-code-eval-builder",
+      "status": "proposed",
+      "at": "2026-12-16T02:56:07.114Z"
     }
   ],
-  "lastScoutAt": "2026-12-12T23:04:54.317Z",
-  "lastChangelogVersion": "2.1.346",
-  "batch": null
+  "lastScoutAt": "2026-12-16T02:56:07.114Z",
+  "lastChangelogVersion": "2.1.348",
+  "batch": {
+    "at": "2026-12-16T02:56:07.114Z",
+    "ideas": [
+      {
+        "n": 1,
+        "id": "claude-code-restore-config",
+        "title": "Fix damaged Claude config with one env var",
+        "angle": "Set CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP so claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting. A quick fix for broken local setups.",
+        "pillar": "ai-workflow",
+        "list": false,
+        "save": 4,
+        "why": "Solves a specific crash scenario for CLI users; rare knowledge that prevents workflow stoppage.",
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-348"
+      },
+      {
+        "n": 2,
+        "id": "claude-code-eval-builder",
+        "title": "Test your Claude code review rules",
+        "angle": "Use /eval-builder (beta on paid plans) to test /code-review on past pull requests and see if changing REVIEW.md improves results. Note: requires a paid Claude plan.",
+        "pillar": "ai-workflow",
+        "list": false,
+        "save": 4,
+        "why": "Directly addresses S9 (Claude Code Review) demand; helps users optimize their review workflow.",
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-347"
+      }
+    ],
+    "asked": [
+      {
+        "title": "Mineillion is vibecoded slop",
+        "where": "YouTube (camman18 LIVE)",
+        "engagement": "1,948,864 views",
+        "url": "https://www.youtube.com/watch?v=In-hSUpofbI",
+        "note": "How to make vibe-coded apps look less like 'slop' (design/UX tips beyond just code)."
+      },
+      {
+        "title": "Ты навайбкодил приложение? А что будет, если я введу /admin #вайбкодинг #claudecode",
+        "where": "YouTube (Артём Максименко )",
+        "engagement": "834,825 views",
+        "url": "https://www.youtube.com/watch?v=gc8AX0I7JVw",
+        "note": "Security implications of vibe coding: what happens if users find hidden admin routes or endpoints."
+      }
+    ]
+  }
 }

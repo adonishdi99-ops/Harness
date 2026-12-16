@@ -752,6 +752,15 @@
       "at": "2026-12-16T07:05:00.809Z",
       "status": "awaiting-review",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "plugin-marketplaces",
+      "title": "Where to find Claude Code plugins",
+      "kind": "evergreen",
+      "runId": "vid_0086",
+      "at": "2026-12-16T08:06:58.510Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

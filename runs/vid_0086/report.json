@@ -1,0 +1,210 @@
+{
+  "id": "vid_0086",
+  "briefId": "plugin-marketplaces",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-16T08:06:58.510Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "plugin-marketplaces",
+    "title": "Where to find Claude Code plugins",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://code.claude.com/docs/en/discover-plugins.md",
+      "title": "Where to find Claude Code plugins",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/discover-plugins.md",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 3,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49749855155",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      },
+      {
+        "cmd": "/plugin",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      },
+      {
+        "cmd": "/plugin install commit-commands",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Claude Code plugins live in marketplaces",
+        "verdict": "supported",
+        "why": "Source states 'Install Claude Code plugins from a marketplace' and describes the official marketplace and adding custom marketplaces."
+      },
+      {
+        "claim": "Anthropic includes an official marketplace right out of the box",
+        "verdict": "supported",
+        "why": "Source: 'Claude Code adds Anthropic's official marketplace for you the first time you start an interactive terminal session'."
+      },
+      {
+        "claim": "Run `claude` then `/plugin` in your project terminal to browse plugins",
+        "verdict": "supported",
+        "why": "Source: 'Start Claude Code with `claude` in your project... To browse instead, run `/plugin` with no plugin name: the panel opens on the Discover tab'."
+      },
+      {
+        "claim": "Running `/plugin` opens the Discover tab where you can search plugins, review skills, and install directly",
+        "verdict": "supported",
+        "why": "Source: 'run `/plugin` with no plugin name: the panel opens on the Discover tab, which lists the plugins from your marketplaces, and you can type to search, then press Enter on a plugin to open its details'."
+      },
+      {
+        "claim": "To install a known plugin directly, run `/plugin install commit-commands`",
+        "verdict": "supported",
+        "why": "Source shows example: 'Run `/plugin install` with the plugin's name alone... `/plugin install commit-commands`'."
+      },
+      {
+        "claim": "Install scopes: user scope (all projects), project scope (all collaborators), local scope (this repo only)",
+        "verdict": "supported",
+        "why": "Source 'Choose an install scope' section: user scope enables plugin in every project on this machine; project scope enables for everyone in the repository; local scope enables for you in this repository only."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 4,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 3,
+      "save": 4
+    },
+    "issues": [
+      "Hook card title repeats the topic slug instead of a punchy headline",
+      "CTA question is generic — could ask for a specific plugin name or use case to spark richer comments",
+      "Doesn't mention that non-official marketplaces must be added first (minor for this angle, but a gap if viewer tries a third-party plugin)"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 31.76,
+    "transcriptMatch": 0.99,
+    "transcript": "Want extra tools in your workflow, but not sure where to find Cloud Code plugins? They live in marketplaces. Anthropic includes an official marketplace right out of the box. Just run slash plugin in your project terminal. That opens the Discover tab. You can search through plugins, review the skills they add, and install them directly. Or if you already know the plugin name, type slash plugin install, followed by the plugin name. Then pick a scope, like user scope for all your projects, or local scope for just this repository. Which plugin are you installing first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0086/video.mp4",
+    "runs/vid_0086/preview.mp4",
+    "runs/vid_0086/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_d9f87aee3b766bbc443edf68",
+    "wa_1c18c5158c0b52155680fbc0"
+  ]
+}

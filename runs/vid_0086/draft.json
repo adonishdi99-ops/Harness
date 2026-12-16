@@ -1,0 +1,133 @@
+{
+  "topic": "Where to find Claude Code plugins",
+  "keyword": "Claude Code plugins",
+  "beats": [
+    {
+      "say": "Want extra tools in your workflow, but not sure where to find Claude Code plugins? They live in marketplaces.",
+      "card": {
+        "kind": "hook",
+        "title": "Where to find Claude Code plugins",
+        "kicker": "CLAUDE CODE"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "Code",
+        "plugins",
+        "marketplaces"
+      ]
+    },
+    {
+      "say": "Anthropic includes an official marketplace right out of the box. Just run slash plugin in your project terminal.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude",
+          "$ /plugin"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "official",
+        "marketplace",
+        "terminal"
+      ],
+      "chapter": "BROWSE PLUGINS"
+    },
+    {
+      "say": "That opens the Discover tab. You can search through plugins, review the skills they add, and install them directly.",
+      "card": {
+        "kind": "flow",
+        "title": "Discover tab",
+        "nodes": [
+          {
+            "icon": "terminal",
+            "label": "/plugin"
+          },
+          {
+            "icon": "search",
+            "label": "Discover tab"
+          },
+          {
+            "icon": "package",
+            "label": "Install"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Discover",
+        "search",
+        "install"
+      ],
+      "then": {
+        "stamp": "OFFICIAL CATALOG"
+      }
+    },
+    {
+      "say": "Or if you already know the plugin name, type slash plugin install followed by the plugin name.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /plugin install commit-commands"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "plugin",
+        "install",
+        "name"
+      ],
+      "chapter": "DIRECT INSTALL"
+    },
+    {
+      "say": "Then pick a scope, like user scope for all your projects, or local scope for just this repository.",
+      "card": {
+        "kind": "settings",
+        "title": "Install Scope",
+        "rows": [
+          {
+            "label": "User scope",
+            "hint": "all projects",
+            "on": true
+          },
+          {
+            "label": "Project scope",
+            "hint": "all collaborators",
+            "on": false
+          },
+          {
+            "label": "Local scope",
+            "hint": "this repo only",
+            "on": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "scope",
+        "user",
+        "local"
+      ],
+      "chapter": "CHOOSE SCOPE"
+    },
+    {
+      "say": "Which plugin are you installing first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which plugin are you installing first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "installing",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Where to find Claude Code plugins and install them.\nLearn how to browse the official marketplace and pick an install scope.\nWhich plugin are you installing first?\n#claudecode #vibecoding #devtools #codingtips",
+    "instagram": "Where to find Claude Code plugins and browse the marketplace.\nHow to search plugins, install them, and choose user or project scope.\nWhich plugin are you installing first?\n#claudecode #vibecoding #devtools #codingtips",
+    "x": "Where to find Claude Code plugins and install them right from your terminal.\nWhich plugin are you installing first?"
+  }
+}

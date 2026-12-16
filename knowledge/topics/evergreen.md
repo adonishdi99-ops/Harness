@@ -38,6 +38,8 @@ Delete a line to drop a topic. Already-made topics are tracked in memory/topics.
 - agent-autoloop-background | Let your CLI agent work in the background | Agent Autoloop runs a command-line agent on your own Windows, Mac or Linux machine, follows tasks through, and sends you a card only when it needs a decision. | https://github.com/KKKKhazix/agent-autoloop
 - guide-me-skill-manual-work | Use GuideMe to keep 10-20% of code manual | Install this GPL-3.0 skill to force your AI harness to analyze problems you solve by hand. It helps you maintain codebase ownership while keeping AI speed, acting like onboarding a new engineer. | https://github.com/SemyonSinchenko/sem-skills
 - resume-claude-workflows | Resume failed Claude workflows with one key | If a Claude Code workflow fails or you stop it, press 'p' in /workflows to resume it. Finished agents don't run again, saving you time and tokens. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-345
+- claude-code-restore-config | Fix damaged Claude config with one env var | Set CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP so claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting. A quick fix for broken local setups. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-348
+- claude-code-eval-builder | Test your Claude code review rules | Use /eval-builder (beta on paid plans) to test /code-review on past pull requests and see if changing REVIEW.md improves results. Note: requires a paid Claude plan. | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-347
 
 ## pillar: design
 > Making sites look designed, not AI-made: typography, colour, layout, accessibility, design skills.

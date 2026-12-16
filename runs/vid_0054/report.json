@@ -309,14 +309,14 @@
         "metrics": {
           "reactions": 15,
           "comments": 0,
-          "engagementRate": 8.54,
-          "views": 199,
+          "engagementRate": 8.5,
+          "views": 200,
           "shares": 2,
           "reach": 199,
-          "totalTimeWatched": 35.37,
-          "averageTimeWatched": 8.56
+          "totalTimeWatched": 27.6,
+          "averageTimeWatched": 6.55
         },
-        "metricsAt": "2026-12-16T13:28:31.260Z",
+        "metricsAt": "2026-12-16T21:22:35.222Z",
         "sentAt": "2026-12-08T00:03:08.054Z",
         "link": "https://www.tiktok.com/@kobiexplains/video/7716716624778202374?utm_campaign=tt4d_open_api&utm_source=7103819247981182978"
       },
@@ -339,7 +339,7 @@
           "averageTimeWatched": 5.92,
           "reach": 20
         },
-        "metricsAt": "2026-12-16T13:28:31.260Z"
+        "metricsAt": "2026-12-16T21:22:35.222Z"
       },
       {
         "service": "youtube",
@@ -351,9 +351,9 @@
           "reactions": 23,
           "comments": 0,
           "engagementRate": 3.65,
-          "views": 630
+          "views": 631
         },
-        "metricsAt": "2026-12-16T13:28:31.260Z",
+        "metricsAt": "2026-12-16T21:22:35.222Z",
         "sentAt": "2026-12-08T00:01:37.201Z",
         "link": "https://www.youtube.com/shorts/xM5eYPZ-gBI"
       }

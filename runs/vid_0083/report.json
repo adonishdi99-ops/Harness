@@ -1,0 +1,144 @@
+{
+  "id": "vid_0083",
+  "briefId": "dependencies",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-16T03:48:28.307Z",
+  "status": "failed",
+  "topic": {
+    "id": "dependencies",
+    "title": "That package might not be safe",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://docs.npmjs.com/threats-and-mitigations",
+      "title": "That package might not be safe",
+      "site": "docs.npmjs.com"
+    },
+    "sources": [
+      {
+        "url": "https://docs.npmjs.com/threats-and-mitigations",
+        "site": "docs.npmjs.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "49712901293",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "npm packages might not be safe",
+        "verdict": "supported",
+        "why": "Source describes multiple threats (typosquatting, account takeover, malicious updates) that make packages unsafe."
+      },
+      {
+        "claim": "Attackers register typosquatted names hoping you mistype a popular package",
+        "verdict": "supported",
+        "why": "Source: 'Attackers may attempt to trick others into installing a malicious package by registering a package with a similar name to a popular package, in hopes that people will mistype or otherwise confuse the two.'"
+      },
+      {
+        "claim": "Attackers register packages matching private package names (dependency confusion)",
+        "verdict": "supported",
+        "why": "Source: 'A variant of this attack is when a public package is registered with the same name of a private package that an organization is using.'"
+      },
+      {
+        "claim": "Attackers compromise accounts or push malicious updates into existing trusted packages",
+        "verdict": "supported",
+        "why": "Source describes account takeover via password compromise and expired domains, and 'changing an existing package to have malicious behavior'."
+      },
+      {
+        "claim": "Using scoped packages for private code prevents dependency confusion",
+        "verdict": "supported",
+        "why": "Source: 'We strongly encourage using scoped packages to ensure that a private package isn't being substituted with one from the public registry.'"
+      },
+      {
+        "claim": "npm scans packages for malicious code",
+        "verdict": "supported",
+        "why": "Source: 'npm both scans packages for known malicious content, and runs the packages to look for new patterns of behavior that could be malicious.'"
+      },
+      {
+        "claim": "npm blocks typosquat packages",
+        "verdict": "supported",
+        "why": "Source: 'npm is able to detect typosquat attacks and block the publishing of these packages.'"
+      },
+      {
+        "claim": "Users should report suspicious packages",
+        "verdict": "supported",
+        "why": "Source: 'if you think a package contains malicious behavior, please let us know!'"
+      },
+      {
+        "claim": "Double-check package names before installing",
+        "verdict": "supported",
+        "why": "Source describes typosquatting risk, implying verification of package names is prudent."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "failure": "judge after rewrite: average 3.86/5 is under the 4 bar: Beat 3 conflates account takeover (credential theft) with malicious updates (supply-chain injection) — two distinct threats that need separate explanation for beginners.; Voice reads like a doc summary; add a relatable opener (e.g., \"I almost installed 'lodash-es' instead of 'lodash' once\") and a dry line (\"npm's typo detector is better than my spelling\").; Verdict card is a static text list; swap for a visual: show an npm shield icon, a blocked publish toast, and a 'Report' button UI.; Hook mentions AI but the rest of the video never references AI again — either drop the AI hook or add a one-liner about AI hallucinating package names.",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_8244ba3cd1affdf843cf10da"
+  ]
+}

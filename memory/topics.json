@@ -725,6 +725,15 @@
       "at": "2026-12-15T19:44:58.121Z",
       "status": "failed",
       "pillar": "free-tools"
+    },
+    {
+      "id": "dependencies",
+      "title": "That package might not be safe",
+      "kind": "evergreen",
+      "runId": "vid_0083",
+      "at": "2026-12-16T03:48:28.307Z",
+      "status": "failed",
+      "pillar": "ship-safe"
     }
   ]
 }

@@ -211,5 +211,32 @@
     "decision": "post",
     "reason": "",
     "at": "2026-12-17T06:18:07.888Z"
+  },
+  "publish": {
+    "at": "2026-12-17T06:18:33.434Z",
+    "posts": [
+      {
+        "service": "tiktok",
+        "channelId": "6b0c319e8541f09ecbe4a3ba",
+        "postId": "6b237eba4de1011d29003c84",
+        "status": "scheduled",
+        "dueAt": "2026-12-18T00:00:00.000Z"
+      },
+      {
+        "service": "instagram",
+        "channelId": "6b0c2f0b8541f09ecbe46d9f",
+        "postId": "6b237ebb4de1011d29003c85",
+        "status": "scheduled",
+        "dueAt": "2026-12-18T00:00:00.000Z"
+      },
+      {
+        "service": "youtube",
+        "channelId": "6b0c33cc8541f09ecbe4c103",
+        "postId": "6b237ebc9e2b71323a1cf6b3",
+        "status": "scheduled",
+        "dueAt": "2026-12-18T00:00:00.000Z"
+      }
+    ],
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0086-fZYqbeRoMAcw6GWrKytb2CBIvXnOc4.mp4"
   }
 }

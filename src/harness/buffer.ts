@@ -19,6 +19,8 @@ export type BufferChannel = { id: string; service: string; name: string; isDisco
 export type BufferPost = { id: string; status: string; dueAt?: string | null; sentAt?: string | null; externalLink?: string | null; error?: { message: string } | null; metrics?: { type: string; value: number }[] | null };
 
 export class BufferError extends Error {}
+/** Buffer's API quota is used up (all API keys and MCP connections share it; the Buffer app itself is not limited). */
+export const isRateLimited = (e: unknown) => /\(429\)/.test((e as Error)?.message ?? "");
 
 export async function gql<T>(query: string, variables: Record<string, unknown>, opts: { key: string; fetchImpl?: FetchLike }): Promise<T> {
   const r = await (opts.fetchImpl ?? fetch)(BUFFER_API, {
@@ -28,7 +30,7 @@ export async function gql<T>(query: string, variables: Record<string, unknown>, 
   });
   const text = await r.text();
   if (r.status === 401) throw new BufferError("Buffer rejected the API key (401): check the BUFFER_API_KEY secret");
-  if (r.status === 429) throw new BufferError("Buffer rate limit reached (429): try again later");
+  if (r.status === 429) throw new BufferError(`Buffer rate limit reached (429): try again later${r.headers.get("retry-after") ? ` (in ${Math.round(Number(r.headers.get("retry-after")) / 3600)} h)` : ""}`);
   let j: { data?: T; errors?: { message: string }[] };
   try { j = JSON.parse(text); } catch { throw new BufferError(`Buffer HTTP ${r.status}: ${text.slice(0, 200)}`); }
   if (j.errors?.length) throw new BufferError(`Buffer: ${j.errors.map((e) => e.message).join("; ").slice(0, 300)}`);
@@ -55,6 +57,25 @@ export async function createPost(input: Record<string, unknown>, o: { key: strin
     `mutation Create($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { ${POST_FIELDS} } } ... on MutationError { message } } }`,
     { input }, o);
   return d.createPost.post ? { post: d.createPost.post } : { error: d.createPost.message ?? "unknown Buffer error" };
+}
+
+/**
+ * Every post of the organization due since `since` (scheduled, sent and failed alike), newest first, 100 per request.
+ * One request covers what used to take one getPost per post: the status check went from ~76 requests a run to 1-3.
+ * Filter shape from docs/vendor/buffer-api.txt (PostsFiltersInput.dueAt: DateTimeComparator { start }).
+ */
+export async function listPosts(organizationId: string, since: string, o: { key: string; fetchImpl?: FetchLike }, maxPages = 5): Promise<BufferPost[]> {
+  const out: BufferPost[] = [];
+  let after: string | undefined;
+  for (let page = 0; page < maxPages; page++) {
+    const d = await gql<{ posts: { edges: { node: BufferPost }[]; pageInfo: { hasNextPage: boolean; endCursor?: string | null } } }>(
+      `query Posts($input: PostsInput!, $first: Int, $after: String) { posts(input: $input, first: $first, after: $after) { edges { node { ${POST_FIELDS} } } pageInfo { hasNextPage endCursor } } }`,
+      { input: { organizationId, filter: { dueAt: { start: since } }, sort: [{ field: "dueAt", direction: "desc" }] }, first: 100, ...(after ? { after } : {}) }, o);
+    out.push(...d.posts.edges.map((e) => e.node));
+    if (!d.posts.pageInfo.hasNextPage || !d.posts.pageInfo.endCursor) break;
+    after = d.posts.pageInfo.endCursor;
+  }
+  return out;
 }
 
 export async function getPost(id: string, o: { key: string; fetchImpl?: FetchLike }): Promise<BufferPost> {

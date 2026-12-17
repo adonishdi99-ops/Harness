@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { postInput, youtubeTitle } from "../src/harness/buffer.ts";
-import { nextSlot, publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
+import { handoffMessages, nextSlot, publishRun, refreshPublished, type BlobStore } from "../src/harness/publish.ts";
 import { publishPlan } from "../src/harness/series.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -28,13 +28,22 @@ function sandbox(decision: "post" | "redo" | null = "post"): string {
 const report = (dir: string) => JSON.parse(readFileSync(join(dir, "runs/vid_0009/report.json"), "utf8"));
 
 /** A fake Buffer API: answers by operation; records every createPost input. */
-function fakeBuffer(o: { channels?: { id: string; service: string; isDisconnected?: boolean; isQueuePaused?: boolean }[]; failFor?: string[]; posts?: Record<string, unknown> } = {}) {
-  const created: Record<string, unknown>[] = [], auth: string[] = [];
+function fakeBuffer(o: { channels?: { id: string; service: string; isDisconnected?: boolean; isQueuePaused?: boolean }[]; failFor?: string[]; posts?: Record<string, unknown>;
+  /** answer 429 to these operations (Buffer's quota used up) */ limitOn?: string[]; /** the batched posts list isn't understood */ noList?: boolean } = {}) {
+  const created: Record<string, unknown>[] = [], auth: string[] = [], ops: string[] = [];
   let n = 0;
   const f = (async (_u: unknown, init?: RequestInit) => {
     auth.push((init?.headers as Record<string, string>).authorization);
     const { query, variables } = JSON.parse(String(init?.body));
+    const op = query.includes("createPost") ? "createPost" : query.includes("posts(input") ? "posts" : query.includes("post(input") ? "post"
+      : query.includes("Channels") ? "channels" : query.includes("account") ? "account" : "other";
+    ops.push(op);
+    if (o.limitOn?.includes(op)) return new Response("Too many requests", { status: 429, headers: { "retry-after": "1064884" } });
     const ok = (data: unknown) => Response.json({ data });
+    if (op === "posts") {
+      if (o.noList) return Response.json({ errors: [{ message: "Cannot query field" }] });
+      return ok({ posts: { edges: Object.values(o.posts ?? {}).map((node) => ({ node })), pageInfo: { hasNextPage: false, endCursor: null } } });
+    }
     if (query.includes("account")) return ok({ account: { organizations: [{ id: "org1", name: "Kobi" }] } });
     if (query.includes("Channels")) return ok({ channels: (o.channels ?? [{ id: "c-tt", service: "tiktok" }, { id: "c-ig", service: "instagram" }, { id: "c-yt", service: "youtube" }, { id: "c-x", service: "twitter" }])
       .map((c) => ({ name: c.service, isLocked: false, isDisconnected: false, isQueuePaused: false, timezone: "Europe/London", ...c })) });
@@ -47,7 +56,7 @@ function fakeBuffer(o: { channels?: { id: string; service: string; isDisconnecte
     if (query.includes("post(input")) return ok({ post: (o.posts ?? {})[variables.input.id] });
     return Response.json({ errors: [{ message: "unknown query" }] });
   }) as typeof fetch;
-  return { f, created, auth };
+  return { f, created, auth, ops };
 }
 function fakeBlob() {
   const puts: string[] = [], dels: string[] = [];
@@ -222,4 +231,68 @@ test("publish: YouTube moves off the shared slot when it would be a third YouTub
   assert.equal(by("c-tt"), "2026-12-01T00:00:00.000Z", "TikTok keeps 19:00 New York");
   assert.equal(by("c-ig"), "2026-12-01T00:00:00.000Z");
   assert.equal(by("c-yt"), "2026-12-01T00:35:00.000Z", "YouTube waits until 24.5 h after the post two back");
+});
+
+test("status check: ONE list request for every post (not one per post); view counts still recorded", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: fakeBuffer().f });
+  const b = fakeBuffer({ posts: {
+    p1: { id: "p1", status: "sent", sentAt: "2026-11-30T19:00:00Z", metrics: [{ type: "views", value: 50 }] },
+    p2: { id: "p2", status: "scheduled", dueAt: "2026-12-01T19:00:00Z" }, p3: { id: "p3", status: "scheduled", dueAt: "2026-12-01T19:00:00Z" } } });
+  await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: b.f, now: NOW });
+  assert.deepEqual(b.ops, ["posts"], "organization id comes from config; one list covers all three posts");
+  assert.equal(report(dir).publish.posts[0].metrics.views, 50);
+});
+
+test("status check: Buffer's limit used up stops at the first 429; if the list isn't understood, only waiting posts are asked", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: fakeBuffer().f });
+  const lim = fakeBuffer({ limitOn: ["posts", "post"] });
+  assert.deepEqual(await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: lim.f, now: NOW }), []);
+  assert.deepEqual(lim.ops, ["posts"], "no per-post retries after a 429");
+  // a sent one (p1) and two waiting ones; the list query fails for another reason → fallback asks p2, p3 only
+  const rep = report(dir); rep.publish.posts[0].status = "sent"; rep.publish.posts[0].sentAt = "2026-11-30T09:00:00Z";
+  writeFileSync(join(dir, "runs/vid_0009/report.json"), JSON.stringify(rep));
+  const fb = fakeBuffer({ noList: true, posts: { p2: { id: "p2", status: "sent", sentAt: "2026-11-30T19:00:00Z" }, p3: { id: "p3", status: "scheduled" } } });
+  const msgs = await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: fb.f, now: NOW });
+  assert.deepEqual(fb.ops, ["posts", "post", "post"]);
+  assert.ok(msgs.includes("vid_0009 is live on Instagram"));
+});
+
+test("publish with Buffer's limit used up: handed off to Adonis (WhatsApp texts), never queued again automatically", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  const lim = fakeBuffer({ limitOn: ["channels"] });
+  const r = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: lim.f, now: NOW });
+  assert.deepEqual(r.handedOff, ["tiktok", "instagram", "youtube"]);
+  assert.match(r.summary, /TikTok: for you to schedule in the Buffer app/);
+  assert.doesNotMatch(r.summary, /send "post vid_0009" again/);
+  assert.equal(bl.puts.length, 1, "the video is still uploaded (its link is the fallback when WhatsApp can't take the file)");
+  const m = handoffMessages("vid_0009", draft, r.state, "America/New_York");
+  assert.match(m.videoCaption, /Planned time: Mon 30 Nov, 19:00 New York/);
+  assert.equal(m.texts.length, 3);
+  assert.equal(m.texts[0], `TikTok caption:\n${draft.posts.tiktok}`);
+  assert.match(m.texts[2], /^YouTube title:\n.+\n\nYouTube description:\n/s);
+  // the limit resets and he says "post vid_0009" again: nothing is queued twice
+  const later = fakeBuffer();
+  const again = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: later.f, now: NOW });
+  assert.equal(later.created.length, 0);
+  assert.deepEqual(again.handedOff, []);
+  // the status check keeps the file 3 days, then deletes it
+  await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: fakeBuffer().f, now: new Date(NOW.getTime() + 86400000) });
+  assert.equal(bl.dels.length, 0);
+  await refreshPublished({ root: dir, env: ENV, blob: bl.blob, fetchImpl: fakeBuffer().f, now: new Date(NOW.getTime() + 4 * 86400000) });
+  assert.equal(bl.dels.length, 1);
+});
+
+test("a 429 halfway: the platforms already queued stay queued, the rest are handed off", async () => {
+  const dir = sandbox(), bl = fakeBlob();
+  let calls = 0;
+  const base = fakeBuffer();
+  const f = (async (u: unknown, init?: RequestInit) => {
+    if (String(init?.body).includes("createPost") && ++calls > 1) return new Response("", { status: 429 });
+    return base.f(u as string, init);
+  }) as typeof fetch;
+  const r = await publishRun({ root: dir, runId: "vid_0009", videoPath: join(dir, "video.mp4"), env: ENV, blob: bl.blob, fetchImpl: f, now: NOW });
+  assert.deepEqual(r.state.posts.map((p) => [p.service, p.status]), [["tiktok", "scheduled"], ["instagram", "handed-off"], ["youtube", "handed-off"]]);
+  assert.deepEqual(r.handedOff, ["instagram", "youtube"]);
 });

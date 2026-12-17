@@ -208,6 +208,26 @@ async function main(): Promise<number> {
       const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
       const tell = async (t: string) => { const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
         if (wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, t).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`)); };
+      // Buffer's API limit used up: the video + each platform's caption go to him on WhatsApp, for the Buffer app.
+      // He just replied "post", so the free-form 24 h window is open. WhatsApp takes videos up to 16 MB; a bigger one
+      // goes as its temporary link (kept 3 days, see publish.ts HANDOFF_KEEP_MS).
+      const handOff = async (id: string, path: string, state: import("./publish.ts").PublishState) => {
+        const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
+        if (!wa || !token || !to) { console.log("handoff: WhatsApp not configured"); return; }
+        const { handoffMessages } = await import("./publish.ts");
+        const { sendVideo } = await import("./whatsapp.ts");
+        const rep = JSON.parse(readFileSync(join(root, `runs/${id}/report.json`), "utf8")) as { series?: { part: number } };
+        const draft = JSON.parse(readFileSync(join(root, `runs/${id}/draft.json`), "utf8"));
+        const tz = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { publish?: { audienceTimezone?: string } }).publish?.audienceTimezone;
+        const m = handoffMessages(id, draft, state, tz, rep.series ? ` (Part ${rep.series.part})` : "");
+        const bytes = readFileSync(path);
+        const result = bytes.length <= 15.5 * 1024 * 1024
+          ? await sendVideo(wa, { token, to }, { bytes, name: `${id}.mp4` }, m.videoCaption).then(() => "video sent", (e: Error) => `video failed: ${e.message.slice(0, 120)}`)
+          : "too big for WhatsApp";
+        console.log("handoff:", result);
+        if (result !== "video sent") await tell(`${m.videoCaption}\nVideo (${result}): ${state.blobUrl ?? "no link"}`);
+        for (const t of m.texts) await tell(t);
+      };
       try {
         const plan = publishPlan(root, runId);
         if ("wait" in plan) { console.log(plan.wait); await tell(plan.wait); return 0; }
@@ -217,7 +237,8 @@ async function main(): Promise<number> {
           if (!path) throw new Error(`no video.mp4 for ${id} (not on the kobi-media release or in an Actions artifact: it may never have been saved)`);
           const r = await publishRun({ root, runId: id, videoPath: path, env: process.env });
           console.log(r.summary); await tell(r.summary);
-          allOk &&= r.state.posts.every((p) => p.postId);
+          if (r.handedOff.length) await handOff(id, path, r.state);
+          allOk &&= r.state.posts.every((p) => p.postId || p.status === "handed-off");
         }
         return allOk ? 0 : 1;
       } catch (e) {

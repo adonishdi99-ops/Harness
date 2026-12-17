@@ -14,7 +14,7 @@
  * Nothing here runs without an approved video: the gate is report.decision.decision === "post".
  */
 import { readdirSync, readFileSync } from "node:fs";
-import { createPost, getPost, channels as listChannels, organizations, SERVICES, postInput, type BufferPost, type Service } from "./buffer.ts";
+import { createPost, getPost, isRateLimited, listPosts, channels as listChannels, organizations, SERVICES, postInput, youtubeTitle, type BufferPost, type Service } from "./buffer.ts";
 import type { ExplainerDraft } from "../explainer.schema.ts";
 import type { KobiReport } from "./kobi.ts";
 import { Store } from "./store.ts";
@@ -23,8 +23,10 @@ import { publishPlan, seriesMembers } from "./series.ts";
 type FetchLike = typeof fetch;
 export type PublishedPost = {
   service: Service; channelId?: string; postId?: string;
-  /** Buffer's status (scheduled, sending, sent, error) or ours: "no-channel", "failed-to-queue". */
-  status: string; dueAt?: string; sentAt?: string; link?: string; error?: string;
+  /** Buffer's status (scheduled, sending, sent, error) or ours: "no-channel", "failed-to-queue", "handed-off"
+   *  (Buffer's API quota was used up, so the video and caption went to Adonis on WhatsApp to schedule in the Buffer
+   *  app himself; never queued again automatically, so it can't go out twice). */
+  status: string; dueAt?: string; sentAt?: string; link?: string; error?: string; handedOffAt?: string;
   metrics?: Record<string, number>; metricsAt?: string;
 };
 export type PublishState = { at: string; blobUrl?: string; blobDeleted?: boolean; posts: PublishedPost[]; notified?: string[] };
@@ -117,7 +119,9 @@ async function youtubeTimes(store: Store, exceptRunId: string, now: Date, o: { k
   return out;
 }
 
-const FINAL = new Set(["sent", "error", "no-channel", "failed-to-queue"]);
+const FINAL = new Set(["sent", "error", "no-channel", "failed-to-queue", "handed-off"]);
+/** A handed-off video's file stays online this long, in case WhatsApp couldn't take the file and he needs the link. */
+const HANDOFF_KEEP_MS = 3 * 86400000;
 const METRICS_DAYS = 30;
 
 /** Vercel Blob via the official package; token = the store's read-write token (GitHub secret). */
@@ -142,7 +146,7 @@ export const slotTime = (iso?: string | null, tz = "America/New_York") => {
 export async function publishRun(opts: {
   root: string; runId: string; videoPath: string; env: Record<string, string | undefined>;
   blob?: BlobStore; fetchImpl?: FetchLike; now?: Date;
-}): Promise<{ state: PublishState; summary: string }> {
+}): Promise<{ state: PublishState; summary: string; handedOff: Service[] }> {
   const store = new Store(opts.root), now = opts.now ?? new Date();
   const cfg = (store.readJson<{ publish?: PublishConfig }>("config/harness.json").publish ?? { enabled: false }) as PublishConfig;
   const path = `runs/${opts.runId}/report.json`;
@@ -167,8 +171,8 @@ export async function publishRun(opts: {
   const save = () => { report.publish = state; store.writeJson(path, report); };
   // never twice: a platform that already has a Buffer post is left alone; every other one (not connected yet, or
   // Buffer refused it) is tried again, so "fix it in Buffer, then post again" works
-  const todo = services.filter((s) => !state.posts.some((p) => p.service === s && p.postId));
-  if (!todo.length) return { state, summary: `${opts.runId} is already queued everywhere; nothing sent again.` };
+  const todo = services.filter((s) => !state.posts.some((p) => p.service === s && (p.postId || p.status === "handed-off")));
+  if (!todo.length) return { state, summary: `${opts.runId} is already queued everywhere (or sent to you to schedule by hand); nothing sent again.`, handedOff: [] };
 
   const draft = store.readJson<ExplainerDraft>(`runs/${opts.runId}/draft.json`);
   if (!state.blobUrl) {
@@ -186,10 +190,24 @@ export async function publishRun(opts: {
     dueAt = have ?? nextSlot(now, tz, cfg.slots, takenSlots(store, opts.runId), after).toISOString();
   }
   const o = { key, fetchImpl: opts.fetchImpl };
-  const orgId = cfg.organizationId ?? (await organizations(o))[0]?.id;
-  if (!orgId) throw new Error("this Buffer account has no organization");
-  const chans = await listChannels(orgId, o);
-  for (const service of todo) {
+  // Buffer's API quota used up (429): the rest goes to Adonis on WhatsApp to add in the Buffer app (cli.ts sends it)
+  const handedOff: Service[] = [];
+  const handOff = (services: Service[], error: string) => {
+    for (const service of services) {
+      state.posts = state.posts.filter((p) => p.service !== service);
+      state.posts.push({ service, status: "handed-off", dueAt, error, handedOffAt: now.toISOString() });
+      handedOff.push(service);
+    }
+    save();
+    return { state, summary: summarize(opts.runId, report.topic.title, state, cfg.audienceTimezone), handedOff };
+  };
+  let chans: Awaited<ReturnType<typeof listChannels>>;
+  try {
+    const orgId = cfg.organizationId ?? (await organizations(o))[0]?.id;
+    if (!orgId) throw new Error("this Buffer account has no organization");
+    chans = await listChannels(orgId, o);
+  } catch (e) { if (isRateLimited(e)) return handOff(todo, (e as Error).message); throw e; }
+  for (const [i, service] of todo.entries()) {
     state.posts = state.posts.filter((p) => p.service !== service); // drop an earlier failed try
     const ch = chans.find((c) => c.service === service && !c.isDisconnected && !c.isLocked);
     if (!ch) { state.posts.push({ service, status: "no-channel", error: `no connected ${service} channel in Buffer` }); continue; }
@@ -204,47 +222,101 @@ export async function publishRun(opts: {
         // Buffer: "a paused queue means scheduled posts won't be published" (custom-time posts included)
         ...(ch.isQueuePaused ? { error: "this channel's Buffer queue is paused: it won't go out until you resume it" } : {}) });
       else state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: r.error });
-    } catch (e) { state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: (e as Error).message }); }
+    } catch (e) {
+      if (isRateLimited(e)) return handOff(todo.slice(i), (e as Error).message);
+      state.posts.push({ service, channelId: ch.id, status: "failed-to-queue", error: (e as Error).message });
+    }
     save();
   }
-  return { state, summary: summarize(opts.runId, report.topic.title, state, cfg.audienceTimezone) };
+  return { state, summary: summarize(opts.runId, report.topic.title, state, cfg.audienceTimezone), handedOff };
 }
 
 const NAME: Record<Service, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
 export function summarize(runId: string, title: string, s: PublishState, tz?: string): string {
   const lines = s.posts.map((p) => p.postId
     ? `• ${NAME[p.service]}: queued${p.dueAt ? ` for ${slotTime(p.dueAt, tz)}` : ""}${p.error ? ` (${p.error})` : ""}`
+    : p.status === "handed-off" ? `• ${NAME[p.service]}: for you to schedule in the Buffer app (Buffer's API limit is used up)`
     : `• ${NAME[p.service]}: NOT queued: ${p.error ?? p.status}`);
-  return [`${runId} ("${title}")`, ...lines, s.posts.some((p) => !p.postId) ? `Fix it in Buffer, then send "post ${runId}" again: only the missing ones are retried.` : ""].filter(Boolean).join("\n");
+  return [`${runId} ("${title}")`, ...lines, s.posts.some((p) => !p.postId && p.status !== "handed-off") ? `Fix it in Buffer, then send "post ${runId}" again: only the missing ones are retried.` : ""].filter(Boolean).join("\n");
 }
 
-/** Status, links, errors and metrics for queued posts; deletes the temporary video once a video is fully done. */
+/**
+ * WhatsApp messages for a handed-off video (Buffer's API limit used up): the video's caption line, then one message
+ * per platform with exactly what Buffer would have been sent, so he can copy each into the Buffer app.
+ * Same texts as postInput() (buffer.ts), so a hand-scheduled post matches an automatic one.
+ */
+export function handoffMessages(runId: string, draft: ExplainerDraft, s: PublishState, tz?: string, titleSuffix = ""): { videoCaption: string; texts: string[] } {
+  const mine = s.posts.filter((p) => p.status === "handed-off");
+  const when = mine.find((p) => p.dueAt)?.dueAt;
+  const videoCaption = [`${runId}: Buffer's API limit is used up, so this one is yours to add in the Buffer app.`,
+    `Platforms: ${mine.map((p) => NAME[p.service]).join(", ")}.`, when ? `Planned time: ${slotTime(when, tz)}.` : "",
+    "Switch on the AI-generated label where Buffer offers it. Captions follow, one message per platform."].filter(Boolean).join("\n");
+  const texts: string[] = [];
+  for (const p of mine) {
+    const input = postInput(p.service, "", draft, "", undefined, titleSuffix) as { text: string };
+    texts.push(p.service === "youtube" ? `YouTube title:\n${youtubeTitle(draft, titleSuffix)}\n\nYouTube description:\n${input.text}` : `${NAME[p.service]} caption:\n${input.text}`);
+  }
+  return { videoCaption, texts };
+}
+
+/**
+ * Status, links, errors and metrics for queued posts; deletes the temporary video once a video is fully done.
+ * Buffer's API quota is small (free plan: 600 requests a day, 3,000 a month, shared with the Buffer connector) and it
+ * ran out on 17 Dec when this asked once per post (~76 requests every 6 h). Now: ONE list of every post due in the
+ * last 30 days (1-3 requests, metrics included), matched by id. If that list fails for another reason, only posts
+ * still waiting are asked one by one; view counts then wait for the next run. A 429 stops everything at once.
+ */
 export async function refreshPublished(opts: { root: string; env: Record<string, string | undefined>; blob?: BlobStore; fetchImpl?: FetchLike; now?: Date }): Promise<string[]> {
   const store = new Store(opts.root), now = opts.now ?? new Date(), key = opts.env.BUFFER_API_KEY, messages: string[] = [];
   if (!key) return [];
   const o = { key, fetchImpl: opts.fetchImpl };
   let runs: string[] = [];
   try { runs = readdirSync(store.p("runs")).filter((n) => /^vid_\d+$/.test(n)).sort(); } catch { return []; }
+  const reports = new Map<string, KobiReport & { publish?: PublishState }>();
+  for (const id of runs) { try { reports.set(id, store.readJson(`runs/${id}/report.json`)); } catch { /* unreadable: skip */ } }
+  // which posts need Buffer's answer: still waiting, or sent within METRICS_DAYS (their view counts)
+  const wanted = (p: PublishedPost) => !!p.postId && p.status !== "error"
+    && (p.status !== "sent" || (!!p.sentAt && (now.getTime() - Date.parse(p.sentAt)) / 864e5 <= METRICS_DAYS));
+  const all = [...reports.values()].flatMap((r) => r.publish?.posts ?? []).filter(wanted);
+  const live = new Map<string, BufferPost>();
+  let limited = false;
+  if (all.length) {
+    const cfg = (store.readJson<{ publish?: PublishConfig }>("config/harness.json").publish ?? {}) as Partial<PublishConfig>;
+    const oldest = Math.min(now.getTime() - METRICS_DAYS * 864e5, ...all.map((p) => Date.parse(p.dueAt ?? "") || Infinity));
+    try {
+      const orgId = cfg.organizationId ?? (await organizations(o))[0]?.id;
+      if (!orgId) throw new Error("this Buffer account has no organization");
+      for (const b of await listPosts(orgId, new Date(oldest - 86400000).toISOString(), o)) live.set(b.id, b);
+    } catch (e) {
+      if (isRateLimited(e)) limited = true;
+      console.warn(`publish-status: list of posts: ${(e as Error).message}`);
+      // fallback, one by one, but only for posts still waiting (so "live"/"failed" messages still come)
+      if (!limited) for (const p of all.filter((p) => !FINAL.has(p.status))) {
+        try { live.set(p.postId!, await getPost(p.postId!, o)); }
+        catch (e2) { console.warn(`publish-status: ${p.postId}: ${(e2 as Error).message}`); if (isRateLimited(e2)) { limited = true; break; } }
+      }
+    }
+    if (limited) console.warn("publish-status: Buffer's API limit is used up; stopped asking until the next run");
+  }
   for (const id of runs) {
     const path = `runs/${id}/report.json`;
-    let report: KobiReport & { publish?: PublishState };
-    try { report = store.readJson(path); } catch { continue; }
+    const report = reports.get(id);
+    if (!report) continue;
     const s = report.publish;
     if (!s?.posts.length) continue;
     let changed = false;
     for (const p of s.posts) {
-      if (!p.postId || p.status === "error") continue;
-      const recentlySent = p.status === "sent" && p.sentAt && (now.getTime() - Date.parse(p.sentAt)) / 864e5 <= METRICS_DAYS;
-      if (p.status === "sent" && !recentlySent) continue;
-      let b: BufferPost;
-      try { b = await getPost(p.postId, o); } catch (e) { console.warn(`publish-status: ${id} ${p.service}: ${(e as Error).message}`); continue; }
+      const b = p.postId ? live.get(p.postId) : undefined;
+      if (!b || !wanted(p)) continue;
       p.status = b.status; p.dueAt = b.dueAt ?? p.dueAt; p.sentAt = b.sentAt ?? p.sentAt; p.link = b.externalLink ?? p.link;
       if (b.error?.message) p.error = b.error.message;
       if (b.metrics?.length) { p.metrics = Object.fromEntries(b.metrics.map((m) => [m.type, m.value])); p.metricsAt = now.toISOString(); }
       changed = true;
     }
+    // a handed-off video keeps its file online a few days (he may need the link if WhatsApp couldn't take the file)
+    const handoffRecent = s.posts.some((p) => p.status === "handed-off" && now.getTime() - Date.parse(p.handedOffAt ?? "") < HANDOFF_KEEP_MS);
     const done = s.posts.every((p) => FINAL.has(p.status));
-    if (done && s.blobUrl && !s.blobDeleted) {
+    if (done && !handoffRecent && s.blobUrl && !s.blobDeleted) {
       const blob = opts.blob ?? (opts.env.BLOB_READ_WRITE_TOKEN ? await vercelBlob(opts.env.BLOB_READ_WRITE_TOKEN) : undefined);
       if (blob) { try { await blob.del(s.blobUrl); s.blobDeleted = true; changed = true; } catch (e) { console.warn(`publish-status: couldn't delete ${s.blobUrl}: ${(e as Error).message}`); } }
     }

@@ -140,6 +140,7 @@
   "publish": {
     "_comment": "After Adonis says post: each video is scheduled for the next free slot (publish.slots, in publish.audienceTimezone) on these Buffer channels, all platforms at the same moment; Buffer's own queue slots are not used. Empty slots = add to Buffer's queue instead. X is never auto-posted. enabled=false stops all publishing. Confirmations show the audience's time and Lagos time. Slots (2026-11-30): 14:00 New York (= 20:00 Lagos, also covers a Nigeria-first test audience) and 19:00 New York (US evening); keep the one the analytics favour.",
     "enabled": true,
+    "organizationId": "6b0c2ab21e47fc8021a780f2",
     "services": [
       "tiktok",
       "instagram",

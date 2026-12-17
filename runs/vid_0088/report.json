@@ -1,0 +1,319 @@
+{
+  "id": "vid_0088",
+  "briefId": "logs",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-17T08:43:00.412Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "logs",
+    "title": "You can't fix what you can't see",
+    "kind": "evergreen",
+    "pillar": "after-launch",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "title": "You can't fix what you can't see",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 17,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "50012650654",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Without proper logging, you are blind (logging is essential for visibility).",
+        "verdict": "supported",
+        "why": "Source states application logs are invaluable data for both security and operational use cases."
+      },
+      {
+        "claim": "Infrastructure logs are not enough.",
+        "verdict": "supported",
+        "why": "Source says many systems enable infrastructure logging but custom application event logging is often missing, disabled or poorly configured."
+      },
+      {
+        "claim": "Custom application logging is often missing or poorly configured.",
+        "verdict": "supported",
+        "why": "Source explicitly states this."
+      },
+      {
+        "claim": "Application logs give you vital data for debugging performance and tracking security incidents.",
+        "verdict": "supported",
+        "why": "Source lists operational use cases (general debugging, performance monitoring) and security use cases (identifying security incidents, audit trails)."
+      },
+      {
+        "claim": "The application code itself is the primary source of log events because it has context about the user.",
+        "verdict": "supported",
+        "why": "Source says the primary event data source is the application code itself, which has the most information about the user and event context."
+      },
+      {
+        "claim": "Always log authentication successes and failures.",
+        "verdict": "supported",
+        "why": "Source lists 'Authentication successes and failures' under 'Where possible, always log'."
+      },
+      {
+        "claim": "Always log input validation errors.",
+        "verdict": "supported",
+        "why": "Source lists 'Input validation failures' under 'Where possible, always log'."
+      },
+      {
+        "claim": "Always log access control failures.",
+        "verdict": "supported",
+        "why": "Source lists 'Authorization (access control) failures' under 'Where possible, always log'."
+      },
+      {
+        "claim": "General debugging, performance monitoring, security incidents, and audit trails are key use cases for application logs.",
+        "verdict": "supported",
+        "why": "Source enumerates these exact use cases in operational and security sections."
+      },
+      {
+        "claim": "The critical events to log are auth successes & failures, input validation errors, and access control failures.",
+        "verdict": "supported",
+        "why": "Source matches these three categories as always-log events."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E1: beats.4.card.lines.0: Too big: expected string to have <=34 characters",
+          "E1: beats.4.card.lines.2: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": [
+          "E1: beats.4.card.lines.2: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": [
+          "E2: beat 1: key \"flying blind\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"security incidents\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"audit trails\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"application code\" is not a word in its \"say\" line",
+          "E2: beat 6: key \"file system\" is not a word in its \"say\" line",
+          "E2: beat 8: key \"app\" is not a word in its \"say\" line",
+          "E4: posts.tiktok: first line is missing the keyword \"logging\"",
+          "E4: posts.instagram: first line is missing the keyword \"logging\"",
+          "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 146 spoken words (allowed 75–125)"
+        ]
+      },
+      {
+        "n": 4,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Beat 4 voice: 'The application code itself is the primary source, because it has context about the user' reads slightly textbook; could be more conversational like 'Your app code knows the user best — that's why it should be the main log source.'"
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 32.34,
+    "transcriptMatch": 1,
+    "transcript": "Okay, so your app crashed and your users are telling you on Twitter. Without proper logging, you are blind. Infrastructure logs are not enough. Custom application logging is often missing or poorly configured. Application logs give you vital data for debugging performance and tracking security incidents. The application code itself is the primary source because it has context about the user. Always log authentication successes and failures, plus input validation and access control errors. What events do you log in your apps right now? Drop your thoughts in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0088/video.mp4",
+    "runs/vid_0088/preview.mp4",
+    "runs/vid_0088/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_82986fb0aa7fc7ef223f59c3",
+    "wa_45a50bef25c8a2bc2ae1b65f"
+  ]
+}

@@ -770,6 +770,15 @@
       "at": "2026-12-16T23:29:18.116Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "logs",
+      "title": "You can't fix what you can't see",
+      "kind": "evergreen",
+      "runId": "vid_0088",
+      "at": "2026-12-17T08:43:00.412Z",
+      "status": "awaiting-review",
+      "pillar": "after-launch"
     }
   ]
 }

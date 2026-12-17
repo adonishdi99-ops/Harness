@@ -1,0 +1,130 @@
+{
+  "topic": "You can't fix what you can't see",
+  "keyword": "logging",
+  "beats": [
+    {
+      "say": "Your app crashed, and your users are telling you on Twitter. Without proper logging, you are blind.",
+      "card": {
+        "kind": "hook",
+        "title": "You can't fix what you can't see",
+        "kicker": "App down?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "logging",
+        "blind"
+      ]
+    },
+    {
+      "say": "Infrastructure logs are not enough. Custom application logging is often missing or poorly configured.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "MISSING LOGS",
+        "sub": "Infrastructure logs aren't enough",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "missing",
+        "logging"
+      ],
+      "chapter": "THE PROBLEM",
+      "then": {
+        "stamp": "NO CUSTOM LOGS"
+      }
+    },
+    {
+      "say": "Application logs give you vital data for debugging performance and tracking security incidents.",
+      "card": {
+        "kind": "checklist",
+        "title": "Use cases",
+        "items": [
+          "General debugging",
+          "Performance monitoring",
+          "Security incidents",
+          "Audit trails"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "debugging",
+        "security"
+      ],
+      "chapter": "WHY IT MATTERS",
+      "then": {
+        "chips": [
+          "debugging",
+          "security"
+        ]
+      }
+    },
+    {
+      "say": "The application code itself is the primary source, because it has context about the user.",
+      "card": {
+        "kind": "code",
+        "file": "server.js",
+        "lines": [
+          "app.post('/login', (req, res) => {",
+          "  // Application code has context",
+          "  logger.info('Login attempt');"
+        ],
+        "highlight": 3,
+        "badge": "event source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "application",
+        "context"
+      ]
+    },
+    {
+      "say": "Always log authentication successes and failures, plus input validation and access control errors.",
+      "card": {
+        "kind": "verdict",
+        "title": "What to log",
+        "items": [
+          {
+            "text": "Auth successes & failures",
+            "ok": true
+          },
+          {
+            "text": "Input validation errors",
+            "ok": true
+          },
+          {
+            "text": "Access control failures",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "authentication",
+        "validation"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "stamp": "CRITICAL EVENTS"
+      }
+    },
+    {
+      "say": "What events do you log in your apps right now? Drop your thoughts in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What do you log in your apps?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "apps",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop flying blind with poor logging when your app breaks.\nLearn what application logging you actually need.\nWhat do you log in your apps? Tell me in the comments.\n#softwareengineering #webdev #codingtips #logging",
+    "instagram": "Stop flying blind with poor logging when your app breaks.\nLearn what application logging you actually need.\nWhat do you log in your apps? Tell me in the comments.\n#webdev #softwareengineering #codingtips #logging",
+    "x": "Stop flying blind with poor logging when your app breaks. Here is what application logging you actually need:"
+  }
+}

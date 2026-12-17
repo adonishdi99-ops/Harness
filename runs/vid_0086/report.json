@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-16T08:06:58.510Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "plugin-marketplaces",
     "title": "Where to find Claude Code plugins",
@@ -206,5 +206,10 @@
   "whatsappMessageIds": [
     "wa_d9f87aee3b766bbc443edf68",
     "wa_1c18c5158c0b52155680fbc0"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-17T06:18:07.888Z"
+  }
 }

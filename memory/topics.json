@@ -788,6 +788,15 @@
       "at": "2026-12-18T08:43:18.815Z",
       "status": "failed",
       "pillar": "design"
+    },
+    {
+      "id": "text-contrast",
+      "title": "Nobody can read your grey text",
+      "kind": "evergreen",
+      "runId": "vid_0090",
+      "at": "2026-12-18T13:29:44.222Z",
+      "status": "failed",
+      "pillar": "design"
     }
   ]
 }

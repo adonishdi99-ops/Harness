@@ -1,0 +1,104 @@
+{
+  "topic": "Nobody can read your grey text",
+  "keyword": "grey text",
+  "beats": [
+    {
+      "say": "You added subtle grey text to your app, but some people cannot read faint text at all.",
+      "card": {
+        "kind": "hook",
+        "title": "Is your grey text readable?",
+        "kicker": "Design check"
+      },
+      "kobi": "auto",
+      "keys": [
+        "grey",
+        "text"
+      ]
+    },
+    {
+      "say": "When contrast is low, people with low vision struggle. The standard rule requires a contrast ratio of at least four point five to one.",
+      "card": {
+        "kind": "compare",
+        "bad": "Low contrast text",
+        "good": "4.5:1 contrast ratio",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "ratio"
+      ],
+      "chapter": "THE RATIOS",
+      "then": {
+        "stamp": "LEVEL AA"
+      }
+    },
+    {
+      "say": "If your design uses large text, like eighteen point or fourteen point bold, that requirement drops to three to one.",
+      "card": {
+        "kind": "verdict",
+        "title": "Contrast requirements",
+        "items": [
+          {
+            "text": "Standard text: 4.5:1",
+            "ok": true
+          },
+          {
+            "text": "Large text: 3:1",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "large",
+        "text"
+      ],
+      "chapter": "EXCEPTIONS"
+    },
+    {
+      "say": "Run a contrast check before shipping. Exceeding the minimum ratio makes your interface readable for more people.",
+      "card": {
+        "kind": "steps",
+        "title": "How to check",
+        "items": [
+          "Pick text color",
+          "Pick background",
+          "Run a contrast check",
+          "Aim above 4.5:1"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "check"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "chips": [
+          "aim higher",
+          "check early"
+        ]
+      }
+    },
+    {
+      "say": "Check your interface contrast today. What is the hardest text you have ever tried to read on a website?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Hardest text to read?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "today"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Is your grey text readable? Here is the contrast rule to know.\nWhat is the hardest text you have ever tried to read on a website? Tell me below 👇\n#uidesign #frontend #webdev #accessibility",
+    "instagram": "Is your grey text readable? How to check your contrast ratio.\nWhat is the hardest text you have ever tried to read on a website? Tell me in the comments.\n#uidesign #frontend #webdev #accessibility",
+    "x": "That subtle grey text in your UI might be unreadable. Here is the contrast rule:"
+  }
+}

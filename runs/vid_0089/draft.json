@@ -1,0 +1,99 @@
+{
+  "topic": "Nobody can read your grey text",
+  "keyword": "grey text",
+  "beats": [
+    {
+      "say": "That light grey text on your app looks super clean on your monitor, but outside in the sun, nobody can read it.",
+      "card": {
+        "kind": "hook",
+        "title": "Nobody can read your grey text",
+        "kicker": "Design reality check"
+      },
+      "kobi": "auto",
+      "keys": [
+        "grey",
+        "sun"
+      ]
+    },
+    {
+      "say": "Faint text fails users with low vision and anyone trying to read your screen on a bright day.",
+      "card": {
+        "kind": "concept",
+        "icon": "eye",
+        "word": "UNREADABLE",
+        "sub": "Sunlight and low vision",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Faint",
+        "vision"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "Web guidelines require strong luminance contrast between your text and background so everyone can actually read it.",
+      "card": {
+        "kind": "compare",
+        "bad": "Faint grey text on white",
+        "good": "Strong dark text on white",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "read"
+      ],
+      "chapter": "THE RULE",
+      "then": {
+        "stamp": "ACCESSIBLE"
+      }
+    },
+    {
+      "say": "Stop guessing hex codes. Check your background and text color contrast before you ship to production.",
+      "card": {
+        "kind": "code",
+        "file": "styles.css",
+        "lines": [
+          "/* Use high contrast colors */",
+          "body {",
+          "  color: #222222;",
+          "  background: #ffffff;",
+          "}"
+        ],
+        "badge": "CSS fix"
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "ship"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "chips": [
+          "test contrast",
+          "hex codes"
+        ]
+      }
+    },
+    {
+      "say": "Check your grey text contrast today, and tell me your biggest design pet peeves in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Struggled with faint text on sites?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "grey",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Why grey text breaks your UI in sunlight and how to fix contrast.\nCheck your text contrast ratio before shipping.\nStruggled with faint text on sites? Tell me below 👇\n#webdev #uidesign #frontend #learntocode",
+    "instagram": "Why grey text breaks your UI in sunlight and how to fix contrast.\nSufficient luminance contrast makes your app readable for everyone.\nStruggled with faint text on sites? Tell me in the comments.\n#webdev #uidesign #frontend #codingtips",
+    "x": "Why grey text on your site is unreadable in sunlight and how to check your contrast:"
+  }
+}

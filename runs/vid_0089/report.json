@@ -1,0 +1,179 @@
+{
+  "id": "vid_0089",
+  "briefId": "text-contrast",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-18T08:43:18.815Z",
+  "status": "failed",
+  "topic": {
+    "id": "text-contrast",
+    "title": "Nobody can read your grey text",
+    "kind": "evergreen",
+    "pillar": "design",
+    "source": {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "Nobody can read your grey text",
+      "site": "www.w3.org"
+    },
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "site": "www.w3.org"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "50259112862",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Web guidelines require luminance contrast between text and its background for readability, including for users with low vision.",
+        "verdict": "supported",
+        "why": "WCAG 2.2 SC 1.4.3 requires a contrast ratio of at least 4.5:1 for normal text based on relative luminance, noting this provides necessary contrast for people with moderately low vision."
+      },
+      {
+        "claim": "Using text color #222222 on a #ffffff background provides high contrast in CSS.",
+        "verdict": "supported",
+        "why": "#222222 on #ffffff produces a contrast ratio of approximately 15.9:1, well exceeding the 4.5:1 minimum requirement."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E2: beat 1: key \"grey text\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"Faint text\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"grey text\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 4,
+      "save": 3
+    },
+    "issues": [
+      "The script omits the specific 4.5:1 minimum contrast ratio rule highlighted in the prompt angle and WCAG source text.",
+      "The script tells developers to check contrast ratio before shipping but does not mention specific tools or DevTools built-in contrast checkers to save/use."
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 46.32,
+    "transcriptMatch": 0.978,
+    "transcript": "Director's Notes. Kobe is a young dev explaining tech to a friend. Relaxed, casual, and warm. Never a newsreader or ad voice. Statements land flat or go down at the end. Only real questions go up. Keep the energy steady and natural. Small pauses where a person would breathe. That light gray text on your app looks super clean on your monitor, but outside in the sun, nobody can read it. Faint text fails users with low vision and anyone trying to read your screen on a bright day. Web guidelines require strong luminance contrast between your text and background so everyone can actually read it. Stop guessing hex codes. Check your background and text color contrast before you ship to production. Check your gray text contrast today and tell me your biggest design pet peeves in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": false,
+      "details": [
+        "the voice read its director's notes out loud (\"is a young dev explaining…\"), twice"
+      ]
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 1 holds one card for 23.6 s (max 14 s: split it)"
+      ]
+    }
+  ],
+  "warnings": [
+    "voice is 46 s; target is 30–45 s"
+  ],
+  "files": [],
+  "failure": "checks failed: V3 the voice read its director's notes out loud (\"is a young dev explaining…\"), twice | E6 beat 1 holds one card for 23.6 s (max 14 s: split it)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_6e5a2d5cab97fc4e25b647a5"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "topic": "Nobody can read your grey text",
+  "keyword": "contrast ratio",
+  "beats": [
+    {
+      "say": "That faint grey text might look sleek on your monitor, but check your contrast ratio before you ship.",
+      "card": {
+        "kind": "hook",
+        "title": "Fix your text contrast ratio",
+        "kicker": "Design rule"
+      },
+      "kobi": "auto",
+      "keys": [
+        "contrast",
+        "ratio"
+      ]
+    },
+    {
+      "say": "The standard rule requires a contrast ratio of at least four point five to one between text and background.",
+      "card": {
+        "kind": "concept",
+        "icon": "eye",
+        "word": "READABILITY",
+        "sub": "Requires sufficient text contrast",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "standard",
+        "rule"
+      ],
+      "chapter": "THE RULE"
+    },
+    {
+      "say": "This helps people with moderately low vision read your content without extra assistive tools.",
+      "card": {
+        "kind": "flow",
+        "title": "Why text contrast matters",
+        "nodes": [
+          {
+            "icon": "file",
+            "label": "text content"
+          },
+          {
+            "icon": "eye",
+            "label": "low vision"
+          },
+          {
+            "icon": "check",
+            "label": "readable text"
+          }
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "low",
+        "vision"
+      ],
+      "then": {
+        "stamp": "READABLE"
+      }
+    },
+    {
+      "say": "If your text is large, like eighteen point or fourteen point bold, the threshold drops to three to one.",
+      "card": {
+        "kind": "compare",
+        "bad": "Standard text needs higher contrast",
+        "good": "Large text allows lower contrast ratio",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "large",
+        "text"
+      ],
+      "chapter": "LARGE TEXT"
+    },
+    {
+      "say": "Logos, brand names, and inactive interface components are completely exempt from these contrast requirements.",
+      "card": {
+        "kind": "verdict",
+        "title": "Exempt from contrast rules",
+        "items": [
+          {
+            "text": "Logos and logotypes",
+            "ok": true
+          },
+          {
+            "text": "Inactive UI components",
+            "ok": true
+          },
+          {
+            "text": "Purely decorative text",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Logos",
+        "exempt"
+      ],
+      "chapter": "EXCEPTIONS"
+    },
+    {
+      "say": "Have you ever struggled to read faint text on a screen? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever struggled with faint text?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Check your contrast ratio so people can read your text.\nHere is what WCAG requires for readable text contrast.\nEver struggled with faint text? Tell me below 👇\n#webdev #frontend #uidesign",
+    "instagram": "Check your contrast ratio so people can read your text.\nHere is what WCAG requires for readable text contrast.\nEver struggled with faint text? Tell me in the comments.\n#webdev #frontend #uidesign",
+    "x": "Check your contrast ratio so people can read your text.\nHere is what WCAG requires for accessible text contrast:"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "vid_0091",
+  "briefId": "text-contrast",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-18T15:08:40.858Z",
+  "status": "failed",
+  "topic": {
+    "id": "text-contrast",
+    "title": "Nobody can read your grey text",
+    "kind": "evergreen",
+    "pillar": "design",
+    "source": {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "Nobody can read your grey text",
+      "site": "www.w3.org"
+    },
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "site": "www.w3.org"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 15,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "50322511147",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "The standard rule requires a contrast ratio of at least 4.5:1 between text and background.",
+        "verdict": "supported",
+        "why": "WCAG 1.4.3 specifies a minimum contrast ratio of 4.5:1 for normal text."
+      },
+      {
+        "claim": "Large text (e.g., 18 pt or 14 pt bold) only needs a contrast ratio of 3:1.",
+        "verdict": "supported",
+        "why": "WCAG defines large-scale text as 18 pt (or 14 pt bold) and sets the minimum contrast at 3:1."
+      },
+      {
+        "claim": "Logos, brand names, and inactive UI components are exempt from contrast requirements.",
+        "verdict": "supported",
+        "why": "WCAG lists logos/logotypes, incidental text that is part of an inactive UI component, and decorative text as exempt."
+      },
+      {
+        "claim": "Purely decorative text is exempt from contrast requirements.",
+        "verdict": "supported",
+        "why": "WCAG exempts decorative text from the contrast‑minimum rule."
+      },
+      {
+        "claim": "Providing sufficient contrast helps people with moderately low vision read content without assistive tools.",
+        "verdict": "supported",
+        "why": "The intent of SC 1.4.3 is to allow people with moderately low vision to read text without contrast‑enhancing assistive technology."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4,
+    "scores": {
+      "hook": 4,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Define \"contrast ratio\" early for beginners",
+      "Hook card could show a low‑contrast text example instead of just a title",
+      "Clarify that logos used as interactive UI elements are not fully exempt from contrast rules"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 53.3,
+    "transcriptMatch": 0.94,
+    "transcript": "Director's Notes. Kobe is a young dev explaining tech to a friend. Relaxed, casual, and warm, never a news reader or ad voice. Statements land flat or go down at the end. Only real questions go up. Keep the energy steady and natural. Small pauses where a person would breathe. That faint gray text might look sleek on your monitor, but check your contrast ratio before you ship. The standard rule requires a contrast ratio of at least 4.5 to 1 between text and background. This helps people with moderately low vision read your content without extra assistive tools. If your text is large, like 18 point or 14 point bold, the threshold drops to 3 to 1. Logos, brand names, and inactive interface components are completely exempt from these contrast requirements. Have you ever struggled to read faint text on a screen? Tell me in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": false,
+      "details": [
+        "the voice read its director's notes out loud (\"is a young dev explaining…\"), twice"
+      ]
+    },
+    {
+      "id": "E6",
+      "pass": false,
+      "details": [
+        "beat 1 holds one card for 24.7 s (max 14 s: split it)"
+      ]
+    }
+  ],
+  "warnings": [
+    "voice is 53 s; target is 30–45 s"
+  ],
+  "files": [],
+  "failure": "checks failed: V3 the voice read its director's notes out loud (\"is a young dev explaining…\"), twice | E6 beat 1 holds one card for 24.7 s (max 14 s: split it)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_a3aae54c59cd8e44c09f6e63"
+  ]
+}

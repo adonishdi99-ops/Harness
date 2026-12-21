@@ -833,6 +833,15 @@
       "at": "2026-12-21T22:10:29.062Z",
       "status": "failed",
       "pillar": "free-tools"
+    },
+    {
+      "id": "blender-for-ai-agents",
+      "title": "Blender, rebuilt for AI agents",
+      "kind": "evergreen",
+      "runId": "vid_0095",
+      "at": "2026-12-21T23:41:17.778Z",
+      "status": "failed",
+      "pillar": "free-tools"
     }
   ]
 }

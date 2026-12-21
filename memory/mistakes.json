@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 538,
-    "last": "E1: topic: Too big: expected string to have <=80 characters"
+    "count": 559,
+    "last": "E12: beats are marked \"count\": true but there is no \"counter\": add one ({\"label\", \"mode\"}) or remove the marks"
   },
   "json": {
     "count": 15,

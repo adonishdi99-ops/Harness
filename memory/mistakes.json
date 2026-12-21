@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 528,
-    "last": "E4: posts.x: first line is missing the keyword \"contrast ratio\""
+    "count": 537,
+    "last": "E1: beats.1.card.does: Too big: expected string to have <=48 characters"
   },
   "json": {
     "count": 15,

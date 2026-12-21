@@ -1,0 +1,275 @@
+{
+  "id": "vid_0092",
+  "briefId": "blender-for-ai-agents",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-21T17:59:12.643Z",
+  "status": "failed",
+  "topic": {
+    "id": "blender-for-ai-agents",
+    "title": "Blender, rebuilt for AI agents",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/wrong-nebula/sculta",
+      "title": "Blender, rebuilt for AI agents",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/wrong-nebula/sculta",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/anomalyco/baku",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~12234 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 24 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '948fe171-ce7a-4332-8bc0-5e14e90259f9' version 'null': Specified"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 22 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 8.145s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 13 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 34.185s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    }
+  ],
+  "actionsRunId": "50863717134",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Sculta replaces Blender's heavy stack with a tiny Rust binary built for agents",
+        "verdict": "supported",
+        "why": "Source 1 README states Sculta replaces headless Blender's 3D mesh modeling workflow with a single pure‑Rust binary, trading the 953 MB desktop stack for a tiny binary."
+      },
+      {
+        "claim": "Sculta is open source",
+        "verdict": "supported",
+        "why": "Source 1 lists the licence as GPL‑3.0, which is an open‑source licence."
+      },
+      {
+        "claim": "Sculta is a tiny binary (~1.7 MB native, ~0.8 MB WASM)",
+        "verdict": "supported",
+        "why": "Source 1 README gives the binary size as ~1.7‑1.8 MB native and ~0.8‑0.99 MB WASM."
+      },
+      {
+        "claim": "Sculta runs headless workflows much faster than Blender",
+        "verdict": "supported",
+        "why": "Source 1 benchmark table shows cold‑start eval + GLB export 15.3 ms vs 1,306.8 ms for Blender (~77‑89× faster)."
+      },
+      {
+        "claim": "Sculta connects directly over MCP",
+        "verdict": "supported",
+        "why": "Source 1 mentions an optional MCP server and describes MCP‑based commands (e.g., `sculta inspect`)."
+      },
+      {
+        "claim": "Baku runs real Blender headless but confines agents to a safe scripting language",
+        "verdict": "supported",
+        "why": "Source 2 README describes Baku as “Agent‑first headless Blender” using Psychoscript, a confined language with no arbitrary Python."
+      },
+      {
+        "claim": "Baku is open source",
+        "verdict": "unsupported",
+        "why": "Source 2 lists the licence as “Other”; no indication it is an open‑source licence, so the claim is not backed."
+      },
+      {
+        "claim": "Baku provides sandboxed execution with snapshots and exact rollback",
+        "verdict": "supported",
+        "why": "Source 2 README explicitly says agents get a confined language, exact rollback and snapshots in a headless Blender."
+      },
+      {
+        "claim": "Baku runs on Linux x86_64, macOS Apple silicon, and Windows x64",
+        "verdict": "supported",
+        "why": "Source 2 README lists those platforms as supported."
+      },
+      {
+        "claim": "Baku can be installed via `curl -fsSL https://anoma.ly/release/baku/cli/stable/install | sh`",
+        "verdict": "supported",
+        "why": "Source 2 README provides that exact install command."
+      },
+      {
+        "claim": "Baku’s MCP server is started with `ba mcp --session <name>`",
+        "verdict": "supported",
+        "why": "Source 2 README gives the example `ba mcp --session film7-shot04` for creating a session."
+      },
+      {
+        "claim": "Baku’s headless Blender processes are CPU‑only unless a GPU render is requested",
+        "verdict": "supported",
+        "why": "Source 2 README states each document has its own CPU‑only Blender process and GPU work starts separate render workers."
+      },
+      {
+        "claim": "Baku defaults to 2 concurrent GPU renders (`gpu_slots`) and 3 warm GPU processes (`max_gpu_sessions`)",
+        "verdict": "supported",
+        "why": "Source 2 README mentions the defaults: `gpu_slots` default 2, `max_gpu_sessions` default 3."
+      }
+    ],
+    "problems": [
+      "not in the source: \"Baku is open source\" (Source 2 lists the licence as “Other”; no indication it is an open‑source licence, so the claim is not backed.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Baku is open source\" (Source 2 lists the licence as “Other”; no indication it is an open‑source licence, so the claim is not backed.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_ac663bdb7e7cf346e093710a"
+  ]
+}

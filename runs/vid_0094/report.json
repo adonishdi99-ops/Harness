@@ -1,0 +1,243 @@
+{
+  "id": "vid_0094",
+  "briefId": "blender-for-ai-agents",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-21T22:10:29.062Z",
+  "status": "failed",
+  "topic": {
+    "id": "blender-for-ai-agents",
+    "title": "Blender, rebuilt for AI agents",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/wrong-nebula/sculta",
+      "title": "Blender, rebuilt for AI agents",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/wrong-nebula/sculta",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/anomalyco/baku",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 27,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 21 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 37.1475s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 13 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 6 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 37.2225s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 12 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 1.905s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 2 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 10 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 4.35s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 16 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 35.385s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "50911018002",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "MCP is a standard protocol that lets agents run local tools",
+        "verdict": "supported",
+        "why": "Source 1 describes Sculta as having an 'MCP server' for agent use; Source 2 describes Baku as having 'CLI + MCP'. While the sources don't define MCP as a 'standard protocol' in general terms, they confirm it is the connection method for these local tools."
+      },
+      {
+        "claim": "Sculta is a tiny independent engine written in Rust",
+        "verdict": "supported",
+        "why": "Source 1 describes Sculta as a 'pure-Rust 3D modeling engine' and an 'independent alternative to headless Blender'."
+      },
+      {
+        "claim": "Sculta replaces Blender modeling",
+        "verdict": "supported",
+        "why": "Source 1 states Sculta 'replaces headless Blender's 3D mesh modeling... workflow'."
+      },
+      {
+        "claim": "Sculta is GPL licensed",
+        "verdict": "supported",
+        "why": "Source 1 metadata lists the licence as 'GPL-3.0'."
+      },
+      {
+        "claim": "Baku runs Blender headless",
+        "verdict": "supported",
+        "why": "Source 2 describes Baku as 'Agent-first headless Blender' and states 'Blender does the rest' in a headless context."
+      },
+      {
+        "claim": "Baku uses a safe JavaScript layer",
+        "verdict": "supported",
+        "why": "Source 2 states agents write 'Psychoscript' which is 'the bpy API in JavaScript' and notes 'No add-on, no arbitrary Python: agents get a confined language'."
+      },
+      {
+        "claim": "Baku has full rollback snapshots",
+        "verdict": "supported",
+        "why": "Source 2 states agents get 'exact rollback and snapshots'."
+      },
+      {
+        "claim": "The code snippet `await ba.render.frame({ session: \"scene-1\" });` is valid Psychoscript for Baku",
+        "verdict": "supported",
+        "why": "Source 2 explicitly states: 'Inside scripts use `await ba.render.frame(...)`' and shows examples of session-based operations."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "failure": "judge after rewrite: average 3.43/5 is under the 4 bar: Clarity could suffer: many new terms (MCP, rollback, Psychoscript) aren't explained for beginners; Voice is a bit formal; more relaxed, friend‑like phrasing would improve engagement; Visuals are mostly static; adding animated highlights or step‑by‑step visuals would help comprehension; Save value is low: no concrete install commands or code snippets for viewers to bookmark",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_30ca2e66855149420cef7350"
+  ]
+}

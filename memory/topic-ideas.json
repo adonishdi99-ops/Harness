@@ -77,9 +77,80 @@
       "id": "claude-code-eval-builder",
       "status": "added",
       "at": "2026-12-16T07:04:00.425Z"
+    },
+    {
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "id": "chonk-cpp-local-llm",
+      "status": "proposed",
+      "at": "2026-12-21T16:51:02.460Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-352",
+      "id": "claude-code-review-stack",
+      "status": "proposed",
+      "at": "2026-12-21T16:51:02.460Z"
+    },
+    {
+      "url": "https://github.com/ersinkoc/phonebox",
+      "id": "phonebox-desk-panel",
+      "status": "proposed",
+      "at": "2026-12-21T16:51:02.460Z"
     }
   ],
-  "lastScoutAt": "2026-12-16T02:56:07.114Z",
-  "lastChangelogVersion": "2.1.348",
-  "batch": null
+  "lastScoutAt": "2026-12-21T16:51:02.460Z",
+  "lastChangelogVersion": "2.1.353",
+  "batch": {
+    "at": "2026-12-21T16:51:02.460Z",
+    "ideas": [
+      {
+        "n": 1,
+        "id": "chonk-cpp-local-llm",
+        "title": "Run 95B LLMs on one RTX 3090 with chonk.cpp",
+        "angle": "chonk.cpp adds CUDA extensions to llama.cpp to run sparse MoE models like NemoChonk-Nano-95B at ~108 tok/s on 24GB VRAM. MIT licensed.",
+        "pillar": "free-tools",
+        "list": false,
+        "save": 5,
+        "why": "High-demand topic (local LLMs); specific performance claim and hardware requirement.",
+        "url": "https://github.com/V3sr/chonk.cpp"
+      },
+      {
+        "n": 2,
+        "id": "claude-code-review-stack",
+        "title": "Review stacked branches with one Claude command",
+        "angle": "Use /code-review --stack to review a branch and its dependencies in one run. Findings are grouped by branch, and --comment posts each to the correct PR.",
+        "pillar": "ai-workflow",
+        "list": false,
+        "save": 4,
+        "why": "Solves a common pain point for devs using stacked PRs; specific command to save.",
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-352"
+      },
+      {
+        "n": 3,
+        "id": "phonebox-desk-panel",
+        "title": "Turn an old Android phone into a dev dashboard",
+        "angle": "PhoneBox turns an old Android phone into a desk panel with 160+ widgets for PC stats and AI coding quotas. MIT licensed, no root or cloud needed.",
+        "pillar": "free-tools",
+        "list": false,
+        "save": 4,
+        "why": "Practical use for e-waste; specific tool with clear setup (USB/WiFi).",
+        "url": "https://github.com/ersinkoc/phonebox"
+      }
+    ],
+    "asked": [
+      {
+        "title": "Claude Duet: Work has a new rhythm",
+        "where": "YouTube (Claude)",
+        "engagement": "4,636,727 views",
+        "url": "https://www.youtube.com/watch?v=EGV79NQS7O0",
+        "note": "How to structure a 'Duet' workflow where human and AI alternate turns effectively."
+      },
+      {
+        "title": "Vibe Coded Game!",
+        "where": "YouTube (WesleyWAT)",
+        "engagement": "1,913,241 views",
+        "url": "https://www.youtube.com/watch?v=IkeUdWsP_D0",
+        "note": "Step-by-step guide to vibe coding a playable game from scratch."
+      }
+    ]
+  }
 }

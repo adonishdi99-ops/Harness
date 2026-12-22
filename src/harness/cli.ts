@@ -27,6 +27,7 @@ import type { HarnessConfig } from "./llm.ts";
 import { checkDraft } from "./explainer.ts";
 import { buildExplainer, makeKobiVideo } from "./kobi.ts";
 import { parseFacts } from "../validate_scene.ts";
+import type { Topic } from "./topics.ts";
 
 const args = process.argv.slice(2);
 const flag = (n: string) => {
@@ -298,6 +299,18 @@ async function main(): Promise<number> {
       const cfg = JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as HarnessConfig;
       // --models=gemini:gemma-x,nvidia:y also tries models that aren't in the config yet
       const extra = (args.find((a) => a.startsWith("--models="))?.slice(9) ?? "").split(",").map((x) => x.trim().split(":")).filter((x) => x.length >= 2);
+      // --hooks=vid_0100: run only the opening round on a script that exists, on the real models (makes and saves nothing)
+      const hooksFor = args.find((a) => a.startsWith("--hooks="))?.slice(8).trim();
+      if (hooksFor) {
+        const { pickHook } = await import("./kobi.ts"), { Store } = await import("./store.ts"), { Topics } = await import("./topics.ts"), store = new Store(root), topics = new Topics(root);
+        const rep = store.readJson<{ topic: Topic; worker?: { provider: string } }>(`runs/${hooksFor}/report.json`);
+        const brief = topics.evergreen().find((t) => t.id === rep.topic.id), topic = brief ? await topics.load(brief) : rep.topic; // with its source text, like a real run
+        const llm = new LlmClient(cfg, process.env);
+        const h = await pickHook({ llm, store, topic, draft: store.readJson(`runs/${hooksFor}/draft.json`), facts: parseFacts(store.readText("knowledge/facts.md")), writer: rep.worker?.provider ?? "" });
+        console.log(JSON.stringify(h.pick ?? "no pick: the writer's own opening stays", null, 2));
+        for (const l of llm.log) console.log(`${l.model}: ${l.status}`);
+        return h.pick ? 0 : 1;
+      }
       let ok = 0;
       for (const [name, p] of Object.entries(cfg.providers)) {
         if (!process.env[p.keyEnv]) { console.log(`${name.padEnd(11)} no key (${p.keyEnv})`); continue; }

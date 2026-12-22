@@ -577,6 +577,10 @@ test("hook round: the judge's pick replaces beat 1, broken options are dropped, 
   const beats = JSON.parse(readFileSync(join(a.root, "runs", a.r.id, "draft.json"), "utf8")).beats;
   assert.equal(beats[0].say, "You shipped your API key. To everyone.");
   assert.equal(beats[1].say, good.beats[1].say, "the rest of the script is untouched");
+  // broken JSON is asked for once more, and one unreadable opening doesn't lose the others (vid_0100)
+  const again = await go(['{"hooks":[{"say":"You shipped', { hooks: [{ card: 1 }, opening("You shipped your API key. To everyone.")] }, { best: 2, why: "ok" }]);
+  assert.equal(again.r.hook?.picked, 1);
+  assert.equal(again.r.hook?.options.length, 2);
   for (const bad of [["not json"], [{ hooks: [opening("You shipped your API key. To everyone.")] }, { best: 9 }]]) {
     const b = await go(bad);
     assert.equal(b.r.status, "awaiting-review", b.r.failure); assert.equal(b.r.hook, undefined);

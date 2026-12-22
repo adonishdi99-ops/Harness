@@ -237,7 +237,8 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
 // ---------------------------------------------------------------- hooks
 
 export type HookPick = { options: string[]; picked: number; why: string; provider: string };
-const HookSet = z.object({ hooks: z.array(z.object({ say: z.string(), card: z.unknown(), keys: z.array(z.string()).default([]) })).min(1) });
+const HookOption = z.object({ say: z.string(), card: z.unknown(), keys: z.array(z.string()).default([]) });
+const HookSet = z.object({ hooks: z.array(z.unknown()).min(1) });
 const HookVote = z.object({ best: z.number().int(), why: z.string().default("") });
 /**
  * 22 Dec: viewers left after 7–17 s, so the opening gets its own round. A model writes 3 other versions of beat 1, code drops
@@ -250,11 +251,18 @@ export async function pickHook(opts: { llm: LlmClient; store: Store; topic: Topi
   try {
     const ask = [{ role: "system" as const, content: store.readText("prompts/explainer-hooks.md") },
       { role: "user" as const, content: `${brief}\n\nKEYWORD: ${draft.keyword}\n\nSCRIPT (beat 1 is the one to beat):\n${JSON.stringify(draft.beats)}\n\nReturn the 3 openings.` }];
-    const w = await llm.complete({ role: "worker", messages: ask, temperature: 0.9, maxTokens: 3000, roomToThink: 6000, fit: fitBySource(ask, topic.source?.text) });
-    const valid = HookSet.parse(extractJson(w.text)).hooks.slice(0, 3)
+    // 22 Dec (vid_0100): the first real reply was broken JSON, so the round was lost. A broken reply is asked for once
+    // more, and each opening is read on its own: one bad one doesn't throw the other two away.
+    const openings = async () => {
+      const w = await llm.complete({ role: "worker", messages: ask, temperature: 0.9, maxTokens: 3000, roomToThink: 6000, fit: fitBySource(ask, topic.source?.text) });
+      return { w, hooks: HookSet.parse(extractJson(w.text)).hooks.slice(0, 3).flatMap((h) => { const r = HookOption.safeParse(h); return r.success ? [r.data] : []; }) };
+    };
+    const { w, hooks } = await openings().catch((e: Error) => { console.warn(`hooks: asking again (${e.message.slice(0, 160)})`); return openings(); });
+    const tried = hooks
       .map((h) => ({ ...draft, beats: [{ ...draft.beats[0], say: h.say, card: h.card, keys: h.keys }, ...draft.beats.slice(1)] }))
-      .map((d) => checkDraft(d, { facts: opts.facts, root: store.root, topic }))
-      .filter((r) => r.draft && r.checks.every((c) => c.pass)).map((r) => r.draft!);
+      .map((d) => checkDraft(d, { facts: opts.facts, root: store.root, topic }));
+    const valid = tried.filter((r) => r.draft && r.checks.every((c) => c.pass)).map((r) => r.draft!);
+    console.log(`hooks: ${hooks.length} readable, ${valid.length} passed the checks${tried.flatMap((r) => r.checks.filter((c) => !c.pass).map((c) => ` | ${c.id} ${c.details[0] ?? ""}`)).join("").slice(0, 500)}`);
     if (!valid.length) return { draft };
     const all = [draft, ...valid];
     const v = await llm.complete({ role: "judge", avoid: [w.provider], temperature: 0.2, maxTokens: 800, roomToThink: 4096, messages: [

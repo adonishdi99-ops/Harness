@@ -8,6 +8,10 @@ on:
         description: "Extra models to try, provider:model, comma-separated (e.g. gemini:gemma-4-31b-it)"
         required: false
         default: ""
+      hooks:
+        description: "Only try the opening round on this finished script, e.g. vid_0100 (makes no video)"
+        required: false
+        default: ""
 permissions:
   contents: read
   models: read # GitHub Models via the Actions token
@@ -22,9 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx src/harness/cli.ts llm-check "--models=${MODELS}"
+      - run: npx tsx src/harness/cli.ts llm-check "--models=${MODELS}" "--hooks=${HOOKS}"
         env:
           MODELS: ${{ inputs.models }}
+          HOOKS: ${{ inputs.hooks }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

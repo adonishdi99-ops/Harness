@@ -516,8 +516,9 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
   nextOnFail?: boolean }): Promise<KobiReport | null> {
   const c = context(opts);
   // a remake whose topic got made meanwhile (the next wake-up picked the same failed topic, 2 Dec) is not an error
-  if (opts.topicId && c.topics.usedIds().has(opts.topicId)) {
+  if (opts.topicId && c.topics.usedIds(c.now).has(opts.topicId)) {
     summary(`### Nothing to do\nTopic \`${opts.topicId}\` already has a video (made, waiting for review or killed); not making a duplicate.`);
+    console.log(`kobi: nothing to do, topic ${opts.topicId} already has a video or one is being made`);
     return null;
   }
   // the day's slots (default: 1st ~1 min, 2nd 30–45 s) are a PREFERENCE now: the picker looks for a topic of that

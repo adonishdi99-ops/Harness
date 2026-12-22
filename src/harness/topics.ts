@@ -209,8 +209,11 @@ export class Topics {
     return existsSync(this.file()) ? (JSON.parse(readFileSync(this.file(), "utf8")) as TopicLog) : { done: [] };
   }
   /** Topics already made, or currently awaiting review (a "redo" frees the topic again). */
-  usedIds(): Set<string> {
-    return new Set(this.log().done.filter((d) => d.status !== "redo" && d.status !== "failed").map((d) => d.id));
+  usedIds(now = new Date()): Set<string> {
+    // "in-progress" left behind by a run that was cancelled or killed (22 Dec, vid_0102) stops counting after 90 min:
+    // a run is stopped at 55, so nothing can still be working on it
+    const dead = (d: { status: string; at: string }) => d.status === "in-progress" && now.getTime() - Date.parse(d.at) > 90 * 60_000;
+    return new Set(this.log().done.filter((d) => d.status !== "redo" && d.status !== "failed" && !dead(d)).map((d) => d.id));
   }
   /** Topics that keep failing (REST_AFTER_FAILS within REST_MS). Pinning one or "redo" still makes it. */
   restingIds(now = new Date()): Set<string> {
@@ -353,7 +356,7 @@ export class Topics {
    */
   async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean; /** remake exactly this evergreen topic (WhatsApp "redo" on a failed video) */ topicId?: string;
     /** the length today's slot would like (1st long, 2nd short): a pillar whose next topic fits goes first */ wantLength?: "long" | "short"; /** topics that just failed in this run: take another one */ skip?: string[] }): Promise<Topic | undefined> {
-    const used = new Set([...this.usedIds(), ...(opts.skip ?? [])]), made = this.log().done.filter((d) => d.status !== "failed").length;
+    const used = new Set([...this.usedIds(opts.now), ...(opts.skip ?? [])]), made = this.log().done.filter((d) => d.status !== "failed").length;
     if (opts.topicId) {
       const t = this.evergreen().find((x) => x.id === opts.topicId);
       if (!t) throw new Error(`topic "${opts.topicId}" isn't in knowledge/topics/evergreen.md`);

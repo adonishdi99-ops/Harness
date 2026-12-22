@@ -586,3 +586,10 @@ test("hook round: the judge's pick replaces beat 1, broken options are dropped, 
     assert.equal(b.r.status, "awaiting-review", b.r.failure); assert.equal(b.r.hook, undefined);
   }
 });
+
+test("a topic left in-progress by a killed run is free again after 90 minutes", () => {
+  const root = mkdtempSync(join(tmpdir(), "topics-")), t = new Topics(root), at = new Date("2026-12-22T16:41:00Z");
+  t.record({ id: "x", title: "X", angle: "a", kind: "evergreen" }, "vid_0102", "in-progress", at);
+  assert.ok(t.usedIds(new Date("2026-12-22T17:30:00Z")).has("x"), "a run may still be working on it");
+  assert.ok(!t.usedIds(new Date("2026-12-22T18:15:00Z")).has("x"));
+});

@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 576,
-    "last": "E1: beats.4.card.lines.1: Too big: expected string to have <=34 characters"
+    "count": 601,
+    "last": "E4: posts.x: first line is missing the keyword \"contrast\""
   },
   "json": {
     "count": 15,

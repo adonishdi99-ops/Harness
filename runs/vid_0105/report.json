@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-22T17:16:29.091Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "old-prompts-new-models",
     "title": "Your old AI rules now hurt",
@@ -316,5 +316,10 @@
   "whatsappMessageIds": [
     "wa_5a8b5015223abdfddabe666f",
     "wa_b81a8e5489cbea44ed784416"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "Approved by Adonis in the Claude chat, 22 Dec 18:23",
+    "at": "2026-12-22T17:25:07.121Z"
+  }
 }

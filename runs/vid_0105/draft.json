@@ -1,0 +1,102 @@
+{
+  "topic": "Your old AI rules now hurt",
+  "keyword": "CLAUDE.md",
+  "beats": [
+    {
+      "say": "Your old CLAUDE.md rules for weaker models now make Opus worse and burn extra tokens.",
+      "card": {
+        "kind": "hook",
+        "title": "Old rules hurt new models",
+        "show": {
+          "kind": "code",
+          "file": "CLAUDE.md",
+          "lines": [
+            "# Project rules",
+            "Always double-check your answer",
+            "CRITICAL: You MUST use search",
+            "Drop grammar to save tokens"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "CLAUDE.md",
+        "tokens"
+      ]
+    },
+    {
+      "say": "First, \"double-check your answer\". Opus already verifies its own work without being told.",
+      "card": {
+        "kind": "code",
+        "file": "CLAUDE.md",
+        "lines": [
+          "# Project rules",
+          "Always check your answer",
+          "CRITICAL: You MUST use search",
+          "Drop grammar to save tokens"
+        ],
+        "highlight": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "double-check",
+        "verifies"
+      ],
+      "chapter": "RULE 1"
+    },
+    {
+      "say": "Second, shouting \"CRITICAL: YOU MUST\" makes it overuse tools. Just say \"Use this tool when\".",
+      "card": {
+        "kind": "compare",
+        "bad": "CRITICAL: You MUST use search",
+        "good": "Use the search tool when",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "shouting",
+        "overuse"
+      ],
+      "chapter": "RULE 2"
+    },
+    {
+      "say": "Third, rules that drop grammar for brevity? They make the writing harder to read, not better.",
+      "card": {
+        "kind": "code",
+        "file": "CLAUDE.md",
+        "lines": [
+          "# Project rules",
+          "Always check your answer",
+          "CRITICAL: You MUST use search",
+          "Drop grammar for brevity"
+        ],
+        "highlight": 4
+      },
+      "kobi": "auto",
+      "keys": [
+        "grammar",
+        "harder"
+      ],
+      "chapter": "RULE 3"
+    },
+    {
+      "say": "Keep your project facts and commands. Cut the babysitting. Remove one rule, run the same task, and compare the result.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which rule did you cut?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "remove",
+        "compare"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Your CLAUDE.md rules for old models are hurting Opus now.\nThree to cut: double-check, shouting, drop-grammar.\nWhich rule did you cut?\n#claudecode #promptengineering #aicoding",
+    "instagram": "Your CLAUDE.md rules for old models are hurting Opus now.\nThree to cut: double-check, shouting, drop-grammar.\nWhich rule did you cut? Tell me in the comments.\n#claudecode #promptengineering #aicoding",
+    "x": "Old CLAUDE.md rules make Opus slower:\n1. \"Double-check\" - Opus self-verifies\n2. \"CRITICAL: MUST\" - overtriggers tools\n3. Drop grammar - hurts readability\nCut one, test, compare."
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "id": "vid_0105",
+  "briefId": "old-prompts-new-models",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-22T17:16:29.091Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "old-prompts-new-models",
+    "title": "Your old AI rules now hurt",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md#task-scope-and-over-verification",
+      "title": "Your old AI rules now hurt",
+      "site": "platform.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md#task-scope-and-over-verification",
+        "site": "platform.claude.com"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md#tool-usage",
+        "site": "platform.claude.com"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md#make-writing-easier-to-follow",
+        "site": "platform.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 15,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51119978007",
+  "length": "short",
+  "hook": {
+    "options": [
+      "Your old CLAUDE.md rules for weaker models now make Opus worse and burn extra tokens.",
+      "Your old CLAUDE.md rules now burn extra tokens and hurt Opus."
+    ],
+    "picked": 0,
+    "why": "Shows all three specific rules from the script on the card for sound-off viewers, matching the content exactly.",
+    "provider": "nvidia"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Old CLAUDE.md rules for weaker models now make Opus worse and burn extra tokens.",
+        "verdict": "supported",
+        "why": "Source 1 states explicit verification instructions cause over-verification on Opus 5 and removing them reduces wasted tokens with no quality loss. Source 2 says prompts designed to reduce undertriggering may now overtrigger on Opus 4.5/4.6, and aggressive language like 'CRITICAL: YOU MUST' should be softened. Source 3 says outdated style rules like dropping grammar for brevity make writing harder to follow and removing them improves readability."
+      },
+      {
+        "claim": "Opus already verifies its own work without being told; 'double-check your answer' instructions cause over-verification and add cost without improving results.",
+        "verdict": "supported",
+        "why": "Source 1 explicitly states: 'Claude Opus 5 verifies its own work without being told to' and 'Avoid instructing re-checks it already performs (\"double-check your answer,\" \"re-verify before responding\"); like verification instructions, these compound with the model's own behavior and add cost without improving results.'"
+      },
+      {
+        "claim": "Shouting 'CRITICAL: YOU MUST' makes the model overuse tools; use 'Use this tool when' instead.",
+        "verdict": "supported",
+        "why": "Source 2 states: 'Claude Opus 4.5 and Claude Opus 4.6 are also more responsive to the system prompt than previous models. If your prompts were designed to reduce undertriggering on tools or skills, these models might now overtrigger. The fix is to soften any aggressive language. Where you might have said \"CRITICAL: You MUST use this tool when...,\" you can use more normal prompting such as \"Use this tool when...\" instead.'"
+      },
+      {
+        "claim": "Rules that drop grammar for brevity make the writing harder to read, not better.",
+        "verdict": "supported",
+        "why": "Source 3 states: 'If Claude Opus 5.6's writing is hard to follow, remove outdated style rules from your system prompt, such as rules that tell the model to drop grammar for brevity. In Anthropic's testing, the model wrote more naturally without such rules, which made its writing easier to read.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": [
+          "E1: beats.0.card.show.lines.2: Too big: expected string to have <=34 characters",
+          "E1: beats.1.card.lines.2: Too big: expected string to have <=34 characters",
+          "E1: beats.3.card.lines.2: Too big: expected string to have <=34 characters",
+          "E1: beats.5: Invalid input: expected object, received string"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E2: beat 1: key \"old rules\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"harder to read\" is not a word in its \"say\" line",
+          "E4: keyword \"CLAUDE.md\" is not in beat 1 (say or title)"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 73 spoken words (allowed 75–125)"
+        ]
+      },
+      {
+        "n": 4,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 31.66,
+    "transcriptMatch": 0.987,
+    "transcript": "Your old clod.md rules for weaker models now make Opus worse and burn extra tokens. First, double-check your answer. Opus already verifies its own work without being told. Second, shouting, critical, you must, makes it overuse tools. Just say, use this tool when. Third, rules that drop grammar for brevity, they make the writing harder to read, not better. Keep your project facts and commands. Cut the babysitting. Remove one rule, run the same task, and compare the result."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0105/video.mp4",
+    "runs/vid_0105/preview.mp4",
+    "runs/vid_0105/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_5a8b5015223abdfddabe666f",
+    "wa_b81a8e5489cbea44ed784416"
+  ]
+}

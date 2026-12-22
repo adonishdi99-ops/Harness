@@ -201,8 +201,17 @@ test("two-parters: nothing posts until both parts are approved; then Part 1 firs
   assert.deepEqual(titles, ["Stop wasting Claude tokens (Part 1)", "Stop wasting Claude tokens (Part 2)"]);
 });
 
-test("YouTube spacing: never 3 YouTube posts within 24 h 30 min (Buffer free plan: 2 per 24 h)", async () => {
-  const { youtubeSlot, YT_GAP_MS } = await import("../src/harness/publish.ts");
+test("YouTube spacing: one YouTube post per 24 h 30 min (Buffer free plan since mid-December: 1 per 24 h)", async () => {
+  const { youtubeSlot } = await import("../src/harness/publish.ts"), T = (s: string) => Date.parse(s), iso = (t: number) => new Date(t).toISOString();
+  // the 18 Dec failure (vid_0086): vid_0085 went out 17 Dec 19:02:34, the next was asked for at 00:00
+  assert.equal(iso(youtubeSlot(T("2026-12-18T00:00:00Z"), [T("2026-12-17T19:02:34Z")])), "2026-12-18T19:32:34.000Z");
+  // two videos a day: each YouTube post waits for the one before it, queued ones included
+  assert.equal(iso(youtubeSlot(T("2026-12-24T19:00:00Z"), [T("2026-12-24T20:00:00Z"), T("2026-12-25T20:30:00Z")])), "2026-12-26T21:00:00.000Z");
+  assert.equal(iso(youtubeSlot(T("2026-12-22T19:00:00Z"), [T("2026-12-17T19:02:34Z"), T("2026-12-24T20:00:00Z")])), "2026-12-22T19:00:00.000Z", "room already: the shared slot is kept");
+});
+
+test("YouTube spacing with a limit of 2 (what the free plan was before): never 3 within 24 h 30 min", async () => {
+  const pub = await import("../src/harness/publish.ts"), { YT_GAP_MS } = pub, youtubeSlot = (b: number, o: number[]) => pub.youtubeSlot(b, o, YT_GAP_MS, 2);
   const H = 3600000, T = (s: string) => Date.parse(s);
   // the 13 Dec failure: sent 12 Dec 00:01 and 19:05, then 13 Dec 00:00 asked for → moved to 24.5 h after 00:01
   assert.equal(new Date(youtubeSlot(T("2026-12-13T00:00:00Z"), [T("2026-12-12T00:01:45Z"), T("2026-12-12T19:05:03Z")])).toISOString(), "2026-12-13T00:31:45.000Z");
@@ -218,7 +227,7 @@ test("YouTube spacing: never 3 YouTube posts within 24 h 30 min (Buffer free pla
   assert.ok(24 * H < YT_GAP_MS);
 });
 
-test("publish: YouTube moves off the shared slot when it would be a third YouTube post in 24 h (live Buffer times win)", async () => {
+test("publish: YouTube moves off the shared slot when it would be a second YouTube post in 24 h (live Buffer times win)", async () => {
   const dir = sandbox(), bl = fakeBlob();
   // two YouTube posts from other videos: the report says one is far away, but it was moved by hand in Buffer
   mkdirSync(join(dir, "runs/vid_0007"), { recursive: true });
@@ -230,7 +239,7 @@ test("publish: YouTube moves off the shared slot when it would be a third YouTub
   const by = (c: string) => (b.created.find((x: any) => x.channelId === c) as any).dueAt;
   assert.equal(by("c-tt"), "2026-12-01T00:00:00.000Z", "TikTok keeps 19:00 New York");
   assert.equal(by("c-ig"), "2026-12-01T00:00:00.000Z");
-  assert.equal(by("c-yt"), "2026-12-01T00:35:00.000Z", "YouTube waits until 24.5 h after the post two back");
+  assert.equal(by("c-yt"), "2026-12-01T12:30:00.000Z", "YouTube waits until 24.5 h after the last one");
 });
 
 test("status check: ONE list request for every post (not one per post); view counts still recorded", async () => {

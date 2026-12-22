@@ -12,6 +12,13 @@ check your work end to end before saying it works.
 vibe coders and new developers (US audience). Free LLMs write, code checks everything, Gemini voices, Remotion renders,
 Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is not auto-posted (Adonis's own promo).
 
+
+**22 Dec, evening:** Buffer's free plan now takes 1 YouTube post per rolling 24 h (was 2), so `YT_PER_DAY = 1` in
+`publish.ts`: with 2 videos a day YouTube falls further behind each day (fix: post the extra one outside Buffer, or a paid
+plan). While our Buffer API quota is used up (until ~29 Dec) approved videos are queued through Zapier's Buffer
+connection "Buffer #2" from a Claude chat; vid_0087/0088 went that way (their post ids are in their reports). Zapier can't
+set Buffer's AI label, so those captions say "Voice and animation made with AI." and Adonis sets the label by hand.
+
 ## 1. Right now
 
 - **Automatic, 2 videos a day** (Adonis decided to stay at 2; 3+/day needs paid Actions minutes or a public repo).

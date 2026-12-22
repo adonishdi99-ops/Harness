@@ -241,24 +241,24 @@
     "posts": [
       {
         "service": "tiktok",
-        "status": "handed-off",
-        "dueAt": "2026-12-22T19:00:00.000Z",
-        "error": "Buffer rate limit reached (429): try again later (in 176 h)",
-        "handedOffAt": "2026-12-22T08:10:53.810Z"
+        "channelId": "6b0c319e8541f09ecbe4a3ba",
+        "postId": "6b2aa19f767bcf9b580507ed",
+        "status": "scheduled",
+        "dueAt": "2026-12-23T19:00:00.000Z"
       },
       {
         "service": "instagram",
-        "status": "handed-off",
-        "dueAt": "2026-12-22T19:00:00.000Z",
-        "error": "Buffer rate limit reached (429): try again later (in 176 h)",
-        "handedOffAt": "2026-12-22T08:10:53.810Z"
+        "channelId": "6b0c2f0b8541f09ecbe46d9f",
+        "postId": "6b2aa1c5a749093c8305c4b3",
+        "status": "scheduled",
+        "dueAt": "2026-12-23T19:00:00.000Z"
       },
       {
         "service": "youtube",
-        "status": "handed-off",
-        "dueAt": "2026-12-22T19:00:00.000Z",
-        "error": "Buffer rate limit reached (429): try again later (in 176 h)",
-        "handedOffAt": "2026-12-22T08:10:53.810Z"
+        "channelId": "6b0c33cc8541f09ecbe4c103",
+        "postId": "6b2aa1cbe7e45b97c40fdcd7",
+        "status": "scheduled",
+        "dueAt": "2026-12-24T20:00:00.000Z"
       }
     ],
     "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0087-ytoeVwvWIPaqZuXg9g1qeHN9fO1UrF.mp4"

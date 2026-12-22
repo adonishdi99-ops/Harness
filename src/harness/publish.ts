@@ -80,17 +80,19 @@ function takenSlots(store: Store, exceptRunId: string): Set<number> {
 }
 
 /**
- * YouTube spacing (13 Dec): Buffer's free plan lets a YouTube channel take only 2 posts per 24 hours, counted from
- * when posts really go out (a few minutes after their time). The shared 19:00 / 00:00 UTC slots put a third YouTube
- * post inside 24 h every other day, and Buffer refused it ("daily posting limit reached"). So YouTube gets its own
- * time: the first one at or after the shared slot where no 3 YouTube posts fall within YT_GAP_MS (24 h + 30 min margin).
+ * YouTube spacing: Buffer's free plan lets a YouTube channel take YT_PER_DAY posts per rolling 24 hours, counted from
+ * when posts really go out (a few minutes after their time), and refuses the rest ("daily posting limit reached").
+ * It was 2 until mid-December; since then it is 1 (vid_0080/0081/0086 were refused; Buffer's "Daily posting limits"
+ * page). So YouTube gets its own time: the first one at or after the shared slot where no window of YT_GAP_MS
+ * (24 h + 30 min margin) holds more than that many. On a paid Buffer plan, raise YT_PER_DAY.
  */
 export const YT_GAP_MS = 24.5 * 3600000;
-export function youtubeSlot(base: number, others: number[], gap = YT_GAP_MS): number {
-  // only the triples that include t: an old clash among other posts must not block every time
+export const YT_PER_DAY = 1;
+export function youtubeSlot(base: number, others: number[], gap = YT_GAP_MS, max = YT_PER_DAY): number {
+  // only the groups that include t: an old clash among other posts must not block every time
   const ok = (t: number) => {
     const all = [...others, t].sort((a, b) => a - b), k = all.indexOf(t);
-    for (let i = Math.max(0, k - 2); i <= k && i + 2 < all.length; i++) if (all[i + 2] - all[i] < gap) return false;
+    for (let i = Math.max(0, k - max); i <= k && i + max < all.length; i++) if (all[i + max] - all[i] < gap) return false;
     return true;
   };
   const candidates = [base, ...others.map((o) => o + gap)].filter((t) => t >= base).sort((a, b) => a - b);

@@ -1,0 +1,164 @@
+{
+  "id": "vid_0103",
+  "briefId": "old-prompts-new-models",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-22T17:06:19.864Z",
+  "status": "failed",
+  "topic": {
+    "id": "old-prompts-new-models",
+    "title": "Your old AI rules now hurt",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md#task-scope-and-over-verification",
+      "title": "Your old AI rules now hurt",
+      "site": "platform.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md#task-scope-and-over-verification",
+        "site": "platform.claude.com"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md#tool-usage",
+        "site": "platform.claude.com"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md#make-writing-easier-to-follow",
+        "site": "platform.claude.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 13,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11719 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~14056 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51118092439",
+  "length": "short",
+  "failure": "worker failed after 4 attempts; last errors: E7: beat 2: pick \"double-check answer\" is not named in the source pages; use only tools/steps the sources name, spelled the same way | E7: beat 3: pick \"CRITICAL: MUST use tool\" is not named in the source pages; use only tools/steps the sources name, spelled the same way",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_021477c4d9949dd0e5f4149f"
+  ]
+}

@@ -905,6 +905,15 @@
       "at": "2026-12-22T16:52:08.470Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "old-prompts-new-models",
+      "title": "Your old AI rules now hurt",
+      "kind": "evergreen",
+      "runId": "vid_0103",
+      "at": "2026-12-22T17:06:19.864Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
     }
   ]
 }

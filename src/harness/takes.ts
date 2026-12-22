@@ -44,7 +44,7 @@ export async function makeTakes(opts: { root: string; takes: Take[]; outDir: str
     const { rate, samples } = readWav(wav);
     const heard = await whisperWords(wav, opts.cfg.whisperModel, env.GROQ_API_KEY);
     const { match } = alignWords(stripTags(t.text), heard.words, samples.length / rate);
-    results.push({ ...t, file, seconds: +(samples.length / rate).toFixed(2), heard: heard.text, match: +match.toFixed(2) });
+    results.push({ ...t, file, seconds: +(samples.length / rate).toFixed(2), heard: heard.text, match: +match.toFixed(2), words: heard.words });
   }
   writeFileSync(join(out, "takes.json"), JSON.stringify(results, null, 1) + "\n");
   await comparisonVideo(out, results);

@@ -66,4 +66,4 @@ jobs:
           rm -rf promo-voice-takes && mkdir -p promo-voice-takes && cp /tmp/keep/* promo-voice-takes/
           git add -f promo-voice-takes
           git commit -qm "promo voice takes (${{ inputs.voice }}) [skip ci]"
-          git push -q -f origin promo-voice-out:promo-voice-takes
+          git push -q -f origin promo-voice-out:promo-3d-ludo-takes

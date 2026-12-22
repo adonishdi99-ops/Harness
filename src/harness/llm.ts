@@ -70,6 +70,7 @@ export class LlmClient {
    */
   private down = new Map<string, number>();
   private busy = new Map<string, number>();
+  private gone = new Set<string>();
 
   constructor(
     private cfg: HarnessConfig,
@@ -133,7 +134,7 @@ export class LlmClient {
       for (const model of models) {
         const key = `${name}/${model}`, until = this.down.get(key);
         if (until !== undefined && this.clock() < until) {
-          const a = { provider: name, model, status: until === Infinity ? "skipped: daily quota used up earlier in this run" : "skipped: busy or rate-limited a moment ago" };
+          const a = { provider: name, model, status: this.gone.has(key) ? "skipped: this model answered 404 earlier in this run" : until === Infinity ? "skipped: daily quota used up earlier in this run" : "skipped: busy or rate-limited a moment ago" };
           attempts.push(a);
           this.log.push(a);
           continue;
@@ -165,6 +166,8 @@ export class LlmClient {
         this.log.push(a);
         this.progress(opts.role, name, model, status.error.slice(0, 90), began);
         if (/\[daily quota\]/.test(status.error)) this.down.set(key, Infinity);
+        // 404 = the model is gone; asking again only burns the run's calls (21 Dec: 5-6 of 30 calls per run)
+        else if (/^HTTP 404/.test(status.error)) { this.down.set(key, Infinity); this.gone.add(key); }
         else if (/^HTTP 429/.test(status.error) && /exceeded your current quota/i.test(status.error)) this.down.set(key, this.clock() + 60_000);
         else if (/^HTTP 503/.test(status.error)) {
           const n = (this.busy.get(key) ?? 0) + 1;

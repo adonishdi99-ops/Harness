@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseTakes } from "../src/harness/takes.ts";
 import {
   resegment,
-  alignWords, envelope, leakedDirection, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPrompt, type VoiceConfig, type Word,
+  alignWords, envelope, leakedDirection, makeVoice, norm, pacificDate, parseGeminiAudio, pcm16ToWav, readUsage, readWav, stripTags, ttsPart, type VoiceConfig, type Word,
 } from "../src/harness/voice.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -140,8 +140,12 @@ test("V3: the voice read its director's notes out loud (vid_0045): one more take
   assert.equal(leakedDirection(SCRIPT, CFG.direction, SCRIPT), "");
   assert.equal(leakedDirection("a friend to explain it", "explaining it to a friend", "a friend to explain it"), "", "a few shared words are not a leak");
   // 1st take leaks, 2nd is clean: passes, says so, 2 voice requests counted
-  const root = mkdtempSync(join(tmpdir(), "voice-")), calls: string[] = [];
-  const v = await makeVoice({ root, text: SCRIPT, outDir: "out", cfg: CFG, env, fetchImpl: fakeApis({ gemini: "ok", heard: [leaked, SCRIPT], calls }), tools });
+  const root = mkdtempSync(join(tmpdir(), "voice-")), calls: string[] = [], parts: unknown[] = [];
+  const fake = fakeApis({ gemini: "ok", heard: [leaked, SCRIPT], calls });
+  const spy = (async (u: string, i?: RequestInit) => { if (String(u).includes("generativelanguage")) parts.push(JSON.parse(String(i!.body)).contents[0].parts[0]); return fake(u, i); }) as typeof fetch;
+  const v = await makeVoice({ root, text: SCRIPT, outDir: "out", cfg: CFG, env, fetchImpl: spy, tools });
+  assert.deepEqual(parts[0], { text: SCRIPT, speech_metadata: { style: CFG.direction } }, "1st take: notes beside the script, not in it");
+  assert.deepEqual(parts[1], { text: SCRIPT }, "2nd take: only the script");
   assert.deepEqual(calls, ["gemini", "groq", "gemini", "groq"]);
   const v3 = v.checks.find((c) => c.id === "V3")!;
   assert.equal(v3.pass, true);
@@ -179,9 +183,10 @@ test("takes file: 'label | text' lines, comments and blanks skipped, bad lines r
   assert.throws(() => parseTakes("no bar here"), /label \| text/);
 });
 
-test("ttsPrompt puts director's notes before the transcript, only when given", () => {
-  assert.equal(ttsPrompt("Hi.", undefined), "## Transcript:\nHi.");
-  assert.equal(ttsPrompt("Hi.", "  calm "), "## Director's notes:\ncalm\n\n## Transcript:\nHi.");
+test("ttsPart: the text is only the script; director's notes travel in speech_metadata.style, only when given", () => {
+  assert.deepEqual(ttsPart("Hi.", undefined), { text: "Hi." });
+  assert.deepEqual(ttsPart("Hi.", ""), { text: "Hi." });
+  assert.deepEqual(ttsPart("Hi.", "  calm "), { text: "Hi.", speech_metadata: { style: "calm" } });
 });
 
 test("parseTakes reads an optional per-take direction", () => {

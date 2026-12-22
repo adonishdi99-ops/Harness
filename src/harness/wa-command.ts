@@ -368,10 +368,12 @@ export function queueText(store: Store, runs: KobiReport[] = listRuns(store), he
   const tag = (t: EvergreenTopic) => ` (${t.format === "parts" ? "2 parts, ~1 min each" : `${t.format ? `${t.format}, ` : ""}${lengthOf(t) === "long" ? "~1 min" : "30–45 s"}`})`;
   const pillars = [...new Set(all.map((t) => t.pillar ?? "general"))].map((p) => [p, all.filter((t) => (t.pillar ?? "general") === p && !used.has(t.id)).length] as const).filter(([, n]) => n);
   const waiting = runs.filter((r) => r.status === "awaiting-review");
+  const rest = T.restingIds(), resting = all.filter((t) => rest.has(t.id) && !pins.has(t.id)).map((t) => t.title);
   const ideas = new Scout(store.root).log().batch?.ideas.length ?? 0;
   return [
     head, ...next.map((t, i) => `${i + 1}. ${t.title}${tag(t)} [${t.pillar ?? "general"}]${pins.has(t.id) ? " (pinned)" : ""}`), "",
     `${pillars.reduce((n, [, k]) => n + k, 0)} topics left: ${pillars.map(([p, n]) => `${p} ${n}`).join(", ")}.`,
+    resting.length ? `Resting a few days after failing twice: ${resting.join(", ")}.` : "",
     waiting.length ? `Waiting for your review: ${waiting.map((r) => r.id).join(", ")}.` : "",
     ideas ? `${ideas} topic idea${ideas > 1 ? "s" : ""} waiting for "add"/"skip" (send "ideas").` : "",
     `Change it: drop 3 · move 3 up · move 3 down · next 3 (make it the very next video) · undo`,

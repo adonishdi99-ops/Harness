@@ -13,6 +13,7 @@
  *
  * Notifications are best-effort: a WhatsApp problem is logged and never fails a video run.
  */
+import { createHash } from "node:crypto";
 type FetchLike = typeof fetch;
 export type WaConfig = { phoneNumberId: string; wabaId: string; apiVersion: string };
 export type WaEnv = { token?: string; to?: string };
@@ -54,8 +55,15 @@ async function post(url: string, token: string, body: unknown, fetchImpl: FetchL
 /** Template params can't contain newlines/tabs or 4+ spaces (Meta rule). */
 export const cleanParam = (s: string) => s.replace(/[\n\t]+/g, " · ").replace(/ {4,}/g, " ").trim().slice(0, 900);
 
-/** The id Meta gives a sent message ("wamid..."). When Adonis swipe-replies, the webhook carries it back as context.id. */
-export const messageId = (r: Record<string, unknown>) => ((r.messages as { id?: string }[] | undefined)?.[0]?.id);
+/**
+ * What we store instead of Meta's message id. A raw "wamid…" has Adonis's phone number inside it (base64), and this repo is
+ * public (22 Dec). A one-way hash still lets a swipe-reply be matched to its video. Hashing a hash changes nothing, so old and
+ * new values compare safely. relay/api/whatsapp.ts has the same function (it can't import from here): keep them equal (tested).
+ */
+export const hashId = (id: string) => (/^wa_[0-9a-f]{24}$/.test(id) || !id ? id : `wa_${createHash("sha256").update(id).digest("hex").slice(0, 24)}`);
+
+/** The (hashed) id Meta gives a sent message ("wamid..."). When Adonis swipe-replies, the webhook carries it back as context.id. */
+export const messageId = (r: Record<string, unknown>) => { const id = (r.messages as { id?: string }[] | undefined)?.[0]?.id; return id && hashId(id); };
 
 export async function sendTemplate(cfg: WaConfig, env: Required<WaEnv>, params: [string, string, string], fetchImpl: FetchLike = fetch, tpl: WaTemplate = TEMPLATE) {
   return post(api(cfg, `${cfg.phoneNumberId}/messages`), env.token, {

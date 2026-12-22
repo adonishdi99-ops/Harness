@@ -565,3 +565,20 @@ test("a topic with its own demo is told to use it; others aren't", () => {
   assert.equal(demoFor({ title: "Commit before AI edits", angle: "Commit first." }), undefined);
   assert.match(topicBrief({ id: "x", title: "Check contrast", angle: "a", kind: "evergreen" }), /SHOW IT: .*"what":"contrast"/);
 });
+
+test("hook round: the judge's pick replaces beat 1, broken options are dropped, and a failed round keeps the writer's own", async () => {
+  const opening = (say: string, title = "Your API key is out") => ({ say, card: { kind: "hook", title }, keys: ["key"] });
+  const go = async (hooks: unknown[]) => { const root = sandbox(0); return { root, r: (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW,
+    fetchImpl: routed(fakeFetch({ worker: [good], judge: [verdict(5)], hooks })) }))! }; };
+  const a = await go([{ hooks: [opening("Your API key costs 900 dollars a day."), opening("You shipped your API key. To everyone."), opening("x")] }, { best: 2, why: "a real moment" }]);
+  assert.equal(a.r.status, "awaiting-review", a.r.failure);
+  assert.equal(a.r.hook!.options.length, 2, "an invented number and a one-word line never reach the vote");
+  assert.equal(a.r.hook!.picked, 1);
+  const beats = JSON.parse(readFileSync(join(a.root, "runs", a.r.id, "draft.json"), "utf8")).beats;
+  assert.equal(beats[0].say, "You shipped your API key. To everyone.");
+  assert.equal(beats[1].say, good.beats[1].say, "the rest of the script is untouched");
+  for (const bad of [["not json"], [{ hooks: [opening("You shipped your API key. To everyone.")] }, { best: 9 }]]) {
+    const b = await go(bad);
+    assert.equal(b.r.status, "awaiting-review", b.r.failure); assert.equal(b.r.hook, undefined);
+  }
+});

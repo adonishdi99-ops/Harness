@@ -152,7 +152,10 @@ Flicker check: frame-difference of Kobi's zone (`tblend=difference,signalstats`)
 - **22 Dec templates:** hook `show` (terminal/code/chat/browser under the title), `demo` card (contrast, tap-target, loading,
   error-message: broken → fixed), `meter` card (words, never numbers), concept = poster slab, code/terminal text sized to fill the
   card (`fitMono`), short cards centred in their zone (`cardShift`, the anchor moves too). Sample: `fixtures/explainer/show.draft.json`.
-- The repo is PUBLIC since 21 Dec (free Actions minutes). Never commit anything private: runs/, memory/ and Actions logs are public too.
+- **22 Dec, later:** a hook round before the judge (`pickHook`: 3 openings, code checks, a different model votes; `report.hook`);
+  Vercel AI Gateway right after Gemini for writer + judge (secret AI_GATEWAY_API_KEY, $5 free a month, no card); WhatsApp message
+  ids are stored and dispatched only as hashes (`hashId`, same function in the relay), and git history was rewritten to match.
+- The repo is PUBLIC since 21 Dec (free Actions minutes); Adonis turns it private again on 1 Jan. Never commit anything private: runs/, memory/ and Actions logs are public too.
 - Mistral is out of the roles (no free plan since Dec 2026). GitHub Models configured but answers a bare "OK".
 - Actions → `llm-check` tests every model and lists each key's models (input `models` tries extra ones).
 - Voice: Gemini TTS `gemini-3.8-flash-tts`, voice Mako, **10 requests/day** free (resets ~09:00 Lagos).

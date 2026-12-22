@@ -63,11 +63,21 @@
         "mistral-medium-latest",
         "mistral-small-latest"
       ]
+    },
+    "vercel": {
+      "_comment": "Vercel AI Gateway: every Vercel team gets $5 of credit every 30 days, no card (buying credits ends it). Paid-grade models that don't get 'high demand' errors, so it steps in right after Gemini. ~8 cents a video at worst. Skipped until the AI_GATEWAY_API_KEY secret exists; Actions → llm-check confirms the models.",
+      "baseUrl": "https://ai-gateway.vercel.sh/v1",
+      "keyEnv": "AI_GATEWAY_API_KEY",
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "deepseek/deepseek-v4.1-flash"
+      ]
     }
   },
   "roles": {
     "worker": [
       "gemini",
+      "vercel",
       "nvidia",
       "groq",
       "openrouter",
@@ -75,6 +85,7 @@
     ],
     "judge": [
       "gemini",
+      "vercel",
       "nvidia",
       "groq",
       "openrouter",

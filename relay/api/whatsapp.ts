@@ -19,7 +19,7 @@
  *   GITHUB_REPO            adonishdi99-ops/Harness
  *   CRON_SECRET            random; Vercel Cron sends it to /api/cron (relay/api/cron.ts), which refuses anyone else
  */
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 type Env = Record<string, string | undefined>;
 type WaMessage = {
@@ -67,6 +67,10 @@ export async function handleGet(url: URL, env: Env): Promise<Response> {
   return ok ? new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 }) : new Response("forbidden", { status: 403 });
 }
 
+/** Message ids carry the phone number inside them, and GitHub's run logs are public: only a hash leaves this relay.
+ *  Same function as src/harness/whatsapp.ts hashId (tested to be equal). */
+export const hashId = (id: string) => (/^wa_[0-9a-f]{24}$/.test(id) || !id ? id : `wa_${createHash("sha256").update(id).digest("hex").slice(0, 24)}`);
+
 export async function handlePost(raw: string, signature: string | null, env: Env, fetchImpl: typeof fetch = fetch): Promise<Response> {
   if (!env.META_APP_SECRET || !env.GITHUB_TOKEN || !env.GITHUB_REPO || !env.ALLOWED_FROM) return new Response("relay not configured", { status: 500 });
   if (!verifySignature(raw, signature, env.META_APP_SECRET.trim())) { console.log("rejected: bad signature"); return new Response("bad signature", { status: 401 }); }
@@ -84,7 +88,7 @@ export async function handlePost(raw: string, signature: string | null, env: Env
     const r = await fetchImpl(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/wa-delivery.yml/dispatches`, {
       method: "POST",
       headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "harness-relay" },
-      body: JSON.stringify({ ref: "main", inputs: { message_id: s.id, code: String(e?.code ?? ""),
+      body: JSON.stringify({ ref: "main", inputs: { message_id: hashId(s.id!), code: String(e?.code ?? ""),
         reason: [e?.title ?? e?.message, e?.error_data?.details].filter(Boolean).join(" · ").slice(0, 300) } }),
       signal: AbortSignal.timeout(8000),
     }).catch((err: Error) => ({ ok: false, status: err.name }) as const);
@@ -101,7 +105,7 @@ export async function handlePost(raw: string, signature: string | null, env: Env
     const r = await fetchImpl(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/whatsapp-command.yml/dispatches`, {
       method: "POST",
       headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "harness-relay" },
-      body: JSON.stringify({ ref: "main", inputs: { text: text.slice(0, 4000), context_id: m.context?.id ?? "", message_id: m.id,
+      body: JSON.stringify({ ref: "main", inputs: { text: text.slice(0, 4000), context_id: hashId(m.context?.id ?? ""), message_id: hashId(m.id),
         ...(m.type === "image" && m.image?.id ? { media_id: m.image.id } : {}) } }),
       signal: AbortSignal.timeout(8000),
     });

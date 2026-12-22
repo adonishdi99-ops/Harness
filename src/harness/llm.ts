@@ -167,6 +167,8 @@ export class LlmClient {
         this.log.push(a);
         this.progress(opts.role, name, model, status.error.slice(0, 90), began);
         if (/\[daily quota\]/.test(status.error)) this.down.set(key, Infinity);
+        // 402 = the month's free credit is spent (Vercel, Mistral), 401/403 = the key or model isn't allowed: not worth asking again this run
+        else if (/^HTTP 40[123]\b/.test(status.error)) this.down.set(key, Infinity);
         // 404 = the model is gone; asking again only burns the run's calls (21 Dec: 5-6 of 30 calls per run)
         else if (/^HTTP 404/.test(status.error)) { this.down.set(key, Infinity); this.gone.add(key); }
         else if (/^HTTP 429/.test(status.error) && /exceeded your current quota/i.test(status.error)) this.down.set(key, this.clock() + 60_000);

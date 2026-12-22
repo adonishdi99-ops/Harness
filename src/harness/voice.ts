@@ -161,18 +161,17 @@ export function leakedDirection(heard: string, direction: string | undefined, sc
 }
 
 /**
- * Gemini TTS prompt: optional director's notes (tone), then the words to speak. Google's docs: without a clear "synthesize
- * speech" opening and a labelled transcript, the model may read the notes out loud (18 Dec: 3 videos, both takes each).
+ * What Gemini TTS gets: the words to speak, and separately how to say them. Since Gemini 3.8 `text` is read word for word,
+ * labels and all; the director's notes go in speech_metadata.style (ai.google.dev/gemini-api/docs/generate-content/
+ * speech-generation). With the notes inside the text, the voice read them out loud (18 Dec: 3 videos, both takes each).
  */
-export function ttsPrompt(text: string, direction?: string): string {
-  if (!direction?.trim()) return `## Transcript:\n${text}`;
-  return `Synthesize speech for the transcript below. The director's notes only describe how to say it: never speak them. Speak only the words under "#### TRANSCRIPT".\n\n`
-    + `### DIRECTOR'S NOTES (do not read aloud)\n${direction.trim()}\n\n#### TRANSCRIPT\n${text}`;
+export function ttsPart(text: string, direction?: string): { text: string; speech_metadata?: { style: string } } {
+  return { text, ...(direction?.trim() ? { speech_metadata: { style: direction.trim() } } : {}) };
 }
 
 export async function geminiTts(text: string, cfg: VoiceConfig, key: string, fetchImpl: FetchLike = fetch, direction = cfg.direction): Promise<Buffer> {
   const body = {
-    contents: [{ role: "user", parts: [{ text: ttsPrompt(text, direction) }] }],
+    contents: [{ role: "user", parts: [ttsPart(text, direction)] }],
     generationConfig: {
       responseModalities: ["audio"],
       temperature: 1,

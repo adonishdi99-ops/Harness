@@ -1,0 +1,334 @@
+{
+  "id": "vid_0102",
+  "briefId": "claude-opus-sonnet-5-6",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-22T16:52:08.470Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-opus-sonnet-5-6",
+    "title": "Opus 5.6 and Sonnet 5.6 are out",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Opus 5.6 and Sonnet 5.6 are out",
+      "site": "www.anthropic.com"
+    },
+    "sources": [
+      {
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "site": "www.anthropic.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 18,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11500 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "answer cut off at max_tokens (8192)"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51114880474",
+  "length": "short",
+  "hook": {
+    "options": [
+      "Anthropic dropped Claude 5.6 yesterday. Two models, same prices, but the benchmarks are theirs.",
+      "Anthropic released Claude 5.6. The benchmarks look wild, but they are Anthropic's own numbers."
+    ],
+    "picked": 0,
+    "why": "Opens with a concrete timestamp ('yesterday'), acknowledges two models and pricing, and uses casual language ('dropped') that feels like a peer update.",
+    "provider": "nvidia"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Anthropic dropped Claude 5.6 yesterday.",
+        "verdict": "supported",
+        "why": "Source confirms Anthropic published Opus 5.6 and Sonnet 5.6 on Dec 21, 2026."
+      },
+      {
+        "claim": "Two models, same prices, but the benchmarks are theirs.",
+        "verdict": "supported",
+        "why": "Source shows both models are priced the same as their predecessors and states the scores are from their own evaluations."
+      },
+      {
+        "claim": "Opus 5.6 handles the hard stuff. Complex coding, reading charts, building 3D models you can print.",
+        "verdict": "supported",
+        "why": "Source cites improvements in complex coding, dense charts, and producing 3D models."
+      },
+      {
+        "claim": "Sonnet 5.6 is the daily driver now. Free users get it by default on claude.ai.",
+        "verdict": "supported",
+        "why": "Source states Sonnet 5.6 is the new default model on the Free plan on claude.ai."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "errors": [
+          "E1: beats.4: Invalid input: expected object, received string",
+          "E1: beats.5: Invalid input: expected object, received string",
+          "E1: posts: Invalid input: expected object, received undefined"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E2: beat 1: key \"Claude 5.6\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"Opus 5.6\" is not a word in its \"say\" line",
+          "E2: beat 2: key \"3D models\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"Sonnet 5.6\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"free users\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"Opus 5.6\" is not a word in its \"say\" line",
+          "E2: beat 4: key \"Sonnet 5.6\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 26.4,
+    "transcriptMatch": 1,
+    "transcript": "Anthropic dropped Claude 5.6 yesterday. Two models, same prices, but the benchmarks are theirs. Opus 5.6 handles the hard stuff. Complex coding, reading charts, building 3D models you can print. Sonnet 5.6 is the daily driver now. Free users get it by default on Claude.ai. Opus for the deep work, Sonnet for everything else. Pick the one that matches the task. Which model are you trying first for your daily workflow? Tell me in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 26 s; target is 30–45 s"
+  ],
+  "files": [
+    "runs/vid_0102/video.mp4",
+    "runs/vid_0102/preview.mp4",
+    "runs/vid_0102/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_d632650a6515a719b08dc9cc",
+    "wa_971054ae47ee5b78324b298f"
+  ]
+}

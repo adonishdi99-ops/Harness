@@ -84,7 +84,12 @@ jobs:
       - run: npm ci
       - name: Install ffmpeg + Kokoro (fallback voice)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          # 22 Dec: this hung for 27 minutes on a slow mirror; now each try gets 150 s, three tries
+          for n in 1 2 3; do
+            sudo timeout -k 10 150 sh -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg" && break
+            echo "ffmpeg install: try $n failed"; sudo dpkg --configure -a || true
+          done
+          ffmpeg -version | head -1
           pip install -q kokoro-onnx soundfile
       # the fact-check command lab really runs git commands; filter-repo is the usual way to scrub history
       - run: pip install --quiet git-filter-repo

@@ -48,7 +48,7 @@ Adonis approves on WhatsApp, Buffer posts to TikTok, Instagram and YouTube. X is
   the whole frame too little to be caught. vid_0058 and vid_0060 re-rendered (kobi-edit "look" = same draft + voice).
 - Tests: `npm test` 175 pass (2 skipped, as before), `npm run typecheck` clean, `npm run e2e` passes.
 
-## 2. The pipeline (GitHub Actions; repo is PRIVATE)
+## 2. The pipeline (GitHub Actions; repo is PUBLIC since 21 Dec)
 
 ```
 Vercel Cron 08:23Z + 13:23Z (fires any minute in that hour) ─► kobi.yml scheduled=true
@@ -145,6 +145,14 @@ Flicker check: frame-difference of Kobi's zone (`tblend=difference,signalstats`)
 - 22 Dec fixes: a topic that fails twice within 3 days rests (`topics.ts restingIds`; pin/redo still make it); a model that
   answers 404 is skipped for the rest of the run (`llm.ts`); the voice's director's notes travel in
   `speech_metadata.style`, never in the text (Gemini 3.8 reads the text word for word), and a retake goes without them (`voice.ts`).
+- **22 Dec audit (47 of the first 97 runs had failed):** a rewrite now gets the draft the judge read (`previous` in
+  `writeExplainer`; before, every rewrite was a new script); failed scripts are kept as `runs/<id>/rejected-draft.json`; a script
+  that fails before the voice gives the slot to ONE other topic in the same run (`nextOnFail`); busy (503) models rest 1 then 5
+  minutes; 45 calls per run; the topic's ANGLE is labelled "not a source"; "#1b1d1f" no longer trips the "#1" ban.
+- **22 Dec templates:** hook `show` (terminal/code/chat/browser under the title), `demo` card (contrast, tap-target, loading,
+  error-message: broken → fixed), `meter` card (words, never numbers), concept = poster slab, code/terminal text sized to fill the
+  card (`fitMono`), short cards centred in their zone (`cardShift`, the anchor moves too). Sample: `fixtures/explainer/show.draft.json`.
+- The repo is PUBLIC since 21 Dec (free Actions minutes). Never commit anything private: runs/, memory/ and Actions logs are public too.
 - Mistral is out of the roles (no free plan since Dec 2026). GitHub Models configured but answers a bare "OK".
 - Actions → `llm-check` tests every model and lists each key's models (input `models` tries extra ones).
 - Voice: Gemini TTS `gemini-3.8-flash-tts`, voice Mako, **10 requests/day** free (resets ~09:00 Lagos).

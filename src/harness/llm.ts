@@ -155,6 +155,7 @@ export class LlmClient {
           status = await this.tryOnce(name, p, model, { ...opts, messages }).catch((e: Error) => ({ error: e.message }));
         }
         if ("text" in status) {
+          this.busy.delete(key);
           const a = { provider: name, model: status.model, status: "ok" };
           attempts.push(a);
           this.log.push(a);
@@ -172,7 +173,9 @@ export class LlmClient {
         else if (/^HTTP 503/.test(status.error)) {
           const n = (this.busy.get(key) ?? 0) + 1;
           this.busy.set(key, n);
-          if (n >= 2) { this.down.set(key, this.clock() + 60_000); this.busy.set(key, 0); }
+          // twice busy = rest 1 minute; busy again after that = 5 minutes (22 Dec: Gemini was overloaded for an hour and
+          // the same models were asked 14 times in one run, half of its 30 calls)
+          if (n >= 2) this.down.set(key, this.clock() + (n === 2 ? 60_000 : 300_000));
         }
       }
     }

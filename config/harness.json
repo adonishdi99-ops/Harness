@@ -88,7 +88,7 @@
   "limits": {
     "workerAttempts": 4,
     "judgeRewrites": 2,
-    "maxLlmCallsPerRun": 30,
+    "maxLlmCallsPerRun": 45,
     "requestTimeoutMs": 180000
   },
   "judge": {

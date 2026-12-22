@@ -1,7 +1,7 @@
 /** Kobi Explains automation: topics, trending scout, worker/judge loop → run report. Fake LLM + fake feeds, no network. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
@@ -531,4 +531,30 @@ test("remakeKobiPart: a failed Part 2 is written again from the live Part 1; Par
   assert.match(prompts.filter((b) => /FORMAT: PART/.test(b)).at(-1)!, /FORMAT: PART 2 OF 2[\s\S]*PART 1 SAID[\s\S]*In part two, I'll show you/);
   assert.equal(JSON.parse(readFileSync(join(root, "runs/vid_0001/report.json"), "utf8")).status, "awaiting-review", "Part 1 untouched");
   await assert.rejects(remakeKobiPart({ root, runId: "vid_0002", render: false, preview: true, env: KEYS, now: () => NOW }), /already has a live video \(vid_0003\)/);
+});
+
+test("22 Dec: a rewrite revises the draft the judge read (not a new script), and a failed script is kept", async () => {
+  const root = sandbox(0), asked: string[] = [];
+  const llm = routed(fakeFetch({ worker: [good, good, good], judge: [verdict(2), verdict(2), verdict(2)] }));
+  const spy = (async (u: unknown, i?: RequestInit) => { if (i?.body) asked.push(String(i.body)); return llm(u as string, i); }) as typeof fetch;
+  const r = (await makeKobiVideo({ root, render: false, preview: true, env: KEYS, fetchImpl: spy, now: () => NOW }))!;
+  assert.equal(r.status, "failed");
+  const rewrites = asked.filter((b) => b.includes("EDITOR FEEDBACK"));
+  assert.equal(rewrites.length, 2);
+  for (const b of rewrites) assert.ok(b.includes("YOUR LAST VERSION") && !b.includes("EXAMPLE DRAFT"), "it sees its own draft instead of the example");
+  assert.deepEqual(JSON.parse(readFileSync(join(root, "runs", r.id, "rejected-draft.json"), "utf8")).beats[0].say, good.beats[0].say);
+});
+
+test("22 Dec: a script that fails its reviews gives the slot to one other topic in the same run", async () => {
+  const root = sandbox(0);
+  const go = (judge: unknown[], extra = {}) => makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW, nextOnFail: true, ...extra,
+    fetchImpl: routed(fakeFetch({ worker: Array(6).fill(good), judge: judge as never })) });
+  const r = (await go([verdict(2), verdict(2), verdict(2), verdict(5)]))!;
+  assert.equal(r.status, "awaiting-review", r.failure);
+  const runs = readdirSync(join(root, "runs")).filter((x) => x.startsWith("vid_")).map((x) => JSON.parse(readFileSync(join(root, "runs", x, "report.json"), "utf8")));
+  assert.deepEqual(runs.map((x) => x.status), ["failed", "awaiting-review"]);
+  assert.notEqual(runs[0].topic.id, runs[1].topic.id);
+  // a "redo" of one topic never wanders off to another
+  const redo = (await go([verdict(2), verdict(2), verdict(2), verdict(5)], { topicId: runs[0].topic.id }))!;
+  assert.equal(redo.status, "failed"); assert.equal(redo.topic.id, runs[0].topic.id);
 });

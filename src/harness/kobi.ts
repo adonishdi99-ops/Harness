@@ -112,6 +112,7 @@ export function topicBrief(t: Topic): string {
     if (t.part.previous?.length) lines.push(`PART ${n - 1} SAID (already made; continue from it, don't repeat it):\n${t.part.previous.map((s) => `- ${s}`).join("\n")}`);
   }
   if (t.source) {
+    lines.push(`The ANGLE says what to cover, it is NOT a source: if the page below doesn't back a detail in it, leave that detail out.`);
     const many = (t.sources?.length ?? 1) > 1;
     lines.push(
       many ? `SOURCES (${t.sources!.length} official pages, each marked "=== SOURCE n: url ==="):\n${t.sources!.map((x) => `- ${x.url}`).join("\n")}`
@@ -129,6 +130,9 @@ export async function writeExplainer(opts: {
   maxAttempts: number; feedback?: string;
   /** Waiting before the one retry after a temporary overload (tests pass a no-op). */
   sleep?: (ms: number) => Promise<void>;
+  /** Rewrite mode: the version the reviewers just read. Without it (until 22 Dec) every "rewrite" was a brand-new script:
+   *  it lost what was already good and brought new mistakes (47 of the first 97 runs failed, half of them here). */
+  previous?: ExplainerDraft;
   /** Edit mode: revise this exact draft as Adonis's note says, keep everything else. */
   edit?: { draft: ExplainerDraft; note: string };
 }): Promise<{ draft: ExplainerDraft; provider: string; model: string; attempts: WriteAttempt[] }> {
@@ -144,7 +148,9 @@ export async function writeExplainer(opts: {
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",
       opts.edit
         ? `CURRENT DRAFT (Adonis reviewed this video):\n${JSON.stringify(opts.edit.draft, null, 2)}\n\nADONIS'S EDIT NOTE (in his own words; do exactly what it asks, and change NOTHING else: keep every other beat's words, cards and order identical):\n${opts.edit.note}`
-        : exampleBlock,
+        : opts.previous
+          ? `YOUR LAST VERSION (the one the feedback is about):\n${JSON.stringify(opts.previous)}\n\nRevise THIS draft: fix every point of the feedback, keep the beats, lines and cards nobody complained about, and don't add new claims.`
+          : exampleBlock,
       opts.edit ? `Return the full revised draft JSON now.` : `Return the draft JSON for this topic now.`,
     ].filter(Boolean).join("\n\n") },
   ];
@@ -308,7 +314,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     ...(o.series ? { series: o.series } : {}), ...(topic.length ? { length: topic.length } : {}),
   };
   const save = () => { report.llmCalls = llm.calls; report.llmLog = llm.log; store.writeJson(`${out}/report.json`, report); };
-  const write = (feedback?: string) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback, sleep: c.sleep,
+  const write = (feedback?: string, previous?: ExplainerDraft) => writeExplainer({ llm, store, system, topic, facts, factsMd, example, maxAttempts: cfg.limits.workerAttempts, feedback, previous, sleep: c.sleep,
     edit: o.edit && { draft: o.edit.draft, note: o.edit.note } });
   // Free tiers limit per minute: if every judge was rate-limited, wait for the window and try once more.
   const judge = async (d: ExplainerDraft, avoid: string) => {
@@ -343,12 +349,14 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       const feedback = [...(r.fc.status === "checked" ? r.fc.problems : []), ...(r.j.status === "scored" && !r.j.pass ? r.j.issues : [])]
         .map((x) => `- ${x}`).join("\n") || "- make the hook stronger and the language more natural";
       try {
-        const w2 = await write(feedback), r2 = await review(w2.draft, w2.provider);
+        const w2 = await write(feedback, w.draft), r2 = await review(w2.draft, w2.provider);
         if (score(r2) >= score(r)) { w = w2; r = r2; }
       } catch (e) { console.warn(`rewrite ${n} failed, keeping the best draft so far: ${(e as Error).message}`); break; }
     }
     const j = r.j;
     report.lab = r.lab; report.factCheck = r.fc;
+    // The script behind a failure is kept (22 Dec: failed scripts were thrown away, so nobody could see what went wrong)
+    if (!o.restyle && !r.ok) store.writeJson(`${out}/rejected-draft.json`, w.draft);
     // Hard gates. Never weaken these to get a video out: fix the writer prompt, the source or the topic.
     // a restyle of a run made before the fact-check existed (e.g. vid_0007) has no fact-check record: the draft
     // itself is unchanged and was already reviewed, so only new drafts are held to this gate
@@ -444,7 +452,10 @@ export function scheduleDue(root: string, now = new Date()): { due: boolean; why
 }
 
 export async function makeKobiVideo(opts: { root: string; render: boolean; preview?: boolean; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; now?: () => Date; sleep?: (ms: number) => Promise<void>;
-  /** remake this evergreen topic instead of the next one (WhatsApp "redo" on a failed video) */ topicId?: string }): Promise<KobiReport | null> {
+  /** remake this evergreen topic instead of the next one (WhatsApp "redo" on a failed video) */ topicId?: string;
+  /** If the script fails its reviews (no voice spent yet), try ONE other topic in the same run instead of leaving the
+   *  slot empty until the next wake-up, hours later (22 Dec: the morning slot failed and nothing ran until 14:23). */
+  nextOnFail?: boolean }): Promise<KobiReport | null> {
   const c = context(opts);
   // a remake whose topic got made meanwhile (the next wake-up picked the same failed topic, 2 Dec) is not an error
   if (opts.topicId && c.topics.usedIds().has(opts.topicId)) {
@@ -461,7 +472,15 @@ export async function makeKobiVideo(opts: { root: string; render: boolean; previ
     return null;
   }
   const length = topic.kind === "evergreen" ? lengthOf({ ...topic, sourceUrls: topic.sources?.map((x) => x.url) }) : slotLength;
-  if (topic.format !== "parts") return runVideo(c, { ...topic, length }, {});
+  if (topic.format !== "parts") {
+    const began = Date.now(), r = await runVideo(c, { ...topic, length }, {});
+    // 20 minutes: the workflow is stopped at 55, and a video that passes needs ~25 more
+    if (!opts.nextOnFail || opts.topicId || r.status !== "failed" || r.voice || Date.now() - began > 20 * 60_000) return r;
+    const other = await c.topics.pick({ trendingEvery: 0, fetchImpl: c.fetchImpl, now: c.now, requireSource: c.cfg.kobi.requireSource, wantLength: slotLength, skip: [topic.id] });
+    if (!other || other.format === "parts") return r;
+    console.log(`kobi: ${r.id} (${topic.id}) failed before the voice; trying ${other.id} in the same run`);
+    return runVideo(c, { ...other, length: other.kind === "evergreen" ? lengthOf({ ...other, sourceUrls: other.sources?.map((x) => x.url) }) : slotLength }, {});
+  }
   topic.length = "long";
   // One topic, two videos, made in one run: Part 2's writer sees what Part 1 said. Nothing posts until both are approved.
   const group = `${topic.id}@${c.now.toISOString()}`;

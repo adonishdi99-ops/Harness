@@ -352,8 +352,8 @@ export class Topics {
    * otherwise the next unused evergreen topic from the pillar whose turn it is.
    */
   async pick(opts: { trendingEvery: number; fetchImpl?: FetchLike; now?: Date; requireSource?: boolean; /** remake exactly this evergreen topic (WhatsApp "redo" on a failed video) */ topicId?: string;
-    /** the length today's slot would like (1st long, 2nd short): a pillar whose next topic fits goes first */ wantLength?: "long" | "short" }): Promise<Topic | undefined> {
-    const used = this.usedIds(), made = this.log().done.filter((d) => d.status !== "failed").length;
+    /** the length today's slot would like (1st long, 2nd short): a pillar whose next topic fits goes first */ wantLength?: "long" | "short"; /** topics that just failed in this run: take another one */ skip?: string[] }): Promise<Topic | undefined> {
+    const used = new Set([...this.usedIds(), ...(opts.skip ?? [])]), made = this.log().done.filter((d) => d.status !== "failed").length;
     if (opts.topicId) {
       const t = this.evergreen().find((x) => x.id === opts.topicId);
       if (!t) throw new Error(`topic "${opts.topicId}" isn't in knowledge/topics/evergreen.md`);
@@ -376,7 +376,7 @@ export class Topics {
     // Sourced evergreen topics (AI tools change fast): facts come only from the official pages.
     const all = this.evergreen();
     // pinned first ("next N" on WhatsApp); the pin is used up once the topic is picked
-    for (const id of this.pinned(all)) {
+    for (const id of this.pinned(all).filter((x) => !opts.skip?.includes(x))) {
       if (opts.requireSource && !all.find((t) => t.id === id)!.sourceUrl) continue;
       try {
         const topic = await this.load(all.find((t) => t.id === id)!, opts.fetchImpl, opts.now);

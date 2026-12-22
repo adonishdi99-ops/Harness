@@ -1,0 +1,128 @@
+{
+ "topic": "Faint grey text is a bug, and the check takes a minute",
+ "keyword": "grey text",
+ "beats": [
+  {
+   "say": "You asked Claude for a clean design. It gave you grey text that nobody can read outside.",
+   "card": {
+    "kind": "hook",
+    "title": "Your grey text is a bug",
+    "kicker": "looks clean, reads bad",
+    "show": {
+     "kind": "chat",
+     "app": "Claude",
+     "messages": [
+      {
+       "from": "you",
+       "text": "make it look clean and minimal"
+      },
+      {
+       "from": "ai",
+       "text": "Done! I made all the text light grey."
+      }
+     ]
+    }
+   },
+   "keys": [
+    "grey"
+   ]
+  },
+  {
+   "say": "Here's your app in the sun. Now here's the same screen with real contrast. Same design, but people can use it.",
+   "card": {
+    "kind": "demo",
+    "what": "contrast",
+    "before": "In the sun",
+    "after": "Fixed"
+   },
+   "keys": [
+    "contrast"
+   ],
+   "chapter": "THE PROBLEM"
+  },
+  {
+   "say": "Low contrast hits people with low vision first. Then everyone on a bright day.",
+   "card": {
+    "kind": "concept",
+    "icon": "hidden",
+    "word": "UNREADABLE",
+    "sub": "Low vision users lose it first",
+    "tone": "bad"
+   },
+   "keys": [
+    "vision"
+   ],
+   "then": {
+    "stamp": "not just style"
+   }
+  },
+  {
+   "say": "Think of it like a battery. Faint text barely gets through, dark text gets all of it across.",
+   "card": {
+    "kind": "meter",
+    "title": "What gets through",
+    "rows": [
+     {
+      "label": "Faint text",
+      "from": "empty",
+      "to": "low",
+      "bad": true
+     },
+     {
+      "label": "Dark text",
+      "from": "empty",
+      "to": "full"
+     }
+    ]
+   },
+   "keys": [
+    "dark"
+   ]
+  },
+  {
+   "say": "The fix is one line. Swap the faint colour for a darker one and check it again.",
+   "card": {
+    "kind": "code",
+    "file": "styles.css",
+    "lines": [
+     "p {",
+     "  color: #1b1d1f;",
+     "}"
+    ],
+    "highlight": 2
+   },
+   "keys": [
+    "darker"
+   ],
+   "chapter": "THE FIX"
+  },
+  {
+   "say": "Then commit it before your AI changes it back. Ask me how I know.",
+   "card": {
+    "kind": "terminal",
+    "lines": [
+     "$ git commit -am \"readable\""
+    ]
+   },
+   "keys": [
+    "commit"
+   ]
+  },
+  {
+   "say": "Save this for your next design pass.",
+   "card": {
+    "kind": "cta",
+    "action": "save",
+    "text": "Save this for your next design"
+   },
+   "keys": [
+    "Save"
+   ]
+  }
+ ],
+ "posts": {
+  "tiktok": "Your grey text is a bug\nCheck contrast before you ship. Save this for later.\n#webdev #vibecoding #accessibility",
+  "instagram": "Your grey text is a bug\nCheck contrast before you ship. Save this for later.\n#webdev #vibecoding #accessibility",
+  "x": "Your grey text is a bug. Check it before you ship."
+ }
+}

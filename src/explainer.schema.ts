@@ -41,6 +41,14 @@ export const HookCard = z.object({
   title: S(40),
   /** Small line above the title, e.g. "Vibe coders, check this". */
   kicker: S(32).optional(),
+  /** 22 Dec: the hook SHOWS the problem (a failing terminal, a chat, a broken line of code, a page) under the title,
+   *  instead of being a text card for 5 seconds (all of the last 25 videos opened on the same text card). */
+  show: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("terminal"), lines: z.array(CodeLine.min(1)).min(1).max(3) }).strict(),
+    z.object({ kind: z.literal("code"), file: S(28), lines: z.array(CodeLine).min(1).max(4), highlight: z.number().int().min(1).optional() }).strict(),
+    z.object({ kind: z.literal("chat"), app: S(16), messages: z.array(z.object({ from: z.enum(["you", "ai"]), text: S(56) }).strict()).min(1).max(2) }).strict(),
+    z.object({ kind: z.literal("browser"), url: z.string().trim().min(1).max(44).regex(/^[a-z0-9][a-z0-9.-]*(:\d+)?(\/[^\s]*)?$/i), title: S(28), lines: z.array(S(34)).min(1).max(2) }).strict(),
+  ]).optional(),
 }).strict();
 
 export const CodeCard = z.object({
@@ -198,9 +206,23 @@ export const SettingsCard = z.object({
   flip: z.number().int().min(1).max(4).optional(),
 }).strict();
 
-export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard, PickCard, BrowserCard, PrCard, SettingsCard]);
+/** 22 Dec: a small app screen, drawn by code, shown broken first and then fixed (the judge kept failing scripts because
+ *  "the card only shows an icon and a word"). Fixed set: the writer picks WHICH problem, never what is drawn. */
+export const DEMOS = ["contrast", "tap-target", "loading", "error-message"] as const;
+export const DemoCard = z.object({ kind: z.literal("demo"), what: z.enum(DEMOS), before: S(18).default("Before"), after: S(18).default("After") }).strict();
+
+/** 22 Dec: 1–3 bars that fill (or drain) while Kobi talks: a context window, a bill, a limit. Levels are words, never
+ *  numbers, and the card says "illustration", so it can't invent a measurement. */
+export const LEVELS = ["empty", "low", "half", "high", "full"] as const;
+export const MeterCard = z.object({
+  kind: z.literal("meter"),
+  title: S(30),
+  rows: z.array(z.object({ label: S(26), from: z.enum(LEVELS), to: z.enum(LEVELS), bad: z.boolean().default(false) }).strict()).min(1).max(3),
+}).strict();
+
+export const CardSchema = z.discriminatedUnion("kind", [HookCard, CodeCard, TerminalCard, ChatCard, PostCard, ListCard, CompareCard, StatCard, ScreenshotCard, CtaCard, FlowCard, ConceptCard, VerdictCard, PickCard, BrowserCard, PrCard, SettingsCard, DemoCard, MeterCard]);
 export type Card = z.infer<typeof CardSchema>;
-export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick", "browser", "pr", "settings"] as const;
+export const CARD_KINDS = ["hook", "code", "terminal", "chat", "post", "checklist", "steps", "compare", "stat", "screenshot", "cta", "flow", "concept", "verdict", "pick", "browser", "pr", "settings", "demo", "meter"] as const;
 
 /**
  * Phase 2 (3 Dec): one thing that CHANGES on the card when the beat's second sentence starts, so a card never

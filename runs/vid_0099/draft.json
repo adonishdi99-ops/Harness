@@ -1,0 +1,102 @@
+{
+  "topic": "Nobody can read your grey text",
+  "keyword": "grey text",
+  "beats": [
+    {
+      "say": "You might think that light grey text looks clean, but it can be impossible for people to read on screen.",
+      "card": {
+        "kind": "hook",
+        "title": "Nobody reads grey text",
+        "kicker": "Design check",
+        "show": {
+          "kind": "browser",
+          "url": "yoursite.com/about",
+          "title": "About Page",
+          "lines": [
+            "Faint grey body text"
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "grey",
+        "text"
+      ]
+    },
+    {
+      "say": "People with moderately low vision or impaired contrast perception often cannot read text that lacks sufficient light and dark difference.",
+      "card": {
+        "kind": "concept",
+        "icon": "eye",
+        "word": "CONTRAST",
+        "sub": "Needs light-dark difference",
+        "tone": "bad"
+      },
+      "kobi": "think",
+      "keys": [
+        "vision",
+        "contrast"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "Standard text needs a contrast ratio of at least 4.5 to 1. Even a value of 4.499 fails the threshold.",
+      "card": {
+        "kind": "settings",
+        "title": "Contrast Thresholds",
+        "rows": [
+          {
+            "label": "Standard text",
+            "hint": "at least 4.5:1",
+            "on": true
+          },
+          {
+            "label": "Large text",
+            "hint": "at least 3:1",
+            "on": true
+          }
+        ],
+        "flip": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "ratio",
+        "fails"
+      ],
+      "chapter": "THE RULE"
+    },
+    {
+      "say": "Large text, like 18 point or 14 point bold text, only needs a 3 to 1 ratio because it is easier to read.",
+      "card": {
+        "kind": "compare",
+        "bad": "Small text below 4.5:1 ratio",
+        "good": "Large text at 3:1 minimum ratio",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Large",
+        "ratio"
+      ]
+    },
+    {
+      "say": "Save this to remember the minimum contrast ratios for your next project and keep your text readable.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save to remember contrast ratios"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "contrast"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop using grey text that fails contrast.\nLearn the minimum contrast ratios for accessibility.\nSave to remember contrast ratios.\n#uidesign #webdev #frontend #accessibility",
+    "instagram": "Light grey text fails contrast requirements.\nHow to follow the ratio rule for better readability.\nSave to remember contrast ratios.\n#uidesign #webdev #frontend #accessibility",
+    "x": "Stop using grey text that fails contrast requirements."
+  }
+}

@@ -869,6 +869,15 @@
       "at": "2026-12-22T08:43:36.731Z",
       "status": "failed",
       "pillar": "free-tools"
+    },
+    {
+      "id": "text-contrast",
+      "title": "Nobody can read your grey text",
+      "kind": "evergreen",
+      "runId": "vid_0099",
+      "at": "2026-12-22T13:29:49.707Z",
+      "status": "awaiting-review",
+      "pillar": "design"
     }
   ]
 }

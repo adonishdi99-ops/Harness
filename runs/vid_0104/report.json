@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-22T17:13:45.192Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-opus-sonnet-5-6",
     "title": "Opus 5.6 and Sonnet 5.6 are out",
@@ -224,5 +224,10 @@
   "whatsappMessageIds": [
     "wa_c6967c3f1c2ca55f0260b933",
     "wa_63d7117584b4c3ec41376fa0"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "Approved by Adonis in the Claude chat, 22 Dec 18:23",
+    "at": "2026-12-22T17:24:06.120Z"
+  }
 }

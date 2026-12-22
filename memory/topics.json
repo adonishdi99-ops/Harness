@@ -921,7 +921,7 @@
       "kind": "evergreen",
       "runId": "vid_0104",
       "at": "2026-12-22T17:13:45.192Z",
-      "status": "awaiting-review",
+      "status": "approved",
       "pillar": "ai-workflow"
     },
     {

@@ -234,6 +234,38 @@ export async function judgeExplainer(opts: { llm: LlmClient; system: string; top
   return { status: "unavailable", reason: "judge returned malformed verdicts twice" };
 }
 
+// ---------------------------------------------------------------- hooks
+
+export type HookPick = { options: string[]; picked: number; why: string; provider: string };
+const HookSet = z.object({ hooks: z.array(z.object({ say: z.string(), card: z.unknown(), keys: z.array(z.string()).default([]) })).min(1) });
+const HookVote = z.object({ best: z.number().int(), why: z.string().default("") });
+/**
+ * 22 Dec: viewers left after 7–17 s, so the opening gets its own round. A model writes 3 other versions of beat 1, code drops
+ * the ones that break a rule (same checks as any draft), and a different model picks the best, the writer's own included.
+ * It runs BEFORE the judge and the fact-check, so the winner is held to the same bar. Two calls; any problem = keep the
+ * original: a better hook is a bonus, never a reason to lose the video.
+ */
+export async function pickHook(opts: { llm: LlmClient; store: Store; topic: Topic; draft: ExplainerDraft; facts: Facts; writer: string }): Promise<{ draft: ExplainerDraft; pick?: HookPick }> {
+  const { llm, store, topic, draft } = opts, brief = topicBrief(topic);
+  try {
+    const ask = [{ role: "system" as const, content: store.readText("prompts/explainer-hooks.md") },
+      { role: "user" as const, content: `${brief}\n\nKEYWORD: ${draft.keyword}\n\nSCRIPT (beat 1 is the one to beat):\n${JSON.stringify(draft.beats)}\n\nReturn the 3 openings.` }];
+    const w = await llm.complete({ role: "worker", messages: ask, temperature: 0.9, maxTokens: 3000, roomToThink: 6000, fit: fitBySource(ask, topic.source?.text) });
+    const valid = HookSet.parse(extractJson(w.text)).hooks.slice(0, 3)
+      .map((h) => ({ ...draft, beats: [{ ...draft.beats[0], say: h.say, card: h.card, keys: h.keys }, ...draft.beats.slice(1)] }))
+      .map((d) => checkDraft(d, { facts: opts.facts, root: store.root, topic }))
+      .filter((r) => r.draft && r.checks.every((c) => c.pass)).map((r) => r.draft!);
+    if (!valid.length) return { draft };
+    const all = [draft, ...valid];
+    const v = await llm.complete({ role: "judge", avoid: [w.provider], temperature: 0.2, maxTokens: 800, roomToThink: 4096, messages: [
+      { role: "system", content: store.readText("prompts/explainer-hook-judge.md") },
+      { role: "user", content: `TOPIC: ${topic.title}\n\nREST OF THE SCRIPT:\n${draft.beats.slice(1).map((b) => b.say).join(" ")}\n\nOPENINGS:\n${all.map((d, i) => `${i + 1}. ${JSON.stringify({ say: d.beats[0].say, card: d.beats[0].card })}`).join("\n")}` }] });
+    const vote = HookVote.parse(extractJson(v.text)), i = vote.best - 1;
+    if (!all[i]) return { draft };
+    return { draft: all[i], pick: { options: all.map((d) => d.beats[0].say), picked: i, why: vote.why.slice(0, 300), provider: v.provider } };
+  } catch (e) { console.warn(`hooks: keeping the writer's own (${(e as Error).message.slice(0, 160)})`); return { draft }; }
+}
+
 // ---------------------------------------------------------------- one video
 
 export type KobiReport = {
@@ -242,6 +274,8 @@ export type KobiReport = {
   topic: { id: string; title: string; kind: Topic["kind"]; pillar?: string; format?: Topic["format"]; source?: { url: string; title: string; site: string }; sources?: { url: string; site: string }[] };
   worker?: { provider: string; model: string; attempts: WriteAttempt[] };
   judge?: ExplainerJudge; rewrites: number;
+  /** The openings that competed for beat 1 and which one won (0 = the writer's own). */
+  hook?: HookPick;
   voice?: { provider: string; voice: string; fallbackReason?: string; duration: number; transcriptMatch: number; transcript: string };
   checks?: CheckResult[]; warnings?: string[]; files?: string[];
   failure?: string; llmCalls: number; llmLog: LlmClient["log"];
@@ -347,6 +381,12 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   try {
     if (o.restyle && !o.edit?.voice) throw new Error(`restyle needs ${o.edit?.runId}'s original recording (same audio); it wasn't found in the earlier runs' artifacts`);
     let w = o.restyle ? { draft: o.edit!.draft, provider: "none", model: "restyle", attempts: [] as Awaited<ReturnType<typeof write>>["attempts"] } : await write();
+    // a new script only: an edit keeps what Adonis saw, and Part 2 has to open by connecting to Part 1
+    if (!o.restyle && !o.edit && (topic.part?.n ?? 1) === 1) {
+      const h = await pickHook({ llm, store, topic, draft: w.draft, facts, writer: w.provider });
+      w = { ...w, draft: h.draft };
+      if (h.pick) report.hook = h.pick;
+    }
     let r = o.restyle
       ? { j: o.restyle.from.judge ?? ({ status: "unavailable", reason: "restyle of an approved draft" } as never), lab: o.restyle.from.lab ?? { steps: [] },
           fc: o.restyle.from.factCheck ?? ({ status: "unavailable", pass: false, reason: "restyle" } as never), ok: true }

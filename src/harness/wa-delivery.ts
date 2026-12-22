@@ -9,6 +9,7 @@
  * and "status" on WhatsApp mentions a recent one, so Adonis knows an alert went missing and why.
  * Stored: message id, code, reason. Never his number or the message text.
  */
+import { hashId } from "./whatsapp.ts";
 import { existsSync } from "node:fs";
 import type { Store } from "./store.ts";
 
@@ -27,10 +28,11 @@ export const meaning = (f: Pick<DeliveryFailure, "code" | "reason">) => (f.code 
 
 /** `runs` = listRuns(store) (passed in so this file doesn't import wa-command.ts, which imports this one). */
 export function recordDeliveryFailure(store: Store, runs: { id: string; whatsappMessageIds?: string[] }[], f: Omit<DeliveryFailure, "runId">): DeliveryFailure {
-  const run = runs.find((r) => r.whatsappMessageIds?.includes(f.messageId));
+  f = { ...f, messageId: hashId(f.messageId) };
+  const run = runs.find((r) => r.whatsappMessageIds?.some((x) => hashId(x) === f.messageId));
   const entry: DeliveryFailure = { ...f, reason: f.reason.slice(0, 300), ...(run ? { runId: run.id } : {}) };
   const log = existsSync(store.p(DELIVERY_LOG)) ? store.readJson<DeliveryFailure[]>(DELIVERY_LOG) ?? [] : [];
-  if (log.some((x) => x.messageId === f.messageId)) return entry; // Meta resends receipts
+  if (log.some((x) => hashId(x.messageId) === f.messageId)) return entry; // Meta resends receipts
   store.writeJson(DELIVERY_LOG, [...log, entry].slice(-50));
   if (run) {
     const rel = `runs/${run.id}/report.json`;

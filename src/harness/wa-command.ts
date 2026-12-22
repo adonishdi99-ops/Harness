@@ -23,7 +23,7 @@ import { deliveryNote } from "./wa-delivery.ts";
 import { existsSync, readdirSync } from "node:fs";
 import { extractJson, LlmClient, type HarnessConfig, type ImageInput } from "./llm.ts";
 import { screenshotToIdea } from "./screenshot.ts";
-import { downloadMedia, type WaConfig } from "./whatsapp.ts";
+import { downloadMedia, type WaConfig, hashId } from "./whatsapp.ts";
 import { review } from "./pipeline.ts";
 import { Store } from "./store.ts";
 import type { KobiReport } from "./kobi.ts";
@@ -147,11 +147,12 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   const store = new Store(d.root), env = d.env ?? process.env, f = d.fetchImpl ?? fetch, now = (d.now ?? (() => new Date()))();
   const dispatch = d.dispatch ?? ((w: string, i: Record<string, string>) => githubDispatch(env, f, w, i));
 
+  d = { ...d, messageId: d.messageId && hashId(d.messageId), contextId: d.contextId && hashId(d.contextId) };
   // Meta retries a webhook it thinks failed: the same message must not run twice.
   if (d.messageId) {
     const seen = readOr<string[]>(store, SEEN, []);
-    if (seen.includes(d.messageId)) return { reply: null, did: "duplicate (ignored)" };
-    store.writeJson(SEEN, [...seen, d.messageId].slice(-200));
+    if (seen.some((x) => hashId(x) === d.messageId)) return { reply: null, did: "duplicate (ignored)" };
+    store.writeJson(SEEN, [...seen, d.messageId!].slice(-200));
   }
 
   // A screenshot (or "topic: …") → a topic idea for the list (screenshot.ts). Nothing is queued until "add N".
@@ -228,7 +229,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   }
 
   // post / redo / kill / edit need a video.
-  const byContext = d.contextId ? runs.find((r) => r.whatsappMessageIds?.includes(d.contextId!)) : undefined;
+  const byContext = d.contextId ? runs.find((r) => r.whatsappMessageIds?.some((x) => hashId(x) === d.contextId)) : undefined;
   const waiting = runs.filter((r) => r.status === "awaiting-review");
   // nothing waiting + "redo"/"edit"/"kill" typed without replying to an alert: he means the video that just failed
   const latest = runs[runs.length - 1];

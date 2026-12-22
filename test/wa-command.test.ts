@@ -9,7 +9,8 @@ import { fakeFetch } from "../src/harness/fake.ts";
 import { handleCommand, listRuns, parseRules } from "../src/harness/wa-command.ts";
 import { DELIVERY_LOG, recordDeliveryFailure } from "../src/harness/wa-delivery.ts";
 import { Store } from "../src/harness/store.ts";
-import { messageId, notify, sendVideo } from "../src/harness/whatsapp.ts";
+import { messageId, notify, sendVideo, hashId } from "../src/harness/whatsapp.ts";
+import { hashId as relayHashId } from "../relay/api/whatsapp.ts";
 import { failedDeliveries, handleGet, handlePost, verifySignature } from "../relay/api/whatsapp.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
@@ -138,7 +139,7 @@ test("alerts record WhatsApp message ids; preview video is uploaded then sent", 
   const out = { messageIds: [] as string[] };
   const ok = (async () => Response.json({ messages: [{ id: "wamid.T" }] })) as unknown as typeof fetch;
   await notify(cfg, { token: "t", to: "234" }, ["a", "b", "c"], ok, out);
-  assert.deepEqual(out.messageIds, ["wamid.T"]);
+  assert.deepEqual(out.messageIds, [hashId("wamid.T")]);
 
   const seen: string[] = [];
   const meta = (async (url: unknown, init?: RequestInit) => {
@@ -148,7 +149,7 @@ test("alerts record WhatsApp message ids; preview video is uploaded then sent", 
     return Response.json({ messages: [{ id: "wamid.V" }] });
   }) as unknown as typeof fetch;
   const r = await sendVideo(cfg, { token: "t", to: "234" }, { bytes: new Uint8Array([1, 2, 3]), name: "v.mp4" }, "cap", meta);
-  assert.equal(messageId(r), "wamid.V");
+  assert.equal(messageId(r), hashId("wamid.V"));
   assert.deepEqual(seen.map((u) => u.split("/").pop()), ["media", "messages"]);
 });
 
@@ -176,7 +177,7 @@ test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command"
   assert.equal(r.status, 200);
   assert.equal(sent.length, 2, "stranger dropped");
   assert.match(sent[0].url, /actions\/workflows\/whatsapp-command\.yml\/dispatches$/);
-  assert.deepEqual(sent[0].body.inputs, { text: "post", context_id: "wamid.A", message_id: "wamid.1" });
+  assert.deepEqual(sent[0].body.inputs, { text: "post", context_id: hashId("wamid.A"), message_id: hashId("wamid.1") });
   assert.equal(sent[1].body.inputs.text, "(unsupported: audio)");
 
   // a screenshot: the picture's media id goes to the workflow, the caption becomes the text
@@ -184,7 +185,7 @@ test("relay: webhook check, signature, only Adonis, dispatches whatsapp-command"
   const sentImg: { body: { inputs: Record<string, string> } }[] = [];
   const gh2 = (async (_u: unknown, init?: RequestInit) => { sentImg.push({ body: JSON.parse(String(init?.body)) }); return new Response(null, { status: 204 }); }) as unknown as typeof fetch;
   assert.equal((await handlePost(img, sign(img), ENV, gh2)).status, 200);
-  assert.deepEqual(sentImg[0].body.inputs, { text: "(image) make this one", context_id: "", message_id: "wamid.4", media_id: "MEDIA123" });
+  assert.deepEqual(sentImg[0].body.inputs, { text: "(image) make this one", context_id: "", message_id: hashId("wamid.4"), media_id: "MEDIA123" });
 
   const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
   assert.equal((await handlePost(raw, sign(raw), ENV, down)).status, 500, "GitHub down → 500 so Meta retries");
@@ -214,7 +215,7 @@ test("relay: a failed delivery is logged with Meta's reason, no phone number; re
   // each failure (not the "delivered" one) goes to wa-delivery to be saved; never to whatsapp-command
   assert.equal(sent.length, 2);
   assert.ok(sent.every((x) => /actions\/workflows\/wa-delivery\.yml\/dispatches$/.test(x.url)));
-  assert.deepEqual(sent[0].body.inputs, { message_id: "wamid.T", code: "131049", reason: "This message was not delivered to maintain healthy ecosystem engagement. · marketing limit" });
+  assert.deepEqual(sent[0].body.inputs, { message_id: hashId("wamid.T"), code: "131049", reason: "This message was not delivered to maintain healthy ecosystem engagement. · marketing limit" });
   assert.ok(!JSON.stringify(sent).includes("2348012345678"), "no phone number leaves the relay");
   // GitHub down: still 200 (a receipt isn't worth a Meta retry)
   const down = (async () => new Response("no", { status: 502 })) as unknown as typeof fetch;
@@ -228,7 +229,7 @@ test("wa-delivery: a failed alert is saved on its video, once, and \"status\" me
   const f = recordDeliveryFailure(store, listRuns(store), { at: "2026-11-26T17:00:00Z", messageId: "wamid.B", code: 131049, reason: "healthy ecosystem" });
   assert.equal(f.runId, "vid_0001");
   const report = JSON.parse(readFileSync(join(dir, "runs/vid_0001/report.json"), "utf8"));
-  assert.deepEqual(report.whatsappFailed, { at: "2026-11-26T17:00:00Z", messageId: "wamid.B", code: 131049, reason: "healthy ecosystem" });
+  assert.deepEqual(report.whatsappFailed, { at: "2026-11-26T17:00:00Z", messageId: hashId("wamid.B"), code: 131049, reason: "healthy ecosystem" });
   assert.equal(report.status, "awaiting-review", "the rest of the report is kept");
   recordDeliveryFailure(store, listRuns(store), { at: "2026-11-26T17:01:00Z", messageId: "wamid.B", code: 131049, reason: "again" });
   assert.equal(JSON.parse(readFileSync(join(dir, DELIVERY_LOG), "utf8")).length, 1, "Meta's resent receipt is ignored");
@@ -495,4 +496,12 @@ test("a failed Part 2 while Part 1 waits: 'redo vid_0027' remakes ONLY Part 2 an
     assert.match(r.reply!, /Remaking only Part 2 of "Your database might be wide open" now .*continuing from Part 1 \(vid_0026/);
     assert.equal(status(dir, "vid_0026"), "awaiting-review", "Part 1 untouched");
   }
+});
+
+test("message ids are stored and sent only as hashes: the phone number inside a wamid never reaches the public repo or its logs", () => {
+  const raw = `wamid.${Buffer.from("\x1d\x05\x0d2348012345678\x15\x02").toString("base64")}`, h = hashId(raw);
+  assert.match(h, /^wa_[0-9a-f]{24}$/);
+  assert.equal(relayHashId(raw), h, "relay and harness must agree, or replies stop matching their video");
+  assert.equal(hashId(h), h, "hashing twice changes nothing");
+  assert.equal(hashId(""), "");
 });

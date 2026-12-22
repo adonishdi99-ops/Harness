@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 559,
-    "last": "E12: beats are marked \"count\": true but there is no \"counter\": add one ({\"label\", \"mode\"}) or remove the marks"
+    "count": 576,
+    "last": "E1: beats.4.card.lines.1: Too big: expected string to have <=34 characters"
   },
   "json": {
     "count": 15,

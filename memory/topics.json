@@ -860,6 +860,15 @@
       "at": "2026-12-22T08:31:08.581Z",
       "status": "failed",
       "pillar": "design"
+    },
+    {
+      "id": "freefall-skydive-alternative",
+      "title": "A free, open-source OpenAI Skydive",
+      "kind": "evergreen",
+      "runId": "vid_0098",
+      "at": "2026-12-22T08:43:36.731Z",
+      "status": "failed",
+      "pillar": "free-tools"
     }
   ]
 }

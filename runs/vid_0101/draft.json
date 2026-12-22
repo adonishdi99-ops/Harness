@@ -1,0 +1,135 @@
+{
+  "topic": "Opus 5.6 and Sonnet 5.6 are out",
+  "keyword": "Opus 5.6 Sonnet 5.6",
+  "beats": [
+    {
+      "say": "Anthropic dropped Opus 5.6 and Sonnet 5.6. Here's what a vibe coder actually gets today.",
+      "card": {
+        "kind": "hook",
+        "title": "Opus 5.6 & Sonnet 5.6",
+        "show": {
+          "kind": "chat",
+          "app": "Claude",
+          "messages": [
+            {
+              "from": "you",
+              "text": "Which model do I pick now?"
+            },
+            {
+              "from": "ai",
+              "text": "Opus 5.6 and Sonnet 5.6 are both live."
+            }
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "Opus",
+        "Sonnet",
+        "vibe",
+        "coder"
+      ]
+    },
+    {
+      "say": "Opus 5.6 handles complex coding and sees charts, designs, 3D better, at the same price as before.",
+      "card": {
+        "kind": "code",
+        "file": "prompt.txt",
+        "lines": [
+          "Build a 3D physics sim",
+          "with charts and spatial UI"
+        ],
+        "highlight": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "complex",
+        "coding",
+        "charts",
+        "3D"
+      ],
+      "chapter": "OPUS 5.6"
+    },
+    {
+      "say": "Sonnet 5.6 is your daily driver now, and free users get it by default on Claude dot AI.",
+      "card": {
+        "kind": "compare",
+        "bad": "Pay for daily coding",
+        "good": "Sonnet 5.6 free by default",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "daily",
+        "driver",
+        "free",
+        "users"
+      ],
+      "chapter": "SONNET 5.6"
+    },
+    {
+      "say": "New 3D Builds turns a prompt into a model you can actually print.",
+      "card": {
+        "kind": "browser",
+        "url": "claude.ai/3d-builds",
+        "title": "3D Builds",
+        "lines": [
+          "Your 3D model ready",
+          "Export STL for printing"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "3D",
+        "Builds",
+        "prompt",
+        "print"
+      ],
+      "chapter": "3D BUILDS"
+    },
+    {
+      "say": "The catch: benchmarks are Anthropic's own, and new safety checks can block normal work by mistake.",
+      "card": {
+        "kind": "verdict",
+        "title": "Honest catch",
+        "items": [
+          {
+            "text": "Own benchmarks only",
+            "ok": false
+          },
+          {
+            "text": "Safety blocks real work",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "benchmarks",
+        "safety",
+        "checks",
+        "block"
+      ],
+      "chapter": "THE CATCH"
+    },
+    {
+      "say": "Which one are you reaching for first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which one first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "reaching",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Opus 5.6 Sonnet 5.6: what a vibe coder actually gets\nOpus for complex work, Sonnet free default, 3D Builds prints. The catch: their benchmarks, strict safety.\nWhich one first?\n#claudecode #claudeai #vibecoding #aicoding",
+    "instagram": "Opus 5.6 Sonnet 5.6: what a vibe coder actually gets\nOpus for complex work, Sonnet free default, 3D Builds prints. The catch: their benchmarks, strict safety.\nWhich one first? Tell me in the comments.\n#claudecode #claudeai #vibecoding #aicoding",
+    "x": "Opus 5.6 Sonnet 5.6 are live. Opus = complex coding, vision, 3D at same price. Sonnet = daily driver, now free default. 3D Builds = printable models. Catch: their benchmarks, strict safety.\nWhich one first?"
+  }
+}

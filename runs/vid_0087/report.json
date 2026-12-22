@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-16T23:29:18.116Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "git-before-ai",
     "title": "Commit before you let AI edit",
@@ -230,5 +230,10 @@
   "whatsappMessageIds": [
     "wa_5c9b6dc0eca9e86cd92c7ebb",
     "wa_b33890b460975dbbf649be60"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "",
+    "at": "2026-12-22T08:10:28.643Z"
+  }
 }

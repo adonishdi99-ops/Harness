@@ -175,6 +175,8 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
     for (const k of b.keys) if (!sayWords.has(norm(k))) e2.push(`beat ${i + 1}: key "${k}" is not a word in its "say" line`);
     if (b.then && (c.kind === "hook" || c.kind === "cta")) e2.push(`beat ${i + 1}: no "then" on a ${c.kind} card (the hook has its own stamp, the CTA is the last word)`);
     if (wordsOf(b.say).length < 3) e2.push(`beat ${i + 1}: "say" needs at least 3 words (a card needs time on screen)`);
+    // 22 Dec (vid_0101): a 7-word goodbye was said in 1.4 s and failed E6 after the voice was already recorded
+    if (b.card.kind === "cta" && wordsOf(b.say).length < 8) e2.push(`beat ${i + 1}: the closing line has ${wordsOf(b.say).length} words; say at least 8 so its card stays up 1.5 s`);
   });
   checks.push({ id: "E2", pass: !e2.length, details: e2 });
 

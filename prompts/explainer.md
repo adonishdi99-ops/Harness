@@ -90,7 +90,7 @@ STRUCTURE:
   first sentence. The KEYWORD must be in beat 1 (say or title) and in the first line of every post.
 - Middle = explain: show the problem (code / terminal / chat / screenshot), why it matters
   (checklist / compare), then the fix (code / steps / compare).
-- Last beat = the call to action, on a "cta" card (the only one): wrap up in one short line, then ask
+- Last beat = the call to action, on a "cta" card (the only one): 8 words or more (shorter lines flash past); wrap up in one short line, then ask
   viewers to do ONE thing. Pick the action that fits the topic:
   - "comment": ask a real question they can answer from their own experience ("Ever leaked a key?").
     Not "like and subscribe", not a yes/no about the video itself. For lists, ask for THEIR pick

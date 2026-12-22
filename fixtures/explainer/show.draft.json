@@ -109,7 +109,7 @@
    ]
   },
   {
-   "say": "Save this for your next design pass.",
+   "say": "Save this for your next design pass, and test your greys first.",
    "card": {
     "kind": "cta",
     "action": "save",

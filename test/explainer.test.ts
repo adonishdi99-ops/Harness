@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkDraft, checkHashtags, checkTiming, explainerScript, namedInSource, parseHashtagRules, previewVoice, timeBeats } from "../src/harness/explainer.ts";
 import { parseFacts } from "../src/validate_scene.ts";
+import { demoFlipAt } from "../src/remotion/explainer/timing.ts";
 
 const repo = new URL("..", import.meta.url).pathname;
 const facts = parseFacts(readFileSync(`${repo}knowledge/facts.md`, "utf8"));
@@ -439,4 +440,30 @@ test("the card highlighter is one unbroken line (9 Dec: a stroke dash on a stret
   const marked = src.slice(src.indexOf("const Marked"), src.indexOf("export const CardView"));
   assert.ok(marked.includes("clipPath"), "the underline is uncovered by a clip");
   assert.ok(!/(pathLength|strokeDash\w*)=\{/.test(marked), "no dash-based drawing: Chrome breaks it on non-scaling strokes");
+});
+
+test("22 Dec cards: hook show, demo and meter pass the checks; what they show is held to the same rules", () => {
+  const facts = parseFacts("## Allowed numbers\n- (none yet)\n"), d = JSON.parse(readFileSync(`${repo}fixtures/explainer/show.draft.json`, "utf8"));
+  const run = (x: unknown) => checkDraft(x, { facts, root: repo });
+  assert.deepEqual(run(d).checks.filter((c) => !c.pass), []);
+  const edit = (f: (x: any) => void) => { const x = structuredClone(d); f(x); return run(x).checks.filter((c) => !c.pass).map((c) => c.id); };
+  assert.deepEqual(edit((x) => { x.beats[0].card.show.messages[1].text = "Done! 90% cleaner."; }), ["E3"], "a number in the hook's chat is a claim");
+  assert.deepEqual(edit((x) => { x.beats[0].card.show = { kind: "browser", url: "realbank.com/login", title: "Bank", lines: ["Log in"] }; }), ["E13"]);
+  assert.deepEqual(edit((x) => { x.beats[0].card.show = { kind: "code", file: "a.js", lines: ["x"], highlight: 3 }; }), ["E2"]);
+  assert.deepEqual(edit((x) => { x.beats[3].card.rows[0].label = "Costs 40 more"; }), ["E3"]);
+  assert.deepEqual(edit((x) => { x.beats[1].card.what = "hologram"; }), ["E1"], "only the demos code can draw");
+  assert.deepEqual(edit((x) => { x.beats[3].card.rows[0].to = "80%"; }), ["E1"], "levels are words, never numbers");
+});
+
+test("\"#1\" is a boast, \"#1b1d1f\" is a colour", () => {
+  const facts = parseFacts("## Allowed numbers\n- (none yet)\n"), d = JSON.parse(readFileSync(`${repo}fixtures/explainer/show.draft.json`, "utf8"));
+  const e3 = (line: string) => { const x = structuredClone(d); x.beats[4].card.lines[1] = line; return checkDraft(x, { facts, root: repo }).checks.find((c) => c.id === "E3")!.pass; };
+  assert.equal(e3("  color: #1b1d1f;"), true);
+  assert.equal(e3("// the #1 tool"), false);
+});
+
+test("a demo card leaves time to read both the broken and the fixed screen", () => {
+  assert.equal(demoFlipAt(6, 3), 3);
+  assert.equal(demoFlipAt(6, 0.4), 6 * 0.45, "a key said at the start would fix it before anyone saw it broken");
+  assert.ok(demoFlipAt(5, 4.9) <= 3.6);
 });

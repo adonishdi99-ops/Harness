@@ -133,7 +133,7 @@ async function main(): Promise<number> {
       const remake = flag("--remake");
       const r = remake
         ? await (await import("./kobi.ts")).remakeKobiPart({ root, runId: remake, render: !args.includes("--no-render"), preview: args.includes("--preview") })
-        : await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview"), topicId: flag("--topic") || undefined });
+        : await makeKobiVideo({ root, render: !args.includes("--no-render"), preview: args.includes("--preview"), topicId: flag("--topic") || undefined, nextOnFail: true });
       if (!r) return 0;
       console.log(JSON.stringify({ id: r.id, status: r.status, topic: r.topic, worker: r.worker && { provider: r.worker.provider, model: r.worker.model, drafts: r.worker.attempts.length },
         judge: r.judge, voice: r.voice, failure: r.failure }, null, 2));

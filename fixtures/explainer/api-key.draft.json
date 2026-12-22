@@ -7,7 +7,17 @@
       "card": {
         "kind": "hook",
         "kicker": "Vibe coders, check this",
-        "title": "Is your API key public?"
+        "title": "Is your API key public?",
+        "show": {
+          "kind": "code",
+          "file": "src/App.jsx",
+          "lines": [
+            "const client = new OpenAI({",
+            "  apiKey: \"sk-proj-…\",",
+            "});"
+          ],
+          "highlight": 2
+        }
       },
       "keys": [
         "API",

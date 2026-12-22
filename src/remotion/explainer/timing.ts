@@ -195,3 +195,11 @@ export function settingsFlipAt(c: { flip?: number }, dur: number, cues?: (number
   if (!c.flip) return undefined;
   return Math.min(Math.max(0.7, cues?.[c.flip - 1] ?? dur * 0.4), dur - 0.6);
 }
+
+/** When a demo card flips from broken to fixed (local s): on the first caption key Kobi says in the second half of the
+ *  beat's life, else a bit before halfway; always long enough on both sides to be read. */
+export function demoFlipAt(dur: number, key?: number): number {
+  return Math.min(Math.max(1.4, key && key > dur * 0.3 ? key : dur * 0.45), Math.max(1.4, dur - 1.4));
+}
+/** When meter row i starts moving (local s). */
+export const meterAt = (i: number, n: number, dur: number, cues?: (number | undefined)[]) => Math.min(cues?.[i] ?? itemAt(i, n, dur), Math.max(0.2, dur - 1.2));

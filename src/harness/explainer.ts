@@ -64,6 +64,14 @@ function texts(d: ExplainerDraft): { where: string; text: string; numbers: boole
     if (c.kind === "browser") { add(`${w} url`, c.url, false); add(`${w} tab`, c.title); c.lines.forEach((l) => add(`${w} page`, l)); }
     if (c.kind === "pr") { add(`${w} pr title`, c.title); add(`${w} branch`, c.branch, false); add(`${w} file`, c.file, false); c.diff.forEach((x) => add(`${w} diff`, x.text, false)); }
     if (c.kind === "settings") { add(`${w} title`, c.title); c.rows.forEach((r) => { add(`${w} setting`, r.label); add(`${w} hint`, r.hint); }); }
+    if (c.kind === "demo") { add(`${w} before`, c.before); add(`${w} after`, c.after); }
+    if (c.kind === "meter") { add(`${w} title`, c.title); c.rows.forEach((r) => add(`${w} meter`, r.label)); }
+    // what the hook shows is held to the same rules as the full card of that kind
+    if (c.kind === "hook" && c.show) {
+      if (c.show.kind === "chat") c.show.messages.forEach((m) => add(`${w} chat`, m.text));
+      else if (c.show.kind === "browser") { add(`${w} tab`, c.show.title); c.show.lines.forEach((l) => add(`${w} page`, l)); }
+      else c.show.lines.forEach((l) => add(`${w} ${(c.show as { kind: string }).kind}`, l, false));
+    }
     add(`${w} chapter`, b.chapter);
     // Phase 2: the stamp / chips are on-screen claims like any card text (numbers, banned phrases)
     if (b.then && "stamp" in b.then) add(`${w} stamp`, b.then.stamp);
@@ -158,6 +166,7 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
       if (k > 0 && /^\$ (from|to|on|where|using|values|returning)\b/i.test(l))
         e2.push(`beat ${i + 1}: terminal line ${k + 1} "${l}" is the rest of the command above, not a new one: start it with two spaces instead of "$ " (or put SQL on a code card)`);
     });
+    if (c.kind === "hook" && c.show?.kind === "code" && c.show.highlight && c.show.highlight > c.show.lines.length) e2.push(`beat ${i + 1}: highlight ${c.show.highlight} but the hook's code has ${c.show.lines.length} lines`);
     if (c.kind === "browser" && c.highlight && c.highlight > c.lines.length) e2.push(`beat ${i + 1}: highlight ${c.highlight} but the page has ${c.lines.length} lines`);
     if (c.kind === "settings" && c.flip && c.flip > c.rows.length) e2.push(`beat ${i + 1}: flip ${c.flip} but there are ${c.rows.length} rows`);
     if (c.kind === "flow" && c.bad && c.bad > c.nodes.length) e2.push(`beat ${i + 1}: flow "bad" is ${c.bad} but there are ${c.nodes.length} nodes`);
@@ -181,7 +190,8 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   const banned = [...new Set([...DEFAULT_BANNED, ...opts.facts.bannedPhrases])];
   for (const { where, text, numbers } of texts(d)) {
     const lower = text.toLowerCase();
-    for (const p of banned) if (lower.includes(p)) e3.push(`${where}: banned phrase "${p}"`);
+    // "#1" is a boast, "#1b1d1f" is a colour (22 Dec: any dark hex code on a code card was rejected)
+    for (const p of banned) if (p === "#1" ? /#1(?![0-9a-z])/.test(lower) : lower.includes(p)) e3.push(`${where}: banned phrase "${p}"`);
     if (numbers) for (const m of text.matchAll(NUMBER_RE)) {
       if (!allowed.has(normNumber(m[0])) && !allowed.has(normNumber(m[1])))
         e3.push(`${where}: number "${m[0].trim()}" is not in facts.md "Allowed numbers"`);
@@ -277,8 +287,9 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   // shows a real-looking address nobody checked.
   const e13: string[] = [];
   d.beats.forEach((b, i) => {
-    if (b.card.kind !== "browser") return;
-    const host = b.card.url.split(/[/:]/)[0].toLowerCase().replace(/^www\./, "");
+    const page = b.card.kind === "browser" ? b.card : b.card.kind === "hook" && b.card.show?.kind === "browser" ? b.card.show : undefined;
+    if (!page) return;
+    const host = page.url.split(/[/:]/)[0].toLowerCase().replace(/^www\./, "");
     if (urlHostAllowed(host, opts.topic)) return;
     e13.push(`beat ${i + 1}: "${host}" isn't a placeholder (${PLACEHOLDER_HOSTS.join(", ")}) or a site the sources name: use a placeholder`);
   });

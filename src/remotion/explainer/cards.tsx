@@ -15,7 +15,7 @@ import { Ban, Bell, Bot, Brain, Bug, Check, Clock, Cloud, Database, DollarSign, 
   ArrowLeft, ArrowRight, ChevronLeft, GitMerge, GitPullRequest, Plus,
   Shield, ShieldCheck, Smartphone, Sparkles, Terminal as TerminalIcon, Trash2, TriangleAlert, Upload, User, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
 import type { ICONS } from "../../explainer.schema.ts";
-import { itemAt, prMergeAt, settingsFlipAt, urlDoneAt } from "./timing.ts";
+import { demoFlipAt, itemAt, meterAt, prMergeAt, settingsFlipAt, urlDoneAt } from "./timing.ts";
 export { itemAt, prMergeAt, settingsFlipAt, urlDoneAt };
 const urlDone = urlDoneAt;
 
@@ -25,24 +25,63 @@ type Pt = [number, number];
 const DISPLAY = fontFamily("display"), MONO = fontFamily("mono");
 /** Card area: below the captions (y ≈ 250–470), above Kobi's head (y ≈ 1270). */
 export const AREA = { left: 90, top: 560, width: 900 } as const;
-const CODE_ROW = 58, CODE_HEAD = 86, CODE_PAD = 24;
+const CODE_HEAD = 86, CODE_PAD = 24;
+/** Monospace size that fills the card: a short command is big, a full 34-character line still fits. JetBrains Mono is
+ *  0.6 em wide. (Until 22 Dec everything was 36 px, so "git restore ." sat tiny in a mostly empty card.) */
+const fitMono = (lines: string[], room: number, max = 56) => Math.max(36, Math.min(max, Math.floor(room / (Math.max(...lines.map((l) => l.length), 8) * 0.6))));
+const codeSize = (lines: string[]) => fitMono(lines, 770, 50), codeRow = (lines: string[]) => Math.round(codeSize(lines) * 1.6);
+const termSize = (lines: string[]) => fitMono(lines, 800), termRow = (lines: string[]) => Math.round(termSize(lines) * 1.5);
 const BROWSER_HEAD = 72 + 88, SETTINGS_ROW = 132;
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
 const springAt = (t: number, at: number, fps: number, stiff = 170) => spring({ frame: Math.round((t - at) * fps), fps, config: { damping: 14, stiffness: stiff } });
 
+const linesOf = (text: string, size: number, width: number) => { // greedy wrap, 0.54 em average (Bricolage 700–800)
+  let n = 1, x = 0;
+  for (const w of text.split(/\s+/)) { const l = (w.length + 1) * size * 0.54; if (x && x + l > width + size * 0.54) { n++; x = 0; } x += l; }
+  return n;
+};
+/** Rough height of a card. Only used to centre it, so a few pixels off is fine. */
+function cardHeight(c: Card): number {
+  switch (c.kind) {
+    case "code": return CODE_HEAD + 2 * CODE_PAD + c.lines.length * codeRow(c.lines) + 10;
+    case "terminal": return 70 + 58 + c.lines.length * termRow(c.lines) + 10;
+    case "checklist": case "steps": case "verdict": return 38 + 60 + c.items.length * 94 + 44;
+    case "compare": return 34 + [c.bad, c.good].reduce((h, x) => h + 126 + 55 * linesOf(x, 46, 822), 0);
+    case "chat": return 84 + 62 + c.messages.reduce((h, m) => h + 66 + 47 * linesOf(m.text, 36, 620), 0);
+    case "browser": return BROWSER_HEAD + 80 + c.lines.length * 60;
+    case "settings": return 84 + c.rows.length * SETTINGS_ROW;
+    case "pr": return 380 + c.diff.length * 52;
+    case "pick": return 40 + 132 + 36 + 100 + 18 + 56 * linesOf(c.does, 46, 802) + (c.tag ? 80 : 0) + 46;
+    case "flow": return (c.title ? 112 : 0) + (c.nodes.length === 4 ? 156 : c.nodes.length === 3 ? 200 : 230) + 90;
+    case "concept": return conceptBox(c).h;
+    case "demo": return DEMO_H;
+    case "meter": return 150 + c.rows.length * 142;
+    default: return 600; // hook, cta, stat, post, screenshot: placed by their own template
+  }
+}
+/** Cards used to hang from the top of their zone, leaving ~300 px of nothing above Kobi. They now sit in the middle of the
+ *  zone (caption to Kobi's raised hand), leaning up a little. The anchor moves with it, so Kobi still points at the right line. */
+export const cardShift = (c: Card): number => Math.round(Math.max(0, Math.min(150, (1215 - AREA.top - cardHeight(c)) * 0.45)));
+
 /** Where Kobi points / looks while this card is up (screen px). */
 export function cardAnchor(c: Card): Pt {
+  const [x, y] = rawAnchor(c);
+  return [x, y + cardShift(c)];
+}
+function rawAnchor(c: Card): Pt {
   switch (c.kind) {
-    case "code": return [AREA.left + 560, AREA.top + CODE_HEAD + CODE_PAD + ((c.highlight ?? Math.ceil(c.lines.length / 2)) - 0.5) * CODE_ROW];
-    case "terminal": return [AREA.left + 420, AREA.top + 90 + c.lines.length * 54];
+    case "code": return [AREA.left + 560, AREA.top + CODE_HEAD + CODE_PAD + ((c.highlight ?? Math.ceil(c.lines.length / 2)) - 0.5) * codeRow(c.lines)];
+    case "terminal": return [AREA.left + 420, AREA.top + 90 + c.lines.length * termRow(c.lines)];
+    case "demo": return [AREA.left + 450, AREA.top + 300];
+    case "meter": return [AREA.left + 450, AREA.top + 130 + c.rows.length * 90];
     case "chat": return [AREA.left + 560, AREA.top + 300];
     case "compare": return [AREA.left + 520, AREA.top + 430];
     case "cta": return [AREA.left + 450, AREA.top + 330];
     case "checklist": case "steps": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
     case "verdict": return [AREA.left + 360, AREA.top + 140 + c.items.length * 50];
-    case "concept": return [AREA.left + 450, AREA.top + 170];
+    case "concept": return [AREA.left + 450, AREA.top + 230];
     case "flow": return [AREA.left + 450, AREA.top + (c.title ? 230 : 130)];
     case "pick": return [AREA.left + 380, AREA.top + 250];
     case "browser": return [AREA.left + 460, AREA.top + BROWSER_HEAD + 64 + ((c.highlight ?? 1) - 1) * 62];
@@ -132,6 +171,8 @@ const CardBody: React.FC<Props> = (p) => {
     case "browser": return <Browser {...p} c={card} />;
     case "pr": return <Pr {...p} c={card} />;
     case "settings": return <Settings {...p} c={card} />;
+    case "demo": return <Demo {...p} c={card} />;
+    case "meter": return <Meter {...p} c={card} />;
   }
 };
 
@@ -151,7 +192,31 @@ type C<K extends Card["kind"]> = Props & { c: Extract<Card, { kind: K }> };
  * 8 s). A card with the title at card size, the kicker slapped on as a tilted stamp: a thing to look at while
  * the caption carries the words.
  */
-const Hook: React.FC<C<"hook">> = ({ c, P, t, fps }) => {
+const Hook: React.FC<C<"hook">> = (p) => (p.c.show ? <HookShow {...p} /> : <HookText {...p} />);
+
+/** 22 Dec: title big on the background, and right under it the THING the video is about, already happening: the command
+ *  typing itself, the chat arriving. The kicker is slapped on the object's corner once it has landed. */
+const HookShow: React.FC<C<"hook">> = ({ c, P, t, fps }) => {
+  const n = c.title.length, size = n <= 18 ? 116 : n <= 28 ? 96 : 82, lines = linesOf(c.title, size, AREA.width), titleH = Math.round(lines * size * 1.02);
+  const show = c.show as Card, top = titleH + 34, inn = springAt(t, 0.28, fps, 190);
+  return (
+    <>
+      <div style={{ position: "absolute", left: AREA.left + 8, top: AREA.top - 66, width: AREA.width, textWrap: "balance", fontFamily: DISPLAY, fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -size * 0.03, color: P.ink }}>
+        {c.title.split(/\s+/).map((w, i) => {
+          const s = springAt(t, i * 0.05, fps, 240);
+          return <span key={i} style={{ display: "inline-block", marginRight: size * 0.24, opacity: clamp(s * 1.8), transform: `translateY(${(1 - s) * 40}px)` }}>{w}</span>;
+        })}
+      </div>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${top - 66 + (1 - inn) * 90}px)`, opacity: clamp(inn * 1.6) }}>
+        <ThenLayer then={c.kicker ? { stamp: c.kicker } : undefined} P={P} t={t} fps={fps} at={[1.5]} kind={show.kind}>
+          <CardBody card={show} P={P} t={t - 0.35} dur={2.6} fps={fps} hlAt={1.5} />
+        </ThenLayer>
+      </div>
+    </>
+  );
+};
+
+const HookText: React.FC<C<"hook">> = ({ c, P, t, fps }) => {
   const words = c.title.split(/\s+/), stamp = springAt(t, 0.55, fps, 260);
   return (
     <Frame P={P} style={{ top: AREA.top + 60, padding: "46px 48px 52px", boxSizing: "border-box", overflow: "visible" }}>
@@ -178,7 +243,7 @@ const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps, hlAt: cueHl }) => {
         <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 32, marginLeft: 14 }}>{c.file}</div>
         {c.badge && <div style={{ marginLeft: "auto" }}><Tag P={P} s={springAt(t, hlAt + 0.2, fps)}>{c.badge}</Tag></div>}
       </div>
-      <div style={{ padding: `${CODE_PAD}px 0`, fontFamily: MONO, fontSize: 36, lineHeight: `${CODE_ROW}px` }}>
+      <div style={{ padding: `${CODE_PAD}px 0`, fontFamily: MONO, fontSize: codeSize(c.lines), lineHeight: `${codeRow(c.lines)}px` }}>
         {c.lines.map((l, i) => {
           const shown = clamp((t - 0.1 - i * 0.07) / 0.15), on = i + 1 === c.highlight;
           return (
@@ -197,6 +262,7 @@ const Code: React.FC<C<"code">> = ({ c, P, t, dur, fps, hlAt: cueHl }) => {
 };
 
 const Terminal: React.FC<C<"terminal">> = ({ c, P, t }) => {
+  const size = termSize(c.lines), row = termRow(c.lines);
   // commands type out; output lines appear right after their command finishes
   // a line starting with two spaces right after a command continues it (3 Dec): typed on, in the command colour
   let clock = 0.2, inCmd = false;
@@ -213,13 +279,14 @@ const Terminal: React.FC<C<"terminal">> = ({ c, P, t }) => {
       <div style={{ display: "flex", gap: 18, alignItems: "center", height: 70, padding: "0 30px", borderBottom: "3px solid #2E3134" }}>
         <Dots c="#5E5A52" /><div style={{ fontFamily: MONO, fontSize: 28, color: "#9A968C", marginLeft: 12 }}>terminal</div>
       </div>
-      <div style={{ padding: "26px 34px 32px", fontFamily: MONO, fontSize: 36, lineHeight: 1.5, minHeight: 200 }}>
-        {rows.filter((r) => r.shown).map((r, i) => (
+      <div style={{ padding: "26px 34px 32px", fontFamily: MONO, fontSize: size, lineHeight: `${row}px`, minHeight: row * rows.length }}>
+        {rows.filter((r) => r.shown).map((r, i, seen) => (
           <div key={i} style={{ whiteSpace: "pre", color: r.cmd || r.cont ? PALETTE.paper : "#B4BCC4" }}>
             {r.cmd ? <><span style={{ color: green }}>$ </span>{r.l.slice(2, 2 + r.chars)}</> : r.cont ? r.l.slice(0, r.chars) : r.l}
+            {/* the cursor sits at the end of the last line (it used to take an empty line of its own) */}
+            {i === seen.length - 1 && <span style={{ color: green, opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>▍</span>}
           </div>
         ))}
-        <span style={{ color: green, opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>▍</span>
       </div>
     </Frame>
   );
@@ -354,7 +421,7 @@ const Cta: React.FC<C<"cta">> = ({ c, P, t, fps }) => {
         <svg width="84" height="84" viewBox="0 0 84 84"><path d={CTA_ICON[c.action]} fill="none" stroke={P.onAccent} strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" /></svg>
       </div>
       <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 76, lineHeight: 1.05, letterSpacing: -2, marginTop: 34, opacity: clamp(s * 1.5) }}>{c.text}</div>
-      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: P.muted, marginTop: 24, textTransform: "uppercase", letterSpacing: 2, opacity: clamp((t - 0.5) / 0.3) }}>{CTA_LABEL[c.action]}</div>
+      <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: P.muted, marginTop: 24, textTransform: "uppercase", letterSpacing: 2, opacity: clamp((t - 0.5) / 0.3) }}>{/* "Save this for…" over "SAVE THIS" said it twice */}{new RegExp(`^${c.action === "share" ? "(share|send)" : c.action}\\b`, "i").test(c.text) ? "" : CTA_LABEL[c.action]}</div>
     </Frame>
   );
 };
@@ -416,23 +483,34 @@ const Flow: React.FC<C<"flow">> = ({ c, P, t, dur, fps, cues }) => {
   );
 };
 
-/** One idea as a picture: a huge icon in a badge, the word slams in under it. */
+/** Word size + slab height for a concept card: one or two lines, as big as the slab allows. */
+function conceptBox(c: { word: string; sub?: string }) {
+  const lines = c.word.trim().split(/\s+/).length > 1 && c.word.length > 9 ? 2 : 1;
+  const longest = lines === 1 ? c.word.length : Math.max(...halves(c.word).map((x) => x.length));
+  const size = Math.min(lines === 1 ? 210 : 150, Math.floor(800 / (longest * 0.66)));
+  return { lines, size, h: Math.max(430, 44 + (lines === 1 ? 190 : 130) + 26 + lines * size * 0.92 + (c.sub ? 22 + 54 * linesOf(c.sub, 44, 800) : 0) + 44) };
+}
+const halves = (w: string): string[] => { const p = w.trim().split(/\s+/), k = Math.ceil(p.length / 2); return [p.slice(0, k).join(" "), p.slice(k).join(" ")].filter(Boolean); };
+
+/** One idea as a poster: a solid slab (green = good, ink = bad) with the word as big as it fits and a large line
+ *  drawing in the corner. 22 Dec: replaces the icon in a rounded square over a word, which 18 of the last 25 videos used
+ *  and which looks like every AI-made explainer. The stamp now hangs on the slab's edge (it used to cover the word). */
 const Concept: React.FC<C<"concept">> = ({ c, P, t, dur, fps, cues }) => {
-  // lands like a stamp: comes down big and fast, presses in (shadow grows as it "hits"), no bounce on the word.
-  // Phase 2: the word lands when Kobi says it (else at 0.35 s), the sub-line when he says it (else 0.35 s later)
-  const wAt = Math.max(0.35, Math.min(cues?.[0] ?? 0.35, dur * 0.5)), subAt = Math.max(wAt + 0.35, Math.min(cues?.[1] ?? wAt + 0.35, dur - 1.5));
-  const s = springAt(t, 0.05, fps, 320), w = springAt(t, wAt, fps, 230), Ico = ICON[c.icon];
-  const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, stroke = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.card;
+  const wAt = Math.max(0.3, Math.min(cues?.[0] ?? 0.3, dur * 0.5)), subAt = Math.max(wAt + 0.35, Math.min(cues?.[1] ?? wAt + 0.35, dur - 1.5));
+  const s = springAt(t, 0.05, fps, 300), w = springAt(t, wAt, fps, 230), Ico = ICON[c.icon], box = conceptBox(c);
+  const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, on = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.bg;
   return (
-    <div style={{ position: "absolute", left: AREA.left, top: AREA.top, width: AREA.width, display: "flex", flexDirection: "column", alignItems: "center", color: P.ink }}>
-      <div style={{ position: "relative", width: 330, height: 330, borderRadius: 80, background: fill, border: `6px solid ${P.ink}`,
-        display: "flex", alignItems: "center", justifyContent: "center", opacity: t < 0.05 ? 0 : 1,
-        transform: `rotate(${(1 - s) * -6}deg) scale(${1.7 - 0.7 * s})`, boxShadow: `${14 * s}px ${14 * s}px 0 ${P.ink}` }}>
-        <Ico size={180} strokeWidth={2} color={stroke} />
+    <div style={{ position: "absolute", left: AREA.left, top: AREA.top, width: AREA.width, height: box.h, boxSizing: "border-box", background: fill, color: on, borderRadius: 30,
+      border: `5px solid ${P.ink}`, boxShadow: `12px 12px 0 ${c.tone === "bad" ? P.accent : P.ink}`, overflow: "hidden", padding: "0 46px 40px", display: "flex", flexDirection: "column", justifyContent: "flex-end",
+      opacity: t < 0.05 ? 0 : 1, transform: `rotate(${(1 - s) * -3}deg) scale(${1.18 - 0.18 * s})` }}>
+      <div style={{ position: "absolute", right: 34, top: 34, transform: `translateY(${(1 - s) * -60 + Math.sin(t * 1.8) * 5}px) rotate(${Math.sin(t * 1.3) * 2}deg)` }}>
+        <Ico size={box.lines === 1 ? 210 : 160} strokeWidth={1.6} color={on} />
       </div>
-      <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 118, letterSpacing: -3, lineHeight: 1, marginTop: 50, textTransform: "uppercase",
-        opacity: t < wAt ? 0 : 1, transform: `scale(${1.4 - 0.4 * w})` }}><Marked text={c.word} /></div>
-      {c.sub && <div style={{ fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, color: P.muted, marginTop: 18, textAlign: "center", opacity: t < subAt ? 0 : clamp(springAt(t, subAt, fps) * 1.4) }}><Marked text={c.sub} /></div>}
+      <div style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 800, fontSize: box.size, letterSpacing: -box.size * 0.035, lineHeight: 0.92, textTransform: "uppercase", whiteSpace: "nowrap",
+        opacity: t < wAt ? 0 : 1, transform: `translateY(${(1 - w) * 50}px)` }}>
+        {(box.lines === 2 ? halves(c.word) : [c.word]).map((x, i) => <div key={i}>{x}</div>)}
+      </div>
+      {c.sub && <div style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, lineHeight: 1.2, marginTop: 22, opacity: t < subAt ? 0 : 0.86 * clamp(springAt(t, subAt, fps) * 1.4) }}>{c.sub}</div>}
     </div>
   );
 };
@@ -507,7 +585,7 @@ export const ThenLayer: React.FC<{ then?: Then; P: Pal; t: number; fps: number; 
     // labels; framed cards straddle their bottom border (mostly outside, so it never covers the last line).
     // Never lower than 1215 px, so Kobi's head never covers it. (First render frames, 3 Dec: chips sat on a concept's
     // sub-line, a stamp on a flow label.)
-    const badge = kind === "concept" ? (card.firstElementChild as HTMLElement | null) : null;
+    const badge = null as HTMLElement | null; // 22 Dec: a concept is a framed slab now, so it hangs like on any card
     const top = card.offsetTop + (badge ? badge.offsetTop : 0), left = card.offsetLeft + (badge ? badge.offsetLeft : 0);
     const w = badge ? badge.offsetWidth : card.offsetWidth, bottom = top + (badge ? badge.offsetHeight : card.offsetHeight);
     el.style.top = `${Math.min(1215, bottom + (kind === "flow" ? -14 : -20))}px`;
@@ -668,6 +746,96 @@ const Settings: React.FC<C<"settings">> = ({ c, P, t, dur, fps, cues }) => {
             <div style={{ position: "relative", width: 112, height: 62, borderRadius: 31, border: `4px solid ${P.ink}`, boxSizing: "border-box", flexShrink: 0,
               background: on > 0.5 ? P.accent : P.bg }}>
               <div style={{ position: "absolute", top: 5, left: 5 + 50 * on, width: 44, height: 44, borderRadius: 22, background: P.card, border: `4px solid ${P.ink}`, boxSizing: "border-box" }} />
+            </div>
+          </div>
+        );
+      })}
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- 22 Dec: cards that show the thing itself
+
+const DEMO_H = 560;
+/** Colours of the little app inside a demo card: fixed, because "too faint" has to look the same in every video look. */
+const UI = { page: "#FBF8F2", ink: PALETTE.charcoal, faint: "#D3CDBF", line: "#E1DBCF", btn: PALETTE.charcoal, on: PALETTE.paper } as const;
+
+/** A small app screen that is broken first, then fixed on Kobi's word. A fingertip (ring) shows the user's side of it. */
+const Demo: React.FC<C<"demo">> = ({ c, P, t, dur, fps, hlAt }) => {
+  const flip = demoFlipAt(dur, hlAt), good = t >= flip, k = springAt(t, flip, fps, 240), u = good ? t - flip : t;
+  const Tap: React.FC<{ x: number; y: number; at: number }> = ({ x, y, at }) => {
+    const q = clamp((u - at) / 0.45);
+    return u < at ? null : <div style={{ position: "absolute", left: x - 58, top: y - 58, width: 116, height: 116, borderRadius: 58, border: `8px solid ${P.accent}`, background: "rgba(91,184,142,0.28)",
+      transform: `scale(${1.25 - 0.25 * q})`, opacity: q < 1 ? clamp(q * 3) : clamp(1 - (u - at - 0.45) / 0.5), boxSizing: "border-box" }} />;
+  };
+  const text = good ? UI.ink : UI.faint, D: React.CSSProperties = { fontFamily: DISPLAY, position: "absolute" };
+  const Btn: React.FC<{ x: number; y: number; w: number; children: React.ReactNode; ghost?: boolean; dim?: boolean }> = ({ x, y, w, children, ghost, dim }) => (
+    <div style={{ ...D, left: x, top: y, width: w, height: 104, borderRadius: 22, boxSizing: "border-box", border: `5px solid ${UI.btn}`, background: ghost ? UI.page : dim ? "#5E5A52" : UI.btn, color: ghost ? UI.ink : UI.on,
+      fontWeight: 700, fontSize: 42, display: "flex", alignItems: "center", justifyContent: "center", gap: 20 }}>{children}</div>
+  );
+  const body = c.what === "contrast" ? (
+    <>
+      <div style={{ ...D, left: 56, top: 44, fontWeight: 800, fontSize: 64, letterSpacing: -2, color: text }}>Your order is in</div>
+      <div style={{ ...D, left: 56, top: 134, width: 760, fontWeight: 600, fontSize: 42, lineHeight: 1.3, color: text }}>We'll text you when it's out for delivery. You can still change the address.</div>
+      <div style={{ ...D, left: 56, top: 324, width: 420, height: 100, borderRadius: 22, border: `5px solid ${text}`, boxSizing: "border-box", color: text, fontWeight: 700, fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center" }}>Change address</div>
+    </>
+  ) : c.what === "tap-target" ? (
+    <>
+      <div style={{ ...D, left: 56, top: 44, fontWeight: 800, fontSize: 56, letterSpacing: -1.5, color: UI.ink }}>Delete this photo?</div>
+      {good ? <><Btn x={56} y={250} w={360} ghost>Keep</Btn><Btn x={456} y={250} w={360}>Delete</Btn><Tap x={236} y={302} at={0.5} /></>
+        : <><div style={{ ...D, left: 330, top: 256, fontWeight: 600, fontSize: 30, color: UI.ink, textDecoration: "underline" }}>Keep</div>
+          <div style={{ ...D, left: 412, top: 256, fontWeight: 600, fontSize: 30, color: UI.ink, textDecoration: "underline" }}>Delete</div><Tap x={404} y={276} at={0.6} /><Tap x={404} y={276} at={1.7} /></>}
+    </>
+  ) : c.what === "loading" ? (
+    <>
+      <div style={{ ...D, left: 56, top: 44, fontWeight: 800, fontSize: 56, letterSpacing: -1.5, color: UI.ink }}>Checkout</div>
+      <div style={{ ...D, left: 56, top: 128, fontWeight: 600, fontSize: 38, color: "#5E5A52" }}>{good ? "Hang on, sending your order." : "Did it work?"}</div>
+      <Btn x={56} y={250} w={760} dim={good}>{good && <RefreshCw size={44} strokeWidth={3} color={UI.on} style={{ transform: `rotate(${t * 360}deg)` }} />}{good ? "Placing order…" : "Place order"}</Btn>
+      {!good && [0.5, 1.05, 1.6].map((at) => <Tap key={at} x={436} y={302} at={at} />)}
+    </>
+  ) : (
+    <>
+      <div style={{ ...D, left: 56, top: 52, width: 90, height: 90, borderRadius: 45, border: `5px solid ${UI.ink}`, display: "flex", alignItems: "center", justifyContent: "center" }}><TriangleAlert size={48} strokeWidth={2.4} color={UI.ink} /></div>
+      {good ? <><div style={{ ...D, left: 176, top: 48, width: 650, fontWeight: 800, fontSize: 52, lineHeight: 1.1, letterSpacing: -1.5, color: UI.ink }}>That didn't save</div>
+          <div style={{ ...D, left: 176, top: 116, width: 640, fontWeight: 600, fontSize: 38, lineHeight: 1.3, color: "#5E5A52" }}>Check your connection. Your text is still here.</div><Btn x={56} y={280} w={360}>Try again</Btn></>
+        : <><div style={{ position: "absolute", left: 176, top: 56, width: 660, fontFamily: MONO, fontSize: 34, lineHeight: 1.45, color: UI.ink }}>TypeError: Cannot read properties of undefined (reading 'id')</div><Btn x={56} y={280} w={200} ghost>OK</Btn></>}
+    </>
+  );
+  return (
+    <Frame P={P} style={{ height: DEMO_H, boxSizing: "border-box" }}>
+      <div style={{ display: "flex", alignItems: "center", height: 92, padding: "0 30px", borderBottom: `5px solid ${P.ink}`, background: good ? P.accent : UI.ink, color: good ? P.onAccent : UI.on, boxSizing: "border-box" }}>
+        <div style={{ width: 50, height: 50, borderRadius: 25, border: `5px solid currentColor`, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${good ? 0.6 + 0.4 * k : 1})`, boxSizing: "border-box" }}>
+          {good ? <Check size={28} strokeWidth={5} /> : <X size={28} strokeWidth={5} />}</div>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 2, textTransform: "uppercase", marginLeft: 20 }}>{good ? c.after : c.before}</div>
+      </div>
+      <div style={{ position: "relative", height: DEMO_H - 102, background: UI.page, transform: `scale(${good ? 0.985 + 0.015 * k : 1})` }}>{body}</div>
+    </Frame>
+  );
+};
+
+const LEVEL = { empty: 0.03, low: 0.2, half: 0.5, high: 0.8, full: 1 } as const;
+/** Bars made of blocks that fill or drain as Kobi names each row; a bad row that reaches the top shakes. */
+const Meter: React.FC<C<"meter">> = ({ c, P, t, dur, cues }) => {
+  const N = 20;
+  return (
+    <Frame P={P} style={{ padding: "38px 44px 46px" }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, letterSpacing: -1 }}><Marked text={c.title} /></div>
+        {/* like the post card's "example": this is a picture of an idea, not a measurement */}
+        <div style={{ fontFamily: MONO, fontSize: 24, color: P.muted }}>illustration</div>
+      </div>
+      {c.rows.map((r, i) => {
+        const at = meterAt(i, c.rows.length, dur, cues), run = ease((t - at) / Math.min(1.6, Math.max(0.7, dur - at - 0.4))), v = LEVEL[r.from] + (LEVEL[r.to] - LEVEL[r.from]) * run;
+        const hit = r.bad && LEVEL[r.to] >= 1 && run > 0.97, since = t - at - 1, shake = hit ? Math.sin(t * 45) * 6 * clamp(1 - since / 1.2) : 0;
+        return (
+          <div key={i} style={{ marginTop: 30, opacity: t < at ? 0.45 : 1, transform: `translateX(${shake}px)` }}>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 42 }}><Marked text={r.label} /></div>
+            <div style={{ display: "flex", gap: 6, marginTop: 12, height: 56 }}>
+              {Array.from({ length: N }, (_, b) => {
+                const on = clamp(v * N - b);
+                return <div key={b} style={{ flex: 1, borderRadius: 8, border: `4px solid ${P.ink}`, boxSizing: "border-box", position: "relative", overflow: "hidden", background: "transparent" }}>
+                  <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${on * 100}%`, background: r.bad ? P.ink : P.accent }} /></div>;
+              })}
             </div>
           </div>
         );

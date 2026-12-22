@@ -111,7 +111,13 @@ CAPTIONS (posts.tiktok / posts.instagram / posts.x; Instagram's text is also the
 - Don't use the same card kind more than twice in a row.
 
 CARDS (hard limits; longer text is rejected):
-- hook: title ≤ 40 chars (≤ 6 words), optional kicker ≤ 32 chars.
+- hook: title ≤ 40 chars (≤ 6 words), optional kicker ≤ 32 chars (slapped on as a stamp), and "show": the PROBLEM itself,
+  happening under the title in the first second. Almost always give one; pick the kind that fits:
+  {"kind":"terminal","lines":[≤ 3 lines ≤ 34]}: a command and what goes wrong;
+  {"kind":"chat","app":"Claude","messages":[≤ 2, ≤ 56 chars each]}: what you typed and the reply that caused the trouble;
+  {"kind":"code","file":"…","lines":[≤ 4 lines ≤ 34],"highlight":n}: the bad line;
+  {"kind":"browser","url":"yoursite.com/…","title":"…","lines":[≤ 2]}: the page that breaks or leaks.
+  Same truth rules as the full cards: an error message or output you're not sure of is an invented fact, so keep it generic.
 - code: file ≤ 28 chars, 1–8 lines of ≤ 34 chars, optional highlight (1-based line), optional badge ≤ 22.
 - terminal: 1–7 lines of ≤ 34 chars; lines starting "$ " are commands. A command too long for one line continues on
   the next line starting with two spaces (no "$ "): never split one command into two "$ " lines (it reads as two broken
@@ -140,6 +146,14 @@ CARDS (hard limits; longer text is rejected):
   the fix is a small change ("the fix is one line"). No counts: never "+12 −3" or a PR number.
 - settings: title ≤ 24 (the screen), 2–4 rows {label ≤ 26, optional hint ≤ 36, on: true|false}, optional flip
   (1-based row that switches to its "on" value when Kobi says it). Use it for "turn this on / off".
+- demo: {"kind":"demo","what":"contrast"|"tap-target"|"loading"|"error-message", optional "before"/"after" labels ≤ 18}: a
+  small app screen drawn for you, broken first, then fixed when Kobi says the beat's first key word. contrast = faint grey
+  text → readable; tap-target = two tiny links under one thumb → real buttons; loading = a button that does nothing when
+  tapped → "Placing order…"; error-message = a raw TypeError → a human message with "Try again". Use it whenever the topic
+  is one of these; make the key a word Kobi says when the fix arrives ("contrast", "now").
+- meter: title ≤ 30, 1–3 rows {label ≤ 26, from, to: "empty"|"low"|"half"|"high"|"full", bad: true|false}: bars that fill or
+  drain as Kobi names each row (a context window filling up, a free tier running out, one habit against another). Words
+  only, never numbers; it's marked "illustration". Only show a direction the source supports.
 - icons (flow/concept): lock, unlock, key, warning, check, cross, file, code-file, folder, server, cloud,
   bug, shield, shield-ok, user, users, database, terminal, branch, commit, bot, eye, hidden, clock, money,
   bolt, globe, phone, laptop, code, package, mail, search, bell, refresh, trash, upload, download,
@@ -154,8 +168,9 @@ CARDS (hard limits; longer text is rejected):
   on the beat where a new part starts, named for the viewer ("THE LEAK", "WHY IT MATTERS", "THE FIX").
   Never on beat 1 and never words like HOOK, INTRO or CTA.
 
-SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into pictures. Prefer flow, concept,
-verdict, pick, browser, pr, settings, code and terminal cards; use at most ONE checklist or steps card per video, and never put a
+SHOW, DON'T TELL: viewers watch muted and swipe fast, so turn ideas into pictures. First choice: cards that show the thing
+itself (demo, meter, browser, terminal, code, chat, pr, settings, flow). At most ONE concept card per video (it's a word on a
+poster, not a picture of anything). Prefer those over verdict, pick, compare lists; use at most ONE checklist or steps card per video, and never put a
 sentence on a card that Kobi is already saying word for word.
 - keys: up to 4 words copied exactly from that beat's "say"; they get highlighted in the captions.
 - kobi: leave "auto" (code picks his gesture from the card and the video's shape) unless a beat clearly needs

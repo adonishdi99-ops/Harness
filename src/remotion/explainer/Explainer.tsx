@@ -20,8 +20,8 @@ import type { TimedBeat } from "../../explainer.schema.ts";
 import { fontFamily } from "../fonts.ts";
 import { Mascot, type LookKey, type PoseKey } from "../mascot/Mascot.tsx";
 import { Outro, outroSeconds } from "../parts/Outro.tsx";
-import { AREA, CardView, ThenLayer, cardAnchor, itemAt, prMergeAt, settingsFlipAt, urlDoneAt, type Pal } from "./cards.tsx";
-import { GESTURE_LEAD, bare, chapterWipes, counterTicks, hitTime, itemCues, pickActs, thenTimes, wipeX, type CounterTicks } from "./timing.ts";
+import { AREA, CardView, ThenLayer, cardAnchor, cardShift, itemAt, prMergeAt, settingsFlipAt, urlDoneAt, type Pal } from "./cards.tsx";
+import { GESTURE_LEAD, bare, demoFlipAt, meterAt, chapterWipes, counterTicks, hitTime, itemCues, pickActs, thenTimes, wipeX, type CounterTicks } from "./timing.ts";
 
 /** Gap between the last word and the hard cut to the outro. */
 const CUT_AFTER = 0.25;
@@ -153,7 +153,7 @@ const Captions: React.FC<{ scene: ExplainerScene; t: number; P: Pal; fps: number
 
 /** Fallback labels when the writer gave no chapter names (older drafts). Never "the hook": viewers don't need the jargon. */
 const CHAPTER: Record<string, string> = { code: "THE CODE", terminal: "TERMINAL", chat: "ASK THE AI", post: "EXAMPLE", checklist: "CHECKLIST",
-  browser: "LOOK", pr: "THE FIX", settings: "SETTINGS",
+  browser: "LOOK", pr: "THE FIX", settings: "SETTINGS", demo: "LOOK", meter: "WHAT HAPPENS",
   steps: "THE FIX", compare: "DO / DON'T", stat: "THE NUMBER", screenshot: "LOOK", flow: "HOW IT HAPPENS", verdict: "CHECK", concept: "THE IDEA", pick: "THE LIST", cta: "YOUR TURN" };
 
 /** Phase 3: the corner counter ("MISTAKES 2", "LEFT 3", "LAST ONE"). The number rolls: the old one slides up and out,
@@ -223,7 +223,7 @@ function revealCues(b: TimedBeat, W: ExplainerScene["voice"]["words"]): (number 
   const items = c.kind === "checklist" || c.kind === "steps" ? c.items : c.kind === "verdict" ? c.items.map((x) => x.text)
     : c.kind === "flow" ? c.nodes.map((x) => x.label) : c.kind === "compare" ? [c.bad, c.good]
     : c.kind === "pick" ? [c.does, c.tag ?? ""] : c.kind === "concept" ? [c.word, c.sub ?? ""] : c.kind === "chat" ? c.messages.map((m) => m.text)
-    : c.kind === "browser" ? c.lines : c.kind === "pr" ? c.diff.map((x) => x.text) : c.kind === "settings" ? c.rows.map((r) => r.label) : null;
+    : c.kind === "browser" ? c.lines : c.kind === "pr" ? c.diff.map((x) => x.text) : c.kind === "settings" || c.kind === "meter" ? c.rows.map((r) => r.label) : null;
   if (!items) return undefined;
   // lists, flows, chats, compare, pages and diffs show their items strictly in order; a pick's line/tag, a concept's
   // word/sub and settings rows (all on screen from the start; only the flipped row needs its moment) don't need it
@@ -307,6 +307,9 @@ function sfx(beats: TimedBeat[], W: ExplainerScene["voice"]["words"], counter?: 
       const m = prMergeAt(c, dur, cues); if (m !== undefined) at(b.t0 + m, "sfx/stamp.wav", 0.16);
     }
     if (c.kind === "settings") { const f = settingsFlipAt(c, dur, cues); if (f !== undefined) at(b.t0 + f, "sfx/tick.wav", 0.16); }
+    if (c.kind === "demo") at(b.t0 + demoFlipAt(dur, key), "sfx/pop.wav", 0.16);
+    if (c.kind === "meter") c.rows.forEach((_, k) => at(b.t0 + meterAt(k, c.rows.length, dur, cues), "sfx/scan.wav", 0.09));
+    if (c.kind === "hook" && c.show && c.kicker) at(b.t0 + 1.5, "sfx/stamp.wav", 0.16);
     // Phase 2: the stamp thuds, chips blip, on the same frame they land
     thenTimes(b, W).forEach((x, k) => at(b.t0 + x, b.then && "stamp" in b.then ? "sfx/stamp.wav" : `sfx/blip${Math.min(k, 3)}.wav`, b.then && "stamp" in b.then ? 0.18 : 0.12));
   });
@@ -384,10 +387,12 @@ export const Explainer: React.FC<ExplainerScene> = (scene) => {
               <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.scale})`, transformOrigin: `${cam.origin[0]}px ${cam.origin[1]}px` }}>
                 <div style={{ position: "absolute", inset: 0, transform: drift }}>
                   <div style={{ position: "absolute", inset: 0, ...firstAndLast(b) }}>
+                    <div style={{ position: "absolute", inset: 0, top: cardShift(b.card) }}>
                     <ThenLayer then={b.then} P={P} t={t - b.t0} fps={fps} at={thenTimes(b, scene.voice.words)} kind={b.card.kind}>
                       <CardView card={b.card} P={P} t={t - b.t0} dur={b.t1 - b.t0} fps={fps} cues={revealCues(b, scene.voice.words)} hlAt={keyAt(b, scene.voice.words)}
                         pick={pickPlace(scene.beats, scene.beats.indexOf(b), scene.countdown)} marks={marksFor(b, scene.voice.words)} />
                     </ThenLayer>
+                    </div>
                   </div>
                 </div>
               </div>

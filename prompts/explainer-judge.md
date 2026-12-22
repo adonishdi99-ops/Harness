@@ -36,6 +36,9 @@ Score each 1–5 (5 = excellent, 3 = acceptable, 1 = unusable):
     A cliffhanger that withholds the whole point (no value in Part 1) scores cta ≤ 2 and save ≤ 2.
   - PART 2: opens with a one-line recap and delivers exactly what Part 1 promised; repeating Part 1 scores clarity ≤ 3.
 
+A "compare" card draws "bad" crossed out with an X. If "bad" is something the script recommends or calls good (vid_0102 crossed
+out "Opus for heavy coding" while saying to use it), accuracy is 2 at most: say so in the issues.
+
 Return ONLY this JSON:
 {"scores":{"hook":n,"clarity":n,"accuracy":n,"voice":n,"visuals":n,"cta":n,"save":n},
  "issues":["short, specific, fixable problem", "..."]}

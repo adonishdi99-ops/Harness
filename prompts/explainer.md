@@ -124,7 +124,9 @@ CARDS (hard limits; longer text is rejected):
   commands and the fact-check rejects it). SQL goes on a code card (file "….sql"), where it can wrap freely.
 - chat: app ≤ 16 chars, 1–3 messages {from: "you"|"ai", text ≤ 110 chars}.
 - checklist / steps: title ≤ 30 chars, 2–5 items of ≤ 30 chars.
-- compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do").
+- compare: bad ≤ 56 chars, good ≤ 56 chars (labels default to "Don't" / "Do"). "bad" is drawn crossed out with an X, so it
+  must be a real mistake. Two good options (this model for X, that one for Y) are NOT a compare: use a
+  two-item "checklist" ("Opus: hard coding", "Sonnet: everyday work").
 - screenshot: only an asset path you were given in the brief.
 - cta: action "comment" | "save" | "share" | "follow", text ≤ 40 chars (a question when action is "comment").
   "follow" only on Part 1 of a two-part video (the topic says so); text like "Part 2: the fix. Follow!".

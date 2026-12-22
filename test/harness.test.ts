@@ -57,6 +57,19 @@ test("LLM client skips providers without keys and errors clearly with none", asy
   await assert.rejects(none.complete({ role: "worker", messages: [] }), AllProvidersFailedError);
 });
 
+test("a model that answers 404 is asked once, then skipped for the rest of the run (Nemotron, 21 Dec)", async () => {
+  const asked: string[] = [];
+  const f = (async (_u: unknown, init?: RequestInit) => {
+    const { model } = JSON.parse(String(init?.body)); asked.push(model);
+    return model.includes("nemotron") ? new Response('{"status":404,"title":"Not Found"}', { status: 404 }) : new Response(JSON.stringify({ model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const two = { ...cfg, roles: { worker: ["nvidia", "groq"], judge: ["nvidia", "groq"] } } as HarnessConfig;
+  const llm = new LlmClient(two, { NVIDIA_API_KEY: "k", GROQ_API_KEY: "k" }, f), messages: ChatMessage[] = [{ role: "user", content: "hi" }];
+  for (let i = 0; i < 3; i++) assert.equal((await llm.complete({ role: "judge", messages })).provider, "groq");
+  assert.equal(asked.filter((m) => m.includes("nemotron")).length, 1);
+  assert.equal(llm.calls, 4, "1 wasted call, not 3");
+});
+
 test("Groq's small free window: a too-big writer prompt gets a shorter source, never a wasted 413", async () => {
   const sent: { model: string; chars: number }[] = [];
   const f = (async (_url: unknown, init?: RequestInit) => {

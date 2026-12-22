@@ -142,6 +142,9 @@ Flicker check: frame-difference of Kobi's zone (`tblend=difference,signalstats`)
 - The writer prompt is now too big for Groq's free window (8k tokens/min): Groq is skipped for the writer (no wasted
   call) but still judges / fact-checks. `llm.ts`: `maxPromptTokens` + `fit` shrink prompts, 429 "try again in ≤ 30 s"
   waits once, finish_reason "length" = failed model, writer asks 8,192 tokens.
+- 22 Dec fixes: a topic that fails twice within 3 days rests (`topics.ts restingIds`; pin/redo still make it); a model that
+  answers 404 is skipped for the rest of the run (`llm.ts`); the voice prompt says never to speak the notes, and a retake
+  after a leak goes without them (`voice.ts`).
 - Mistral is out of the roles (no free plan since Dec 2026). GitHub Models configured but answers a bare "OK".
 - Actions → `llm-check` tests every model and lists each key's models (input `models` tries extra ones).
 - Voice: Gemini TTS `gemini-3.8-flash-tts`, voice Mako, **10 requests/day** free (resets ~09:00 Lagos).

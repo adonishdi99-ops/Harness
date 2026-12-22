@@ -85,6 +85,30 @@ test("evergreen list: pillars rotate (least recently used first); inside a pilla
   assert.equal((await next()).id, "a1");
 });
 
+test("a topic that failed twice in 3 days rests: the next one gets the slot; pin, redo and an empty queue still make it", async () => {
+  const root = sandbox(0), topics = new Topics(root);
+  writeFileSync(join(root, "knowledge/topics/evergreen.md"), [
+    "## pillar: alpha", "- a1 | A1 | x | https://d.example.com/a1", "- a2 | A2 | x | https://d.example.com/a2",
+    "## pillar: beta", "- b1 | B1 | x | https://d.example.com/b1",
+  ].join("\n"));
+  const docs = (async () => new Response("Official docs text. ".repeat(80))) as typeof fetch;
+  const at = (h: number) => new Date(Date.UTC(2026, 11, 21, h));
+  const next = async (now: Date, topicId?: string) => (await topics.pick({ trendingEvery: 0, fetchImpl: docs, now, topicId }))?.id;
+  const a1 = { id: "a1", title: "A1", angle: "x", kind: "evergreen" as const, pillar: "alpha" };
+  topics.record(a1, "vid_0001", "failed", at(1));
+  assert.equal(await next(at(2)), "a1", "one failure: another try");
+  topics.record(a1, "vid_0002", "failed", at(3));
+  assert.equal(await next(at(4)), "a2", "two failures: it rests, its pillar's next topic goes");
+  assert.deepEqual(topics.upcoming(8, undefined, at(4)).map((t) => t.id), ["a2", "b1"], "the WhatsApp queue shows the same order");
+  assert.equal(await next(at(4), "a1"), "a1", "redo still makes it");
+  assert.equal(await next(at(1 + 72)), "a1", "back once the failures are 3 days old");
+  topics.setPinned(["a1"]);
+  assert.equal(await next(at(4)), "a1", "pinned still goes first");
+  topics.record({ ...a1, id: "a2" }, "vid_0003", "approved", at(4));
+  topics.record({ ...a1, id: "b1", pillar: "beta" }, "vid_0004", "approved", at(5));
+  assert.equal(await next(at(6)), "a1", "nothing else left: better another go than no video");
+});
+
 test("topic line format: several URLs, | list, #section; a list topic with a bad link is dropped", () => {
   const t = parseEvergreen([
     "- one | One | angle | https://a.example.com/x.md#some-part",

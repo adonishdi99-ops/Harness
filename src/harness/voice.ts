@@ -145,7 +145,6 @@ export function parseGeminiAudio(body: unknown): { pcm: Buffer; rate: number } {
   return { pcm: Buffer.concat(parts), rate };
 }
 
-/** Gemini TTS prompt: optional director's notes (tone), then the words to speak. */
 /**
  * Did the voice read the director's notes out loud? Returns the first 5 words in a row of the notes that the
  * transcript has and the script doesn't, or "" (a run of 5 can't happen by chance; the script's own words don't count).
@@ -161,8 +160,14 @@ export function leakedDirection(heard: string, direction: string | undefined, sc
   return "";
 }
 
+/**
+ * Gemini TTS prompt: optional director's notes (tone), then the words to speak. Google's docs: without a clear "synthesize
+ * speech" opening and a labelled transcript, the model may read the notes out loud (18 Dec: 3 videos, both takes each).
+ */
 export function ttsPrompt(text: string, direction?: string): string {
-  return (direction?.trim() ? `## Director's notes:\n${direction.trim()}\n\n` : "") + `## Transcript:\n${text}`;
+  if (!direction?.trim()) return `## Transcript:\n${text}`;
+  return `Synthesize speech for the transcript below. The director's notes only describe how to say it: never speak them. Speak only the words under "#### TRANSCRIPT".\n\n`
+    + `### DIRECTOR'S NOTES (do not read aloud)\n${direction.trim()}\n\n#### TRANSCRIPT\n${text}`;
 }
 
 export async function geminiTts(text: string, cfg: VoiceConfig, key: string, fetchImpl: FetchLike = fetch, direction = cfg.direction): Promise<Buffer> {
@@ -314,7 +319,7 @@ export async function makeVoice(opts: {
   mkdirSync(join(opts.root, opts.outDir), { recursive: true });
   const usagePath = join(opts.root, opts.usagePath ?? "memory/voice-usage.json");
 
-  // 1. speech (a second time if the first one read the director's notes out loud)
+  // 1. speech (a second time, WITHOUT the director's notes, if the first one read them out loud: nothing left to leak)
   let provider: VoiceData["provider"] = "gemini", voice = opts.cfg.voiceName, fallbackReason: string | undefined;
   const usage = readUsage(usagePath);
   const key = env.GEMINI_API_KEY;
@@ -327,7 +332,7 @@ export async function makeVoice(opts: {
       usage.requests++; // count the attempt even if it fails: a failed call can still use quota
       mkdirSync(dirname(usagePath), { recursive: true });
       writeFileSync(usagePath, JSON.stringify(usage) + "\n");
-      writeFileSync(join(opts.root, wavPath), await geminiTts(spoken, opts.cfg, key, f));
+      writeFileSync(join(opts.root, wavPath), await geminiTts(spoken, opts.cfg, key, f, retried ? "" : opts.cfg.direction));
     } catch (e) {
       if (!(e instanceof TtsUnavailable)) throw e;
       provider = "kokoro"; voice = opts.cfg.kokoroVoice; fallbackReason = e.message;
@@ -352,7 +357,7 @@ export async function makeVoice(opts: {
   const checks = [
     { id: "V1", pass: match >= opts.cfg.minTranscriptMatch, detail: `transcript matches ${(match * 100).toFixed(0)}% of script words (need ${(opts.cfg.minTranscriptMatch * 100).toFixed(0)}%)` },
     { id: "V2", pass: duration > 0.5 && words.length > 0, detail: `audio ${duration.toFixed(2)}s, ${words.length} timed words` },
-    { id: "V3", pass: !leak, detail: leak ? `the voice read its director's notes out loud ("${leak}…")${retried ? ", twice" : ""}` : `no director's notes read out loud${retried ? " (2nd take; the 1st read them)" : ""}` },
+    { id: "V3", pass: !leak, detail: leak ? `the voice read its director's notes out loud ("${leak}…")${retried ? ", twice" : ""}` : `no director's notes read out loud${retried ? " (2nd take, sent without the notes; the 1st read them)" : ""}` },
   ];
   const data: VoiceData = {
     provider, voice, ...(fallbackReason ? { fallbackReason } : {}),

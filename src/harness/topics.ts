@@ -46,6 +46,11 @@ type FetchLike = typeof fetch;
  */
 /** How many pillars (closest turn first) may jump the rotation to fill a slot with a topic of the right length. */
 const LOOKAHEAD = 3;
+/**
+ * A topic that failed this many times within REST_MS rests: the next topic gets the slot (21 Dec: one topic failed 4
+ * runs in a row and nothing else was made that day). It comes back by itself as the old failures age out.
+ */
+const REST_AFTER_FAILS = 2, REST_MS = 3 * 86400000;
 
 export function lengthOf(t: { format?: Topic["format"]; length?: Topic["length"]; sourceUrls?: string[] }): "long" | "short" {
   if (t.length) return t.length;
@@ -207,6 +212,13 @@ export class Topics {
   usedIds(): Set<string> {
     return new Set(this.log().done.filter((d) => d.status !== "redo" && d.status !== "failed").map((d) => d.id));
   }
+  /** Topics that keep failing (REST_AFTER_FAILS within REST_MS). Pinning one or "redo" still makes it. */
+  restingIds(now = new Date()): Set<string> {
+    const fails = new Map<string, number>(), used = this.usedIds();
+    for (const d of this.log().done)
+      if (d.status === "failed" && now.getTime() - Date.parse(d.at) < REST_MS) fails.set(d.id, (fails.get(d.id) ?? 0) + 1);
+    return new Set([...fails].filter(([id, n]) => n >= REST_AFTER_FAILS && !used.has(id)).map(([id]) => id));
+  }
   record(t: Topic, runId: string, status: string, at = new Date()) {
     const l = this.log();
     l.done = l.done.filter((d) => d.runId !== runId);
@@ -284,8 +296,8 @@ export class Topics {
    * The order the next videos will come in (what WhatsApp "queue" shows): pinned topics first, then one per pillar
    * in turn, pillars in pillarOrder. pick() follows the same order (topics whose page won't load are skipped then).
    */
-  upcoming(n = 8, slots?: { lengths: ("long" | "short")[]; made: number }): EvergreenTopic[] {
-    const all = this.evergreen(), pins = this.pinned(all), used = new Set(this.usedIds());
+  upcoming(n = 8, slots?: { lengths: ("long" | "short")[]; made: number }, now = new Date()): EvergreenTopic[] {
+    const all = this.evergreen(), pins = this.pinned(all), used = new Set([...this.usedIds(), ...this.restingIds(now)]);
     const out: EvergreenTopic[] = [];
     let slot = slots?.made ?? 0;
     const take = (t: EvergreenTopic) => { out.push(t); used.add(t.id); slot += t.format === "parts" ? 2 : 1; };
@@ -372,16 +384,21 @@ export class Topics {
         return topic;
       } catch (e) { console.warn(`topics: pinned ${id} waits (${(e as Error).message})`); }
     }
-    for (const pillar of this.pillarsFor(all, opts.wantLength)) {
-      for (const t of all.filter((x) => (x.pillar ?? "general") === pillar && !used.has(x.id))) {
-        if (!t.sourceUrl) {
-          // No source = the writer would be working from memory. Skip until the topic gets an official docs link.
-          if (opts.requireSource) { console.warn(`topics: ${t.id} has no source link; skipping (kobi.requireSource)`); continue; }
-          const { sourceUrl: _u, sourceUrls: _us, ...topic } = t;
-          return topic;
+    // topics that keep failing rest; only when nothing else is left do they get another go
+    const resting = this.restingIds(opts.now);
+    if (resting.size) console.log(`topics: resting after repeated failures: ${[...resting].join(", ")}`);
+    for (const skip of resting.size ? [new Set([...used, ...resting]), used] : [used]) {
+      for (const pillar of this.pillarsFor(all, opts.wantLength, skip)) {
+        for (const t of all.filter((x) => (x.pillar ?? "general") === pillar && !skip.has(x.id))) {
+          if (!t.sourceUrl) {
+            // No source = the writer would be working from memory. Skip until the topic gets an official docs link.
+            if (opts.requireSource) { console.warn(`topics: ${t.id} has no source link; skipping (kobi.requireSource)`); continue; }
+            const { sourceUrl: _u, sourceUrls: _us, ...topic } = t;
+            return topic;
+          }
+          try { return await this.load(t, opts.fetchImpl, opts.now); }
+          catch (e) { console.warn(`topics: ${t.id} waits (${(e as Error).message})`); }
         }
-        try { return await this.load(t, opts.fetchImpl, opts.now); }
-        catch (e) { console.warn(`topics: ${t.id} waits (${(e as Error).message})`); }
       }
     }
     return undefined;

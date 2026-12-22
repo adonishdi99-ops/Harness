@@ -88,8 +88,18 @@ export function factsFor(base: Facts, topic: Topic): Facts {
   return { ...base, allowedNumbers: allowed };
 }
 
+/** Topics a ready-made demo shows exactly. Told to the writer AND the judge: vid_0099 was about grey text and still used
+ *  a settings card, because the demo was one line in a long list of cards. */
+const DEMO_FOR: [RegExp, string][] = [
+  [/\bcontrast\b|gr[ea]y text|faint text/i, "contrast"], [/tap target|touch target|small buttons?/i, "tap-target"],
+  [/loading state|double[- ](click|submit)|spinner/i, "loading"], [/error messages?|stack trace/i, "error-message"],
+];
+export const demoFor = (t: Pick<Topic, "title" | "angle">) => DEMO_FOR.find(([re]) => re.test(`${t.title} ${t.angle}`))?.[1];
+
 export function topicBrief(t: Topic): string {
   const lines = [`TOPIC: ${t.title}`, `ANGLE: ${t.angle}`, `KIND: ${t.kind}${t.pillar ? ` (pillar: ${t.pillar})` : ""}`];
+  const demo = demoFor(t);
+  if (demo) lines.push(`SHOW IT: this topic has its own picture. Use one {"kind":"demo","what":"${demo}"} card for the problem and the fix.`);
   if (t.length) lines.push(`LENGTH: the ${t.length === "long" ? "~1 minute" : "SHORT 30–45 second"} video of the day: ${LENGTHS[t.length].say}.`);
   if (t.format === "list") lines.push(
     `FORMAT: "save this" list. Use 3–5 "pick" cards, one per tool or step, in the order you talk about them. Every pick's ` +

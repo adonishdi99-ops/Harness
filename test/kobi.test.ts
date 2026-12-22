@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
-import { factsFor, makeKobiVideo, scheduleDue } from "../src/harness/kobi.ts";
+import { demoFor, factsFor, makeKobiVideo, topicBrief, scheduleDue } from "../src/harness/kobi.ts";
 import { fetchSourceText, parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
 import { review } from "../src/harness/pipeline.ts";
 import { parseFacts } from "../src/validate_scene.ts";
@@ -557,4 +557,11 @@ test("22 Dec: a script that fails its reviews gives the slot to one other topic 
   // a "redo" of one topic never wanders off to another
   const redo = (await go([verdict(2), verdict(2), verdict(2), verdict(5)], { topicId: runs[0].topic.id }))!;
   assert.equal(redo.status, "failed"); assert.equal(redo.topic.id, runs[0].topic.id);
+});
+
+test("a topic with its own demo is told to use it; others aren't", () => {
+  assert.equal(demoFor({ title: "Your light grey text is hard to read", angle: "" }), "contrast");
+  assert.equal(demoFor({ title: "Error messages that leak", angle: "" }), "error-message");
+  assert.equal(demoFor({ title: "Commit before AI edits", angle: "Commit first." }), undefined);
+  assert.match(topicBrief({ id: "x", title: "Check contrast", angle: "a", kind: "evergreen" }), /SHOW IT: .*"what":"contrast"/);
 });

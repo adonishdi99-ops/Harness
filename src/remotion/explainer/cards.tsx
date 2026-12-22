@@ -496,7 +496,8 @@ const halves = (w: string): string[] => { const p = w.trim().split(/\s+/), k = M
  *  drawing in the corner. 22 Dec: replaces the icon in a rounded square over a word, which 18 of the last 25 videos used
  *  and which looks like every AI-made explainer. The stamp now hangs on the slab's edge (it used to cover the word). */
 const Concept: React.FC<C<"concept">> = ({ c, P, t, dur, fps, cues }) => {
-  const wAt = Math.max(0.3, Math.min(cues?.[0] ?? 0.3, dur * 0.5)), subAt = Math.max(wAt + 0.35, Math.min(cues?.[1] ?? wAt + 0.35, dur - 1.5));
+  // the word waits for Kobi at most 0.8 s: a blank slab looks broken (vid_0099 sat empty for ~2 s)
+  const wAt = Math.max(0.3, Math.min(cues?.[0] ?? 0.3, 0.8)), subAt = Math.max(wAt + 0.35, Math.min(cues?.[1] ?? wAt + 0.35, dur - 1.5));
   const s = springAt(t, 0.05, fps, 300), w = springAt(t, wAt, fps, 230), Ico = ICON[c.icon], box = conceptBox(c);
   const fill = c.tone === "good" ? P.accent : c.tone === "bad" ? P.ink : P.card, on = c.tone === "neutral" ? P.ink : c.tone === "good" ? P.onAccent : P.bg;
   return (

@@ -1,0 +1,130 @@
+{
+  "topic": "Works on my machine: Fixing CORS errors before you deploy",
+  "keyword": "CORS",
+  "beats": [
+    {
+      "say": "It works locally, but on deploy, your app breaks and the console screams about CORS.",
+      "card": {
+        "kind": "hook",
+        "title": "Why is CORS breaking?",
+        "kicker": "Deployment fail",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ deploy app",
+            "Error: blocked by CORS"
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "breaks",
+        "CORS"
+      ]
+    },
+    {
+      "say": "CORS is a security mechanism. Browsers block requests to other origins unless the server says it is allowed.",
+      "card": {
+        "kind": "concept",
+        "icon": "shield",
+        "word": "CORS",
+        "sub": "Security mechanism",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "security",
+        "allowed"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "Some requests are simple, but others trigger a preflight OPTIONS request to check if the call is safe.",
+      "card": {
+        "kind": "flow",
+        "title": "The Preflight Check",
+        "nodes": [
+          {
+            "icon": "laptop",
+            "label": "Browser"
+          },
+          {
+            "icon": "cloud",
+            "label": "OPTIONS req"
+          },
+          {
+            "icon": "server",
+            "label": "Server ok"
+          },
+          {
+            "icon": "check",
+            "label": "Real req"
+          }
+        ],
+        "bad": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "preflight",
+        "OPTIONS"
+      ]
+    },
+    {
+      "say": "If headers are missing, the browser kills the request. Your code won't even tell you why.",
+      "card": {
+        "kind": "browser",
+        "url": "localhost:3000",
+        "title": "Console",
+        "lines": [
+          "Access to fetch at...",
+          "has been blocked by CORS policy"
+        ]
+      },
+      "kobi": "shrug",
+      "keys": [
+        "kills",
+        "why"
+      ],
+      "then": {
+        "stamp": "NO DETAILS"
+      }
+    },
+    {
+      "say": "To fix it, your server needs to respond to that OPTIONS request with the right headers.",
+      "card": {
+        "kind": "code",
+        "file": "server.js",
+        "lines": [
+          "Access-Control-Allow-Origin: *",
+          "Access-Control-Allow-Methods: POST",
+          "Access-Control-Allow-Headers: *"
+        ],
+        "badge": "The fix"
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "server",
+        "headers"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Check your browser console before you ship. Ever fought with a CORS error?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever fought with CORS?"
+      },
+      "kobi": "think",
+      "keys": [
+        "console",
+        "CORS"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop getting CORS errors when you deploy. \nLearn why they happen and how to fix them before you ship. \nEver fought with CORS? Tell me below 👇\n#webdev #codingtips #cors",
+    "instagram": "Why is CORS breaking your app on deployment? \nUnderstand preflight requests and the headers you need to fix it. \nEver fought with CORS? Tell me in the comments.\n#webdev #codingtips #cors",
+    "x": "Your app works locally but breaks on deploy due to CORS. \nHere is why it happens:"
+  }
+}

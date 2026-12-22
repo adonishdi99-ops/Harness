@@ -1,0 +1,107 @@
+{
+  "topic": "Opus 5.6 and Sonnet 5.6 are out",
+  "keyword": "Claude 5.6",
+  "beats": [
+    {
+      "say": "Anthropic dropped Claude 5.6 yesterday. Two models, same prices, but the benchmarks are theirs.",
+      "card": {
+        "kind": "hook",
+        "title": "Claude 5.6 is here",
+        "show": {
+          "kind": "browser",
+          "url": "claude.ai",
+          "title": "Claude",
+          "lines": [
+            "Opus 5.6 • Sonnet 5.6",
+            "New models available now"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "5.6",
+        "benchmarks"
+      ]
+    },
+    {
+      "say": "Opus 5.6 handles the hard stuff. Complex coding, reading charts, building 3D models you can print.",
+      "card": {
+        "kind": "code",
+        "file": "opus-5.6.md",
+        "lines": [
+          "# Opus 5.6 strengths",
+          "Complex multi-step coding",
+          "Chart and document reading",
+          "3D models for printing",
+          "Front-end simulations"
+        ],
+        "highlight": 2
+      },
+      "kobi": "auto",
+      "keys": [
+        "Opus",
+        "5.6",
+        "3D",
+        "models"
+      ]
+    },
+    {
+      "say": "Sonnet 5.6 is the daily driver now. Free users get it by default on claude.ai.",
+      "card": {
+        "kind": "browser",
+        "url": "claude.ai",
+        "title": "Claude Free",
+        "lines": [
+          "Default model: Sonnet 5.6",
+          "Near-frontier intelligence"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Sonnet",
+        "5.6",
+        "Free",
+        "users"
+      ]
+    },
+    {
+      "say": "Opus for the deep work. Sonnet for everything else. Pick the one that matches the task.",
+      "card": {
+        "kind": "checklist",
+        "title": "Which one for what",
+        "items": [
+          "Opus 5.6: hard coding, 3D",
+          "Sonnet 5.6: everyday work"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Opus",
+        "Sonnet",
+        "deep",
+        "task"
+      ]
+    },
+    {
+      "say": "Which model are you trying first for your daily workflow? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which model are you trying first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "model",
+        "trying",
+        "daily",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Claude 5.6 is out from Anthropic. Opus 5.6 for heavy coding and Sonnet 5.6 for everyday work.\nWhich model are you testing first?\nComment below 👇\n#claudeai #claudecode #vibecoding",
+    "instagram": "Anthropic released Claude 5.6. How to pick between Opus 5.6 and Sonnet 5.6 for your workflow.\nWhich model are you testing first?\n#claudeai #claudecode #softwareengineering",
+    "x": "Anthropic released Claude 5.6. How to pick between Opus and Sonnet for your workflow:"
+  }
+}

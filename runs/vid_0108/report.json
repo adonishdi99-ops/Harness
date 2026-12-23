@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-23T12:11:49.841Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "get-found-after-launch",
     "title": "Your site is live. Nobody can find it",
@@ -213,5 +213,10 @@
   "whatsappMessageIds": [
     "wa_fb84ae71a16d81038e74fa9b",
     "wa_bce5149b5987ac48fcd39a76"
-  ]
+  ],
+  "decision": {
+    "decision": "post",
+    "reason": "Adonis asked for the 23 Dec video to be posted (Claude chat, 12:56); this is vid_0106 with its two factual mistakes fixed",
+    "at": "2026-12-23T12:19:34.590Z"
+  }
 }

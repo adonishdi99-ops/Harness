@@ -4,7 +4,7 @@
   "project": "kobi",
   "pillar": "evergreen",
   "createdAt": "2026-12-23T15:52:35.552Z",
-  "status": "awaiting-review",
+  "status": "approved",
   "topic": {
     "id": "claude-code-git-plugin-install",
     "title": "Install Claude Code plugins directly from Git URLs",
@@ -410,5 +410,10 @@
     "messageId": "wa_028bee7fc702554ad8d45494",
     "code": 131047,
     "reason": "Re-engagement message · Message failed to send because more than 24 hours have passed since the customer last replied to this number."
+  },
+  "decision": {
+    "decision": "post",
+    "reason": "Adonis's 23 Dec 12:56 request: post today's second video without him; script, sources and frames checked by Claude",
+    "at": "2026-12-23T18:41:46.066Z"
   }
 }

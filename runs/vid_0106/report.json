@@ -1,0 +1,368 @@
+{
+  "id": "vid_0106",
+  "briefId": "get-found-after-launch",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T08:42:43.865Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "get-found-after-launch",
+    "title": "Your site is live. Nobody can find it",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "format": "list",
+    "source": {
+      "url": "https://support.google.com/webmasters/answer/9128668",
+      "title": "Your site is live. Nobody can find it",
+      "site": "support.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://support.google.com/webmasters/answer/9128668",
+        "site": "support.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/speed/docs/insights/v5/about",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 21,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51289227921",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Google Search Console is a free service",
+        "verdict": "supported",
+        "why": "Source 1 states: 'Google Search Console is a free service offered by Google'"
+      },
+      {
+        "claim": "Google Search Console confirms Google can find and crawl your site",
+        "verdict": "supported",
+        "why": "Source 1 lists 'Confirm that Google can find and crawl your site' as a tool/report"
+      },
+      {
+        "claim": "You can request re-indexing of new or updated content via Search Console",
+        "verdict": "supported",
+        "why": "Source 1 says 'Fix indexing problems and request re-indexing of new or updated content'"
+      },
+      {
+        "claim": "robots.txt tells crawlers which URLs they can access",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file tells search engine crawlers which URLs the crawler can access on your site'"
+      },
+      {
+        "claim": "robots.txt manages crawler traffic to your site",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file is used primarily to manage crawler traffic to your site'"
+      },
+      {
+        "claim": "If you find a Disallow rule blocking your pages, remove that entry",
+        "verdict": "supported",
+        "why": "Source 2: 'If you see this search result for your page and want to fix it, remove the robots.txt entry blocking the page'"
+      },
+      {
+        "claim": "PageSpeed Insights reports mobile and desktop user experience",
+        "verdict": "supported",
+        "why": "Source 3: 'PageSpeed Insights (PSI), bir sayfanın hem mobil hem de masaüstü cihazlardaki kullanıcı deneyimini raporlar'"
+      },
+      {
+        "claim": "PageSpeed Insights reports Largest Contentful Paint (LCP) as a metric",
+        "verdict": "supported",
+        "why": "Source 3 lists LCP thresholds and says PSI reports LCP as part of Core Web Vitals"
+      },
+      {
+        "claim": "If LCP is too high, you need to improve page speed",
+        "verdict": "supported",
+        "why": "Source 3 defines LCP thresholds (Good ≤2500ms, Needs Improvement ≤4000ms, Poor >4000ms) and PSI provides improvement suggestions"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemma-4-26b-a4b-it",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": [
+          "E1: beats.1.card: Unrecognized key: \"count\"",
+          "E1: beats.2.card.app: Too big: expected string to have <=16 characters",
+          "E1: beats.3.card: Unrecognized key: \"count\"",
+          "E1: beats.5.card: Unrecognized key: \"count\""
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E4: keyword \"site not found\" is not in beat 1 (say or title)"
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "gemini",
+        "model": "gemma-4-26b-a4b-it",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 3,
+      "cta": 5,
+      "save": 3
+    },
+    "issues": [
+      "Hook says 'site not found error' but the problem is zero search results, not a 404.",
+      "Chat card invents a Search Console AI chat that doesn't exist; use a real UI card (browser, demo) instead.",
+      "Three pick cards are static text lists; replace with browser/demo cards showing each tool in action.",
+      "PageSpeed Insights pick omits the concrete action (e.g., 'check LCP/INP/CLS and follow PSI suggestions').",
+      "Meter card shows LCP 'high' without the Good/Needs Improvement thresholds from the source."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 39.24,
+    "transcriptMatch": 1,
+    "transcript": "You finally shipped, but instead of traffic, you get a site not found error. It's a gut punch. First, use Google Search Console. It's a free service to see if Google can find and crawl you. If you see indexing issues, request re-indexing of your content. Two, check your robots.txt. It tells crawlers which URLs they can access. If you find a disallow rule blocking your pages, remove that entry. 3. Run PageSpeed Insights to report on user experience and performance. If your LCP is too high, you need to improve your page speed. Save this for your next deploy. Which one would you check first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0106/video.mp4",
+    "runs/vid_0106/preview.mp4",
+    "runs/vid_0106/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_4d653b3244648ba1376205e6",
+    "wa_8052be89d3f6af364292ca91"
+  ]
+}

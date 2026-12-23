@@ -141,6 +141,11 @@ export function checkDraft(input: unknown, opts: { facts: Facts; root: string; t
   if (!parsed.success)
     return { checks: [{ id: "E1", pass: false, details: parsed.error.issues.map((i) => `${i.path.join(".") || "draft"}: ${i.message}`) }] };
   const d = parsed.data;
+  // A caption highlight is one word. Models often write a phrase ("agent skills"): when it is said just like that, use its
+  // words. A phrase that isn't in the line still fails E2. (23 Dec: this failed vid_0111 and all 6 new hooks of the day.)
+  const spoken = (t: string) => ` ${wordsOf(t).map(norm).join(" ")} `;
+  for (const b of d.beats)
+    b.keys = [...new Set(b.keys.flatMap((k) => (/\s/.test(k) && spoken(b.say).includes(spoken(k)) ? wordsOf(k) : [k])))].slice(0, 4);
   const checks: CheckResult[] = [{ id: "E1", pass: true, details: [] }];
 
   // E2 structure: hook first; highlights and caption keys point at things that exist.

@@ -154,6 +154,24 @@ test("a model that is out for the day, or busy twice, is skipped for the rest of
   assert.equal(hits.filter((m) => m === "gemini-3.6-flash").length, 1);
 });
 
+test("a model that never answers is rested 10 minutes instead of costing 3 minutes on every call", async () => {
+  const geminiOnly = { ...cfg, roles: { worker: ["gemini"], judge: ["gemini"] } } as HarnessConfig;
+  const hits: string[] = [];
+  let now = 0;
+  const f = (async (_u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body));
+    hits.push(body.model);
+    if (body.model === "gemini-3.6-flash") throw Object.assign(new Error("aborted"), { name: "AbortError" });
+    return new Response(JSON.stringify({ model: body.model, choices: [{ message: { content: '{"ok":1}' } }] }));
+  }) as typeof fetch;
+  const llm = new LlmClient(geminiOnly, { GEMINI_API_KEY: "k" }, f, async () => {}, () => now);
+  const ask = () => llm.complete({ role: "worker", messages: [{ role: "user", content: "y" }] });
+  await ask(); await ask();
+  assert.equal(hits.filter((m) => m === "gemini-3.6-flash").length, 1, "the second call goes straight to the next model");
+  now = 601_000; await ask();
+  assert.equal(hits.filter((m) => m === "gemini-3.6-flash").length, 2);
+});
+
 test("Cloudflare: the account id is filled into the URL, and without it the provider is skipped like one without a key", async () => {
   const cf = cfg.providers.cloudflare;
   assert.ok(cf && cfg.roles.judge.at(-1) === "cloudflare", "configured, and last in line");

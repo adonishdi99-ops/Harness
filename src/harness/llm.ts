@@ -172,6 +172,8 @@ export class LlmClient {
         // 404 = the model is gone; asking again only burns the run's calls (21 Dec: 5-6 of 30 calls per run)
         else if (/^HTTP 404/.test(status.error)) { this.down.set(key, Infinity); this.gone.add(key); }
         else if (/^HTTP 429/.test(status.error) && /exceeded your current quota/i.test(status.error)) this.down.set(key, this.clock() + 60_000);
+        // no answer in time costs 3 minutes: rest it 10 minutes and use the next model (23 Dec: one judge hung 7 times = 21 minutes)
+        else if (/^HTTP 0 timeout/.test(status.error)) this.down.set(key, this.clock() + 600_000);
         else if (/^HTTP 503/.test(status.error)) {
           const n = (this.busy.get(key) ?? 0) + 1;
           this.busy.set(key, n);

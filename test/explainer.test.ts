@@ -467,3 +467,14 @@ test("a demo card leaves time to read both the broken and the fixed screen", () 
   assert.equal(demoFlipAt(6, 0.4), 6 * 0.45, "a key said at the start would fix it before anyone saw it broken");
   assert.ok(demoFlipAt(5, 4.9) <= 3.6);
 });
+
+test("a highlight written as a phrase is split into its words when it's said that way, and still fails when it isn't", () => {
+  const d = sample() as { beats: { say: string; keys?: string[] }[] };
+  const words = d.beats[1].say.split(/\s+/).slice(0, 2);
+  d.beats[1].keys = [words.join(" ")];
+  const r = checkDraft(d, { facts, root: repo });
+  assert.deepEqual(r.checks.filter((c) => !c.pass), []);
+  assert.deepEqual(r.draft!.beats[1].keys, words);
+  d.beats[1].keys = ["purple elephants"];
+  assert.match(failing(d)[0].details.join(), /key "purple elephants" is not a word/);
+});

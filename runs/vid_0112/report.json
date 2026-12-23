@@ -1,0 +1,288 @@
+{
+  "id": "vid_0112",
+  "briefId": "matt-pocock-agent-skills",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T14:53:48.959Z",
+  "status": "failed",
+  "topic": {
+    "id": "matt-pocock-agent-skills",
+    "title": "Matt Pocock's agent skills for real engineering",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://github.com/mattpocock/skills",
+      "title": "Matt Pocock's agent skills for real engineering",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/mattpocock/skills",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 23,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1200)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 16 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 35.894999999s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 6 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11287 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (8192), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11287 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    }
+  ],
+  "actionsRunId": "51361153305",
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "npx skills@latest add mattpocock",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      },
+      {
+        "cmd": "/setup-matt-pocock-skills",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/setup-matt-pocock-skills\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Run \"npx skills@latest add mattpocock\" to install Matt Pocock's skills",
+        "verdict": "unsupported",
+        "why": "The README lists the install command as \"npx skills@latest add mattpocock/skills\" (or with -a flag); the exact command shown in the draft is not documented and was not run in the lab."
+      },
+      {
+        "claim": "Run \"/setup-matt-pocock-skills\" to configure the repo for the skills",
+        "verdict": "supported",
+        "why": "The repo's README describes a \"setup-matt-pocock-skills\" skill that is run once per repo to configure issue tracker, labels, etc."
+      },
+      {
+        "claim": "The \"grill-with-docs\" skill makes the agent interview you before building",
+        "verdict": "supported",
+        "why": "The README describes \"/grill-with-docs\" as a grilling session that asks detailed questions and builds a shared language, effectively an interview."
+      },
+      {
+        "claim": "The \"/tdd\" skill forces a red‑green test loop for fast feedback",
+        "verdict": "supported",
+        "why": "The README states that the \"/tdd\" skill encourages a red‑green‑refactor workflow."
+      },
+      {
+        "claim": "The \"/diagnosing-bugs\" skill fixes bugs by applying best debugging practices",
+        "verdict": "supported",
+        "why": "The README says \"/diagnosing-bugs\" wraps best debugging practices into a disciplined loop."
+      },
+      {
+        "claim": "These skills work with any model",
+        "verdict": "supported",
+        "why": "The repository description explicitly says \"They work with any model.\""
+      }
+    ],
+    "problems": [
+      "not in the source: \"Run \"npx skills@latest add mattpocock\" to install Matt Pocock's skills\" (The README lists the install command as \"npx skills@latest add mattpocock/skills\" (or with -a flag); the exact command shown in the draft is not documented and was not run in the lab.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"Run \"npx skills@latest add mattpocock\" to install Matt Pocock's skills\" (The README lists the install command as \"npx skills@latest add mattpocock/skills\" (or with -a flag); the exact command shown in the draft is not documented and was not run in the lab.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_ceaa489fa98837437cb525c2"
+  ]
+}

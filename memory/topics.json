@@ -986,6 +986,24 @@
       "at": "2026-12-23T14:28:08.563Z",
       "status": "failed",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "matt-pocock-agent-skills",
+      "title": "Matt Pocock's agent skills for real engineering",
+      "kind": "evergreen",
+      "runId": "vid_0112",
+      "at": "2026-12-23T14:53:48.959Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
+    },
+    {
+      "id": "claude-code-git-plugin-install",
+      "title": "Install Claude Code plugins directly from Git URLs",
+      "kind": "evergreen",
+      "runId": "vid_0113",
+      "at": "2026-12-23T14:53:48.959Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
     }
   ]
 }

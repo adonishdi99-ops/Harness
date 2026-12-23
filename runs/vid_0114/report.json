@@ -1,0 +1,408 @@
+{
+  "id": "vid_0114",
+  "briefId": "claude-code-git-plugin-install",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T15:52:35.552Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "claude-code-git-plugin-install",
+    "title": "Install Claude Code plugins directly from Git URLs",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337",
+      "title": "Install Claude Code plugins directly from Git URLs",
+      "site": "raw.githubusercontent.com"
+    },
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-337",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 22,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~13431 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (8192)"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~13431 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51373929143",
+  "length": "short",
+  "hook": {
+    "options": [
+      "Installing a plugin used to mean manual setup. Now slash plugin install grabs one right from the terminal. No copying files by hand.",
+      "You spent an hour cloning a repo for a plugin",
+      "Manual plugin install setup costs you minutes you could code",
+      "Everyone assumes plugin install needs a full clone first"
+    ],
+    "picked": 3,
+    "why": "It names the false assumption (full clone required) that the script disproves, lands the hook in three words, and sounds like a peer sharing a shortcut.",
+    "provider": "openrouter"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "/plugin install https://github.com/owner/repo",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      },
+      {
+        "cmd": "/plugin install git@github.com:owner/repo",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Added `/plugin install ` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away",
+        "verdict": "supported",
+        "why": "The source changelog explicitly states: 'Added `/plugin install ` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "worker": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E1: beats.1.card.lines.0: Too big: expected string to have <=34 characters",
+          "E1: beats.2.card.lines.0: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E2: beat 3: key \"owner/repo\" is not a word in its \"say\" line",
+          "E2: beat 5: key \"plugins\" is not a word in its \"say\" line",
+          "E4: keyword \"plugin install\" is not in beat 1 (say or title)",
+          "E4: posts.tiktok: first line is missing the keyword \"plugin install\"",
+          "E4: posts.instagram: first line is missing the keyword \"plugin install\""
+        ]
+      },
+      {
+        "n": 3,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "gemini",
+    "model": "gemma-4-26b-a4b-it"
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 33.05,
+    "transcriptMatch": 0.989,
+    "transcript": "Everyone assumes plugin install needs a full clone first. Type slash plugin install, then paste any git address or owner repo path. It works with HTTPS, git at, or owner repo. You can also use a git at address or just owner slash repo directly. Pick whichever address you already have. It installs right away and you can use it without any extra steps. No reload, no restart, just start using it. Save this for your next session and tell me what plugin you are installing first. Drop it in the comments below."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0114/video.mp4",
+    "runs/vid_0114/preview.mp4",
+    "runs/vid_0114/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_397733f341435ff5c0c5833b",
+    "wa_028bee7fc702554ad8d45494"
+  ]
+}

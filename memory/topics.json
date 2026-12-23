@@ -1004,6 +1004,15 @@
       "at": "2026-12-23T14:53:48.959Z",
       "status": "failed",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "claude-code-git-plugin-install",
+      "title": "Install Claude Code plugins directly from Git URLs",
+      "kind": "evergreen",
+      "runId": "vid_0114",
+      "at": "2026-12-23T15:52:35.552Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

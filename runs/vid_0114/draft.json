@@ -1,0 +1,109 @@
+{
+  "topic": "Install Claude Code plugins directly from Git URLs",
+  "keyword": "plugin install",
+  "beats": [
+    {
+      "say": "Everyone assumes plugin install needs a full clone first",
+      "card": {
+        "kind": "hook",
+        "title": "Plugin install without cloning",
+        "kicker": "Claude Code update",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ claude",
+            "Welcome back!"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "plugin",
+        "install"
+      ]
+    },
+    {
+      "say": "Type slash plugin install, then paste any git address or owner repo path. It works with https, git at, or owner repo.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /plugin install",
+          "  https://github.com/owner/repo"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "plugin",
+        "repo"
+      ],
+      "chapter": "THE COMMAND"
+    },
+    {
+      "say": "You can also use a git@ address or just owner/repo directly. Pick whichever address you already have.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /plugin install",
+          "  git@github.com:owner/repo"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "git@",
+        "owner/repo"
+      ],
+      "then": {
+        "chips": [
+          "https://",
+          "git@",
+          "owner/repo"
+        ]
+      }
+    },
+    {
+      "say": "It installs right away, and you can use it without any extra steps. No reload, no restart, just start using it.",
+      "card": {
+        "kind": "verdict",
+        "title": "What happens next",
+        "items": [
+          {
+            "text": "Installs in terminal",
+            "ok": true
+          },
+          {
+            "text": "Ready to use right away",
+            "ok": true
+          },
+          {
+            "text": "No manual setup steps",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "away",
+        "steps"
+      ],
+      "chapter": "READY TO USE"
+    },
+    {
+      "say": "Save this for your next session, and tell me what plugin you are installing first. Drop it in the comments below.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "What plugin are you installing first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "plugin"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Use slash plugin install to add plugins from Git URLs.\nPaste a https, git, or owner repo address and use it right away.\nWhat plugin are you adding first?\n#claudecode #vibecoding #devtools",
+    "instagram": "Use slash plugin install to add plugins from Git URLs.\nType slash plugin install and paste the address to use it right away.\nSave this for your next session.\n#claudecode #codingtips #devtools",
+    "x": "Install Claude Code plugins directly from Git URLs with plugin install. #claudecode #devtools"
+  }
+}

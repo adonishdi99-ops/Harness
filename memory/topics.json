@@ -968,6 +968,24 @@
       "at": "2026-12-23T13:29:13.110Z",
       "status": "failed",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "mcp-server-skills-ga",
+      "title": "MCP servers can now ship skills",
+      "kind": "evergreen",
+      "runId": "vid_0110",
+      "at": "2026-12-23T14:28:08.563Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
+    },
+    {
+      "id": "matt-pocock-agent-skills",
+      "title": "Matt Pocock's agent skills for real engineering",
+      "kind": "evergreen",
+      "runId": "vid_0111",
+      "at": "2026-12-23T14:28:08.563Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
     }
   ]
 }

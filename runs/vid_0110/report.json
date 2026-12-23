@@ -1,0 +1,244 @@
+{
+  "id": "vid_0110",
+  "briefId": "mcp-server-skills-ga",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T14:28:08.563Z",
+  "status": "failed",
+  "topic": {
+    "id": "mcp-server-skills-ga",
+    "title": "MCP servers can now ship skills",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-353",
+      "title": "MCP servers can now ship skills",
+      "site": "raw.githubusercontent.com"
+    },
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-353",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 25,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 13 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 4.05s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 503 {\"message\":\"Service temporarily overloaded\",\"type\":\"Overloaded\",\"code\":503}"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~12172 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51355864780",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "MCP servers can now ship skills straight into Claude Code",
+        "verdict": "supported",
+        "why": "The changelog entry \"2.1.353 - Skills from MCP servers are now generally available\" confirms that MCP servers can now provide skills to Claude Code."
+      },
+      {
+        "claim": "A skill is a set of instructions that Claude follows when writing your code or running tools in your workspace",
+        "verdict": "unsupported",
+        "why": "The source changelog does not define what a skill is; no evidence provided."
+      },
+      {
+        "claim": "Now when you connect a server, it can bring those instructions with it and change how your assistant acts",
+        "verdict": "unsupported",
+        "why": "The changelog states skills are available from MCP servers but does not explicitly describe the behavior of connecting a server to load them."
+      },
+      {
+        "claim": "Only connect MCP servers from creators you actually trust",
+        "verdict": "unsupported",
+        "why": "This is advisory advice, not a technical claim backed by the source."
+      },
+      {
+        "claim": "Check your connected tools before your next prompt",
+        "verdict": "unsupported",
+        "why": "No source or command evidence supports this claim; it is general advice."
+      }
+    ],
+    "problems": [
+      "not in the source: \"A skill is a set of instructions that Claude follows when writing your code or running tools in your workspace\" (The source changelog does not define what a skill is; no evidence provided.)",
+      "not in the source: \"Now when you connect a server, it can bring those instructions with it and change how your assistant acts\" (The changelog states skills are available from MCP servers but does not explicitly describe the behavior of connecting a server to load them.)",
+      "not in the source: \"Only connect MCP servers from creators you actually trust\" (This is advisory advice, not a technical claim backed by the source.)",
+      "not in the source: \"Check your connected tools before your next prompt\" (No source or command evidence supports this claim; it is general advice.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"A skill is a set of instructions that Claude follows when writing your code or running tools in your workspace\" (The source changelog does not define what a skill is; no evidence provided.); not in the source: \"Now when you connect a server, it can bring those instructions with it and change how your assistant acts\" (The changelog states skills are available from MCP servers but does not explicitly describe the behavior of connecting a server to load them.); not in the source: \"Only connect MCP servers from creators you actually trust\" (This is advisory advice, not a technical claim backed by the source.); not in the source: \"Check your connected tools before your next prompt\" (No source or command evidence supports this claim; it is general advice.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_777d3a035cf469a452125058"
+  ]
+}

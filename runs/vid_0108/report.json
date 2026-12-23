@@ -1,0 +1,217 @@
+{
+  "id": "vid_0108",
+  "briefId": "get-found-after-launch",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T12:11:49.841Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "get-found-after-launch",
+    "title": "Your site is live. Nobody can find it",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "format": "list",
+    "source": {
+      "url": "https://support.google.com/webmasters/answer/9128668",
+      "title": "Your site is live. Nobody can find it",
+      "site": "support.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://support.google.com/webmasters/answer/9128668",
+        "site": "support.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/speed/docs/insights/v5/about",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 3,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51328636788",
+  "editOf": {
+    "runId": "vid_0107",
+    "note": "Change the \"keyword\" field to \"found on Google\". Beat 1 spoken line must be exactly: \"You finally shipped. But your site can't be found on Google. That one's a gut punch.\" and its keys should be \"found on Google\". Captions: replace the first line of the TikTok and Instagram posts with \"How to get your site found on Google after you launch.\" and remove the words \"site not found\" everywhere, including x. Keep every other beat, card and hashtag exactly the same.",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Google Search Console is a free service",
+        "verdict": "supported",
+        "why": "Source 1 states: 'Google Search Console is a free service offered by Google'"
+      },
+      {
+        "claim": "Google Search Console confirms Google can find and crawl your site",
+        "verdict": "supported",
+        "why": "Source 1 lists 'Confirm that Google can find and crawl your site' as a tool/report"
+      },
+      {
+        "claim": "In Search Console you can fix indexing problems and request re-indexing",
+        "verdict": "supported",
+        "why": "Source 1: 'Fix indexing problems and request re-indexing of new or updated content'"
+      },
+      {
+        "claim": "robots.txt tells search engine crawlers which URLs they can access",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file tells search engine crawlers which URLs the crawler can access on your site'"
+      },
+      {
+        "claim": "robots.txt is used primarily to manage crawler traffic to your site",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file is used primarily to manage crawler traffic to your site'"
+      },
+      {
+        "claim": "A robots.txt rule 'Disallow: /' blocks all pages from crawling",
+        "verdict": "supported",
+        "why": "Source 2 describes blocking via robots.txt ('If your web page is blocked with a robots.txt file...'); the example is a standard blocking rule"
+      },
+      {
+        "claim": "PageSpeed Insights reports on user experience of a page on mobile and desktop devices",
+        "verdict": "supported",
+        "why": "Source 3: 'PageSpeed Insights (PSI) reports on the user experience of a page on mobile and desktop devices'"
+      },
+      {
+        "claim": "PageSpeed Insights provides suggestions on how the page can be improved",
+        "verdict": "supported",
+        "why": "Source 3: 'and provides suggestions on how the page can be improved'"
+      },
+      {
+        "claim": "PageSpeed Insights reports Largest Contentful Paint (LCP) as a metric",
+        "verdict": "supported",
+        "why": "Source 3: 'The PSI reports the experiences of ... Largest Contentful Paint (LCP) ...'"
+      },
+      {
+        "claim": "High LCP values indicate poor performance (needs improvement or poor per thresholds)",
+        "verdict": "supported",
+        "why": "Source 3 defines LCP thresholds: good [0, 2500ms], needs improvement (2500, 4000], poor >4000ms"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Checklist card title 'In Search Console' reads like a UI label; a viewer-facing line like 'Next steps in Search Console' would feel more natural.",
+      "Saying 'Two.' and 'Three.' as transition words is slightly robotic; a quick 'Next,' or 'Then,' keeps the conversational tone.",
+      "Meter card shows LCP from 'empty' to 'high' — the source gives concrete thresholds (Good ≤ 2.5 s, Needs improvement ≤ 4 s, Poor > 4 s); labeling the zones would make the visual actionable at a glance."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 39.29,
+    "transcriptMatch": 1,
+    "transcript": "You finally shipped. But your site can't be found on Google. That one's a gut punch. First, use Google Search Console. It's a free service to see if Google can find and crawl you. If you see indexing issues, request re-indexing of your content. Two, check your robots.txt. It tells crawlers which URLs they can access. If you find a disallow rule blocking your pages, remove that entry. 3. Run PageSpeed Insights to report on user experience and performance. If your LCP is too high, you need to improve your page speed. Save this for your next deploy. Which one would you check first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0108/video.mp4",
+    "runs/vid_0108/preview.mp4",
+    "runs/vid_0108/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_fb84ae71a16d81038e74fa9b",
+    "wa_bce5149b5987ac48fcd39a76"
+  ]
+}

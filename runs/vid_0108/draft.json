@@ -1,0 +1,151 @@
+{
+  "topic": "Your site is live. Nobody can find it",
+  "keyword": "found on Google",
+  "beats": [
+    {
+      "say": "You finally shipped. But your site can't be found on Google. That one's a gut punch.",
+      "card": {
+        "kind": "hook",
+        "title": "Live but invisible",
+        "show": {
+          "kind": "browser",
+          "url": "yoursite.com",
+          "title": "Google Search",
+          "lines": [
+            "No results found",
+            "site:yoursite.com"
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "found",
+        "on",
+        "Google"
+      ]
+    },
+    {
+      "say": "First, use Google Search Console. It's a free service to see if Google can find and crawl you.",
+      "card": {
+        "kind": "pick",
+        "name": "Google Search Console",
+        "does": "Confirms Google can find and crawl your site",
+        "icon": "search",
+        "tag": "free"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Google",
+        "Search",
+        "Console"
+      ]
+    },
+    {
+      "say": "If you see indexing issues, request re-indexing of your content.",
+      "card": {
+        "kind": "checklist",
+        "title": "In Search Console",
+        "items": [
+          "Fix the indexing problem",
+          "Request re-indexing"
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "request",
+        "re-indexing"
+      ]
+    },
+    {
+      "say": "Two. Check your robots.txt. It tells crawlers which URLs they can access.",
+      "card": {
+        "kind": "pick",
+        "name": "robots.txt",
+        "does": "Manages crawler traffic to your site",
+        "icon": "file"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Two",
+        "robots.txt"
+      ]
+    },
+    {
+      "say": "If you find a Disallow rule blocking your pages, remove that entry.",
+      "card": {
+        "kind": "code",
+        "file": "robots.txt",
+        "lines": [
+          "User-agent: Googlebot",
+          "Disallow: /"
+        ],
+        "highlight": 2
+      },
+      "kobi": "handsOnHead",
+      "keys": [
+        "remove",
+        "that",
+        "entry"
+      ],
+      "then": {
+        "chips": [
+          "accidental block"
+        ]
+      }
+    },
+    {
+      "say": "Three. Run PageSpeed Insights to report on user experience and performance.",
+      "card": {
+        "kind": "pick",
+        "name": "PageSpeed Insights",
+        "does": "Reports mobile and desktop user experience",
+        "icon": "gauge"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Three",
+        "PageSpeed",
+        "Insights"
+      ]
+    },
+    {
+      "say": "If your LCP is too high, you need to improve your page speed.",
+      "card": {
+        "kind": "meter",
+        "title": "LCP Performance",
+        "rows": [
+          {
+            "label": "Largest Contentful Paint",
+            "from": "empty",
+            "to": "high",
+            "bad": true
+          }
+        ]
+      },
+      "kobi": "neutral",
+      "keys": [
+        "improve",
+        "page",
+        "speed"
+      ]
+    },
+    {
+      "say": "Save this for your next deploy. Which one would you check first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which one would you check first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "this"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to get your site found on Google after you launch.\nUse these 3 steps to get indexed and found. Which one would you check first?\n#webdev #codingtips #googlesearchconsole #seo",
+    "instagram": "How to get your site found on Google after you launch.\nUse these 3 steps to get indexed and found. Which one would you check first?\n#webdev #codingtips #googlesearchconsole #seo",
+    "x": "How to get your site found on Google after you launch. Check Search Console, robots.txt, and PageSpeed Insights."
+  }
+}

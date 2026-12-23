@@ -948,6 +948,15 @@
       "kind": "evergreen",
       "runId": "vid_0107",
       "at": "2026-12-23T11:58:35.283Z",
+      "status": "edited",
+      "pillar": "clients"
+    },
+    {
+      "id": "get-found-after-launch",
+      "title": "Your site is live. Nobody can find it",
+      "kind": "evergreen",
+      "runId": "vid_0108",
+      "at": "2026-12-23T12:11:49.841Z",
       "status": "awaiting-review",
       "pillar": "clients"
     }

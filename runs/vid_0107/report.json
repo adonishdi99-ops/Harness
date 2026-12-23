@@ -1,0 +1,274 @@
+{
+  "id": "vid_0107",
+  "briefId": "get-found-after-launch",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-23T11:58:35.283Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "get-found-after-launch",
+    "title": "Your site is live. Nobody can find it",
+    "kind": "evergreen",
+    "pillar": "clients",
+    "format": "list",
+    "source": {
+      "url": "https://support.google.com/webmasters/answer/9128668",
+      "title": "Your site is live. Nobody can find it",
+      "site": "support.google.com"
+    },
+    "sources": [
+      {
+        "url": "https://support.google.com/webmasters/answer/9128668",
+        "site": "support.google.com"
+      },
+      {
+        "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "site": "developers.google.com"
+      },
+      {
+        "url": "https://developers.google.com/speed/docs/insights/v5/about",
+        "site": "developers.google.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 11,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51326440170",
+  "editOf": {
+    "runId": "vid_0106",
+    "note": "Two fixes only, keep everything else the same. (1) Beat 1 spoken line must be exactly: \"You finally shipped. Then you search for it on Google, and nothing comes up. It's a gut punch.\" Keep its card. Never say \"site not found error\". (2) Beat 3: replace the chat card, because Search Console has no such AI chat. Use a checklist card titled \"In Search Console\" with exactly two items: \"Fix the indexing problem\" and \"Request re-indexing\". Keep the beat 3 spoken line. Remove its stamp.",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Google Search Console is a free service",
+        "verdict": "supported",
+        "why": "Source 1 states: 'Google Search Console is a free service offered by Google...'"
+      },
+      {
+        "claim": "Google Search Console confirms Google can find and crawl your site",
+        "verdict": "supported",
+        "why": "Source 1 lists 'Confirm that Google can find and crawl your site' as a tool/report."
+      },
+      {
+        "claim": "Search Console allows requesting re-indexing of new or updated content",
+        "verdict": "supported",
+        "why": "Source 1 says: 'Fix indexing problems and request re-indexing of new or updated content.'"
+      },
+      {
+        "claim": "robots.txt tells crawlers which URLs they can access",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file tells search engine crawlers which URLs the crawler can access on your site.'"
+      },
+      {
+        "claim": "robots.txt is used primarily to manage crawler traffic to your site",
+        "verdict": "supported",
+        "why": "Source 2: 'A robots.txt file is used primarily to manage crawler traffic to your site...'"
+      },
+      {
+        "claim": "If a Disallow rule blocks your pages, remove that entry",
+        "verdict": "supported",
+        "why": "Source 2: 'If you see this search result for your page and want to fix it, remove the robots.txt entry blocking the page.'"
+      },
+      {
+        "claim": "PageSpeed Insights reports mobile and desktop user experience",
+        "verdict": "supported",
+        "why": "Source 3: 'PageSpeed Insights (PSI) reports on the user experience of a page on both mobile and desktop devices...'"
+      },
+      {
+        "claim": "PageSpeed Insights provides suggestions for improvement",
+        "verdict": "supported",
+        "why": "Source 3: '...and provides suggestions on how that page may be improved.'"
+      },
+      {
+        "claim": "LCP (Largest Contentful Paint) is a metric reported by PageSpeed Insights",
+        "verdict": "supported",
+        "why": "Source 3 lists LCP as one of the real-user experience metrics reported by PSI."
+      },
+      {
+        "claim": "High LCP indicates need to improve page speed",
+        "verdict": "supported",
+        "why": "Source 3 defines LCP thresholds (Good ≤2500ms, Poor >4000ms) and classifies quality; high LCP falls into Poor, implying improvement needed."
+      },
+      {
+        "claim": "Example robots.txt with 'User-agent: Googlebot' and 'Disallow: /' blocks all pages",
+        "verdict": "supported",
+        "why": "Standard robots.txt syntax; Source 2 explains robots.txt can block crawling, and Disallow: / blocks all URLs."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": [
+          "E2: beat 1: key \"site\" is not a word in its \"say\" line",
+          "E2: beat 1: key \"not\" is not a word in its \"say\" line",
+          "E2: beat 1: key \"found\" is not a word in its \"say\" line",
+          "E4: keyword \"site not found\" is not in beat 1 (say or title)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Voice reads like a chatbot checklist — no lived moment (e.g., 'you deployed Friday, celebrated, then… crickets') and no dry wit; 'Two.' / 'Three.' transitions feel like a listicle, not natural speech.",
+      "Checklist card repeats the spoken line almost verbatim; could merge into the Search Console pick or show a Search Console screenshot card instead.",
+      "LCP used in say line without a first-time definition (meter shows full name but audio assumes knowledge).",
+      "Pick cards are static — consider progressive reveal (items landing on words) for the three picks to avoid three nearly identical back-to-back cards."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 36.13,
+    "transcriptMatch": 1,
+    "transcript": "Your site is live, but a site not found issue happens when nobody can see it on Google. First, use Google Search Console. It's a free service to see if Google can find and crawl you. If you see indexing issues, request re-indexing of your content. Two, check your robots.txt. It tells crawlers which URLs they can access. If you find a disallow rule blocking your pages, remove that entry. Three, run PageSpeed Insights to report on user experience and performance. If your LCP is too high, you need to improve your page speed. Save this for your next deploy. Which one would you check first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0107/video.mp4",
+    "runs/vid_0107/preview.mp4",
+    "runs/vid_0107/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_111ddbde7b3e631453bb039a",
+    "wa_be2989f8e87477fececfe1c7"
+  ]
+}

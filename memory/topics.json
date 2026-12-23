@@ -939,6 +939,15 @@
       "kind": "evergreen",
       "runId": "vid_0106",
       "at": "2026-12-23T08:42:43.865Z",
+      "status": "edited",
+      "pillar": "clients"
+    },
+    {
+      "id": "get-found-after-launch",
+      "title": "Your site is live. Nobody can find it",
+      "kind": "evergreen",
+      "runId": "vid_0107",
+      "at": "2026-12-23T11:58:35.283Z",
       "status": "awaiting-review",
       "pillar": "clients"
     }

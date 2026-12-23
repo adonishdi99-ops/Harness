@@ -218,5 +218,32 @@
     "decision": "post",
     "reason": "Adonis asked for the 23 Dec video to be posted (Claude chat, 12:56); this is vid_0106 with its two factual mistakes fixed",
     "at": "2026-12-23T12:19:34.590Z"
+  },
+  "publish": {
+    "at": "2026-12-23T12:20:02.521Z",
+    "posts": [
+      {
+        "service": "tiktok",
+        "status": "handed-off",
+        "dueAt": "2026-12-24T19:00:00.000Z",
+        "error": "Buffer rate limit reached (429): try again later (in 148 h)",
+        "handedOffAt": "2026-12-23T12:20:02.521Z"
+      },
+      {
+        "service": "instagram",
+        "status": "handed-off",
+        "dueAt": "2026-12-24T19:00:00.000Z",
+        "error": "Buffer rate limit reached (429): try again later (in 148 h)",
+        "handedOffAt": "2026-12-23T12:20:02.521Z"
+      },
+      {
+        "service": "youtube",
+        "status": "handed-off",
+        "dueAt": "2026-12-24T19:00:00.000Z",
+        "error": "Buffer rate limit reached (429): try again later (in 148 h)",
+        "handedOffAt": "2026-12-23T12:20:02.521Z"
+      }
+    ],
+    "blobUrl": "https://m2gq5uavfcol1ann.public.blob.vercel-storage.com/kobi/vid_0108-RvFriRS0nIj1wq2EYDqCiIc49tsdoV.mp4"
   }
 }

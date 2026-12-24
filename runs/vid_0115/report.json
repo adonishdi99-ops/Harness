@@ -1,0 +1,305 @@
+{
+  "id": "vid_0115",
+  "briefId": "input-validation",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-24T08:42:54.421Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "input-validation",
+    "title": "Never trust user input",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "title": "Never trust user input",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 19,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 14 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 21 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 7 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51547895364",
+  "length": "short",
+  "hook": {
+    "options": [
+      "You added form validation, so user input is safe, right? Wrong. Anyone can bypass client-side checks in seconds.",
+      "You set up user input validation this week. That won't keep bad data out of your API.",
+      "Validating user input only in the browser risks malformed data. Client checks are trivially easy to bypass."
+    ],
+    "picked": 0,
+    "why": "It instantly, conversationally calls out a common mistake with a concrete code snippet showing the bypass",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Client-side validation is easily bypassed",
+        "verdict": "supported",
+        "why": "OWASP Input Validation Cheat Sheet states client‑side validation is bypassable and should not be relied on for security."
+      },
+      {
+        "claim": "Anyone can edit the form or send requests straight to your API without touching the browser",
+        "verdict": "supported",
+        "why": "The cheat sheet notes that client‑only checks can be bypassed by sending crafted requests directly to the server."
+      },
+      {
+        "claim": "Client-side validation is just for feedback",
+        "verdict": "supported",
+        "why": "OWASP describes client‑side validation as providing immediate feedback, not as a security control."
+      },
+      {
+        "claim": "Your application must validate input before processing or storage",
+        "verdict": "supported",
+        "why": "The sheet emphasizes that input validation should occur before the application uses the data."
+      },
+      {
+        "claim": "Check types, format, and ranges on the server",
+        "verdict": "supported",
+        "why": "Input Validation Strategies advise validating syntax (type, format) and semantics (range) on the server."
+      },
+      {
+        "claim": "Reject requests that fail your rules",
+        "verdict": "supported",
+        "why": "OWASP recommends rejecting invalid requests with a clear error rather than processing them."
+      },
+      {
+        "claim": "Never rely on the client alone",
+        "verdict": "supported",
+        "why": "Common Pitfalls section warns against client‑only checks and advises server‑side validation."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E2: beat 1: key \"bypass\" is not a word in its \"say\" line",
+          "E2: beat 3: key \"server\" is not a word in its \"say\" line"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 5,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 29.97,
+    "transcriptMatch": 0.975,
+    "transcript": "You added checks to your form, so user input is safe, right? Client-side validation is easily bypassed. Anyone can edit the form or send requests straight to your API without touching the browser. Client-side validation is just for feedback. Your application must validate input before processing or storage. Check types, format, and ranges on the server. Reject requests that fail your rules. Never rely on the client alone. Save this for your next backend build and keep your app safe."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [
+    "voice is 30 s; target is 30–45 s"
+  ],
+  "files": [
+    "runs/vid_0115/video.mp4",
+    "runs/vid_0115/preview.mp4",
+    "runs/vid_0115/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_7c690f021dd26ff26863beaf",
+    "wa_45796714d19ed9d0e49d3ad5"
+  ]
+}

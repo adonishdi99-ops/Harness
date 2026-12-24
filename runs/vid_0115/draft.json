@@ -1,0 +1,104 @@
+{
+  "topic": "Never trust user input",
+  "keyword": "user input",
+  "beats": [
+    {
+      "say": "You added checks to your form, so user input is safe, right? Client-side validation is easily bypassed.",
+      "card": {
+        "kind": "hook",
+        "title": "Never trust user input",
+        "kicker": "Forms lie",
+        "show": {
+          "kind": "code",
+          "file": "Form.jsx",
+          "lines": [
+            "<input type=\"number\" min=\"1\" />",
+            "// Client checks are bypassable!"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "user",
+        "input",
+        "validation"
+      ]
+    },
+    {
+      "say": "Anyone can edit the form or send requests straight to your API without touching the browser.",
+      "card": {
+        "kind": "compare",
+        "bad": "Relying on browser form checks",
+        "good": "Validating on the server",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "shocked",
+      "keys": [
+        "edit",
+        "requests",
+        "API"
+      ],
+      "chapter": "THE LEAK"
+    },
+    {
+      "say": "Client-side validation is just for feedback. Your application must validate input before processing or storage.",
+      "card": {
+        "kind": "concept",
+        "icon": "shield",
+        "word": "SERVER SIDE",
+        "sub": "Validate data before use",
+        "tone": "neutral"
+      },
+      "kobi": "auto",
+      "keys": [
+        "validation",
+        "application",
+        "processing"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Check types, format, and ranges on the server. Reject requests that fail your rules.",
+      "card": {
+        "kind": "checklist",
+        "title": "Server input rules",
+        "items": [
+          "Check expected type",
+          "Enforce length limits",
+          "Reject invalid data"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "types",
+        "format",
+        "reject"
+      ],
+      "then": {
+        "chips": [
+          "parse safely",
+          "reject early"
+        ]
+      }
+    },
+    {
+      "say": "Never rely on the client alone. Save this for your next backend build, and keep your app safe.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this before you build your next API"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "safe"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Never trust user input from the browser\nClient-side validation is easily bypassed. Always validate on your server.\nSave this before you build your next API! 👇\n#webdev #codingtips #softwareengineering #backend",
+    "instagram": "Never trust user input in front-end forms\nBrowser checks are easily bypassed. Always validate incoming data on your server.\nSave this before you build your next API!\n#webdev #codingtips #softwareengineering #backend",
+    "x": "Never trust user input from the browser:\nClient checks are easy to bypass. Always validate on the server.\n#webdev #codingtips"
+  }
+}

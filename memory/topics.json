@@ -1013,6 +1013,15 @@
       "at": "2026-12-23T15:52:35.552Z",
       "status": "approved",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "input-validation",
+      "title": "Never trust user input",
+      "kind": "evergreen",
+      "runId": "vid_0115",
+      "at": "2026-12-24T08:42:54.421Z",
+      "status": "awaiting-review",
+      "pillar": "ship-safe"
     }
   ]
 }

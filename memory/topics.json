@@ -1032,5 +1032,8 @@
       "status": "awaiting-review",
       "pillar": "ai-workflow"
     }
+  ],
+  "next": [
+    "keyform-animate-logo"
   ]
 }

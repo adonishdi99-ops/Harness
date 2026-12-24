@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-22T13:08:36.770Z",
+  "at": "2026-12-24T09:52:43.384Z",
   "ids": [
-    "text-contrast",
-    "localhost-to-prod",
-    "mcp-server-skills-ga",
     "anthropic-rattle-language",
-    "input-validation",
-    "matt-pocock-agent-skills",
+    "imozuru-research-skill",
+    "auth-yourself",
     "owlr-watch-agent-edits",
-    "auth-yourself"
+    "read-the-diff",
+    "ai-code-review",
+    "agent-autoloop-background",
+    "guide-me-skill-manual-work"
   ]
 }

@@ -1022,6 +1022,15 @@
       "at": "2026-12-24T08:42:54.421Z",
       "status": "awaiting-review",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "anthropic-rattle-language",
+      "title": "Anthropic made a language that proves AI code works",
+      "kind": "evergreen",
+      "runId": "vid_0116",
+      "at": "2026-12-24T13:29:33.573Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

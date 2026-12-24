@@ -1,0 +1,127 @@
+{
+  "topic": "Anthropic made a language that proves AI code works",
+  "keyword": "Rattle",
+  "beats": [
+    {
+      "say": "You spent all morning testing AI code. Anthropic built Rattle to let compilers check mathematical proofs instead.",
+      "card": {
+        "kind": "hook",
+        "title": "Mathematical proofs for AI code",
+        "kicker": "Anthropic Rattle",
+        "show": {
+          "kind": "code",
+          "file": "vec.rt",
+          "lines": [
+            "pub fn at(&self, index: usize)",
+            "requires { index < length }"
+          ],
+          "highlight": 2
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "testing",
+        "AI",
+        "code",
+        "Rattle"
+      ]
+    },
+    {
+      "say": "Instead of just hoping AI code works, Rattle functions state what they require and what they promise.",
+      "card": {
+        "kind": "code",
+        "file": "src/vec.rt",
+        "lines": [
+          "pub fn at(&self, index: usize)",
+          "  requires { index < length }",
+          "  ensures { valid_result }",
+          "{"
+        ],
+        "highlight": 2,
+        "badge": "requires & ensures"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Rattle",
+        "require"
+      ],
+      "chapter": "HOW IT WORKS"
+    },
+    {
+      "say": "The compiler actually checks mathematical proofs of those promises, all the way down to machine code bytes.",
+      "card": {
+        "kind": "flow",
+        "title": "End-to-end verification",
+        "nodes": [
+          {
+            "icon": "code",
+            "label": "source code"
+          },
+          {
+            "icon": "shield-ok",
+            "label": "proof check"
+          },
+          {
+            "icon": "terminal",
+            "label": "machine bytes"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "compiler",
+        "proofs"
+      ],
+      "chapter": "THE PROOF"
+    },
+    {
+      "say": "Before you use it, check the README: it's an unmaintained research preview, not security audited or for production.",
+      "card": {
+        "kind": "verdict",
+        "title": "The catch from the README",
+        "items": [
+          {
+            "text": "Research preview",
+            "ok": true
+          },
+          {
+            "text": "Not maintained",
+            "ok": false
+          },
+          {
+            "text": "Not security audited",
+            "ok": false
+          },
+          {
+            "text": "Not for production",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "shrug",
+      "keys": [
+        "unmaintained",
+        "production"
+      ],
+      "chapter": "THE CATCH"
+    },
+    {
+      "say": "It's a peek at how we'll verify AI code in the future. Would you let AI write proofs for you?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Would you trust AI to write proofs?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "verify",
+        "proofs"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Anthropic released Rattle to prove AI code works.\nHow contract verification works down to machine code, plus the warnings from its README.\nWould you trust AI to write proofs for you? Tell me below 👇\n#aicoding #anthropic #rattle #softwareengineering",
+    "instagram": "Anthropic released Rattle to prove AI code works.\nHow contract verification works down to machine code, plus the warnings from its README.\nWould you trust AI to write proofs for you? Tell me below 👇\n#aicoding #anthropic #rattle #softwareengineering",
+    "x": "Anthropic released Rattle to prove AI code works.\nHow contract verification works down to machine code, and why it matters when AI writes our code:\n#aicoding #rattle"
+  }
+}

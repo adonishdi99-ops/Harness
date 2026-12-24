@@ -1,0 +1,261 @@
+{
+  "id": "vid_0116",
+  "briefId": "anthropic-rattle-language",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-24T13:29:33.573Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "anthropic-rattle-language",
+    "title": "Anthropic made a language that proves AI code works",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://github.com/anthropics/rattle",
+      "title": "Anthropic made a language that proves AI code works",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/anthropics/rattle",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 10,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 29 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51594765036",
+  "length": "short",
+  "hook": {
+    "options": [
+      "Anthropic released Rattle, a new programming language designed for a world where AI writes our code.",
+      "You spent all morning testing AI code. Anthropic built Rattle to let compilers check mathematical proofs instead.",
+      "Unverified AI code risks breaking at the machine level. Anthropic built Rattle to mathematically verify programs end to end."
+    ],
+    "picked": 1,
+    "why": "It quickly frames a relatable problem, sounds friendly, and shows a concrete chat example that matches the script",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Anthropic built Rattle to let compilers check mathematical proofs instead",
+        "verdict": "supported",
+        "why": "The README states Rattle enables end‑to‑end verification and the compiler checks proofs of contracts over MIR, confirming it checks mathematical proofs."
+      },
+      {
+        "claim": "Rattle is a Rust‑like, dependently‑typed language",
+        "verdict": "supported",
+        "why": "The repository description and README call Rattle a \"Rust‑like, dependently‑typed language\"."
+      },
+      {
+        "claim": "Rattle functions state what they require and what they promise",
+        "verdict": "supported",
+        "why": "The README explains functions are annotated with `requires` and `ensures` contracts."
+      },
+      {
+        "claim": "The compiler actually checks mathematical proofs of those promises, all the way down to machine code bytes",
+        "verdict": "supported",
+        "why": "The README describes the compiler lowering MIR to x86 binaries via verified backends, each proving preservation of the original semantics, i.e., checking proofs down to machine bytes."
+      },
+      {
+        "claim": "Rattle is an unmaintained research preview",
+        "verdict": "supported",
+        "why": "The README’s warning banner labels Rattle as a \"Research preview\" and notes it is not maintained."
+      },
+      {
+        "claim": "Rattle is not security audited",
+        "verdict": "supported",
+        "why": "The README warning explicitly says \"Rattle is not security audited\"."
+      },
+      {
+        "claim": "Rattle is not for production",
+        "verdict": "supported",
+        "why": "The README warns it should not be used for deployment or verification of untrusted code, i.e., not for production."
+      },
+      {
+        "claim": "Rattle functions can have a `requires { index < length }` clause",
+        "verdict": "supported",
+        "why": "The source code example in the README shows a function with a `requires` clause checking the index bounds."
+      },
+      {
+        "claim": "Rattle supports both `requires` and `ensures` annotations on functions",
+        "verdict": "supported",
+        "why": "The README and examples demonstrate functions annotated with both `requires` and `ensures`."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.57,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 3
+    },
+    "issues": [
+      "Clarity could be tighter: briefly define what “requires” and “ensures” mean for absolute beginners"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "sand",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 30.13,
+    "transcriptMatch": 1,
+    "transcript": "You spent all morning testing AI code? Anthropic built Rattle to let compilers check mathematical proofs instead. Instead of just hoping AI code works, Rattle functions state what they require and what they promise. The compiler actually checks mathematical proofs of those promises, all the way down to machine code bytes. Before you use it, check the readme. It's an unmaintained research preview, not security audited or for production. It's a peek at how we'll verify AI code in the future. Would you let AI write proofs for you?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0116/video.mp4",
+    "runs/vid_0116/preview.mp4",
+    "runs/vid_0116/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_60ce9a782233218823914dff",
+    "wa_fef4826c9be7ed12711f68f0"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "vid_0119",
+  "briefId": "keyform-animate-logo",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-25T09:01:13.301Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "keyform-animate-logo",
+    "title": "Turn a flat logo into an animation",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/adonishdi99-ops/keyform",
+      "title": "Turn a flat logo into an animation",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/adonishdi99-ops/keyform",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 12,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1200)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 20 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 38.55s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51759385644",
+  "editOf": {
+    "runId": "vid_0118",
+    "note": "Replace the whole script with exactly this. Copy every word, card, key, chapter and post as written; do not rephrase, add or drop anything. Keep keyword and topic as they are.\n{\"beats\": [{\"say\": \"Your flat logo hasn't moved since the day you made it. Let's fix that.\", \"card\": {\"kind\": \"hook\", \"title\": \"Make your logo move\", \"show\": {\"kind\": \"browser\", \"url\": \"adonishdi99-ops.github.io/keyform\", \"title\": \"Keyform\", \"lines\": [\"Import flat logo\", \"Export Lottie animation\"]}}, \"kobi\": \"auto\", \"keys\": [\"flat\", \"logo\", \"fix\"]}, {\"say\": \"Keyform pulls it apart, moves each piece, and gives you a Lottie file: an animation your site or app can play.\", \"card\": {\"kind\": \"flow\", \"title\": \"What Keyform does\", \"nodes\": [{\"icon\": \"file\", \"label\": \"Flat logo\"}, {\"icon\": \"package\", \"label\": \"Split parts\"}, {\"icon\": \"check\", \"label\": \"Lottie file\"}]}, \"kobi\": \"auto\", \"keys\": [\"apart\", \"Lottie\"], \"chapter\": \"what it does\"}, {\"say\": \"Nothing to install. Open it in your browser, import the logo, press Animate everything, fix the timing, and export.\", \"card\": {\"kind\": \"steps\", \"title\": \"In your browser\", \"items\": [\"Import your logo\", \"Press Animate everything\", \"Fix the timing\", \"Export the Lottie file\"]}, \"kobi\": \"auto\", \"keys\": [\"browser\", \"export\"], \"chapter\": \"browser way\"}, {\"say\": \"Rather ask an AI? Claude Code, Codex and Cursor can all use it. So can any AI app with MCP, a plug for outside tools.\", \"card\": {\"kind\": \"settings\", \"title\": \"Works with\", \"rows\": [{\"label\": \"Claude Code\", \"on\": true}, {\"label\": \"Codex\", \"on\": true}, {\"label\": \"Cursor\", \"on\": true}, {\"label\": \"Any other app with MCP\", \"on\": true}]}, \"kobi\": \"auto\", \"keys\": [\"Codex\", \"Cursor\", \"MCP\"], \"chapter\": \"any AI\"}, {\"say\": \"This adds it to Claude Code, the AI that codes in your terminal. Then say, animate my logo. It checks its own frames.\", \"card\": {\"kind\": \"terminal\", \"lines\": [\"$ claude mcp add keyform --\", \"    npx -y @keyform/mcp\"]}, \"kobi\": \"auto\", \"keys\": [\"animate\", \"checks\"], \"chapter\": \"any AI\"}, {\"say\": \"It's early, though. It splits logos and drawings, not photos, and there's no text yet.\", \"card\": {\"kind\": \"verdict\", \"title\": \"What to know\", \"items\": [{\"text\": \"Splits logos and drawings\", \"ok\": true}, {\"text\": \"Splits photos\", \"ok\": false}, {\"text\": \"Text layers\", \"ok\": false}]}, \"kobi\": \"auto\", \"keys\": [\"early\", \"photos\", \"text\"], \"then\": {\"stamp\": \"EARLY DAYS\"}}, {\"say\": \"It's free and open source. Which logo are you animating first?\", \"card\": {\"kind\": \"cta\", \"action\": \"comment\", \"text\": \"Which logo are you animating first?\"}, \"kobi\": \"auto\", \"keys\": [\"free\", \"logo\"]}], \"posts\": {\"tiktok\": \"Turn a flat logo into a Lottie animation for your app.\\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\\nWhich logo are you animating first?\\n#claudecode #cursor #webdev #uidesign #opensource\", \"instagram\": \"Turn a flat logo into a Lottie animation for your site.\\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\\nWhich logo are you animating first?\\n#claudecode #cursor #webdev #uidesign #opensource\", \"x\": \"Turn a flat logo into a Lottie animation for your site.\\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\\nWhich logo are you animating first?\"}}",
+    "voiceReused": false
+  },
+  "length": "short",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude mcp add keyform --",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Keyform is free and open‑source (MIT license)",
+        "verdict": "supported",
+        "why": "The GitHub repo lists the MIT license, confirming it is free and open‑source."
+      },
+      {
+        "claim": "Keyform can take a flat PNG, JPG or SVG logo and split it into parts",
+        "verdict": "supported",
+        "why": "The README states it \"starts from a PNG, JPG or SVG logo\" and \"splits it into parts\"."
+      },
+      {
+        "claim": "Keyform can export a production‑ready Lottie file",
+        "verdict": "supported",
+        "why": "The README describes that after animation you can \"download the Lottie file\" and that it produces a \"production‑ready file\"."
+      },
+      {
+        "claim": "The browser playground requires no installation",
+        "verdict": "supported",
+        "why": "The README calls it a \"free, MIT licensed, no account\" browser playground that runs in the browser."
+      },
+      {
+        "claim": "In the browser you can import a logo, press “Animate everything”, fix the timing on the timeline, and export the Lottie file",
+        "verdict": "supported",
+        "why": "The step‑by‑step guide in the README lists exactly those actions."
+      },
+      {
+        "claim": "Keyform works with Claude Code, Codex, Cursor, and any other app that supports MCP",
+        "verdict": "supported",
+        "why": "The README lists Claude Code, Codex, Cursor and says \"any app that supports MCP\" works."
+      },
+      {
+        "claim": "Running `claude mcp add keyform -- npx -y @keyform/mcp` adds Keyform to Claude Code",
+        "verdict": "supported",
+        "why": "The README provides this exact command for Claude Code integration."
+      },
+      {
+        "claim": "Keyform splits logos and illustrations but does not split photos (photos stay whole)",
+        "verdict": "supported",
+        "why": "The docs state \"Logos and illustrations are split into parts; photos stay whole\"."
+      },
+      {
+        "claim": "Text layers are not yet supported and are planned for the future",
+        "verdict": "supported",
+        "why": "The \"What’s next\" section lists \"Planned: text layers\"."
+      },
+      {
+        "claim": "Keyform pulls the logo apart, moves each piece, and produces a Lottie file that can be played on a website or app",
+        "verdict": "supported",
+        "why": "The overall description in the README matches this workflow."
+      },
+      {
+        "claim": "The UI includes an “Animate everything” button",
+        "verdict": "supported",
+        "why": "The README mentions a button labeled *Animate everything* in the playground."
+      },
+      {
+        "claim": "You can adjust timing on a timeline in the playground",
+        "verdict": "supported",
+        "why": "The README describes a timeline where each bar (layer) can be dragged to change start times."
+      },
+      {
+        "claim": "You can export the Lottie file from the playground",
+        "verdict": "supported",
+        "why": "The README’s final step is to \"download the Lottie file\" after editing."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 128 spoken words (allowed 75–125)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "The hook card shows a browser window with static text lines; a 'demo' or 'flow' card showing the logo splitting into parts would better visualize the core value proposition immediately.",
+      "The 'settings' card for AI compatibility is a bit abstract; a 'code' or 'terminal' card showing the MCP config snippet might be more actionable for developers than a list of toggles."
+    ],
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 38.55,
+    "transcriptMatch": 1,
+    "transcript": "Your flat logo hasn't moved since the day you made it. Let's fix that. Keyform pulls it apart, moves each piece, and gives you a Lottie file your site or app can play. Nothing to install. Open your browser, import your logo, press animate everything, fix the timing, and export. Rather use AI? Claude Code, Codex, and Cursor work with it. So does any app supporting MCP. Run this command to add Keyform to Claude Code. Then say, animate my logo. It checks its own work. It's early though, it splits logos and drawings, not photos, and text layers are still planned. It's free and open source. Which logo are you animating first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0119/video.mp4",
+    "runs/vid_0119/preview.mp4",
+    "runs/vid_0119/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_33e50b9feb63d73280a0cfa4",
+    "wa_c4d1f73d3d2ecb4083cc8716"
+  ]
+}

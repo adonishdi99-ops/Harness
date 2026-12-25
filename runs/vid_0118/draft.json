@@ -1,0 +1,170 @@
+{
+  "topic": "Turn a flat logo into a Lottie animation",
+  "keyword": "flat logo",
+  "beats": [
+    {
+      "say": "Your flat logo hasn't moved since the day you made it. Let's fix that.",
+      "card": {
+        "kind": "hook",
+        "title": "Make your logo move",
+        "show": {
+          "kind": "browser",
+          "url": "adonishdi99-ops.github.io/keyform",
+          "title": "Keyform",
+          "lines": [
+            "Import flat logo",
+            "Export Lottie animation"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "flat",
+        "logo",
+        "fix"
+      ]
+    },
+    {
+      "say": "Keyform pulls it apart, moves each piece, and gives you a Lottie file: an animation your site or app can play.",
+      "card": {
+        "kind": "flow",
+        "title": "What Keyform does",
+        "nodes": [
+          {
+            "icon": "file",
+            "label": "Flat logo"
+          },
+          {
+            "icon": "package",
+            "label": "Split parts"
+          },
+          {
+            "icon": "check",
+            "label": "Lottie file"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "apart",
+        "Lottie"
+      ],
+      "chapter": "what it does"
+    },
+    {
+      "say": "Nothing to install. Open it in your browser, import the logo, press Animate everything, fix the timing, and export.",
+      "card": {
+        "kind": "steps",
+        "title": "In your browser",
+        "items": [
+          "Import your logo",
+          "Press Animate everything",
+          "Fix the timing",
+          "Export the Lottie file"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "browser",
+        "export"
+      ],
+      "chapter": "browser way"
+    },
+    {
+      "say": "Rather ask an AI? It works with Claude Code, Codex, Cursor, and anything with MCP, the plug that connects AI to tools.",
+      "card": {
+        "kind": "settings",
+        "title": "Works with",
+        "rows": [
+          {
+            "label": "Claude Code",
+            "on": true
+          },
+          {
+            "label": "Codex",
+            "on": true
+          },
+          {
+            "label": "Cursor",
+            "on": true
+          },
+          {
+            "label": "Any other app with MCP",
+            "on": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Codex",
+        "Cursor",
+        "MCP"
+      ],
+      "chapter": "any AI"
+    },
+    {
+      "say": "This adds it to Claude Code. Then say, animate my logo. It renders frames and checks its own work.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude mcp add keyform --",
+          "    npx -y @keyform/mcp"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "animate",
+        "checks"
+      ],
+      "chapter": "any AI"
+    },
+    {
+      "say": "It's early, though. It splits logos and drawings, not photos, and you can't add text yet.",
+      "card": {
+        "kind": "verdict",
+        "title": "What to know",
+        "items": [
+          {
+            "text": "Splits logos and drawings",
+            "ok": true
+          },
+          {
+            "text": "Splits photos",
+            "ok": false
+          },
+          {
+            "text": "Text layers",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "early",
+        "photos",
+        "text"
+      ],
+      "then": {
+        "stamp": "EARLY DAYS"
+      }
+    },
+    {
+      "say": "It's free and open source. Which logo are you waking up first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which logo are you waking up first?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "free",
+        "first"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Turn a flat logo into a Lottie animation for your app.\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\nWhich logo are you animating first?\n#claudecode #cursor #webdev #uidesign #opensource",
+    "instagram": "Turn a flat logo into a Lottie animation for your site.\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\nWhich logo are you animating first?\n#claudecode #cursor #webdev #uidesign #opensource",
+    "x": "Turn a flat logo into a Lottie animation for your site.\nUse it in your browser, or from Claude Code, Codex, Cursor and other AI tools with MCP. Built by the dev behind this channel.\nWhich logo are you animating first?"
+  }
+}

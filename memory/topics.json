@@ -1031,9 +1031,15 @@
       "at": "2026-12-24T13:29:33.573Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "keyform-animate-logo",
+      "title": "Turn a flat logo into an animation",
+      "kind": "evergreen",
+      "runId": "vid_0117",
+      "at": "2026-12-25T08:43:10.908Z",
+      "status": "awaiting-review",
+      "pillar": "free-tools"
     }
-  ],
-  "next": [
-    "keyform-animate-logo"
   ]
 }

@@ -1,0 +1,275 @@
+{
+  "id": "vid_0117",
+  "briefId": "keyform-animate-logo",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-25T08:43:10.908Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "keyform-animate-logo",
+    "title": "Turn a flat logo into an animation",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/adonishdi99-ops/keyform",
+      "title": "Turn a flat logo into an animation",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/adonishdi99-ops/keyform",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 8,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 28 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51757065490",
+  "length": "short",
+  "hook": {
+    "options": [
+      "If you have a flat logo and need a smooth Lottie animation for your site, check out Keyform.",
+      "You needed a quick Lottie animation for your site. Instead of keyframing it by hand, hand your flat logo to Keyform.",
+      "Animating a flat logo usually means fighting complex video editors. Keyform splits your graphic into moving parts and exports clean Lottie files.",
+      "Static graphics do not need manual keyframes to animate. Keyform takes a flat logo, breaks it into parts, and generates Lottie code."
+    ],
+    "picked": 0,
+    "why": "It quickly promises exactly what the script delivers in a friendly, specific hook.",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "claude mcp add keyform --",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"claude\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Keyform can create smooth Lottie animations from a flat logo",
+        "verdict": "supported",
+        "why": "README describes Keyform as making Lottie animations from a flat PNG, JPG or SVG logo"
+      },
+      {
+        "claim": "Keyform can be used in the browser with zero install",
+        "verdict": "supported",
+        "why": "README’s \"Try it in your browser\" section says it runs in the browser without installing anything"
+      },
+      {
+        "claim": "In the browser you can drop an SVG or image (PNG/JPG) into Keyform",
+        "verdict": "supported",
+        "why": "Docs state you can import a picture or SVG at the top of the playground"
+      },
+      {
+        "claim": "In the browser you can press \"Animate everything\"",
+        "verdict": "supported",
+        "why": "Playground UI includes an \"Animate everything\" button as described in the README"
+      },
+      {
+        "claim": "In the browser you can adjust timing on the timeline",
+        "verdict": "supported",
+        "why": "README explains you can \"Fix the timing on the timeline\" after adding motions"
+      },
+      {
+        "claim": "In the browser you can export a Lottie file",
+        "verdict": "supported",
+        "why": "Export step is listed in the browser workflow and the README mentions downloading the Lottie file"
+      },
+      {
+        "claim": "The command `claude mcp add keyform -- npx -y @keyform/mcp` connects Keyform as an MCP server for Claude Code",
+        "verdict": "supported",
+        "why": "The README provides exactly this command as the example for Claude Code integration"
+      },
+      {
+        "claim": "Keyform’s AI agent renders frames and checks its own work",
+        "verdict": "supported",
+        "why": "Source says \"The AI renders frames, looks at them and fixes what's wrong\""
+      },
+      {
+        "claim": "Logos and drawings are split into moving parts",
+        "verdict": "supported",
+        "why": "Docs state that logos and illustrations are split into parts that move on their own"
+      },
+      {
+        "claim": "Photos stay whole (are not split)",
+        "verdict": "supported",
+        "why": "Docs note that \"photos stay whole\" while logos/illustrations are split"
+      },
+      {
+        "claim": "Text layers are still planned (not yet supported)",
+        "verdict": "supported",
+        "why": "Roadmap section lists \"text layers\" as a planned feature"
+      },
+      {
+        "claim": "Keyform is free and open source (MIT license)",
+        "verdict": "supported",
+        "why": "GitHub repo shows MIT license and describes the project as free"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4,
+    "scores": {
+      "hook": 3,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 3,
+      "visuals": 4,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "Hook could be more attention‑grabbing (e.g., a question or striking fact)",
+      "Explain “MCP server” briefly for beginners"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "slate",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 34.93,
+    "transcriptMatch": 1,
+    "transcript": "If you have a flat logo and need a smooth Lottie animation for your site, check out Keyform. You can use it in your browser with zero install. Drop in your SVG or image, press animate everything, tweak the timing, and export a Lottie file. Or connect it to Claude Code as an MCP server. Just tell it to animate your logo file. The agent renders frames and checks its own work. Logos and drawings split into moving parts, though photos stay whole and text layers are still planned. It is free and open source. What logo will you turn into an animation first?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0117/video.mp4",
+    "runs/vid_0117/preview.mp4",
+    "runs/vid_0117/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_87e5a9a4601630576e2f364c",
+    "wa_1a973a730d31a3d205c2451f"
+  ]
+}

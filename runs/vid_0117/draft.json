@@ -1,0 +1,114 @@
+{
+  "topic": "Turn a flat logo into a Lottie animation",
+  "keyword": "flat logo",
+  "beats": [
+    {
+      "say": "If you have a flat logo and need a smooth Lottie animation for your site, check out Keyform.",
+      "card": {
+        "kind": "hook",
+        "title": "Animate a flat logo",
+        "show": {
+          "kind": "browser",
+          "url": "adonishdi99-ops.github.io/keyform",
+          "title": "Keyform",
+          "lines": [
+            "Import flat logo",
+            "Export Lottie animation"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "flat",
+        "logo"
+      ]
+    },
+    {
+      "say": "You can use it in your browser with zero install. Drop in your SVG or image, press animate everything, tweak the timing, and export a Lottie file.",
+      "card": {
+        "kind": "steps",
+        "title": "Browser workflow",
+        "items": [
+          "Import SVG or image",
+          "Press Animate everything",
+          "Adjust timeline timing",
+          "Export Lottie file"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "browser",
+        "Lottie",
+        "file"
+      ],
+      "chapter": "BROWSER WAY"
+    },
+    {
+      "say": "Or connect it to Claude Code as an MCP server. Just tell it to animate your logo file.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude mcp add keyform --",
+          "    npx -y @keyform/mcp"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Claude",
+        "Code",
+        "MCP",
+        "server"
+      ],
+      "chapter": "WITH CLAUDE"
+    },
+    {
+      "say": "The agent renders frames and checks its own work. Logos and drawings split into moving parts, though photos stay whole and text layers are still planned.",
+      "card": {
+        "kind": "verdict",
+        "title": "What to know",
+        "items": [
+          {
+            "text": "Renders and checks frames",
+            "ok": true
+          },
+          {
+            "text": "Logos split into parts",
+            "ok": true
+          },
+          {
+            "text": "Photos stay whole",
+            "ok": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "renders",
+        "frames",
+        "moving",
+        "parts"
+      ],
+      "then": {
+        "stamp": "EARLY DAYS"
+      }
+    },
+    {
+      "say": "It is free and open source. What logo will you turn into an animation first?",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What logo are you animating?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "free",
+        "animation"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Turn a flat logo into a Lottie animation for your app.\nAnimate SVG, PNG or JPG files in your browser or with Claude Code. Built by the dev behind this channel.\nWhat logo are you animating first?\n#claudecode #webdev #uidesign #opensource #devtools",
+    "instagram": "Turn a flat logo into a Lottie animation for your site.\nAnimate SVG, PNG or JPG files in your browser or with Claude Code. Built by the dev behind this channel.\nWhat logo are you animating first?\n#claudecode #webdev #uidesign #opensource #devtools",
+    "x": "Turn a flat logo into a Lottie animation for your site.\nAnimate SVG, PNG or JPG files in your browser or with Claude Code. Built by the dev behind this channel.\nWhat logo are you animating first?"
+  }
+}

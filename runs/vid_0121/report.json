@@ -1,0 +1,314 @@
+{
+  "id": "vid_0121",
+  "briefId": "auth-yourself",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-25T13:29:17.535Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "auth-yourself",
+    "title": "Don't build login from scratch",
+    "kind": "evergreen",
+    "pillar": "ship-safe",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "title": "Don't build login from scratch",
+      "site": "cheatsheetseries.owasp.org"
+    },
+    "sources": [
+      {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "site": "cheatsheetseries.owasp.org"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 20,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 19 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 2.3025s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 8 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51792376452",
+  "length": "short",
+  "hook": {
+    "options": [
+      "Thinking about building your own login system from scratch? Here is why rolling your own password handling is a trap.",
+      "You just added custom login to your app. It looks easy until you realize what you actually have to handle.",
+      "Custom password checks create silent denial of service risks. Simple hash comparison also exposes your app to timing attacks.",
+      "A basic password hash check isn't enough security. Most developers miss the hidden flaws in string comparison."
+    ],
+    "picked": 3,
+    "why": "Shows a clear failure in the card and a concise, truthful hook that matches the script.",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Direct string comparisons open you up to timing attacks",
+        "verdict": "supported",
+        "why": "The OWASP Authentication Cheat Sheet advises using constant‑time comparison functions to protect against timing attacks, confirming that direct string compares are vulnerable."
+      },
+      {
+        "claim": "Dynamic languages can also trigger type confusion bugs with magic hashes",
+        "verdict": "supported",
+        "why": "The cheat sheet lists type‑confusion attacks such as PHP magic hashes and recommends safe comparison functions, confirming the claim."
+      },
+      {
+        "claim": "Massive inputs can cause denial of service",
+        "verdict": "supported",
+        "why": "The source states comparison functions should have a maximum input length to protect against denial‑of‑service attacks from very long inputs."
+      },
+      {
+        "claim": "Use constant time functions like password_verify to compare passwords",
+        "verdict": "supported",
+        "why": "The cheat sheet cites password_verify() as an example of a secure, constant‑time password comparison function."
+      },
+      {
+        "claim": "Offload authentication using standard protocols like OAuth2",
+        "verdict": "supported",
+        "why": "OAuth2 is listed among authentication protocols that require no password in the OWASP cheat sheet."
+      },
+      {
+        "claim": "Offload authentication using Passkeys",
+        "verdict": "supported",
+        "why": "Passkey Security is included in the cheat sheet’s list of authentication mechanisms that avoid password handling."
+      },
+      {
+        "claim": "Custom login logic creates subtle security flaws",
+        "verdict": "supported",
+        "why": "The cheat sheet enumerates several flaws (timing attacks, type confusion, DoS) that arise from custom password handling, supporting the claim."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.14,
+    "scores": {
+      "hook": 4,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 3
+    },
+    "issues": [
+      "Add a brief definition of \"timing attacks\" and \"magic hashes\" so beginners can follow easily",
+      "Include a concrete list of recommended authentication providers (e.g., Auth0, Firebase Auth, Okta) to make the \"save\" more actionable",
+      "Hook could mention a concrete consequence (e.g., leaked passwords) to increase urgency"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 37.95,
+    "transcriptMatch": 0.99,
+    "transcript": "Writing your own login logic feels simple until you realize direct password checking creates subtle security flaws. Direct string comparisons open you up to timing attacks, where a hacker measures how long a check takes to guess characters. Dynamic languages can also trigger type confusion bugs with magic hashes or fall over from massive inputs that cause denial of service. Instead of rolling custom hash logic, use constant-time functions like password verify or offload auth using standard protocols like OAuth 2 or pass keys. Save this before writing custom login code. Which authentication provider do you use for new projects?"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0121/video.mp4",
+    "runs/vid_0121/preview.mp4",
+    "runs/vid_0121/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_174caf423de58c37fd6a4947",
+    "wa_9dc6004071e64d9840448604"
+  ]
+}

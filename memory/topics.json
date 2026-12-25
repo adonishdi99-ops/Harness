@@ -1058,6 +1058,24 @@
       "at": "2026-12-25T09:01:13.301Z",
       "status": "awaiting-review",
       "pillar": "free-tools"
+    },
+    {
+      "id": "imozuru-research-skill",
+      "title": "Imozuru: Claude skill for deep research",
+      "kind": "evergreen",
+      "runId": "vid_0120",
+      "at": "2026-12-25T13:29:17.535Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
+    },
+    {
+      "id": "auth-yourself",
+      "title": "Don't build login from scratch",
+      "kind": "evergreen",
+      "runId": "vid_0121",
+      "at": "2026-12-25T13:29:17.535Z",
+      "status": "awaiting-review",
+      "pillar": "ship-safe"
     }
   ]
 }

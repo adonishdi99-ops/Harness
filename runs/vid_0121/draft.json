@@ -1,0 +1,105 @@
+{
+  "topic": "Don't build login from scratch",
+  "keyword": "login",
+  "beats": [
+    {
+      "say": "Writing your own login logic feels simple until you realize direct password checking creates subtle security flaws.",
+      "card": {
+        "kind": "hook",
+        "title": "Don't build custom login",
+        "kicker": "Security risk",
+        "show": {
+          "kind": "code",
+          "file": "auth.js",
+          "lines": [
+            "if (user.hash === input.hash) {",
+            "  return true;",
+            "}"
+          ],
+          "highlight": 1
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "login",
+        "logic"
+      ]
+    },
+    {
+      "say": "Direct string comparisons open you up to timing attacks, where a hacker measures how long a check takes to guess characters.",
+      "card": {
+        "kind": "concept",
+        "icon": "clock",
+        "word": "TIMING ATTACKS",
+        "sub": "Leaking info through check speed",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "timing",
+        "attacks"
+      ],
+      "chapter": "THE RISKS",
+      "then": {
+        "stamp": "LEAKS SPEED"
+      }
+    },
+    {
+      "say": "Dynamic languages can also trigger type confusion bugs with magic hashes, or fall over from massive inputs that cause denial of service.",
+      "card": {
+        "kind": "checklist",
+        "title": "Custom Login Flaws",
+        "items": [
+          "Timing attack speed leaks",
+          "Type confusion magic hashes",
+          "Long input DoS payloads"
+        ]
+      },
+      "kobi": "shocked",
+      "keys": [
+        "type",
+        "confusion"
+      ]
+    },
+    {
+      "say": "Instead of rolling custom hash logic, use constant time functions like password verify, or offload auth using standard protocols like OAuth2 or Passkeys.",
+      "card": {
+        "kind": "compare",
+        "bad": "Direct string compare",
+        "good": "Constant-time verify or OAuth2",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "constant",
+        "time"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "chips": [
+          "OAuth2",
+          "Passkeys"
+        ]
+      }
+    },
+    {
+      "say": "Save this before writing custom login code. Which authentication provider do you use for new projects?",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this before writing auth code."
+      },
+      "kobi": "auto",
+      "keys": [
+        "login",
+        "code"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Don't build custom login logic from scratch\nLearn why rolling password hash checks leads to timing attacks and type confusion bugs. Save this before your next build.\n#webdev #codingtips #websecurity #authentication",
+    "instagram": "Don't build custom login logic from scratch\nWhy custom password hashing exposes your app to timing attacks and hash bugs. Save this before your next build.\n#webdev #softwareengineering #websecurity #authentication",
+    "x": "Don't build custom login logic from scratch\nCustom password checks easily introduce timing attacks and type confusion bugs."
+  }
+}

@@ -4,6 +4,7 @@
  * (Policy checks H4–H12 still run before this, in validate_scene.)
  */
 import React from "react";
+import { PurpleWebsite, sampleSeconds, type SampleProps } from "./samples/PurpleWebsite.tsx";
 import { Composition, Still } from "remotion";
 import { Pfp } from "./Pfp.tsx";
 import example from "../../fixtures/good.scene.json";
@@ -52,6 +53,16 @@ export const Root: React.FC = () => (
     durationInFrames={Math.ceil(explainerSeconds(explainerFixture as unknown as ExplainerScene) * FPS)}
     defaultProps={explainerFixture as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(explainerSeconds(props as unknown as ExplainerScene) * FPS) })}
+  />
+  {/* Hand-built sample of the new style (26 Dec); not used by the harness */}
+  <Composition
+    id="PurpleWebsite"
+    component={PurpleWebsite as unknown as React.FC<Record<string, unknown>>}
+    fps={FPS}
+    width={WIDTH}
+    height={HEIGHT}
+    durationInFrames={900}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(sampleSeconds(props as unknown as SampleProps) * FPS) })}
   />
   <Composition
     id="OutroClip"

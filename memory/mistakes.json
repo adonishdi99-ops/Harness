@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 744,
-    "last": "E1: beats.1.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\""
+    "count": 756,
+    "last": "E1: beats.1.then.stamp: Too big: expected string to have <=16 characters"
   },
   "json": {
     "count": 16,

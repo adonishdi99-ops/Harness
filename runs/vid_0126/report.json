@@ -1,0 +1,357 @@
+{
+  "id": "vid_0126",
+  "briefId": "owlr-watch-agent-edits",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-26T14:59:01.344Z",
+  "status": "failed",
+  "topic": {
+    "id": "owlr-watch-agent-edits",
+    "title": "Watch Claude Code edit your files live",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://github.com/JJordan0C/owlr-ai",
+      "title": "Watch Claude Code edit your files live",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/JJordan0C/owlr-ai",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 1,
+  "llmCalls": 22,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 11 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer cut off at max_tokens (1800), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~9756 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~9756 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "skipped: busy or rate-limited a moment ago"
+    }
+  ],
+  "actionsRunId": "51964545401",
+  "length": "short",
+  "hook": {
+    "options": [
+      "You ask Claude Code to build a feature, and it edits twenty files while you watch in terror.",
+      "You asked Claude Code for a simple fix, and now your git diff spans forty files."
+    ],
+    "picked": 1,
+    "why": "It stays factual, specific, quickly shows the diff problem, and sounds like a peer sharing a surprise",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "code --install-extension owlr",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"code\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "Owlr is a free VS Code extension",
+        "verdict": "supported",
+        "why": "The source lists the license as MIT, which permits free use, and the draft's 'free' tag is consistent with this."
+      },
+      {
+        "claim": "Owlr replays every edit Claude makes",
+        "verdict": "supported",
+        "why": "The source states: 'its edits are typed out live behind a cursor' and 'Edits are replayed as they happen'."
+      },
+      {
+        "claim": "Owlr shows a map of your project",
+        "verdict": "supported",
+        "why": "The source describes a 'Project Map' that builds a view of the repository including components, pages, and routes."
+      },
+      {
+        "claim": "Set follow to auto, and each file the agent reads opens in your editor",
+        "verdict": "supported",
+        "why": "The source states: 'Set Follow to Auto and each file the agent reads or edits opens in your IDE.'"
+      },
+      {
+        "claim": "Files open with a live cursor tagged with its name",
+        "verdict": "supported",
+        "why": "The source states: 'Edits are replayed as they happen, with a cursor tagged with the agent's name'."
+      },
+      {
+        "claim": "Every prompt becomes a group in your AI changes",
+        "verdict": "supported",
+        "why": "The source states: 'Every prompt becomes one group in Last AI Changes'."
+      },
+      {
+        "claim": "Groups are linked to a diff showing additions, changes and removals",
+        "verdict": "supported",
+        "why": "The source states groups are 'linked to the commit that contains it' and allows seeing 'additions in green, changes in yellow and removals in red'."
+      },
+      {
+        "claim": "It runs agent shell commands in a visible terminal tab",
+        "verdict": "supported",
+        "why": "The source states: 'owlr run executes the agent's shell commands in a visible terminal tab'."
+      },
+      {
+        "claim": "It returns the exit code",
+        "verdict": "supported",
+        "why": "The source states: 'and returns the exit code to the agent'."
+      },
+      {
+        "claim": "To install it, run 'code --install-extension owlr'",
+        "verdict": "contradicted",
+        "why": "The source specifies the extension ID as 'JJordan0C.owlr' (e.g., 'code --install-extension JJordan0C.owlr'). The draft uses 'owlr', which is not the correct identifier for the VS Code marketplace installation command."
+      },
+      {
+        "claim": "Pick install and set up agents when it asks",
+        "verdict": "supported",
+        "why": "The source states: 'choose Install & Set Up Agents when the extension asks'."
+      }
+    ],
+    "problems": [
+      "WRONG: \"To install it, run 'code --install-extension owlr'\" (The source specifies the extension ID as 'JJordan0C.owlr' (e.g., 'code --install-extension JJordan0C.owlr'). The draft uses 'owlr', which is not the correct identifier for the VS Code marketplace installation command.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "failure": "fact-check after rewrite: WRONG: \"To install it, run 'code --install-extension owlr'\" (The source specifies the extension ID as 'JJordan0C.owlr' (e.g., 'code --install-extension JJordan0C.owlr'). The draft uses 'owlr', which is not the correct identifier for the VS Code marketplace installation command.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_fa19e5376c60e538f14d2bd7"
+  ]
+}

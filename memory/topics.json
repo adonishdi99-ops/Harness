@@ -1112,6 +1112,24 @@
       "at": "2026-12-26T13:29:13.192Z",
       "status": "awaiting-review",
       "pillar": "skills-plugins"
+    },
+    {
+      "id": "owlr-watch-agent-edits",
+      "title": "Watch Claude Code edit your files live",
+      "kind": "evergreen",
+      "runId": "vid_0126",
+      "at": "2026-12-26T14:59:01.344Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "read-the-diff",
+      "title": "Read what your AI changed",
+      "kind": "evergreen",
+      "runId": "vid_0127",
+      "at": "2026-12-26T14:59:01.344Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
     }
   ]
 }

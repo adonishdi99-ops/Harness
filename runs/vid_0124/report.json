@@ -1,0 +1,245 @@
+{
+  "id": "vid_0124",
+  "briefId": "blender-for-ai-agents",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-26T13:29:13.192Z",
+  "status": "failed",
+  "topic": {
+    "id": "blender-for-ai-agents",
+    "title": "Let your AI agent build 3D",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/anomalyco/baku",
+      "title": "Let your AI agent build 3D",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/anomalyco/baku",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/wrong-nebula/sculta",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 15,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~7114 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6599 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~7201 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6709 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~7210 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6719 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    }
+  ],
+  "actionsRunId": "51954402323",
+  "length": "long",
+  "hook": {
+    "options": [
+      "You want your AI agent to build 3D models, but opening Blender every time is slow and chaotic.",
+      "You tried making 3D models with an AI agent. Watching desktop Blender open every single time is painful.",
+      "You do not need Blender open to generate 3D models. Your AI agent can build assets silently without touching an interface."
+    ],
+    "picked": 1,
+    "why": "It quickly shows the painful Blender UI opening in a friendly, concrete way",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "ba mcp --session model",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"ba\")"
+      },
+      {
+        "cmd": "sculta build chair.sculta",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"sculta\")"
+      },
+      {
+        "cmd": "sculta mcp",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"sculta\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "unavailable",
+    "pass": false,
+    "reason": "all providers failed: nvidia/nvidia/nemotron-3-ultra-550b-a55b=skipped: this model answered 404 earlier in this run, groq/-=skipped: prompt ~6719 tokens, this free tier takes 6500, openrouter/nvidia/nemotron-3-ultra-550b-a55b:free=skipped: this model answered 404 earlier in this run, openrouter/openrouter/free=answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+  },
+  "failure": "fact-check unavailable (all providers failed: nvidia/nvidia/nemotron-3-ultra-550b-a55b=skipped: this model answered 404 earlier in this run, groq/-=skipped: prompt ~6719 tokens, this free tier takes 6500, openrouter/nvidia/nemotron-3-ultra-550b-a55b:free=skipped: this model answered 404 earlier in this run, openrouter/openrouter/free=answer cut off at max_tokens (4096), nothing written: it spent them all thinking); not shipping unchecked facts",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_ad0dd2f11d7d153d8661f4be"
+  ]
+}

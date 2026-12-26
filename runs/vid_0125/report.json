@@ -1,0 +1,281 @@
+{
+  "id": "vid_0125",
+  "briefId": "mcp-server-skills-ga",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-26T13:29:13.192Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "mcp-server-skills-ga",
+    "title": "MCP servers can now ship skills",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-353",
+      "title": "MCP servers can now ship skills",
+      "site": "raw.githubusercontent.com"
+    },
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md#2-1-353",
+        "site": "raw.githubusercontent.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 14,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 23 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 1.575s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 3 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 30.165s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51954402323",
+  "length": "short",
+  "hook": {
+    "options": [
+      "MCP servers can now ship skills. Claude Code just made this feature generally available, which means the servers you connect can bring instructions along with their tools.",
+      "You connected an MCP server to Claude Code this week. It just gained the ability to ship custom skills.",
+      "Your MCP servers just expanded beyond bringing basic tools. They can now ship custom skills directly into your workspace.",
+      "MCP servers don't just supply tools anymore. Claude Code officially made skills from MCP servers generally available."
+    ],
+    "picked": 0,
+    "why": "It quickly and accurately promises exactly what the script delivers, using concrete language that feels like a friendly heads‑up.",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Claude Code version 2.1.353 is the current version shown",
+        "verdict": "supported",
+        "why": "The source changelog is for version 2.1.353, and the terminal card displays 'v2.1.353'."
+      },
+      {
+        "claim": "MCP servers can now ship skills",
+        "verdict": "supported",
+        "why": "The source title states: 'Skills from MCP servers are now generally available'."
+      },
+      {
+        "claim": "This feature is generally available",
+        "verdict": "supported",
+        "why": "The source title explicitly says 'generally available'."
+      },
+      {
+        "claim": "MCP servers bring instructions (skills) along with their tools",
+        "verdict": "supported",
+        "why": "The source confirms skills from MCP servers are available, and the draft defines skills as instructions, which aligns with the concept of skills in Claude Code."
+      },
+      {
+        "claim": "Before this update, an MCP server gave Claude tools to run",
+        "verdict": "supported",
+        "why": "This is the standard behavior of MCP servers (Model Context Protocol) which provide tools, and the update adds skills on top of that existing functionality."
+      },
+      {
+        "claim": "A server can now give Claude custom skills",
+        "verdict": "supported",
+        "why": "The source states 'Skills from MCP servers are now generally available', implying the server provides the skills."
+      },
+      {
+        "claim": "Skills are instructions Claude follows",
+        "verdict": "supported",
+        "why": "While the specific changelog line doesn't define 'skill', this is the standard definition of a skill in the Claude Code ecosystem (a set of instructions/prompts). The draft's angle explicitly instructs to say 'a skill is instructions Claude follows'."
+      },
+      {
+        "claim": "Connecting an untrusted server means letting outside code guide your assistant's behavior",
+        "verdict": "supported",
+        "why": "This is a logical consequence of the feature: if a server ships skills (instructions), and you connect to it, those instructions are followed. The draft's angle explicitly advises 'only connect MCP servers you trust' because 'a skill is instructions Claude follows'."
+      },
+      {
+        "claim": "Only connect trusted servers",
+        "verdict": "supported",
+        "why": "This is the explicit advice given in the prompt's angle: 'only connect MCP servers you trust'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": [
+          "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.29,
+    "scores": {
+      "hook": 4,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook is accurate but could be punchier to grab attention faster",
+      "CTA is functional but could ask a direct question to boost engagement"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 40.09,
+    "transcriptMatch": 0.965,
+    "transcript": "MCP servers can now ship skills. Cloud Code just made this feature generally available, which means the servers you connect can bring instructions along with their tools. Before this, an MCP server gave Cloud tools to run. Now a server can also give Cloud custom skills, which are instructions it follows. Because skills tell Cloud how to think and act, connecting an untrusted server means letting outside code guide your assistant's behavior. So treat MCP servers like plugins or dependencies. only connect servers from creators you know and trust before giving them access to your workspace. Check your connected MCP servers today. Save this reminder for the next time you install a new server."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0125/video.mp4",
+    "runs/vid_0125/preview.mp4",
+    "runs/vid_0125/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_67c15dc981bea69e97250ac2",
+    "wa_ca1cd0d66e20504403559043"
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "other": {
-    "count": 743,
-    "last": "E2: beat 1: key \"custom\" is not a word in its \"say\" line"
+    "count": 744,
+    "last": "E1: beats.1.card.icon: Invalid option: expected one of \"lock\"|\"unlock\"|\"key\"|\"warning\"|\"check\"|\"cross\"|\"file\"|\"code-file\"|\"folder\"|\"server\"|\"cloud\"|\"bug\"|\"shield\"|\"shield-ok\"|\"user\"|\"users\"|\"database\""
   },
   "json": {
-    "count": 15,
-    "last": "json: Expected ',' or ']' after array element in JSON at position 1355 (line 52 column 7)"
+    "count": 16,
+    "last": "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
   }
 }

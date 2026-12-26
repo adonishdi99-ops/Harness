@@ -1,0 +1,116 @@
+{
+  "topic": "MCP servers can now ship skills",
+  "keyword": "MCP servers",
+  "beats": [
+    {
+      "say": "MCP servers can now ship skills. Claude Code just made this feature generally available, which means the servers you connect can bring instructions along with their tools.",
+      "card": {
+        "kind": "hook",
+        "title": "MCP servers ship skills",
+        "kicker": "Claude Code update",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ claude --version",
+            "v2.1.353"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "MCP",
+        "servers"
+      ]
+    },
+    {
+      "say": "Before this, an MCP server gave Claude tools to run. Now, a server can also give Claude custom skills, which are instructions it follows.",
+      "card": {
+        "kind": "flow",
+        "title": "What MCP servers bring",
+        "nodes": [
+          {
+            "icon": "server",
+            "label": "MCP server"
+          },
+          {
+            "icon": "wrench",
+            "label": "tools"
+          },
+          {
+            "icon": "file",
+            "label": "skills"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "MCP",
+        "server"
+      ],
+      "chapter": "WHAT CHANGED"
+    },
+    {
+      "say": "Because skills tell Claude how to think and act, connecting an untrusted server means letting outside code guide your assistant's behavior.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "TRUST",
+        "sub": "Only connect trusted servers",
+        "tone": "bad"
+      },
+      "kobi": "auto",
+      "keys": [
+        "untrusted",
+        "server"
+      ],
+      "chapter": "THE RISK",
+      "then": {
+        "chips": [
+          "skills set rules",
+          "check the source"
+        ]
+      }
+    },
+    {
+      "say": "So treat MCP servers like plugins or dependencies. Only connect servers from creators you know and trust before giving them access to your workspace.",
+      "card": {
+        "kind": "verdict",
+        "title": "MCP safety rule",
+        "items": [
+          {
+            "text": "Unknown servers",
+            "ok": false
+          },
+          {
+            "text": "Trusted creators",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "trust",
+        "workspace"
+      ],
+      "chapter": "SAFETY"
+    },
+    {
+      "say": "Check your connected MCP servers today. Save this reminder for the next time you install a new server.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "Save this for your next server install."
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "install"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "MCP servers can now ship skills in Claude Code.\nA skill is instructions Claude follows, so only connect MCP servers you trust.\nSave this for your next install.\n#claudecode #aicoding #devtools",
+    "instagram": "MCP servers can now ship skills in Claude Code.\nWhat it means for your workflow and why trust matters.\nSave this for your next server install.\n#claudecode #devtools #vibecoding",
+    "x": "MCP servers can now ship skills in Claude Code. A skill is instructions Claude follows, so only connect MCP servers you trust."
+  }
+}

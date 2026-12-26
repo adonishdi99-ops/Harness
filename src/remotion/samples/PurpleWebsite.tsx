@@ -24,7 +24,7 @@ for (const [family, url, weight] of [["Inter", inter500, "500"], ["Inter", inter
   loadFont({ family, url, weight, format: "woff2" });
 
 export type SampleProps = { voice: VoiceData; outro: OutroData; audio: string };
-const CUT_AFTER = 0.55;
+const CUT_AFTER = 0.85;
 export const sampleSeconds = (p: SampleProps) => p.voice.duration + CUT_AFTER + outroSeconds(p.outro);
 
 const LOOK = LOOKS.find((l) => l.name === "sand")!;
@@ -56,7 +56,7 @@ const SlopSite: React.FC<{ name: string; url: string; noun: string }> = ({ name,
         <div style={{ fontWeight: 800, fontSize: 26 }}>{name}</div>
         <div style={{ background: "#fff", color: PURPLE, fontWeight: 800, fontSize: 19, padding: "9px 20px", borderRadius: 99 }}>Get Started</div>
       </div>
-      <div style={{ textAlign: "center", fontWeight: 800, fontSize: 57, lineHeight: 1.08, letterSpacing: -2, marginTop: 14 }}>The all-in-one<br />platform for {noun}</div>
+      <div style={{ textAlign: "center", fontWeight: 800, fontSize: 56, lineHeight: 1.06, letterSpacing: -2, marginTop: 0 }}>The all-in-one<br />platform for {noun}</div>
       <div style={{ textAlign: "center", fontWeight: 500, fontSize: 25, marginTop: 20, opacity: 0.88 }}>Streamline your workflow. Unlock your potential.</div>
       <div style={{ display: "flex", gap: 16, justifyContent: "center", marginTop: 26 }}>
         <div style={{ background: "#fff", color: PURPLE, fontWeight: 800, fontSize: 23, padding: "14px 30px", borderRadius: 14 }}>Get Started</div>
@@ -111,7 +111,7 @@ const BakerySite: React.FC<{ t: number }> = ({ t }) => {
 const LawSite: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill style={{ background: "#4E0F1C", color: "#E9E0D2" }}>
     <Nav left="Hale & Finch" right="Call us first" color="#E9E0D2" font="Bodoni Moda" size={42} />
-    <div style={{ ...abs(58, 500, 1000), fontFamily: "Bodoni Moda", fontWeight: 800, fontSize: 236, lineHeight: 0.84, letterSpacing: -10 }}>We read the</div>
+    <div style={{ ...abs(58, 500, 1000), fontFamily: "Bodoni Moda", fontWeight: 800, fontSize: 236, lineHeight: 0.84, letterSpacing: -10 }}><span style={{ marginRight: -26 }}>W</span>e read the</div>
     <div style={{ ...abs(70, 948, 700), fontFamily: "Bodoni Moda", fontWeight: 500, fontSize: 40, opacity: clamp(t * 2 - 0.5) }}>small print. (Yes, this bit too.)</div>
     <div style={{ ...abs(70, 1010, 520 * clamp(t * 1.6 - 0.7), 5), background: "#E9E0D2" }} />
   </AbsoluteFill>
@@ -138,11 +138,11 @@ const Waves: React.FC<{ t: number; y: number; fill: string; speed: number; amp: 
 };
 const BoatSite: React.FC<{ t: number; zoom: number }> = ({ t, zoom }) => (
   <AbsoluteFill style={{ background: "#7CC4E8" }}>
-    <div style={{ position: "absolute", inset: 0, transform: `scale(${1 + zoom * 0.16})`, transformOrigin: "560px 1040px" }}>
+    <div style={{ position: "absolute", inset: 0 }}>
       <Nav left="Pete's Boat Repair" right="Call Pete" color="#0B1F33" font="Bowlby One" size={34} />
       <div style={{ ...abs(58, 484, 1000), fontFamily: "Bowlby One", fontSize: 168, lineHeight: 0.92, letterSpacing: -5, color: "#0B1F33" }}>It floats now.</div>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><Waves t={t} y={1190} fill="#2C7FB8" speed={2} amp={13} /></svg>
-      <div style={{ ...abs(330, 800, 660, 490), transform: `translateX(${interpolate(clamp(t / 0.75), [0, 1], [820, 0], { easing: Easing.out(Easing.cubic) })}px)` }}><Boat t={t} /></div>
+      <div style={{ ...abs(330, 800, 660, 490), transform: `translateX(${interpolate(clamp(t / 0.75), [0, 1], [820, 0], { easing: Easing.out(Easing.cubic) })}px) scale(${1 + zoom * 0.2})`, transformOrigin: "60% 90%" }}><Boat t={t} /></div>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><Waves t={t + 2} y={1226} fill="#0E4C82" speed={2.6} amp={15} /></svg>
     </div>
   </AbsoluteFill>
@@ -171,14 +171,14 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
 
   // ---------------- Kobi
   const V: [number, number] = [540, 1500];
-  const poses: PoseKey[] = [[0, "neutral"], [T.one, "neutral"], [T.purple1 - 0.1, "shrug"], [T.nobody + 0.1, "handsOnHead"], [T.but + 0.1, "neutral"], [T.inter - 0.2, "pointAt", [420, 640]], [T.cards - 0.1, "pointAt", [540, 1060]],
-    [T.so, "neutral"], [T.theres, "thumbsUp"], [T.plan - 0.2, "pointAt", [500, 760]], [T.before, "neutral"], [T.same, "thinking"], [T.now + 0.35, "thumbsUp"], [T.law - 0.2, "neutral"], [T.expensive - 0.15, "shocked"],
-    [T.and, "neutral"], [T.boat + 0.1, "smile"], [T.his + 0.1, "pointAt", [700, 1000]], [T.install - 0.05, "pointAt", [500, 700]], [T.honest - 0.4, "neutral"], [T.purpleEnd + 0.12, "shocked"]];
+  const poses: PoseKey[] = [[0, "neutral"], [T.one, "neutral"], [T.purple1 - 0.1, "shrug"], [T.nobody + 0.1, "handsOnHead"], [T.but + 0.1, "neutral"], [T.inter - 0.2, "pointAtL", [420, 640]], [T.cards - 0.1, "pointAtL", [400, 1060]],
+    [T.so, "neutral"], [T.so + 0.55, "shrug"], [T.theres, "thumbsUp"], [T.plan - 0.2, "pointAtL", [400, 760]], [T.before, "neutral"], [T.same, "thinking"], [T.now + 0.35, "thumbsUp"], [T.law - 0.2, "neutral"], [T.expensive - 0.15, "shocked"],
+    [T.and, "neutral"], [T.boat + 0.1, "smile"], [T.his + 0.1, "pointAt", [700, 1000]], [T.install - 0.05, "pointAtL", [320, 700]], [T.honest - 0.4, "neutral"], [T.purpleEnd + 0.12, "shocked"]];
   const looks: LookKey[] = [[0, [540, 760]], [T.diff, [540, 900]], [T.one + 0.25, V], [T.nobody, [540, 800]], [T.nobody + 0.7, V], [T.but, [420, 640]], [T.grad, [640, 780]], [T.cards, [540, 1080]], [T.so, V], [T.theres + 0.5, [540, 600]], [T.before, [540, 1080]], [T.code, V],
     [T.same, [540, 800]], [T.now + 0.2, [700, 900]], [T.law, [420, 700]], [T.expensive, V], [T.and, [900, 1000]], [T.boat + 0.3, V], [T.his, [700, 1000]], [T.install, [540, 700]], [T.honest - 0.3, V], [T.purpleEnd, [540, 1900]], [T.purpleEnd + 0.45, V]];
   // his place per shot: [left, scale]
-  const SHOT: Record<string, [number, number]> = { hook: [230, 0.94], ask: [230, 1.12], slop: [330, 0.86], plan: [330, 0.86], again: [230, 0.94], bakery: [-20, 0.92], law: [330, 1], boat: [-70, 0.84], end: [230, 1.2] };
-  const cuts: [number, string][] = [[0, "hook"], [T.nobody - L, "ask"], [T.but - L, "slop"], [T.so - L, "plan"], [T.same - L, "again"], [T.now - L, "bakery"], [T.law - 0.2, "law"], [T.and - L, "boat"], [T.install - L, "end"]];
+  const SHOT: Record<string, [number, number]> = { hook: [230, 0.94], ask: [230, 1.12], slop: [330, 0.86], taste: [230, 1.36], plan: [330, 0.86], again: [230, 0.94], bakery: [-20, 0.92], law: [330, 1], boat: [-70, 0.84], end: [330, 0.98], honest: [230, 1.42] };
+  const cuts: [number, string][] = [[0, "hook"], [T.nobody - L, "ask"], [T.but - L, "slop"], [T.so - L, "taste"], [T.theres - L, "plan"], [T.same - L, "again"], [T.now - L, "bakery"], [T.law - 0.2, "law"], [T.and - L, "boat"], [T.install - L, "end"], [T.is - 0.1, "honest"]];
   let [kx, ks] = SHOT.hook;
   cuts.forEach(([c, s], i) => { if (i && t >= c) { const k = pop(c, 17, 150), [x, z] = SHOT[s]; kx += (x - kx) * k; ks += (z - ks) * k; } });
   const punch = gag ? 0.1 * pop(T.purpleEnd, 12, 200) : 0;
@@ -186,7 +186,7 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
 
   // ---------------- captions: only what has been said, big; "purple" is purple
   const phrases: [number, number][] = [];
-  { let s = 0; W.forEach((w, i) => { const len = W.slice(s, i + 1).map((x) => x.w).join(" ").length; if (/[.?!:,]$/.test(w.w) || len + (W[i + 1]?.w.length ?? 0) > 24 || i === W.length - 1) { phrases.push([s, i]); s = i + 1; } }); }
+  { let s = 0; W.forEach((w, i) => { const len = W.slice(s, i + 1).map((x) => x.w).join(" ").length; if (/[.?!:,]$/.test(w.w) || (s > 0 && len + (W[i + 1]?.w.length ?? 0) > 24) || i === W.length - 1) { phrases.push([s, i]); s = i + 1; } }); }
   const cur = phrases.filter(([s]) => (s === 0 ? true : W[s].start - 0.05 <= t)).pop()!;
   const capInk = scene === "bakery" ? "#3A1A0A" : scene === "law" ? "#E9E0D2" : scene === "boat" ? "#0B1F33" : gag ? PAPER : INK;
   const KEY = new Set(["different", "nobody", "inter", "gradient", "taste", "frontend", "design", "colors", "fonts", "before", "bakery", "expensive", "boat", "install"]);
@@ -201,14 +201,14 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
   );
 
   // ---------------- pictures
-  const bump = (i: number) => { const b = [0.05, T.diff, T.biz][i], x = (t - b) / 0.32; return x > 0 && x < 1 ? Math.sin(x * Math.PI) : 0; };
-  const Y = [392, 640, 888];
+  const bump = (i: number) => { const b = [0.08, 0.36, 0.64][i], x = (t - b) / 0.32; return x > 0 && x < 1 ? Math.sin(x * Math.PI) : 0; };
+  const Y = [392, 664, 936];
   const trio = (merge: number, showTags: boolean) => SHOPS.map((s, i) => {
     const noun = merge > 0.98 ? SHOPS[Math.floor(((t - T.one) * 7) % 3)] : s; // merged: only one word ever changes
     return (
       <div key={s.id} style={{ ...abs(70 + i * 46, Y[i] + (Y[0] + 20 - Y[i]) * merge, 800), transform: `translateY(${-bump(i) * 26}px) scale(${1 + bump(i) * 0.025}) rotate(${[-1.6, 0.8, -0.8][i] * (1 - merge)}deg)`, marginLeft: (70 - i * 46) * merge }}>
         <SlopSite {...(merge > 0.98 ? noun : s)} />
-        {showTags && merge < 0.5 && <Sticker k={1} rot={[3, -3, 3][i]} size={46} style={{ right: -26, top: 62 }}>{s.tag}</Sticker>}
+        {showTags && merge < 0.5 && <Sticker k={1} rot={[3, -3, 3][i]} size={46} style={{ right: -30, top: 4 }}>{s.tag}</Sticker>}
       </div>
     );
   });
@@ -224,11 +224,11 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
   );
   const S = 1.13; // slop site scale in the close shot (800 → 904)
   const swatches: [string, string][] = [["#F7C03E", "butter"], ["#C92A1E", "tomato"], ["#B65A1E", "crust"]];
-  const cmd1 = "/plugin install", cmd2 = "frontend-design@claude-plugins-official", typed = Math.floor(clamp((t - T.install + 0.05) / 1.15) * (cmd1.length + cmd2.length));
+  const cmd1 = "/plugin install", cmd2 = "frontend-design@claude-plugins-official", typed = Math.floor(clamp((t - T.install + 0.05) / 0.6) * (cmd1.length + cmd2.length));
   const reveal = (from: number) => `inset(0 ${(1 - ease(clamp((t - from) / 0.24))) * 100}% 0 0)`;
 
-  const cues: [number, string, number][] = [[0.05, "blip0", 0.14], [T.diff, "blip1", 0.14], [T.biz, "blip2", 0.14], [T.one + 0.19, "stamp", 0.4], [T.nobody - L, "whoosh", 0.12], [T.nobody + 0.55, "sample-nope", 0.3], [T.but - L, "whoosh", 0.12], [T.inter - L, "stamp", 0.24], [T.grad - L, "stamp", 0.24], [T.cards - L, "stamp", 0.24],
-    [T.so - L, "morph", 0.2], [T.frontend - L, "pop", 0.24], [T.colors - L, "blip0", 0.16], [T.colors + 0.12, "blip1", 0.16], [T.colors + 0.27, "blip2", 0.16], [T.fonts - L, "stamp", 0.22], [T.before, "tick", 0.16], [T.same - L, "whoosh", 0.12],
+  const cues: [number, string, number][] = [[0.05, "blip0", 0.14], [0.38, "blip1", 0.14], [0.66, "blip2", 0.14], [T.one + 0.19, "stamp", 0.4], [T.nobody - L, "whoosh", 0.12], [T.nobody + 0.55, "sample-nope", 0.3], [T.but - L, "whoosh", 0.12], [T.inter - L, "stamp", 0.24], [T.grad - L, "stamp", 0.24], [T.cards - L, "stamp", 0.24],
+    [T.so - L, "whoosh", 0.2], [T.so + 0.55, "sample-gavel", 0.2], [T.frontend - L, "pop", 0.24], [T.colors - L, "blip0", 0.16], [T.colors + 0.12, "blip1", 0.16], [T.colors + 0.27, "blip2", 0.16], [T.fonts - L, "stamp", 0.22], [T.before, "tick", 0.16], [T.same - L, "whoosh", 0.12],
     [T.now - L, "whoosh", 0.16], [T.now + 0.15, "sample-bell", 0.32], [T.law - 0.2, "whoosh", 0.16], [T.law + 0.02, "sample-gavel", 0.42], [T.and - L, "whoosh", 0.16], [T.boat - 0.1, "sample-horn", 0.3], [T.install - L, "morph", 0.2], [T.install + 0.05, "scan", 0.12], [T.purpleEnd, "stamp", 0.45]];
 
   const bg = gag ? PURPLE : LOOK.bg;
@@ -260,7 +260,7 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
         return (
           <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - k) * 120}px) scale(${1 + 0.03 * clamp((t - T.but) / 5)})`, transformOrigin: "540px 760px", opacity: clamp(k * 3) }}>
             <div style={{ ...abs(88, 396, 800), transform: `scale(${S})`, transformOrigin: "0 0" }}><SlopSite {...SHOPS[0]} /></div>
-            {spot(T.inter, 88 + 150 * S, 396 + 126 * S, 505 * S, 142 * S, "Inter", 700, 460, 5)}
+            {spot(T.inter, 88 + 150 * S, 396 + 111 * S, 505 * S, 134 * S, "Inter", 700, 460, 5)}
             {spot(T.grad, 88 - 6, 396 + 50 * S, 800 * S + 12, 446 * S, "gradient", 60, 836, -5)}
             {spot(T.cards, 88 + 12, 396 + 502 * S, 776 * S, 228 * S, "3 little cards", 470, 930, 3)}
           </div>
@@ -271,6 +271,10 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
         const chip = pop(T.frontend - L), sheet = pop(T.plan - L, 17, 170), wait = pop(T.before - L, 16, 180);
         return (
           <>
+            {t < T.so + 0.9 && (() => { const f = t - T.so + L; return (
+              <div style={{ ...abs(88, 396, 904, 882), transform: `translateY(${2600 * f * f - 260 * f}px) rotate(${-46 * f}deg)`, transformOrigin: "20% 90%" }}>
+                <div style={{ transform: `scale(${S})`, transformOrigin: "0 0", width: 800 }}><SlopSite {...SHOPS[0]} /></div>
+              </div>); })()}
             {t < T.plan - L && <div style={{ ...abs(64, 540, 952), display: "flex", justifyContent: "center" }}>
               <div style={{ background: INK, color: PAPER, fontFamily: MONO, fontWeight: 700, fontSize: 76, padding: "40px 50px", borderRadius: 26, letterSpacing: -3, opacity: clamp(chip * 3), transform: `rotate(-2deg) scale(${0.7 + 0.3 * chip})`, whiteSpace: "nowrap" }}>frontend-design</div>
             </div>}
@@ -293,12 +297,12 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
         );
       })()}
 
-      {scene === "again" && <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - pop(T.same - L, 18, 170)) * 120}px)`, opacity: clamp(pop(T.same - L) * 3) }}>{trio(0, true)}</div>}
+      {(scene === "again" || (scene === "bakery" && t < T.now + 0.18)) && <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - pop(T.same - L, 18, 170)) * 120}px)`, opacity: clamp(pop(T.same - L) * 3) }}>{trio(0, true)}</div>}
       {(scene === "bakery" || (scene === "law" && t < T.law + 0.06)) && <AbsoluteFill style={{ clipPath: reveal(T.now - L) }}><BakerySite t={t - T.now + L} /></AbsoluteFill>}
       {(scene === "law" || (scene === "boat" && t < T.and + 0.18)) && <AbsoluteFill style={{ clipPath: reveal(T.law - 0.2) }}><LawSite t={t - T.law + 0.2} /></AbsoluteFill>}
       {scene === "boat" && <AbsoluteFill style={{ clipPath: reveal(T.and - L) }}><BoatSite t={t - T.boat + 0.35 < 0 ? 0 : t - T.boat + 0.35} zoom={pop(T.his - L, 20, 90)} /></AbsoluteFill>}
 
-      {scene === "end" && t < T.honest - 0.45 && (() => { const k = pop(T.install - L, 16, 190); return (
+      {scene === "end" && t < T.is - 0.1 && (() => { const k = pop(T.install - L, 16, 190); return (
         <div style={{ ...abs(50, 470, 980, 290), background: INK, color: PAPER, borderRadius: 26, boxSizing: "border-box", padding: "34px 34px", fontFamily: MONO, fontWeight: 700, transform: `translateY(${(1 - k) * 80}px)`, opacity: clamp(k * 3) }}>
           <div style={{ fontSize: 28, color: "#9A968C" }}>in Claude Code, on one line</div>
           <div style={{ fontSize: 56, marginTop: 20, letterSpacing: -1 }}>{cmd1.slice(0, typed)}</div>
@@ -312,7 +316,7 @@ export const PurpleWebsite: React.FC<SampleProps> = ({ voice, outro, audio }) =>
         <Mascot frame={frame} fps={fps} poses={poses} looks={looks} mouthCues={voice.mouthCues} env={voice.env} place={{ left: kx, top: KTOP, width: KW }} moveLean={0}
           theme={gag ? { hood: "#5B21B6", hoodSh: "#45178F", hoodIn: "#7434D8", accent: "#E9E6DF" } : WARDROBE[LOOK.outfit]} />
       </div>}
-      {["bakery", "law", "boat", "hook", "slop", "again"].includes(scene) && <div style={{ ...abs(64, 1864, 500), fontFamily: MONO, fontWeight: 700, fontSize: 24, color: capInk, opacity: 0.6 }}>made-up businesses</div>}
+      {["bakery", "law", "boat", "hook", "slop", "again"].includes(scene) && <div style={{ ...abs(["bakery", "boat"].includes(scene) ? 640 : 64, 1864, 380), textAlign: ["bakery", "boat"].includes(scene) ? "right" : "left", fontFamily: MONO, fontWeight: 700, fontSize: 24, color: scene === "boat" ? PAPER : capInk, opacity: 0.7 }}>made-up businesses</div>}
       <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.07, mixBlendMode: "multiply", pointerEvents: "none" }}>
         <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={Math.floor(frame / 2) % 50} stitchTiles="stitch" /></filter>
         <rect width="100%" height="100%" filter="url(#g)" />

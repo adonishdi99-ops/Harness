@@ -6,6 +6,7 @@
  *   runs/<id>/*.json           what each run produced (draft, scene, report)
  *   memory/lessons-learned.md  rules from YOUR review decisions (redo/kill reasons)
  *   memory/mistakes.json       automatic tally of which checks workers fail most
+ *   memory/rejections.json     why the judge or the fact-check turned recent scripts down
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
@@ -74,23 +75,86 @@ export class Store {
   }
 
   // ---------- mistakes (automatic) ----------
+  /**
+   * One tally per check, so the writer can be told which rules it really breaks.
+   * Until 26 Dec only the promo checks (H…) were recognised here; Kobi's are E…, so 757 mistakes piled up in one "other"
+   * bucket and the writer saw a single example of them all.
+   */
   recordMistakes(errors: string[]) {
     const rel = "memory/mistakes.json";
-    const m: Record<string, { count: number; last: string }> = existsSync(this.p(rel)) ? this.readJson(rel) : {};
+    const m: Record<string, Mistake> = existsSync(this.p(rel)) ? this.readJson(rel) : {};
     for (const e of errors) {
-      const key = /^(H\d+|compile|schema|json)/.exec(e)?.[1] ?? "other";
-      m[key] = { count: (m[key]?.count ?? 0) + 1, last: e.slice(0, 200) };
+      const key = /^([EHVR]\d+|compile|schema|json)\b/.exec(e)?.[1] ?? "other", last = e.slice(0, 200);
+      const old = m[key], shape = shapeOf(last);
+      // newest first, and only examples that differ in more than a beat number or a length
+      const examples = [last, ...(old?.examples ?? []).filter((x) => shapeOf(x) !== shape)].slice(0, 3);
+      m[key] = { count: (old?.count ?? 0) + 1, last, examples };
     }
     this.writeJson(rel, m);
   }
   topMistakes(n = 5): string {
     const rel = "memory/mistakes.json";
     if (!existsSync(this.p(rel))) return "";
-    const m = this.readJson<Record<string, { count: number; last: string }>>(rel);
-    return Object.entries(m)
+    return Object.entries(this.readJson<Record<string, Mistake>>(rel))
+      .filter(([k]) => k !== "other") // a mixed bag teaches nothing
       .sort((a, b) => b[1].count - a[1].count)
       .slice(0, n)
-      .map(([k, v]) => `- ${k} (failed ${v.count}×), e.g. ${v.last}`)
+      .map(([k, v]) => `- ${k} (failed ${v.count}×), e.g. ${(v.examples ?? [v.last]).slice(0, 2).map((x) => clip(x.replace(/^\w+: /, ""), 130)).join(" / ")}`)
+      .join("\n");
+  }
+
+  // ---------- rejections (automatic) ----------
+  /** Why a reviewer said no. Only the newest KEEP_REJECTIONS stay, so a problem that stops happening fades out. */
+  recordRejection(r: Rejection) {
+    if (!r.notes.length) return;
+    const rel = "memory/rejections.json", all: Rejection[] = existsSync(this.p(rel)) ? this.readJson(rel) : [];
+    all.push({ ...r, notes: r.notes.slice(0, 4).map((x) => clip(x, 220)) });
+    this.writeJson(rel, all.slice(-KEEP_REJECTIONS));
+  }
+  /** The most common reasons first, each with its newest examples. Short on purpose: Groq's free tier takes ~6,500 tokens. */
+  topRejections(n = 4): string {
+    const rel = "memory/rejections.json";
+    if (!existsSync(this.p(rel))) return "";
+    const all = this.readJson<Rejection[]>(rel), groups = new Map<string, { count: number; notes: string[] }>();
+    for (const r of [...all].reverse()) // newest first
+      for (const why of r.why) {
+        const g = groups.get(why) ?? { count: 0, notes: [] };
+        g.count++;
+        // a judge's notes cover every weak score, so prefer the ones that name this one
+        const own = r.by === "judge" ? r.notes.filter((x) => new RegExp(NAMES[why] ?? why, "i").test(x)) : r.notes;
+        g.notes.push(...own);
+        groups.set(why, g);
+      }
+    return [...groups].sort((a, b) => b[1].count - a[1].count).slice(0, n)
+      .map(([why, g]) => `- ${RULES[why] ?? `weak ${why}`} (${g.count} of the last ${all.length} rejections)${g.notes.length ? `, e.g. ${g.notes.slice(0, 2).map((x) => clip(x, 130)).join(" / ")}` : ""}`)
       .join("\n");
   }
 }
+
+type Mistake = { count: number; last: string; examples?: string[] };
+export type Rejection = {
+  at: string; run: string; topic: string; by: "fact-check" | "judge";
+  /** fact-check: "unsupported" | "wrong"; judge: every score under the bar ("hook", "clarity", …) */
+  why: string[];
+  notes: string[];
+};
+const KEEP_REJECTIONS = 40;
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+/** The same mistake in another beat, or off by another length, has the same shape. */
+const shapeOf = (s: string) => s.replace(/"[^"]*"/g, '""').replace(/\d+/g, "#");
+/** What each rejection means for the writer, as something to do. */
+const RULES: Record<string, string> = {
+  unsupported: "FACT-CHECK: said something the source doesn't say. If you can't point at the sentence in the source, cut it",
+  wrong: "FACT-CHECK: got it wrong. Copy commands, names and ids exactly from the source",
+  hook: "JUDGE: weak hook. Open on one specific moment or cost, not a general statement",
+  clarity: "JUDGE: a beginner would get lost. Explain a term in a few words the first time, or leave it out",
+  accuracy: "JUDGE: technically off",
+  voice: "JUDGE: sounds written, not spoken",
+  visuals: "JUDGE: the card repeats the words instead of showing the thing",
+  cta: "JUDGE: weak ending",
+  save: "JUDGE: nothing worth saving. Give the exact command, setting or step",
+};
+const NAMES: Record<string, string> = {
+  hook: "hook|opening", clarity: "clarity|clear|explain|beginner|jargon", voice: "voice|tone|humou?r|sound|spoken", visuals: "visual|card|show",
+  cta: "cta|call to action|ending|question", save: "save|actionable|step|command", accuracy: "accura|wrong|incorrect|conflat|command",
+};

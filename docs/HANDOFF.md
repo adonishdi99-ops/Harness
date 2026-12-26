@@ -19,6 +19,12 @@ plan). While our Buffer API quota is used up (until ~29 Dec) approved videos are
 connection "Buffer #2" from a Claude chat; vid_0087/0088 went that way (their post ids are in their reports). Zapier can't
 set Buffer's AI label, so those captions say "Voice and animation made with AI." and Adonis sets the label by hand.
 
+**26 Dec, learning memory:** Kobi's checks (E…) are now tallied one by one in `memory/mistakes.json` (they all sat in one
+"other" bucket: 757 mistakes, one example shown to the writer), and every judge/fact-check "no" goes to
+`memory/rejections.json` (last 40; filled once from the 32 rejected runs so far, where the judge's categories were guessed from
+its words). Both reach every new script's writer. Not fixed here: runs lost to busy/used-up free models, and
+`rejected-draft.json` (written since 22 Dec) is never committed or uploaded by the workflow.
+
 ## 1. Right now
 
 - **Automatic, 2 videos a day** (Adonis decided to stay at 2; 3+/day needs paid Actions minutes or a public repo).

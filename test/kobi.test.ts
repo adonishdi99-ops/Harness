@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fakeFetch } from "../src/harness/fake.ts";
+import { Store } from "../src/harness/store.ts";
 import { demoFor, factsFor, makeKobiVideo, topicBrief, scheduleDue } from "../src/harness/kobi.ts";
 import { fetchSourceText, parseEvergreen, scoutTrending, Topics } from "../src/harness/topics.ts";
 import { review } from "../src/harness/pipeline.ts";
@@ -592,4 +593,53 @@ test("a topic left in-progress by a killed run is free again after 90 minutes", 
   t.record({ id: "x", title: "X", angle: "a", kind: "evergreen" }, "vid_0102", "in-progress", at);
   assert.ok(t.usedIds(new Date("2026-12-22T17:30:00Z")).has("x"), "a run may still be working on it");
   assert.ok(!t.usedIds(new Date("2026-12-22T18:15:00Z")).has("x"));
+});
+
+// ---------------------------------------------------------------- learning (26 Dec): what one run gets wrong reaches the next
+
+test("mistakes: Kobi's E checks each get their own tally; the old mixed 'other' bucket never reaches the writer", () => {
+  const st = new Store(sandbox(0));
+  mkdirSync(st.p("memory"), { recursive: true });
+  st.writeJson("memory/mistakes.json", { other: { count: 757, last: "E1: something old" }, json: { count: 1, last: "json: bad comma" } }); // the real file's shape
+  st.recordMistakes(['E2: beat 1: key "agent skills" is not a word in its "say" line', 'E2: beat 4: key "deploy" is not a word in its "say" line', "E10: the script has 129 spoken words", "V3: read its notes out loud"]);
+  const m = st.readJson<Record<string, { count: number; examples?: string[] }>>("memory/mistakes.json");
+  assert.deepEqual([m.E2.count, m.E10.count, m.V3.count, m.other.count], [2, 1, 1, 757]);
+  assert.equal(m.E2.examples!.length, 1, "the same mistake in another beat is one example, not two");
+  const told = st.topMistakes();
+  assert.match(told, /^- E2 \(failed 2×\), e\.g\. beat 4: key "deploy"/);
+  assert.match(told, /json \(failed 1×\), e\.g\. bad comma/, "an entry from the old file still reads");
+  assert.doesNotMatch(told, /other|something old/);
+});
+
+test("rejections: most common reason first, old ones fade out, and the note stays small enough for Groq", () => {
+  const st = new Store(sandbox(0));
+  assert.equal(st.topRejections(), "");
+  const at = NOW.toISOString(), long = "x".repeat(900);
+  for (let i = 0; i < 30; i++) st.recordRejection({ at, run: `vid_${i}`, topic: "t", by: "judge", why: ["hook"], notes: [`Hook is flat ${long}`] });
+  for (let i = 30; i < 65; i++) st.recordRejection({ at, run: `vid_${i}`, topic: "t", by: "fact-check", why: ["unsupported"], notes: [`not in the source: "claim ${i}" ${long}`] });
+  const kept = st.readJson<{ run: string }[]>("memory/rejections.json");
+  assert.deepEqual([kept.length, kept[0].run], [40, "vid_25"]);
+  const told = st.topRejections();
+  assert.match(told, /^- FACT-CHECK: said something the source doesn't say.*\(35 of the last 40 rejections\), e\.g\. not in the source: "claim 64"/);
+  assert.match(told, /JUDGE: weak hook.*\(5 of the last 40/);
+  assert.ok(told.length < 2000, `${told.length} characters`);
+});
+
+test("learning loop: a fact the check rejects in one video is in the prompt of the NEXT video's writer", async () => {
+  const wrong = { claims: [{ claim: "force-push removes .env from history", verdict: "contradicted", why: "lab: still there" }] };
+  const meh = { scores: { hook: 3, clarity: 4, accuracy: 4, voice: 3, visuals: 3, cta: 4, save: 4 }, issues: ["Hook is weak"] };
+  const root = sandbox(0), sent: string[] = [];
+  const spy = (llm: typeof fetch): typeof fetch => (async (u: unknown, init?: RequestInit) => { sent.push(String(init?.body ?? "")); return llm(u as string, init); }) as typeof fetch;
+  const run = (script: Parameters<typeof fakeFetch>[0]) => makeKobiVideo({ root, render: false, preview: true, env: KEYS, now: () => NOW, fetchImpl: routed(spy(fakeFetch(script))) });
+  const a = (await run({ worker: [good, good], judge: [meh, meh], check: [wrong, wrong] }))!;
+  assert.equal(a.status, "failed");
+  assert.equal(a.judge?.status === "scored" && a.judge.scores.hook, 3, "the scores behind a rejection are kept");
+  assert.doesNotMatch(sent.find((b) => b.includes("Return the draft JSON for this topic now."))!, /WHY REVIEWERS/, "nothing to learn from before the first video");
+  sent.length = 0;
+  await run({ worker: [good], judge: [verdict(5)] });
+  const first = sent.find((b) => b.includes("Return the draft JSON for this topic now."))!;
+  assert.match(first, /WHY REVIEWERS TURNED DOWN RECENT SCRIPTS/);
+  assert.match(first, /FACT-CHECK: got it wrong/);
+  assert.match(first, /force-push removes \.env from history/);
+  assert.match(first, /JUDGE: weak hook/);
 });

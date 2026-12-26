@@ -65,6 +65,7 @@ A-roll needs the exact `transcript` (it becomes the captions). Paths are relativ
 | `runs/vid_NNNN/` | draft, scene, report per run (videos are artifacts, not committed) |
 | `memory/lessons-learned.md` | your redo/kill reasons, fed to workers |
 | `memory/mistakes.json` | automatic tally of the checks workers fail most, fed to workers |
+| `memory/rejections.json` | why the judge or fact-check turned down recent scripts (last 40), fed to the Kobi writer |
 | `src/harness/voice.ts`, `scripts/kokoro_tts.py` | voiceover: Gemini TTS (voice Mako) → Groq Whisper word times → Rhubarb lip-sync; Kokoro fallback; checks V1–V2 |
 | `src/remotion/mascot/`, `src/remotion/MascotTest.tsx` | the rigged mascot and its test scene (timings come from `voice.json`) |
 | `memory/voice-usage.json` | today's Gemini TTS request count (resets midnight Pacific) |

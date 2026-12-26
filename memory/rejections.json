@@ -1,0 +1,491 @@
+[
+  {
+    "at": "2026-11-27T00:02:41.605Z",
+    "run": "vid_0003",
+    "topic": "env-files-in-git",
+    "by": "judge",
+    "why": [
+      "accuracy"
+    ],
+    "notes": [
+      "The git filter-repo command in beat 6 is split into two separate commands ($ git filter-repo --path .env and $ git filter-repo --invert-paths); running the first command alone strips everything except .env. It should be…",
+      "Beat 5 is repetitive after Beat 4's summary and has robotic phrasing ('Ignoring them keeps your credentials safe')."
+    ]
+  },
+  {
+    "at": "2026-11-27T16:52:03.176Z",
+    "run": "vid_0006",
+    "topic": "trend-ai-made-self-hosting-fun-again",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "visuals",
+      "cta"
+    ],
+    "notes": [
+      "Hook could be punchier – mention AI coding agents earlier to grab attention",
+      "Explain what Renovate does for beginners (automates dependency updates)",
+      "Chat card uses Claude, which isn’t in the source – replace with a generic AI coding agent",
+      "Compare card labels “Don’t/Do” are vague – use “Before/After” or similar"
+    ]
+  },
+  {
+    "at": "2026-12-01T10:56:20.233Z",
+    "run": "vid_0019",
+    "topic": "free-voice-ai",
+    "by": "judge",
+    "why": [
+      "hook"
+    ],
+    "notes": [
+      "Hook is generic and could be more attention‑grabbing",
+      "Missing explicit note that VoiceStudio's default model weights are non‑commercial (CC‑BY‑NC), as required by the brief",
+      "Pick cards do not display the specific licences (AGPL‑3.0, Apache‑2.0, GPL‑3.0) which the source pages provide"
+    ]
+  },
+  {
+    "at": "2026-12-02T05:54:35.744Z",
+    "run": "vid_0023",
+    "topic": "privacy-policy",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"If you don't have a privacy policy, app stores might pull your app down\" (Sources mention the requirement but do not explicitly state that missing a policy leads to removal; the claim is not directly…"
+    ]
+  },
+  {
+    "at": "2026-12-04T08:42:59.479Z",
+    "run": "vid_0034",
+    "topic": "claude-design-plugins",
+    "by": "judge",
+    "why": [
+      "hook",
+      "voice",
+      "visuals",
+      "save"
+    ],
+    "notes": [
+      "Missing install instructions for Astryx (npm package) and Hallmark (skill) — topic requires install steps for each tool",
+      "Concept card (beat 2) is a generic text list with sparkles icon, not a visual",
+      "Voice leans textbook in places (e.g., 'Reach for Meta's open source design system when you need…') with no dry humor or relatable moment beyond the opening",
+      "Only 2 of 4 tools get terminal install cards"
+    ]
+  },
+  {
+    "at": "2026-12-04T17:09:47.830Z",
+    "run": "vid_0036",
+    "topic": "claude-limit-waste",
+    "by": "judge",
+    "why": [
+      "hook",
+      "voice",
+      "visuals"
+    ],
+    "notes": [
+      "Hook is generic ('If you keep running out...') and lacks the specific 'waste' angle promised in the topic; make it punchier like 'Your limit dies from waste, not work.'",
+      "Voice is too dry and list-like; add a relatable moment or dry humor to match the 'Kobi' persona.",
+      "Visuals are static text cards; add dynamic elements like a 'before/after' code line count for Ponytail or a graph animation for Graphify to show the concept."
+    ]
+  },
+  {
+    "at": "2026-12-04T23:59:03.618Z",
+    "run": "vid_0039",
+    "topic": "before-you-publish",
+    "by": "fact-check",
+    "why": [
+      "unsupported",
+      "wrong"
+    ],
+    "notes": [
+      "not in the source: \"Without a favicon, your browser tab shows a default icon, making your link look unfinished.\" (Source 1 discusses favicon eligibility in Google Search results, not browser tab behavior. It does not me…",
+      "not in the source: \"Favicon replaces the default blank tab icon.\" (The pick card's 'does' line refers to browser tab icon, but Source 1 only covers favicon display in search results.)",
+      "not in the source: \"Leaving titles as untitled or home makes your browser tabs look generic and confuses users.\" (Source 2 warns against vague descriptors like 'Home' for title links in search results, but does not ment…",
+      "not in the source: \"<title> element names your tab and main search link.\" (Source 2 describes the title element's role in search result title links, but does not mention browser tab naming.)"
+    ]
+  },
+  {
+    "at": "2026-12-05T01:29:15.111Z",
+    "run": "vid_0040",
+    "topic": "before-you-publish",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"Sitemap tag: 'open source'\" (A sitemap is a standard file format (XML) defined by web standards, not a software product with a license. Labeling it 'open source' is technically incorrect and unsupported by the s…"
+    ]
+  },
+  {
+    "at": "2026-12-05T02:05:24.113Z",
+    "run": "vid_0041",
+    "topic": "before-you-publish",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Without a favicon, your browser tab shows a generic file icon or host logo.\" (Sources discuss favicon in Google Search results, not browser tab behavior.)",
+      "not in the source: \"Leave out the title element or default to home, and your browser tab literally says Untitled.\" (Source 2 covers title links in search results, not browser tab text.)",
+      "not in the source: \"<title> element stops browser tab from saying Untitled.\" (Source 2 does not mention browser tab behavior.)",
+      "not in the source: \"A brand new site has few links, so search bots might miss half your pages.\" (Source 4 says bots may miss pages on new sites with few links, but does not quantify as \"half\".)"
+    ]
+  },
+  {
+    "at": "2026-12-05T23:39:43.534Z",
+    "run": "vid_0046",
+    "topic": "modern-web-guidance",
+    "by": "judge",
+    "why": [
+      "hook",
+      "voice",
+      "visuals",
+      "cta",
+      "save"
+    ],
+    "notes": [
+      "Hook misses the core angle: AI writes yesterday's code (old patterns, extra libs) — the unique problem this solves.",
+      "Voice reads like a press release: no relatable dev moment, no dry humor, corporate phrasing ('embed directly', 'critical areas', 'cross-browser compatibility across the whole project').",
+      "Four of six cards are static text/icon lists; only the terminal card shows real code. No progressive reveals (chips/stamps) synced to speech.",
+      "CTA is a generic 'send to a friend' — not a question devs want to answer from experience."
+    ]
+  },
+  {
+    "at": "2026-12-06T07:55:53.072Z",
+    "run": "vid_0047",
+    "topic": "modern-web-guidance",
+    "by": "fact-check",
+    "why": [
+      "unsupported",
+      "wrong"
+    ],
+    "notes": [
+      "not in the source: \"Your AI writes yesterday's web code because it learned from years of old tutorials and outdated libraries.\" (The sources state that AI models fall short in areas like accessibility and performance an…",
+      "not in the source: \"When you ask for a dialog or transition, the AI installs extra packages instead of using native browser features.\" (The sources say AI models tend to use JavaScript where HTML/CSS features could do t…",
+      "WRONG: \"Modern Web Guidance does not update legacy JS workarounds (card shows ok: false).\" (Source 1 says the modernization workflow analyzes existing code to find opportunities to safely upgrade, including \"outdated wo…"
+    ]
+  },
+  {
+    "at": "2026-12-06T17:16:04.661Z",
+    "run": "vid_0049",
+    "topic": "security-txt",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 abstract states vulnerabilities may be left unreported, but does not say they are posted publicly.)",
+      "not in the source: \"When researchers can't find your security contact, your vulnerability stays unreported or gets posted publicly.\" (RFC says vulnerabilities may be left unreported; it does not mention public posting.)",
+      "not in the source: \"The file should be placed in the .well-known folder.\" (The provided RFC excerpt does not specify the file location; Section 3 (not included) covers this.)",
+      "not in the source: \"The standard path for the file is .well-known/security.txt (badge 'standard path').\" (The provided RFC text does not define the file location; the badge implies a standard path not evidenced in the s…"
+    ]
+  },
+  {
+    "at": "2026-12-06T17:43:06.951Z",
+    "run": "vid_0050",
+    "topic": "security-txt",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 states that lack of reporting channels may leave vulnerabilities unreported, not that they are posted onlin…",
+      "not in the source: \"security.txt is for every web app.\" (RFC 9116 applies to any organization or resource, not exclusively web apps.)",
+      "not in the source: \"Adding a security.txt file will make security reports go directly to your inbox.\" (RFC says the file helps researchers report vulnerabilities, but does not guarantee reports will be sent or go to an …"
+    ]
+  },
+  {
+    "at": "2026-12-06T18:16:11.406Z",
+    "run": "vid_0051",
+    "topic": "security-txt",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"The security.txt file at .well-known/security.txt contains a line 'Canonical: example.com'.\" (RFC 9116 Section 2.5.2 requires the Canonical field value to be a URI beginning with 'https://'; 'example.com' is not…",
+      "WRONG: \"A Contact field value 'security@example.com' (without a URI scheme) is valid.\" (RFC 9116 Section 2.5.3 requires the value to follow URI syntax; email addresses must use the 'mailto:' scheme (per RFC 6068).)",
+      "WRONG: \"A Contact field value '/security-contact.html' (a relative path) is valid.\" (RFC 9116 Section 2.5.3 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)",
+      "WRONG: \"An Encryption field value '/pgp.asc' (a relative path) is valid.\" (RFC 9116 Section 2.5.4 requires web URIs to begin with 'https://'; a relative path is not a valid URI.)"
+    ]
+  },
+  {
+    "at": "2026-12-09T00:53:21.541Z",
+    "run": "vid_0057",
+    "topic": "app-polish-details",
+    "by": "judge",
+    "why": [
+      "hook",
+      "visuals"
+    ],
+    "notes": [
+      "Hook doesn't promise the last pick is the one most people miss (required for COUNTDOWN format).",
+      "Pick cards are static text lists (name + does); add visual demos: jiggling vs tabular numbers, lonely word vs balanced, pop vs transition, waiting vs optimistic, double charge vs idempotent.",
+      "Chapter label 'THE DETAILS' appears only on first pick; either show on all or none for consistency.",
+      "Second beat says 'five tiny details' but doesn't cue the countdown ('counting down from five…')."
+    ]
+  },
+  {
+    "at": "2026-12-09T08:43:01.426Z",
+    "run": "vid_0059",
+    "topic": "security-headers",
+    "by": "judge",
+    "why": [
+      "hook",
+      "voice",
+      "visuals",
+      "cta"
+    ],
+    "notes": [
+      "Hook is functional but generic; could name one concrete attack (clickjacking, MIME sniffing) to stop the scroll faster.",
+      "Voice is correct but flat — no relatable opener or dry line that makes a dev smile; reads like a checklist, not a person.",
+      "Visuals are all text-list cards with icons; no picture of an iframe embed, a network panel showing Referrer header, or a cache being denied — would be stronger with one real UI frame per header.",
+      "CTA is a plain 'save this' ask; a question like 'Which header do you always forget?' would drive more comments and saves."
+    ]
+  },
+  {
+    "at": "2026-12-10T01:36:32.061Z",
+    "run": "vid_0064",
+    "topic": "github-portfolio",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "visuals",
+      "save",
+      "accuracy"
+    ],
+    "notes": [
+      "The hook is a sensible setup but not a sharp scroll-stopper; lead with the concrete profile transformation or stronger first-impression stakes.",
+      "Replace the unsupported 'personal header' claim with 'GitHub displays it on your profile,' and specify a non-empty README.md in the repository root.",
+      "The pinning tutorial skips 'Save pins,' leaving the steps incomplete; briefly explain 'gists' on first use too.",
+      "Use github.com/new instead of example.com/new and make the create-repository card resemble GitHub's actual controls."
+    ]
+  },
+  {
+    "at": "2026-12-13T00:15:10.308Z",
+    "run": "vid_0070",
+    "topic": "claude-md-short",
+    "by": "judge",
+    "why": [
+      "clarity",
+      "visuals",
+      "cta"
+    ],
+    "notes": [
+      "Explain on first mention that CLAUDE.md is Claude Code's repo instruction file; beginners otherwise lack the key context.",
+      "The keep list omits decisions that are not in the repo, and “Things you fixed twice” sounds like bug fixes; use “team decisions” and “instructions you've corrected Claude on twice.”",
+      "Beat 2's card illustrates only the problem; put the “keep only what Claude can't work out” rule on screen so that sentence survives on mute.",
+      "The two nearly identical terminal cards show commands but no results; show realistic /doctor cut suggestions and prompt-audit warnings, with removable lines struck through."
+    ]
+  },
+  {
+    "at": "2026-12-15T19:44:58.121Z",
+    "run": "vid_0082",
+    "topic": "opt-out-data-brokers-script",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"If a broker asks for your ID, just refuse.\" (Source does not mention ID requests or advise refusing them; it only says letters are firm, correct, and legal.)"
+    ]
+  },
+  {
+    "at": "2026-12-16T03:48:28.307Z",
+    "run": "vid_0083",
+    "topic": "dependencies",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "voice",
+      "visuals",
+      "save",
+      "accuracy"
+    ],
+    "notes": [
+      "Beat 3 conflates account takeover (credential theft) with malicious updates (supply-chain injection) — two distinct threats that need separate explanation for beginners.",
+      "Voice reads like a doc summary; add a relatable opener (e.g., \"I almost installed 'lodash-es' instead of 'lodash' once\") and a dry line (\"npm's typo detector is better than my spelling\").",
+      "Verdict card is a static text list; swap for a visual: show an npm shield icon, a blocked publish toast, and a 'Report' button UI.",
+      "Hook mentions AI but the rest of the video never references AI again — either drop the AI hook or add a one-liner about AI hallucinating package names."
+    ]
+  },
+  {
+    "at": "2026-12-16T05:07:03.537Z",
+    "run": "vid_0084",
+    "topic": "dependencies",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "voice",
+      "visuals",
+      "save"
+    ],
+    "notes": [
+      "Hook card is text-only; show a terminal with a mistyped `npm install` command to visualize the threat.",
+      "Typosquatting compare card uses only text labels; display two similar package names (e.g., `lodash` vs `lodashh`) so viewers see the trick.",
+      "Scoped packages concept card never shows what a scoped name looks like (e.g., `@myorg/utils`); beginners won't know the syntax.",
+      "Voice reads like a textbook — add a relatable line like \"Ever typed `npm i reactt` and wondered why it broke?\" to sound human."
+    ]
+  },
+  {
+    "at": "2026-12-21T17:59:12.643Z",
+    "run": "vid_0092",
+    "topic": "blender-for-ai-agents",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Baku is open source\" (Source 2 lists the licence as “Other”; no indication it is an open‑source licence, so the claim is not backed.)"
+    ]
+  },
+  {
+    "at": "2026-12-21T20:21:17.440Z",
+    "run": "vid_0093",
+    "topic": "blender-for-ai-agents",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"MCP is the standard AI protocol\" (The sources mention MCP as a connection method but do not define it as 'the standard AI protocol'.)"
+    ]
+  },
+  {
+    "at": "2026-12-21T22:10:29.062Z",
+    "run": "vid_0094",
+    "topic": "blender-for-ai-agents",
+    "by": "judge",
+    "why": [
+      "clarity",
+      "voice",
+      "visuals",
+      "save"
+    ],
+    "notes": [
+      "Clarity could suffer: many new terms (MCP, rollback, Psychoscript) aren't explained for beginners",
+      "Voice is a bit formal; more relaxed, friend‑like phrasing would improve engagement",
+      "Visuals are mostly static; adding animated highlights or step‑by‑step visuals would help comprehension",
+      "Save value is low: no concrete install commands or code snippets for viewers to bookmark"
+    ]
+  },
+  {
+    "at": "2026-12-21T23:41:17.778Z",
+    "run": "vid_0095",
+    "topic": "blender-for-ai-agents",
+    "by": "judge",
+    "why": [
+      "clarity",
+      "visuals"
+    ],
+    "notes": [
+      "Clarity could improve by briefly defining MCP and “headless” for beginners",
+      "Visuals rely on text cards; adding code snippets or UI screenshots would strengthen comprehension"
+    ]
+  },
+  {
+    "at": "2026-12-22T08:22:55.470Z",
+    "run": "vid_0096",
+    "topic": "freefall-skydive-alternative",
+    "by": "fact-check",
+    "why": [
+      "unsupported",
+      "wrong"
+    ],
+    "notes": [
+      "not in the source: \"OpenAI's Skydive lets ChatGPT control your Mac by voice.\" (Not mentioned in the provided source text.)",
+      "WRONG: \"curl -fsSL https://walid.run /install.sh | sh\" (Source URL for the installer is https://walidboulanouar.github.io/freefall/install.sh)"
+    ]
+  },
+  {
+    "at": "2026-12-22T08:31:08.581Z",
+    "run": "vid_0097",
+    "topic": "text-contrast",
+    "by": "judge",
+    "why": [
+      "voice",
+      "visuals",
+      "cta",
+      "save"
+    ],
+    "notes": [
+      "Concept card only shows an icon and the word 'CONTRAST' — doesn't visualize the problem (e.g., low-vision simulation or sunlight glare).",
+      "Compare card labels the bad example 'low ratio' without showing the actual failing number (e.g., 2.1:1).",
+      "Verdict card is a static text list that repeats what was just said; could be a visual checklist or before/after contrast strips.",
+      "Voice turns textbook in the middle beats ('Standard body text needs…'); add a dry, relatable line like 'Your designer will hate this, but your users need it.'"
+    ]
+  },
+  {
+    "at": "2026-12-23T13:29:13.110Z",
+    "run": "vid_0109",
+    "topic": "mcp-server-skills-ga",
+    "by": "judge",
+    "why": [
+      "hook"
+    ],
+    "notes": [
+      "Hook is vague and not attention‑grabbing; consider a more specific, surprising opening line",
+      "The line \"An MCP server can now ship skills along with its standard tools\" isn’t explicitly stated in the changelog – rephrase to match the source wording"
+    ]
+  },
+  {
+    "at": "2026-12-23T14:28:08.563Z",
+    "run": "vid_0110",
+    "topic": "mcp-server-skills-ga",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"A skill is a set of instructions that Claude follows when writing your code or running tools in your workspace\" (The source changelog does not define what a skill is; no evidence provided.)",
+      "not in the source: \"Now when you connect a server, it can bring those instructions with it and change how your assistant acts\" (The changelog states skills are available from MCP servers but does not explicitly describe…",
+      "not in the source: \"Only connect MCP servers from creators you actually trust\" (This is advisory advice, not a technical claim backed by the source.)",
+      "not in the source: \"Check your connected tools before your next prompt\" (No source or command evidence supports this claim; it is general advice.)"
+    ]
+  },
+  {
+    "at": "2026-12-23T14:53:48.959Z",
+    "run": "vid_0112",
+    "topic": "matt-pocock-agent-skills",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Run \"npx skills@latest add mattpocock\" to install Matt Pocock's skills\" (The README lists the install command as \"npx skills@latest add mattpocock/skills\" (or with -a flag); the exact command shown i…"
+    ]
+  },
+  {
+    "at": "2026-12-26T14:59:01.344Z",
+    "run": "vid_0126",
+    "topic": "owlr-watch-agent-edits",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"To install it, run 'code --install-extension owlr'\" (The source specifies the extension ID as 'JJordan0C.owlr' (e.g., 'code --install-extension JJordan0C.owlr'). The draft uses 'owlr', which is not the correct i…"
+    ]
+  },
+  {
+    "at": "2026-12-26T14:59:01.344Z",
+    "run": "vid_0127",
+    "topic": "read-the-diff",
+    "by": "judge",
+    "why": [
+      "clarity",
+      "visuals",
+      "cta"
+    ],
+    "notes": [
+      "'working tree' and 'index' not explained for beginners, reducing clarity; third beat repeats same terminal diff without adding new visual info",
+      "CTA is a generic save prompt; a more engaging question would be stronger",
+      "Save list is vague – only one generic item instead of concrete, distinct tips"
+    ]
+  }
+]

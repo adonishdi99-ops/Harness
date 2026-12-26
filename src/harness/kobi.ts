@@ -155,6 +155,7 @@ export async function writeExplainer(opts: {
       opts.store.readText("knowledge/hashtags.md").trim() ? `HASHTAGS (rules + lists, checked by code as E8):\n${opts.store.readText("knowledge/hashtags.md").trim()}` : "",
       opts.store.recentLessons() ? `LESSONS FROM ADONIS'S PAST REVIEWS (follow these):\n${opts.store.recentLessons()}` : "",
       opts.store.topMistakes() ? `MOST COMMON AUTOMATIC REJECTIONS SO FAR (avoid these):\n${opts.store.topMistakes()}` : "",
+      opts.store.topRejections() ? `WHY REVIEWERS TURNED DOWN RECENT SCRIPTS (other topics; don't repeat these, never reuse their facts):\n${opts.store.topRejections()}` : "",
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",
       opts.edit
         ? `CURRENT DRAFT (Adonis reviewed this video):\n${JSON.stringify(opts.edit.draft, null, 2)}\n\nADONIS'S EDIT NOTE (in his own words; do exactly what it asks, and change NOTHING else: keep every other beat's words, cards and order identical):\n${opts.edit.note}`
@@ -383,6 +384,13 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     const lab = runCommandLab(extractCommands(d));
     const fc = await factCheck({ llm, system: factSystem, topic, draft: d, lab, avoidProvider: writer });
     const judgeOk = j.status === "scored" && j.pass; // unjudged = not ok (vid_0008 shipped unjudged once)
+    // Remember every "no", also the ones a rewrite fixes: until 26 Dec these reasons only reached the rewrite of the same
+    // script, so the next video could make the same mistake (32 of the first 60 failures ended at one of these two).
+    const no = { at: now.toISOString(), run: id, topic: topic.id };
+    if (fc.status === "checked" && !fc.pass)
+      store.recordRejection({ ...no, by: "fact-check", why: [...new Set(fc.problems.map((x) => (x.startsWith("WRONG") ? "wrong" : "unsupported")))], notes: fc.problems });
+    if (j.status === "scored" && !j.pass)
+      store.recordRejection({ ...no, by: "judge", why: Object.entries(j.scores).filter(([, v]) => v < cfg.judge.minAverage).map(([k]) => k), notes: j.issues });
     return { j, lab, fc, ok: judgeOk && fc.pass };
   };
   topics.record(topic, id, "in-progress", now);
@@ -413,6 +421,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
     }
     const j = r.j;
     report.lab = r.lab; report.factCheck = r.fc;
+    if (j.status === "scored") report.judge = j; // kept on failed runs too, so the scores behind a "no" can be looked at later
     // The script behind a failure is kept (22 Dec: failed scripts were thrown away, so nobody could see what went wrong)
     if (!o.restyle && !r.ok) store.writeJson(`${out}/rejected-draft.json`, w.draft);
     // Hard gates. Never weaken these to get a video out: fix the writer prompt, the source or the topic.
@@ -431,7 +440,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       throw new Error(`judge after rewrite: ${why}: ${j.issues.join("; ")}`);
     }
     report.worker = { provider: w.provider, model: w.model, attempts: w.attempts };
-    report.judge = j;
+    report.judge = j; // also covers a restyle, which carries the old verdict
     store.writeJson(`${out}/draft.json`, w.draft);
     // Same words as the reviewed version → reuse its Mako recording (no Gemini request).
     const reuse = o.edit?.voice && o.edit.voice.voice.text.trim() === explainerScript(w.draft).trim() ? o.edit.voice : undefined;

@@ -1130,6 +1130,15 @@
       "at": "2026-12-26T14:59:01.344Z",
       "status": "failed",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "owlr-watch-agent-edits",
+      "title": "Watch Claude Code edit your files live",
+      "kind": "evergreen",
+      "runId": "vid_0128",
+      "at": "2026-12-26T16:55:13.256Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

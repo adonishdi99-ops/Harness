@@ -1,7 +1,7 @@
 {
   "other": {
-    "count": 756,
-    "last": "E1: beats.1.then.stamp: Too big: expected string to have <=16 characters"
+    "count": 757,
+    "last": "E1: beats.4.card.lines.2: Too small: expected string to have >=1 characters"
   },
   "json": {
     "count": 16,

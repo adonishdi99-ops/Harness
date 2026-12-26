@@ -1,0 +1,113 @@
+{
+  "topic": "Watch Claude Code edit your files live with owlr",
+  "keyword": "Claude Code",
+  "beats": [
+    {
+      "say": "You asked Claude Code to change one file, but now your entire project looks different.",
+      "card": {
+        "kind": "hook",
+        "title": "What did Claude Code edit?",
+        "kicker": "Agent review",
+        "show": {
+          "kind": "chat",
+          "app": "Claude",
+          "messages": [
+            {
+              "from": "you",
+              "text": "Add a simple button."
+            },
+            {
+              "from": "ai",
+              "text": "Modified 12 files and updated the router."
+            }
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "Claude",
+        "Code",
+        "different"
+      ]
+    },
+    {
+      "say": "An open source VS Code extension named owlr replays every edit live behind a tagged cursor.",
+      "card": {
+        "kind": "pick",
+        "name": "owlr",
+        "does": "Replays AI edits live in your editor",
+        "icon": "eye",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "owlr",
+        "extension",
+        "replays"
+      ],
+      "chapter": "LIVE REPLAY",
+      "then": {
+        "chips": [
+          "MIT license",
+          "VS Code & Cursor"
+        ]
+      }
+    },
+    {
+      "say": "It groups your changes by prompt and draws a structural map of routes and components.",
+      "card": {
+        "kind": "compare",
+        "bad": "Guessing what your agent touched",
+        "good": "Prompt groups and structural map diffs",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "groups",
+        "structural",
+        "map"
+      ],
+      "chapter": "PROMPT REVIEW",
+      "then": {
+        "stamp": "BY PROMPT"
+      }
+    },
+    {
+      "say": "Install it with code --install-extension JJordan0C.owlr. Just check the first scan before you run it.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ code --install-extension",
+          "  JJordan0C.owlr",
+          "$ owlr status"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Install",
+        "first",
+        "scan"
+      ]
+    },
+    {
+      "say": "How do you review what your AI agent changes in your codebase? Tell me below.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "How do you review AI edits?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "review",
+        "codebase",
+        "below"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Watch Claude Code edit your code live inside VS Code with owlr.\nTrack live agent replays, prompt diffs, and project maps. How do you review AI edits? Tell me below.\n#claudecode #vibecoding #devtools #aicoding",
+    "instagram": "Watch Claude Code edit your code live inside VS Code with owlr.\nReplay live agent edits, group changes by prompt, and check your structure. How do you review AI edits?\n#claudecode #vibecoding #devtools #softwareengineering",
+    "x": "Watch Claude Code edit your code live inside VS Code with owlr.\nReplay agent changes behind colored cursors and review prompt diffs:"
+  }
+}

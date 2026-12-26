@@ -155,7 +155,8 @@ export async function writeExplainer(opts: {
       opts.store.readText("knowledge/hashtags.md").trim() ? `HASHTAGS (rules + lists, checked by code as E8):\n${opts.store.readText("knowledge/hashtags.md").trim()}` : "",
       opts.store.recentLessons() ? `LESSONS FROM ADONIS'S PAST REVIEWS (follow these):\n${opts.store.recentLessons()}` : "",
       opts.store.topMistakes() ? `MOST COMMON AUTOMATIC REJECTIONS SO FAR (avoid these):\n${opts.store.topMistakes()}` : "",
-      opts.store.topRejections() ? `WHY REVIEWERS TURNED DOWN RECENT SCRIPTS (other topics; don't repeat these, never reuse their facts):\n${opts.store.topRejections()}` : "",
+      // not on a rewrite: that one already gets its own script's feedback, and its "no" is in this list by now
+      !opts.feedback && opts.store.topRejections() ? `WHY REVIEWERS TURNED DOWN RECENT SCRIPTS (other topics; don't repeat these, never reuse their facts):\n${opts.store.topRejections()}` : "",
       opts.feedback ? `EDITOR FEEDBACK ON YOUR LAST VERSION (fix all of it):\n${opts.feedback}` : "",
       opts.edit
         ? `CURRENT DRAFT (Adonis reviewed this video):\n${JSON.stringify(opts.edit.draft, null, 2)}\n\nADONIS'S EDIT NOTE (in his own words; do exactly what it asks, and change NOTHING else: keep every other beat's words, cards and order identical):\n${opts.edit.note}`

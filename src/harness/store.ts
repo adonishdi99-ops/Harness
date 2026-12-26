@@ -106,7 +106,7 @@ export class Store {
   // ---------- rejections (automatic) ----------
   /** Why a reviewer said no. Only the newest KEEP_REJECTIONS stay, so a problem that stops happening fades out. */
   recordRejection(r: Rejection) {
-    if (!r.notes.length) return;
+    if (!r.why.length && !r.notes.length) return; // a low score without a comment still counts
     const rel = "memory/rejections.json", all: Rejection[] = existsSync(this.p(rel)) ? this.readJson(rel) : [];
     all.push({ ...r, notes: r.notes.slice(0, 4).map((x) => clip(x, 220)) });
     this.writeJson(rel, all.slice(-KEEP_REJECTIONS));

@@ -615,6 +615,8 @@ test("rejections: most common reason first, old ones fade out, and the note stay
   const st = new Store(sandbox(0));
   assert.equal(st.topRejections(), "");
   const at = NOW.toISOString(), long = "x".repeat(900);
+  st.recordRejection({ at, run: "vid_x", topic: "t", by: "judge", why: ["save"], notes: [] });
+  assert.match(st.topRejections(), /nothing worth saving.*\(1 of the last 1 rejections\)$/, "a low score without a comment is kept");
   for (let i = 0; i < 30; i++) st.recordRejection({ at, run: `vid_${i}`, topic: "t", by: "judge", why: ["hook"], notes: [`Hook is flat ${long}`] });
   for (let i = 30; i < 65; i++) st.recordRejection({ at, run: `vid_${i}`, topic: "t", by: "fact-check", why: ["unsupported"], notes: [`not in the source: "claim ${i}" ${long}`] });
   const kept = st.readJson<{ run: string }[]>("memory/rejections.json");
@@ -635,6 +637,7 @@ test("learning loop: a fact the check rejects in one video is in the prompt of t
   assert.equal(a.status, "failed");
   assert.equal(a.judge?.status === "scored" && a.judge.scores.hook, 3, "the scores behind a rejection are kept");
   assert.doesNotMatch(sent.find((b) => b.includes("Return the draft JSON for this topic now."))!, /WHY REVIEWERS/, "nothing to learn from before the first video");
+  assert.doesNotMatch(sent.find((b) => b.includes("EDITOR FEEDBACK ON YOUR LAST VERSION"))!, /WHY REVIEWERS/, "a rewrite gets its own feedback, not its own rejection as another topic's");
   sent.length = 0;
   await run({ worker: [good], judge: [verdict(5)] });
   const first = sent.find((b) => b.includes("Return the draft JSON for this topic now."))!;

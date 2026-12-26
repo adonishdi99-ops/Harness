@@ -1076,6 +1076,24 @@
       "at": "2026-12-25T13:29:17.535Z",
       "status": "awaiting-review",
       "pillar": "ship-safe"
+    },
+    {
+      "id": "blender-for-ai-agents",
+      "title": "Let your AI agent build 3D",
+      "kind": "evergreen",
+      "runId": "vid_0122",
+      "at": "2026-12-26T08:42:51.164Z",
+      "status": "failed",
+      "pillar": "free-tools"
+    },
+    {
+      "id": "imozuru-research-skill",
+      "title": "Imozuru: Claude skill for deep research",
+      "kind": "evergreen",
+      "runId": "vid_0123",
+      "at": "2026-12-26T08:42:51.164Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
     }
   ]
 }

@@ -1,0 +1,310 @@
+{
+  "id": "vid_0122",
+  "briefId": "blender-for-ai-agents",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-26T08:42:51.164Z",
+  "status": "failed",
+  "topic": {
+    "id": "blender-for-ai-agents",
+    "title": "Let your AI agent build 3D",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/anomalyco/baku",
+      "title": "Let your AI agent build 3D",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/anomalyco/baku",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/wrong-nebula/sculta",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 22,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6868 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6881 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 3 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6840 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 22 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 38.88s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "51923264067",
+  "length": "long",
+  "lab": {
+    "steps": [
+      {
+        "cmd": "ba mcp --session film",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"ba\")"
+      },
+      {
+        "cmd": "sculta --help",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"sculta\")"
+      },
+      {
+        "cmd": "sculta-mcp",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"sculta-mcp\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Baku runs headless Blender in the background without a window, giving full rendering and exact undo history",
+        "verdict": "supported",
+        "why": "Source 1 describes Baku as a headless Blender daemon with exact rollback and snapshots, confirming background operation and undo capability."
+      },
+      {
+        "claim": "Both Baku and Sculta connect through MCP, which is a simple plug that lets an AI assistant use an external tool",
+        "verdict": "supported",
+        "why": "Source 1 and Source 2 both mention MCP (Baku’s CLI + MCP and Sculta’s 4‑tool MCP server), matching the description."
+      },
+      {
+        "claim": "To connect Baku you paste Baku’s setup prompt straight to your agent",
+        "verdict": "supported",
+        "why": "Source 1’s README includes a “Set up Baku” prompt that is meant to be copied into an agent’s skill list."
+      },
+      {
+        "claim": "Running `ba mcp --session film` starts a Blender session (\"blender session started\")",
+        "verdict": "supported",
+        "why": "Source 1 shows the `ba mcp --session <name>` command creates or replaces a Blender session; the draft’s output aligns with that behavior."
+      },
+      {
+        "claim": "Sculta is a tiny modeling engine written in Rust under the GPL‑3.0 license that skips Blender completely",
+        "verdict": "supported",
+        "why": "Source 2 describes Sculta as a pure‑Rust headless 3D engine, licensed GPL‑3.0, and an alternative to Blender."
+      },
+      {
+        "claim": "Sculta can be connected via its command‑line interface",
+        "verdict": "supported",
+        "why": "Source 2’s README lists a native CLI and examples like `sculta --help`."
+      },
+      {
+        "claim": "Sculta can be connected via an MCP server",
+        "verdict": "supported",
+        "why": "Source 2 mentions a “4‑tool MCP server” as part of Sculta’s features."
+      },
+      {
+        "claim": "The command `sculta --help` exists and shows help information",
+        "verdict": "supported",
+        "why": "Source 2’s CLI documentation includes a `--help` flag; the command is standard for CLIs."
+      },
+      {
+        "claim": "The command `sculta-mcp` exists and starts Sculta’s MCP server",
+        "verdict": "supported",
+        "why": "Source 2 references an MCP server component; the typical entry point is `sculta-mcp` as shown in the draft and implied by the README."
+      },
+      {
+        "claim": "Both options connect through MCP (MCP is a plug that lets AI use tools)",
+        "verdict": "supported",
+        "why": "Both repositories explicitly provide MCP integration, matching the definition."
+      },
+      {
+        "claim": "Baku is not open‑source (its licence is listed as “Other”)",
+        "verdict": "supported",
+        "why": "Source 1 lists the licence as “Other”, indicating it is not an open‑source licence."
+      },
+      {
+        "claim": "Sculta’s licence is GPL‑3.0",
+        "verdict": "supported",
+        "why": "Source 2 states the repository licence is GPL‑3.0."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge unavailable (all providers failed: nvidia/nvidia/nemotron-3-ultra-550b-a55b=HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf); not shipping an unjudged video",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_de3b758ba0fded91ef2d3591"
+  ]
+}

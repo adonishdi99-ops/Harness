@@ -47,37 +47,29 @@ jobs:
             curl -sSfL -o /tmp/rhubarb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
             unzip -q -o /tmp/rhubarb.zip -d /tmp/rb && cp -r /tmp/rb/Rhubarb-Lip-Sync-1.14.0-Linux/* .cache/rhubarb/
           fi
-      - name: Script
-        env: # the input goes through env, never pasted into the script (prevents injection)
-          SCRIPT: ${{ inputs.script }}
-        run: |
-          if [ -n "$SCRIPT" ]; then printf '%s\n' "$SCRIPT" > /tmp/script.txt; else cp fixtures/voice/script.txt /tmp/script.txt; fi
-          mkdir -p runs/voice-test && cp /tmp/script.txt runs/voice-test/script.txt
-      - name: Voice + render (real Gemini + Groq calls)
+      # SAMPLE BRANCH ONLY: two takes of samples/purple/script.txt, saved back to this branch
+      - name: Two takes (real Gemini + Groq calls)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx tsx src/harness/cli.ts voice --text-file runs/voice-test/script.txt --out runs/voice-test --render
-      - name: Upload
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: voice-test-${{ github.run_number }}
-          path: |
-            runs/voice-test/video.mp4
-            runs/voice-test/preview.mp4
-            runs/voice-test/voice.wav
-            runs/voice-test/voice.json
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Save today's Gemini request count
+        run: |
+          for n in 1 2; do
+            if [ "$n" = 2 ]; then sleep 25; fi
+            node -e '
+              const fs=require("fs"),c=JSON.parse(fs.readFileSync("config/harness.json","utf8"));
+              c.voice.direction=process.argv[1]==="1"
+                ? "Kobi is a young dev telling a friend about something ridiculous he just noticed. Dry, deadpan, amused, quick and conversational, never a news-reader or ad voice. Jokes are thrown away, not performed. Statements land flat or go down at the end; only real questions go up."
+                : "A young dev showing a friend something funny on his screen: lively, a bit cheeky, brisk pace, a smile in the voice, close to the mic. Natural and conversational, never an ad or a news-reader. Statements go down at the end; only real questions go up.";
+              fs.writeFileSync("config/harness.json",JSON.stringify(c,null,2)+"\n")' "$n"
+            npx tsx src/harness/cli.ts voice --text-file samples/purple/script.txt --out runs/voice-test-$n || true
+            mkdir -p samples/purple/take$n && cp runs/voice-test-$n/voice.* samples/purple/take$n/ || true
+          done
+          git checkout config/harness.json
+      - name: Save the takes on this branch
         if: always()
         run: |
+          [ "$GITHUB_REF_NAME" != main ] || exit 0
           git config user.name "harness-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add memory/voice-usage.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "voice-test: usage [skip ci]" && git pull --rebase -q && git push)
+          git add -f samples/purple
+          git diff --cached --quiet || (git commit -qm "sample: voice takes [skip ci]" && git pull --rebase -q && git push -q)

@@ -1,0 +1,107 @@
+{
+  "topic": "Read what your AI changed",
+  "keyword": "git diff",
+  "beats": [
+    {
+      "say": "You just asked your AI to fix one tiny bug, and it rewrote half your repo. Before you accept, you need git diff.",
+      "card": {
+        "kind": "hook",
+        "title": "Read what your AI changed",
+        "kicker": "AI workflow check",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ git status",
+            "modified:   src/utils/auth.js",
+            "modified:   src/App.jsx"
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "git",
+        "diff"
+      ]
+    },
+    {
+      "say": "Accepting edits blindly is how you end up with a broken app. The AI might have touched files you didn't even ask it to.",
+      "card": {
+        "kind": "code",
+        "file": "src/utils/auth.js",
+        "lines": [
+          "export const login = (user) => {",
+          "  // AI removed this safety check",
+          "  return user.id;",
+          "};"
+        ],
+        "highlight": 3
+      },
+      "kobi": "auto",
+      "keys": [
+        "blindly",
+        "broken",
+        "app"
+      ],
+      "chapter": "THE DANGER"
+    },
+    {
+      "say": "Before you commit, you need to see the actual changes. That is what git diff is for.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ git diff",
+          "--- a/src/utils/auth.js",
+          "+++ b/src/utils/auth.js",
+          "@ -3,4 +3,3 @@"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "git",
+        "diff"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Running git diff shows you exactly what was added or removed. It lets you spot those silent deletions before they hit your main branch.",
+      "card": {
+        "kind": "concept",
+        "icon": "eye",
+        "word": "REVIEW",
+        "sub": "See every line changed",
+        "tone": "good"
+      },
+      "kobi": "auto",
+      "keys": [
+        "git",
+        "diff",
+        "spot"
+      ],
+      "then": {
+        "chips": [
+          "no silent bugs",
+          "full control"
+        ]
+      }
+    },
+    {
+      "say": "Do not just trust the prompt. Check the diff, and keep your code safe.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Ever had an AI break your code?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Check",
+        "the",
+        "diff"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Stop accepting AI code blindly. Use git diff to see what actually changed.\nCheck your diffs before you commit so you don't break your app.\nEver had an AI break your code? Tell me below 👇\n#aicoding #devtools #webdev #gitdiff",
+    "instagram": "Stop accepting AI code blindly. Use git diff to see what actually changed.\nReview every edit before you commit to keep your app from breaking.\nEver had an AI break your code? Tell me in the comments.\n#webdev #aicoding #devtools #gitdiff",
+    "x": "Accepting AI edits blindly is how apps break. Use git diff to see the real changes before you commit."
+  }
+}

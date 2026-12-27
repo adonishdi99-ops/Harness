@@ -1,0 +1,356 @@
+{
+  "id": "vid_0131",
+  "briefId": "freefall-skydive-alternative",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-27T13:29:02.071Z",
+  "status": "failed",
+  "topic": {
+    "id": "freefall-skydive-alternative",
+    "title": "Talk to your computer, it clicks",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/walidboulanouar/freefall",
+      "title": "Talk to your computer, it clicks",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/walidboulanouar/freefall",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 36,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (800), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer cut off at max_tokens (800), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 32.97s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 31.11s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 26 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 3.059999999s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~6541 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (4096), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 14 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 41.565s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 31.687499999s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 32.1375s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 25 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 37.545s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52115603307",
+  "length": "short",
+  "hook": {
+    "options": [
+      "What if you could talk to your desktop and let Freefall click for you? It's an open-source alternative to OpenAI Skydive.",
+      "Hosted desktop agents send your entire screen to cloud servers. Freefall is an open-source alternative to OpenAI Skydive that can run locally.",
+      "AI agents don't have to click blindly on your screen. Freefall is an open-source alternative to OpenAI Skydive for your Mac."
+    ],
+    "picked": 0,
+    "why": "It leads with the specific, high-impact action of talking to the desktop and immediately shows the one-command install, which is the most concrete and fast hook for a developer.",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Freefall is an open‑source alternative to OpenAI Skydive",
+        "verdict": "supported",
+        "why": "The README states \"The #1 open‑source alternative to OpenAI Skydive.\""
+      },
+      {
+        "claim": "Freefall can click for you",
+        "verdict": "supported",
+        "why": "The README describes Freefall as a voice and screen agent that clicks on your behalf."
+      },
+      {
+        "claim": "One‑line install command: curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh",
+        "verdict": "supported",
+        "why": "The README’s Quickstart shows exactly that command."
+      },
+      {
+        "claim": "Dry run shows where it would click without actually clicking",
+        "verdict": "supported",
+        "why": "The README explains that a dry run plans steps and shows positions but performs no clicks."
+      },
+      {
+        "claim": "Freefall works with cloud models or Ollama on your machine",
+        "verdict": "supported",
+        "why": "The README lists OpenAI, Anthropic, Google Gemini, OpenRouter, and a local Ollama model as supported."
+      },
+      {
+        "claim": "If you use a hosted model, your screen is sent to that provider",
+        "verdict": "supported",
+        "why": "The README states that when using a hosted model, the screen stream is sent to that provider."
+      },
+      {
+        "claim": "On macOS it requires Apple silicon",
+        "verdict": "supported",
+        "why": "The README specifies macOS 14 or later on Apple silicon; Intel Macs are not supported."
+      },
+      {
+        "claim": "On macOS it asks for screen, accessibility, and microphone permissions",
+        "verdict": "supported",
+        "why": "The README lists these three permissions as required during setup."
+      },
+      {
+        "claim": "Windows and Linux are in preview",
+        "verdict": "supported",
+        "why": "The README notes that Windows and Linux builds are in preview."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": false,
+    "average": 3.29,
+    "scores": {
+      "hook": 3,
+      "clarity": 4,
+      "accuracy": 4,
+      "voice": 3,
+      "visuals": 3,
+      "cta": 3,
+      "save": 3
+    },
+    "issues": [
+      "Hook is a generic 'What if' question; replace with a specific, relatable pain point like 'Tired of clicking the same buttons? Freefall clicks for you.'",
+      "Visuals for the hook show the install command, which is too early; show a mockup of a cursor moving or a voice wave to match the 'talk to your computer' concept.",
+      "The 'compare' card labels 'Hosted model' as 'Don't' (bad), which is misleading; hosted models are a valid option, just with different privacy implications. Use a 'Trade-off' or 'Privacy' framing instead of a binary good/bad.",
+      "The CTA is generic ('Save this'); make it more specific, e.g., 'Save this for your next voice agent setup' or ask a question like 'Would you trust a bot to click for you?'"
+    ],
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "failure": "judge after rewrite: average 3.29/5 is under the 4 bar: Hook is a generic 'What if' question; replace with a specific, relatable pain point like 'Tired of clicking the same buttons? Freefall clicks for you.'; Visuals for the hook show the install command, which is too early; show a mockup of a cursor moving or a voice wave to match the 'talk to your computer' concept.; The 'compare' card labels 'Hosted model' as 'Don't' (bad), which is misleading; hosted models are a valid option, just with different privacy implications. Use a 'Trade-off' or 'Privacy' framing instead of a binary good/bad.; The CTA is generic ('Save this'); make it more specific, e.g., 'Save this for your next voice agent setup' or ask a question like 'Would you trust a bot to click for you?'",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_ccd3613c3c74932fcc432b2c"
+  ]
+}

@@ -538,5 +538,48 @@
       "First line invents a claim not supported by the README",
       "Demo card lacks a concrete visual of the dry‑run screen, just generic before/after placeholders"
     ]
+  },
+  {
+    "at": "2026-12-27T13:29:02.071Z",
+    "run": "vid_0131",
+    "topic": "freefall-skydive-alternative",
+    "by": "judge",
+    "why": [
+      "hook",
+      "voice",
+      "visuals",
+      "cta",
+      "save"
+    ],
+    "notes": [
+      "Hook is a generic 'What if' question; replace with a specific, relatable pain point like 'Tired of clicking the same buttons? Freefall clicks for you.'",
+      "Visuals for the hook show the install command, which is too early; show a mockup of a cursor moving or a voice wave to match the 'talk to your computer' concept.",
+      "The 'compare' card labels 'Hosted model' as 'Don't' (bad), which is misleading; hosted models are a valid option, just with different privacy implications. Use a 'Trade-off' or 'Privacy' framing instead of a binary good…",
+      "The CTA is generic ('Save this'); make it more specific, e.g., 'Save this for your next voice agent setup' or ask a question like 'Would you trust a bot to click for you?'"
+    ]
+  },
+  {
+    "at": "2026-12-27T13:29:02.071Z",
+    "run": "vid_0131",
+    "topic": "freefall-skydive-alternative",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"The command shown (curl -fsSL \\ https://walidboulanouar.github .io/freefall/install.sh | sh) works to install Freefall\" (The split lines introduce a space before \".io\", resulting in two separate URL arguments; t…"
+    ]
+  },
+  {
+    "at": "2026-12-27T13:29:02.071Z",
+    "run": "vid_0131",
+    "topic": "freefall-skydive-alternative",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"Install it in Terminal with one line: curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh\" (The terminal card in the draft splits the URL across three lines: '$ curl -fsSL \\' followed by '  htt…"
+    ]
   }
 ]

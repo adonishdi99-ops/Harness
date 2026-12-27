@@ -1,0 +1,329 @@
+{
+  "id": "vid_0129",
+  "briefId": "freefall-skydive-alternative",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-27T08:42:57.660Z",
+  "status": "failed",
+  "topic": {
+    "id": "freefall-skydive-alternative",
+    "title": "Talk to your computer, it clicks",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/walidboulanouar/freefall",
+      "title": "Talk to your computer, it clicks",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/walidboulanouar/freefall",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 25,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 0 timeout"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 32.0325s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 11 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 32.7s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 23 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 41.7975s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 12 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 33.869999999s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 28 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52082954255",
+  "length": "short",
+  "hook": {
+    "options": [
+      "What if you could just talk to your computer and let AI click for you? Meet Freefall, an open source alternative to OpenAI Skydive.",
+      "You spent twenty minutes clicking around your desktop today. Freefall lets you just talk to your computer instead.",
+      "Handing screen control to an AI feels pretty risky. Freefall is an open source alternative to OpenAI Skydive.",
+      "OpenAI Skydive is not your only option for computer control. Freefall is an open source alternative that clicks for you."
+    ],
+    "picked": 1,
+    "why": "It opens with a concrete, relatable moment that instantly shows the problem and solution in a friendly, fast way",
+    "provider": "groq"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "curl -fsSL https:// walidboulanouar.github.io/ freefall/install.sh | sh",
+        "ran": false,
+        "output": "not run: needs a shell (pipes, redirects, chaining or substitution)"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Freefall is an open source voice and screen agent",
+        "verdict": "supported",
+        "why": "The source describes Freefall as a 'voice and screen agent' and the repository is MIT licensed (open source)."
+      },
+      {
+        "claim": "You install it on Mac with one command in Terminal",
+        "verdict": "supported",
+        "why": "The README Quickstart section instructs to run the curl command in Terminal to install."
+      },
+      {
+        "claim": "The install command is `curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh`",
+        "verdict": "supported",
+        "why": "The README provides this exact command for installation."
+      },
+      {
+        "claim": "It streams your screen and starts planning while you speak",
+        "verdict": "supported",
+        "why": "The README states: 'It streams your screen and your voice, starts acting while you are still talking'."
+      },
+      {
+        "claim": "Before it touches anything, it runs a dry run",
+        "verdict": "supported",
+        "why": "The README describes a dry run feature where Freefall 'plans steps on your real screen and shows where it would act, and clicks nothing'."
+      },
+      {
+        "claim": "It plans steps on your screen and shows where it would click",
+        "verdict": "supported",
+        "why": "The README explicitly states the dry run 'plans steps on your real screen and shows where it would act'."
+      },
+      {
+        "claim": "It works with cloud models or one running on your machine",
+        "verdict": "supported",
+        "why": "The README says it 'works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine'."
+      },
+      {
+        "claim": "It needs macOS on Apple silicon",
+        "verdict": "supported",
+        "why": "The README states: 'Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported'."
+      },
+      {
+        "claim": "Windows and Linux are in preview",
+        "verdict": "supported",
+        "why": "The README states: 'Windows and Linux are in preview'."
+      },
+      {
+        "claim": "It asks for screen permissions",
+        "verdict": "supported",
+        "why": "The README lists 'Screen & System Audio Recording' as a required permission under Privacy & Security."
+      },
+      {
+        "claim": "Permissions needed",
+        "verdict": "supported",
+        "why": "The README details multiple required permissions including Screen Recording, Accessibility, and Microphone."
+      },
+      {
+        "claim": "Sends screen",
+        "verdict": "supported",
+        "why": "The README states: 'It streams your screen and your voice' and has a section titled 'What leaves your computer'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": false,
+    "average": 4,
+    "scores": {
+      "hook": 2,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 4,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Hook is weak – a more surprising or problem‑focused opening would grab scrolling devs better",
+      "Install command is split across lines with extra spaces; ensure the URL is shown as https://walidboulanouar.github.io/freefall/install.sh",
+      "Dry‑run card could be more visual (e.g., a demo or flow card) instead of a simple concept card",
+      "Permissions mention is brief; consider listing screen, accessibility and microphone permissions explicitly"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge after rewrite: hook 2 under the minimum 3 (average 4): Hook is weak – a more surprising or problem‑focused opening would grab scrolling devs better; Install command is split across lines with extra spaces; ensure the URL is shown as https://walidboulanouar.github.io/freefall/install.sh; Dry‑run card could be more visual (e.g., a demo or flow card) instead of a simple concept card; Permissions mention is brief; consider listing screen, accessibility and microphone permissions explicitly",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_559cba657bad3453f4021643"
+  ]
+}

@@ -487,5 +487,56 @@
       "CTA is a generic save prompt; a more engaging question would be stronger",
       "Save list is vague – only one generic item instead of concrete, distinct tips"
     ]
+  },
+  {
+    "at": "2026-12-27T08:42:57.660Z",
+    "run": "vid_0129",
+    "topic": "freefall-skydive-alternative",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "visuals"
+    ],
+    "notes": [
+      "Hook card shows install command while the spoken hook talks about time spent clicking – visual should match the hook message",
+      "Second beat repeats the same terminal command as the first beat; use a different visual (e.g., menu‑bar icon) to avoid redundancy",
+      "Verdict card marks Windows/Linux preview as “ok: false” which may confuse; clarify that they are supported in preview rather than labeling them bad"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:42:57.660Z",
+    "run": "vid_0129",
+    "topic": "freefall-skydive-alternative",
+    "by": "judge",
+    "why": [
+      "hook"
+    ],
+    "notes": [
+      "Hook is weak – a more surprising or problem‑focused opening would grab scrolling devs better",
+      "Install command is split across lines with extra spaces; ensure the URL is shown as https://walidboulanouar.github.io/freefall/install.sh",
+      "Dry‑run card could be more visual (e.g., a demo or flow card) instead of a simple concept card",
+      "Permissions mention is brief; consider listing screen, accessibility and microphone permissions explicitly"
+    ]
+  },
+  {
+    "at": "2026-12-27T08:42:57.660Z",
+    "run": "vid_0129",
+    "topic": "freefall-skydive-alternative",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity",
+      "accuracy",
+      "voice",
+      "visuals",
+      "save"
+    ],
+    "notes": [
+      "Hook references Claude and a vague scenario not in source, making it less specific and compelling",
+      "Install command is split and missing the correct URL (should be https://walidboulanouar.github.io/freefall/install.sh)",
+      "First line invents a claim not supported by the README",
+      "Demo card lacks a concrete visual of the dry‑run screen, just generic before/after placeholders"
+    ]
   }
 ]

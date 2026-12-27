@@ -1,0 +1,100 @@
+{
+  "topic": "Matt Pocock's agent skills for real engineering",
+  "keyword": "agent skills",
+  "beats": [
+    {
+      "say": "You asked your agent for a simple change. It completely misunderstood you. Matt Pocock built open-source agent skills to fix that.",
+      "card": {
+        "kind": "hook",
+        "title": "Stop AI Misalignment",
+        "show": {
+          "kind": "chat",
+          "app": "Claude",
+          "messages": [
+            {
+              "from": "you",
+              "text": "Fix the bug"
+            },
+            {
+              "from": "ai",
+              "text": "I rewrote your whole app"
+            }
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "agent",
+        "skills"
+      ]
+    },
+    {
+      "say": "Instead of letting agents guess, these small skills add feedback loops. Commands like grill-with-docs ask you sharp questions first to map out your terms.",
+      "card": {
+        "kind": "concept",
+        "icon": "brain",
+        "word": "GRILL FIRST",
+        "sub": "/grill-with-docs maps your domain",
+        "tone": "good"
+      },
+      "kobi": "think",
+      "keys": [
+        "feedback",
+        "questions"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Then skills like tdd make the model write a failing test before fixing it, keeping your code from turning into a ball of mud.",
+      "card": {
+        "kind": "steps",
+        "title": "Disciplined workflow",
+        "items": [
+          "/grill-with-docs setup",
+          "/tdd red-green test loop",
+          "/diagnosing-bugs fix loop"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "tdd",
+        "failing"
+      ]
+    },
+    {
+      "say": "They are open source, MIT-licensed, and work with any model. Run setup-matt-pocock-skills once in your repo to start.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx skills@latest add",
+          "  mattpocock/skills",
+          "# inside your agent run:",
+          "/setup-matt-pocock-skills"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "open",
+        "source"
+      ],
+      "chapter": "GET STARTED"
+    },
+    {
+      "say": "Are you letting your agent vibe code, or using structured workflows like this? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Do you vibe code or use real workflows?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Upgrade your agent skills for real software engineering.\nMatt Pocock built modular skills like /tdd and /grill-with-docs for real workflows.\nAre you vibe coding or using workflows? Tell me below 👇\n#claudecode #aicoding #devtools #softwareengineering",
+    "instagram": "Upgrade your agent skills for real software engineering.\nStop letting your AI agent guess. Matt Pocock's skills add TDD and grilling feedback loops.\nAre you vibe coding or using workflows? Tell me in the comments.\n#claudecode #aicoding #devtools #softwareengineering",
+    "x": "Upgrade your agent skills for real software engineering.\nHere is how Matt Pocock's repo adds TDD and feedback loops to AI coding:"
+  }
+}

@@ -261,5 +261,11 @@
   "whatsappMessageIds": [
     "wa_c12a7aaaa583237653d75c3c",
     "wa_e08b04effd8c1c591a30e80a"
-  ]
+  ],
+  "whatsappFailed": {
+    "at": "2026-12-27T08:57:40.248Z",
+    "messageId": "wa_e08b04effd8c1c591a30e80a",
+    "code": 131047,
+    "reason": "Re-engagement message · Message failed to send because more than 24 hours have passed since the customer last replied to this number."
+  }
 }

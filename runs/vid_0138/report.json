@@ -1,0 +1,361 @@
+{
+  "id": "vid_0138",
+  "briefId": "guide-me-skill-manual-work",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-28T21:36:38.544Z",
+  "status": "failed",
+  "topic": {
+    "id": "guide-me-skill-manual-work",
+    "title": "Use GuideMe to keep 10-20% of code manual",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://github.com/SemyonSinchenko/sem-skills",
+      "title": "Use GuideMe to keep 10-20% of code manual",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/SemyonSinchenko/sem-skills",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 21,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 2 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 20 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52390576735",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": false,
+    "claims": [
+      {
+        "claim": "GuideMe helps you keep ten to twenty percent of work manual",
+        "verdict": "supported",
+        "why": "The README states it is useful to do at least 10–20% of the work manually."
+      },
+      {
+        "claim": "GuideMe is a GPL‑3.0 licensed skill",
+        "verdict": "supported",
+        "why": "The repository metadata lists the licence as GPL‑3.0."
+      },
+      {
+        "claim": "GuideMe can be used with AI coding harnesses such as ECA, OpenCode, Pi, ClaudeCode, etc.",
+        "verdict": "supported",
+        "why": "The README mentions \"your harness (ECA, OpenCode, Pi, ClaudeCode, etc.)\"."
+      },
+      {
+        "claim": "You give your coding harness a problem you chose to write by hand",
+        "verdict": "supported",
+        "why": "The README describes the workflow: you give the harness a problem you have chosen to be written by hand."
+      },
+      {
+        "claim": "The harness analyzes the problem and builds an onboarding explanation of why and where to change",
+        "verdict": "supported",
+        "why": "The README says the skill creates an \"onboarding explanation\": why, what and where should be changed."
+      },
+      {
+        "claim": "GuideMe maintains codebase ownership while keeping AI speed",
+        "verdict": "supported",
+        "why": "The README explains the skill lets you retain ownership while still benefiting from AI performance."
+      },
+      {
+        "claim": "GuideMe works exactly like: you give the harness a problem, it analyses it and creates an onboarding explanation",
+        "verdict": "supported",
+        "why": "This matches the description in the README of the skill’s operation."
+      },
+      {
+        "claim": "GuideMe can be installed as a skill",
+        "verdict": "unsupported",
+        "why": "The draft mentions installing the skill but the source does not provide installation instructions or confirm installability."
+      }
+    ],
+    "problems": [
+      "not in the source: \"GuideMe can be installed as a skill\" (The draft mentions installing the skill but the source does not provide installation instructions or confirm installability.)"
+    ],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.57,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 4,
+      "visuals": 5,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "Explain briefly what a \"coding harness\" is for beginners",
+      "Add a tiny concrete example of a task you’d hand to GuideMe to reinforce the onboarding‑through‑tasks idea"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "fact-check after rewrite: not in the source: \"GuideMe can be installed as a skill\" (The draft mentions installing the skill but the source does not provide installation instructions or confirm installability.)",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_eda43f7092a7931f74cff85c"
+  ]
+}

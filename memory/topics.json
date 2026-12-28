@@ -1220,6 +1220,24 @@
       "at": "2026-12-28T19:13:40.658Z",
       "status": "failed",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "guide-me-skill-manual-work",
+      "title": "Use GuideMe to keep 10-20% of code manual",
+      "kind": "evergreen",
+      "runId": "vid_0138",
+      "at": "2026-12-28T21:36:38.544Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "resume-claude-workflows",
+      "title": "Resume failed Claude workflows with one key",
+      "kind": "evergreen",
+      "runId": "vid_0139",
+      "at": "2026-12-28T21:36:38.544Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

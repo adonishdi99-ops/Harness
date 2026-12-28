@@ -1,0 +1,109 @@
+{
+  "topic": "Resume failed Claude workflows with one key",
+  "keyword": "workflows",
+  "beats": [
+    {
+      "say": "Your Claude workflow crashed halfway through, and now you are about to waste tokens running the whole thing from scratch.",
+      "card": {
+        "kind": "hook",
+        "title": "Resume failed workflows",
+        "kicker": "Stop restarting",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ claude workflows",
+            "Workflow stopped or failed",
+            "Restarting from scratch..."
+          ]
+        }
+      },
+      "kobi": "shocked",
+      "keys": [
+        "workflow",
+        "crashed",
+        "tokens"
+      ]
+    },
+    {
+      "say": "Open the workflows menu in your terminal with slash workflows to see your stopped tasks.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /workflows",
+          "Active: 0",
+          "Stopped/Failed: 1"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "slash",
+        "workflows"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "Press p on the failed run, and it resumes right where it left off.",
+      "card": {
+        "kind": "settings",
+        "title": "Workflows menu",
+        "rows": [
+          {
+            "label": "Press 'p' to resume",
+            "on": true
+          },
+          {
+            "label": "Skip finished agents",
+            "on": true
+          }
+        ],
+        "flip": 1
+      },
+      "kobi": "auto",
+      "keys": [
+        "Press",
+        "p",
+        "resumes"
+      ]
+    },
+    {
+      "say": "Agents that already finished do not run again, saving you time and tokens.",
+      "card": {
+        "kind": "verdict",
+        "title": "What happens next",
+        "items": [
+          {
+            "text": "Finished agents run again",
+            "ok": false
+          },
+          {
+            "text": "Finished agents skip rerun",
+            "ok": true
+          }
+        ]
+      },
+      "kobi": "thumbsUp",
+      "keys": [
+        "finished",
+        "tokens"
+      ]
+    },
+    {
+      "say": "Save this for your next interrupted run, and tell me what workflow you are testing below.",
+      "card": {
+        "kind": "cta",
+        "action": "save",
+        "text": "What workflow are you running?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Save",
+        "workflow"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Resume failed Claude workflows instead of starting over.\nSave time and tokens when a workflow stops.\nWhat workflow are you running? Tell me below.\n#claudecode #vibecoding #codingtips",
+    "instagram": "Resume failed Claude workflows instead of starting over.\nSave time and tokens when a workflow stops.\nWhat workflow are you running? Tell me in the comments.\n#claudecode #vibecoding #softwareengineering",
+    "x": "Resume failed Claude workflows instead of starting over. Here is how:\n#claudecode #vibecoding"
+  }
+}

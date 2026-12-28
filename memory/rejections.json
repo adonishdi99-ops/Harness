@@ -1,67 +1,5 @@
 [
   {
-    "at": "2026-12-02T05:54:35.744Z",
-    "run": "vid_0023",
-    "topic": "privacy-policy",
-    "by": "fact-check",
-    "why": [
-      "unsupported"
-    ],
-    "notes": [
-      "not in the source: \"If you don't have a privacy policy, app stores might pull your app down\" (Sources mention the requirement but do not explicitly state that missing a policy leads to removal; the claim is not directly…"
-    ]
-  },
-  {
-    "at": "2026-12-04T08:42:59.479Z",
-    "run": "vid_0034",
-    "topic": "claude-design-plugins",
-    "by": "judge",
-    "why": [
-      "hook",
-      "voice",
-      "visuals",
-      "save"
-    ],
-    "notes": [
-      "Missing install instructions for Astryx (npm package) and Hallmark (skill) — topic requires install steps for each tool",
-      "Concept card (beat 2) is a generic text list with sparkles icon, not a visual",
-      "Voice leans textbook in places (e.g., 'Reach for Meta's open source design system when you need…') with no dry humor or relatable moment beyond the opening",
-      "Only 2 of 4 tools get terminal install cards"
-    ]
-  },
-  {
-    "at": "2026-12-04T17:09:47.830Z",
-    "run": "vid_0036",
-    "topic": "claude-limit-waste",
-    "by": "judge",
-    "why": [
-      "hook",
-      "voice",
-      "visuals"
-    ],
-    "notes": [
-      "Hook is generic ('If you keep running out...') and lacks the specific 'waste' angle promised in the topic; make it punchier like 'Your limit dies from waste, not work.'",
-      "Voice is too dry and list-like; add a relatable moment or dry humor to match the 'Kobi' persona.",
-      "Visuals are static text cards; add dynamic elements like a 'before/after' code line count for Ponytail or a graph animation for Graphify to show the concept."
-    ]
-  },
-  {
-    "at": "2026-12-04T23:59:03.618Z",
-    "run": "vid_0039",
-    "topic": "before-you-publish",
-    "by": "fact-check",
-    "why": [
-      "unsupported",
-      "wrong"
-    ],
-    "notes": [
-      "not in the source: \"Without a favicon, your browser tab shows a default icon, making your link look unfinished.\" (Source 1 discusses favicon eligibility in Google Search results, not browser tab behavior. It does not me…",
-      "not in the source: \"Favicon replaces the default blank tab icon.\" (The pick card's 'does' line refers to browser tab icon, but Source 1 only covers favicon display in search results.)",
-      "not in the source: \"Leaving titles as untitled or home makes your browser tabs look generic and confuses users.\" (Source 2 warns against vague descriptors like 'Home' for title links in search results, but does not ment…",
-      "not in the source: \"<title> element names your tab and main search link.\" (Source 2 describes the title element's role in search result title links, but does not mention browser tab naming.)"
-    ]
-  },
-  {
     "at": "2026-12-05T01:29:15.111Z",
     "run": "vid_0040",
     "topic": "before-you-publish",
@@ -602,6 +540,59 @@
     ],
     "notes": [
       "not in the source: \"Closing the terminal kills the CLI agent task\" (The source does not discuss terminal closure behavior; it only describes Agent Autoloop handling tasks independently of the terminal.)"
+    ]
+  },
+  {
+    "at": "2026-12-28T21:36:38.544Z",
+    "run": "vid_0138",
+    "topic": "guide-me-skill-manual-work",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"GuideMe can be installed (install GuideMe)\" (The source does not provide installation instructions or confirm that it is installable)"
+    ]
+  },
+  {
+    "at": "2026-12-28T21:36:38.544Z",
+    "run": "vid_0138",
+    "topic": "guide-me-skill-manual-work",
+    "by": "judge",
+    "why": [
+      "clarity",
+      "cta"
+    ],
+    "notes": [
+      "Hook visual shows generic code snippet; a compare or concept card illustrating ownership would reinforce the hook better",
+      "CTA could ask a more engaging question (e.g., \"Which file would you review manually?\"), rather than just a generic save prompt"
+    ]
+  },
+  {
+    "at": "2026-12-28T21:36:38.544Z",
+    "run": "vid_0138",
+    "topic": "guide-me-skill-manual-work",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"GuideMe can be installed as a skill\" (The draft mentions installing the skill but the source does not provide installation instructions or confirm installability.)"
+    ]
+  },
+  {
+    "at": "2026-12-28T21:36:38.544Z",
+    "run": "vid_0139",
+    "topic": "resume-claude-workflows",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity"
+    ],
+    "notes": [
+      "Hook is vague and not attention‑grabbing; replace with a punchier line that promises the one‑key resume trick",
+      "Explain briefly what the '/workflows' command/interface is so beginners know where to go",
+      "Consider using a concept or flow card for the initial problem illustration instead of a terminal card showing generic output"
     ]
   }
 ]

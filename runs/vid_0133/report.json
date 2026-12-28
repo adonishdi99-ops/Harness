@@ -1,0 +1,309 @@
+{
+  "id": "vid_0133",
+  "briefId": "ai-code-review",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-28T08:42:55.065Z",
+  "status": "failed",
+  "topic": {
+    "id": "ai-code-review",
+    "title": "Ask your AI to review its own code",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "title": "Ask your AI to review its own code",
+      "site": "code.claude.com"
+    },
+    "sources": [
+      {
+        "url": "https://code.claude.com/docs/en/common-workflows.md",
+        "site": "code.claude.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 30,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 19 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 45.3825s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 4 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 29.8875s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11294 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (8192), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 16 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 5 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 27.48s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 24 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52258900325",
+  "length": "short",
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "You can ask Claude to 'create a pr' and it will create the PR.",
+        "verdict": "supported",
+        "why": "The source explicitly lists 'create a pr' as a prompt recipe under 'Create pull requests'."
+      },
+      {
+        "claim": "You can send a second prompt asking Claude to 'highlight potential risks or considerations'.",
+        "verdict": "supported",
+        "why": "The source tip for 'Create pull requests' says: 'ask Claude to highlight potential risks or considerations.'"
+      },
+      {
+        "claim": "Claude can spot security improvements you missed.",
+        "verdict": "supported",
+        "why": "The source tip mentions asking Claude to 'highlight potential risks or considerations' and the example prompt in the source is 'enhance the PR description with more context about the security improvements', implying it identifies them."
+      },
+      {
+        "claim": "You can ask Claude to 'enhance the PR description with context on those security improvements'.",
+        "verdict": "supported",
+        "why": "The source provides the exact prompt: 'enhance the PR description with more context about the security improvements'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": false,
+    "average": 4.29,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 2,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 4
+    },
+    "issues": [
+      "The claim \"It takes five seconds and catches huge mistakes\" is not supported by the source and is an invented exaggeration",
+      "Mention of \"security improvements\" goes beyond the source which only says to highlight potential risks or considerations"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "failure": "judge: accuracy 2/5 after rewrite: The claim \"It takes five seconds and catches huge mistakes\" is not supported by the source and is an invented exaggeration; Mention of \"security improvements\" goes beyond the source which only says to highlight potential risks or considerations",
+  "whatsapp": "sent (template harness_review_notice)",
+  "whatsappMessageIds": [
+    "wa_55532f88d4b11362facb1153"
+  ]
+}

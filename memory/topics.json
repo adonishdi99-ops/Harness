@@ -1175,6 +1175,24 @@
       "at": "2026-12-27T13:29:02.071Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "ai-code-review",
+      "title": "Ask your AI to review its own code",
+      "kind": "evergreen",
+      "runId": "vid_0133",
+      "at": "2026-12-28T08:42:55.065Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "agent-autoloop-background",
+      "title": "Let your CLI agent work in the background",
+      "kind": "evergreen",
+      "runId": "vid_0134",
+      "at": "2026-12-28T08:42:55.065Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
     }
   ]
 }

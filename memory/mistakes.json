@@ -8,11 +8,11 @@
     "last": "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
   },
   "E1": {
-    "count": 6,
-    "last": "E1: beats.0.card.show.lines: Too big: expected array to have <=3 items",
+    "count": 7,
+    "last": "E1: beats.4.card.text: Too big: expected string to have <=40 characters",
     "examples": [
-      "E1: beats.0.card.show.lines: Too big: expected array to have <=3 items",
       "E1: beats.4.card.text: Too big: expected string to have <=40 characters",
+      "E1: beats.0.card.show.lines: Too big: expected array to have <=3 items",
       "E1: beats.1.card.lines.1: Too big: expected string to have <=34 characters"
     ]
   },
@@ -25,10 +25,10 @@
     ]
   },
   "E10": {
-    "count": 1,
-    "last": "E10: beat 3 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards",
+    "count": 2,
+    "last": "E10: beat 1 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards",
     "examples": [
-      "E10: beat 3 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards"
+      "E10: beat 1 says 29 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards"
     ]
   },
   "E4": {

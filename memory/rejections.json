@@ -1,18 +1,5 @@
 [
   {
-    "at": "2026-11-27T00:02:41.605Z",
-    "run": "vid_0003",
-    "topic": "env-files-in-git",
-    "by": "judge",
-    "why": [
-      "accuracy"
-    ],
-    "notes": [
-      "The git filter-repo command in beat 6 is split into two separate commands ($ git filter-repo --path .env and $ git filter-repo --invert-paths); running the first command alone strips everything except .env. It should be…",
-      "Beat 5 is repetitive after Beat 4's summary and has robotic phrasing ('Ignoring them keeps your credentials safe')."
-    ]
-  },
-  {
     "at": "2026-11-27T16:52:03.176Z",
     "run": "vid_0006",
     "topic": "trend-ai-made-self-hosting-fun-again",
@@ -580,6 +567,48 @@
     ],
     "notes": [
       "WRONG: \"Install it in Terminal with one line: curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh\" (The terminal card in the draft splits the URL across three lines: '$ curl -fsSL \\' followed by '  htt…"
+    ]
+  },
+  {
+    "at": "2026-12-28T08:42:55.065Z",
+    "run": "vid_0133",
+    "topic": "ai-code-review",
+    "by": "judge",
+    "why": [
+      "hook",
+      "clarity"
+    ],
+    "notes": [
+      "Hook is generic and doesn't grab attention in under 2 seconds; consider a more specific, urgent opening line",
+      "Clarity could be improved by adding a concrete example of the second‑prompt you should ask Claude (e.g., \"Claude, can you review this code for bugs and security issues?\")",
+      "Source does not explicitly mention \"edge cases\" or \"modern patterns\" as things Claude will check; adjust wording or reference a supported section"
+    ]
+  },
+  {
+    "at": "2026-12-28T08:42:55.065Z",
+    "run": "vid_0133",
+    "topic": "ai-code-review",
+    "by": "judge",
+    "why": [
+      "accuracy"
+    ],
+    "notes": [
+      "The claim \"It takes five seconds and catches huge mistakes\" is not supported by the source and is an invented exaggeration",
+      "Mention of \"security improvements\" goes beyond the source which only says to highlight potential risks or considerations"
+    ]
+  },
+  {
+    "at": "2026-12-28T08:42:55.065Z",
+    "run": "vid_0133",
+    "topic": "ai-code-review",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Claude will respond with \"PR created!\" after you ask it to create a PR\" (The source does not specify the exact wording of Claude’s reply; it only says a PR will be created.)",
+      "not in the source: \"Claude will respond with \"Here are potential risks.\" when you ask to highlight potential risks\" (The source does not state the exact response text Claude will use.)",
+      "not in the source: \"Claude can add a diff line \"+ // added security context\" to src/auth.js in the PR\" (The source does not mention this specific diff or file; it only describes general PR creation and editing capabilit…"
     ]
   }
 ]

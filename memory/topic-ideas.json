@@ -95,12 +95,24 @@
       "id": "phonebox-desk-panel",
       "status": "proposed",
       "at": "2026-12-21T16:51:02.460Z"
+    },
+    {
+      "url": "https://github.com/ItsssssJack/design-loop",
+      "id": "design-loop-skill",
+      "status": "proposed",
+      "at": "2026-12-28T08:44:08.114Z"
+    },
+    {
+      "url": "https://github.com/ItsssssJack/SlopMonster",
+      "id": "slopmonster-lint",
+      "status": "proposed",
+      "at": "2026-12-28T08:44:08.114Z"
     }
   ],
-  "lastScoutAt": "2026-12-25T08:42:08.728Z",
+  "lastScoutAt": "2026-12-28T08:44:08.114Z",
   "lastChangelogVersion": "2.1.358",
   "batch": {
-    "at": "2026-12-21T16:51:02.460Z",
+    "at": "2026-12-28T08:44:08.114Z",
     "ideas": [
       {
         "n": 1,
@@ -134,22 +146,28 @@
         "save": 4,
         "why": "Practical use for e-waste; specific tool with clear setup (USB/WiFi).",
         "url": "https://github.com/ersinkoc/phonebox"
-      }
-    ],
-    "asked": [
-      {
-        "title": "Claude Duet: Work has a new rhythm",
-        "where": "YouTube (Claude)",
-        "engagement": "4,636,727 views",
-        "url": "https://www.youtube.com/watch?v=EGV79NQS7O0",
-        "note": "How to structure a 'Duet' workflow where human and AI alternate turns effectively."
       },
       {
-        "title": "Vibe Coded Game!",
-        "where": "YouTube (WesleyWAT)",
-        "engagement": "1,913,241 views",
-        "url": "https://www.youtube.com/watch?v=IkeUdWsP_D0",
-        "note": "Step-by-step guide to vibe coding a playable game from scratch."
+        "n": 4,
+        "id": "design-loop-skill",
+        "title": "Use fresh contexts to judge your AI design",
+        "angle": "Install the Design Loop skill to stop Claude from grading its own work. It moves judging into fresh contexts that never saw the build, ensuring the design beats a real reference instead of just looking good to the builder.",
+        "pillar": "skills-plugins",
+        "list": false,
+        "save": 5,
+        "why": "Solves the 'AI looks fine to itself' problem with a concrete workflow.",
+        "url": "https://github.com/ItsssssJack/design-loop"
+      },
+      {
+        "n": 5,
+        "id": "slopmonster-lint",
+        "title": "Lint your AI copy before you ship it",
+        "angle": "Run SlopMonster to detect AI writing patterns in your READMEs or landing pages. It scores the text and guides a rival model to cleanse the draft until it sounds human.",
+        "pillar": "skills-plugins",
+        "list": false,
+        "save": 4,
+        "why": "Practical tool to fix the 'AI-sounding' text problem in shipped projects.",
+        "url": "https://github.com/ItsssssJack/SlopMonster"
       }
     ]
   }

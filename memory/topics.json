@@ -1202,6 +1202,24 @@
       "at": "2026-12-28T13:29:16.822Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "imozuru-research-skill",
+      "title": "Imozuru: Claude skill for deep research",
+      "kind": "evergreen",
+      "runId": "vid_0136",
+      "at": "2026-12-28T19:13:40.658Z",
+      "status": "failed",
+      "pillar": "skills-plugins"
+    },
+    {
+      "id": "agent-autoloop-background",
+      "title": "Let your CLI agent work in the background",
+      "kind": "evergreen",
+      "runId": "vid_0137",
+      "at": "2026-12-28T19:13:40.658Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
     }
   ]
 }

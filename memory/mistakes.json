@@ -8,12 +8,12 @@
     "last": "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
   },
   "E1": {
-    "count": 7,
-    "last": "E1: beats.4.card.text: Too big: expected string to have <=40 characters",
+    "count": 9,
+    "last": "E1: beats.3.card: Unrecognized key: \"lines\"",
     "examples": [
-      "E1: beats.4.card.text: Too big: expected string to have <=40 characters",
-      "E1: beats.0.card.show.lines: Too big: expected array to have <=3 items",
-      "E1: beats.1.card.lines.1: Too big: expected string to have <=34 characters"
+      "E1: beats.3.card: Unrecognized key: \"lines\"",
+      "E1: beats.3.card.diff: Invalid input: expected array, received undefined",
+      "E1: beats.4.card.text: Too big: expected string to have <=40 characters"
     ]
   },
   "E2": {

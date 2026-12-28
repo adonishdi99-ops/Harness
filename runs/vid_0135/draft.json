@@ -1,0 +1,105 @@
+{
+  "topic": "Ask your AI to review its own code",
+  "keyword": "review code",
+  "beats": [
+    {
+      "say": "Shipping an AI pull request directly risks hidden issues. Always ask Claude to review code right after writing it.",
+      "card": {
+        "kind": "hook",
+        "title": "Fast Merges",
+        "kicker": "Claude Code Workflow",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ claude",
+            "> create a pr",
+            "pull request created successfully"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "review",
+        "code"
+      ]
+    },
+    {
+      "say": "Even when generated code works as expected, edge cases can slip through.",
+      "card": {
+        "kind": "concept",
+        "icon": "warning",
+        "word": "RISKS",
+        "sub": "Edge cases and considerations",
+        "tone": "bad"
+      },
+      "kobi": "shocked",
+      "keys": [
+        "edge",
+        "cases"
+      ],
+      "chapter": "THE RISKS"
+    },
+    {
+      "say": "Before submitting your pull request, send one more prompt. Ask Claude to highlight potential risks or considerations.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "Highlight potential risks or considerations."
+          },
+          {
+            "from": "ai",
+            "text": "Here are potential risks and considerations to review."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "prompt",
+        "risks"
+      ],
+      "chapter": "THE FIX"
+    },
+    {
+      "say": "You can also ask it to enhance the pull request description with more context.",
+      "card": {
+        "kind": "chat",
+        "app": "Claude",
+        "messages": [
+          {
+            "from": "you",
+            "text": "Enhance the PR description with more context."
+          },
+          {
+            "from": "ai",
+            "text": "Updated the pull request description."
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "enhance",
+        "description"
+      ]
+    },
+    {
+      "say": "Do you double check your AI work before merging code? Tell me in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Do you review AI code?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Always ask Claude to review code before you submit a pull request.\nCatch potential risks with one extra prompt. Do you review AI code? Tell me below.\n#claudecode #aicoding #vibecoding #codingtips",
+    "instagram": "Always ask Claude to review code before you submit a pull request.\nCatch potential risks with one extra prompt. Do you review AI code? Tell me in the comments.\n#claudecode #aicoding #vibecoding #codingtips",
+    "x": "Always ask Claude to review code before you submit a pull request.\nCatch potential risks with one extra prompt."
+  }
+}

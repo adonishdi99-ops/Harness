@@ -1,0 +1,134 @@
+{
+  "topic": "Use GuideMe to keep 10-20% of code manual",
+  "keyword": "GuideMe",
+  "beats": [
+    {
+      "say": "When AI writes your whole codebase, you eventually look at a file and ask, who built this? That is where GuideMe helps.",
+      "card": {
+        "kind": "hook",
+        "title": "Who wrote this code?",
+        "kicker": "Maintain codebase ownership",
+        "show": {
+          "kind": "chat",
+          "app": "Claude",
+          "messages": [
+            {
+              "from": "you",
+              "text": "Why is this code here?"
+            },
+            {
+              "from": "ai",
+              "text": "I generated it, but I hold no responsibility."
+            }
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "who",
+        "built",
+        "this",
+        "GuideMe"
+      ]
+    },
+    {
+      "say": "AI agents write code fast, but they care about nothing. To keep ownership, try doing 10 to 20 percent manually.",
+      "card": {
+        "kind": "meter",
+        "title": "Codebase ownership",
+        "rows": [
+          {
+            "label": "All AI code",
+            "from": "full",
+            "to": "low",
+            "bad": true
+          },
+          {
+            "label": "Manual 10-20%",
+            "from": "low",
+            "to": "high",
+            "bad": false
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "ownership",
+        "10",
+        "20",
+        "manually"
+      ],
+      "chapter": "THE PROBLEM"
+    },
+    {
+      "say": "With the GuideMe skill, you give your harness a task you chose to write yourself. It explains why, what, and where to make changes.",
+      "card": {
+        "kind": "pick",
+        "name": "GuideMe",
+        "does": "Explains what, why, and where to change code",
+        "icon": "brain"
+      },
+      "kobi": "auto",
+      "keys": [
+        "GuideMe",
+        "task",
+        "explains",
+        "changes"
+      ],
+      "chapter": "HOW IT WORKS",
+      "then": {
+        "chips": [
+          "why and where",
+          "how to change"
+        ]
+      }
+    },
+    {
+      "say": "Take a small task on AI generated code. Your harness explains the problem, and you write the fix to understand your codebase.",
+      "card": {
+        "kind": "flow",
+        "title": "Manual onboarding",
+        "nodes": [
+          {
+            "icon": "bot",
+            "label": "AI code"
+          },
+          {
+            "icon": "wrench",
+            "label": "GuideMe plan"
+          },
+          {
+            "icon": "user",
+            "label": "You code"
+          }
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "task",
+        "explains",
+        "write",
+        "fix"
+      ],
+      "chapter": "THE WORKFLOW"
+    },
+    {
+      "say": "How much of your codebase do you write by hand these days? Drop your number in the comments.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "How much code do you write by hand?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "hand",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Use GuideMe to keep codebase ownership while coding with AI.\nHere is why doing 10 to 20 percent manually keeps you in control.\nHow much code do you write by hand? 👇\n#claudecode #aicoding #webdev #softwareengineering",
+    "instagram": "Use GuideMe to keep codebase ownership while coding with AI.\nHow doing 10 to 20 percent of your codebase manually keeps you in control.\nHow much code do you write by hand? Tell me below.\n#claudecode #aicoding #webdev #softwareengineering",
+    "x": "Use GuideMe to keep codebase ownership while coding with AI.\nWhy writing 10 to 20 percent of your code manually keeps you in control:"
+  }
+}

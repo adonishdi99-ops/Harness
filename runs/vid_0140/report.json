@@ -1,0 +1,337 @@
+{
+  "id": "vid_0140",
+  "briefId": "guide-me-skill-manual-work",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-28T23:53:56.457Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "guide-me-skill-manual-work",
+    "title": "Use GuideMe to keep 10-20% of code manual",
+    "kind": "evergreen",
+    "pillar": "ai-workflow",
+    "source": {
+      "url": "https://github.com/SemyonSinchenko/sem-skills",
+      "title": "Use GuideMe to keep 10-20% of code manual",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/SemyonSinchenko/sem-skills",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 0,
+  "llmCalls": 20,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "HTTP 404 {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'LHA-"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~8798 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "HTTP 404 {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"de"
+    },
+    {
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "status": "answer cut off at max_tokens (8192), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det [daily quota]"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: daily quota used up earlier in this run"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "skipped: this model answered 404 earlier in this run"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 9 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` Please try again in 10.2825s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "answer cut off at max_tokens (1800), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52411987607",
+  "length": "short",
+  "hook": {
+    "options": [
+      "When AI writes your whole codebase, you eventually look at a file and ask, who built this? That is where GuideMe helps.",
+      "You merged an AI PR and asked, who built this? GuideMe steps in to give you that missing context.",
+      "Skipping manual checks lets bad AI code erode your ownership. GuideMe forces a hand‑written slice to keep control.",
+      "Most think AI can write everything, but that's a myth. GuideMe shows why a 10‑20% manual slice matters."
+    ],
+    "picked": 0,
+    "why": "It instantly hits the relatable pain point of losing codebase ownership with a strong visual.",
+    "provider": "gemini"
+  },
+  "lab": {
+    "steps": []
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "GuideMe is a skill that helps maintain codebase ownership",
+        "verdict": "supported",
+        "why": "The source README describes GuideMe as a skill used 'To maintain ownership of the codebase'."
+      },
+      {
+        "claim": "It is recommended to do 10 to 20 percent of work manually",
+        "verdict": "supported",
+        "why": "The source states: 'I have found it useful to do at least 10–20% of the work manually'."
+      },
+      {
+        "claim": "You give your harness a task you chose to write yourself",
+        "verdict": "supported",
+        "why": "The source says: 'you give your harness... a problem that you have chosen to be written by hand.'"
+      },
+      {
+        "claim": "The harness explains why, what, and where to make changes",
+        "verdict": "supported",
+        "why": "The source states the harness 'creates a kind of \"onboarding explanation\": why, what and where should be changed.'"
+      },
+      {
+        "claim": "The workflow involves taking a small task on AI generated code",
+        "verdict": "supported",
+        "why": "The source mentions: 'I take a small task to do the onboarding myself via the same harness that wrote the code' and notes it is used on 'parts of the code written by AI'."
+      },
+      {
+        "claim": "The user writes the fix to understand the codebase",
+        "verdict": "supported",
+        "why": "The source explains the purpose is to 'maintain ownership' and that 'As an engineer, I own the code, so I need to understand it.'"
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.71,
+    "scores": {
+      "hook": 5,
+      "clarity": 3,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "The term \"harness\" isn’t explained for beginners – add a brief clarification or visual cue",
+      "Meter card could be clearer: label the transition from \"All AI code\" (bad) to \"Manual 10‑20%\" (good) more explicitly"
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": [
+          "E1: beats.2.then.chips.0: Too big: expected string to have <=18 characters",
+          "E1: beats.2.then.chips.1: Too big: expected string to have <=18 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "errors": []
+      }
+    ]
+  },
+  "look": "sage",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 35.22,
+    "transcriptMatch": 0.981,
+    "transcript": "When AI writes your whole code base, you eventually look at a file and ask, who built this? That is where GuideMe helps. AI agents write code fast, but they care about nothing. To keep ownership, try doing 10 to 20% manually. With the GuideMe skill, you give your harness a task you chose to write yourself. It explains why, what, and where to make changes. Take a small task on AI-generated code. Your harness explains the problem, and you write the fix to understand your codebase. How much of your codebase do you write by hand these days? Drop your number in the comments."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0140/video.mp4",
+    "runs/vid_0140/preview.mp4",
+    "runs/vid_0140/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_2a654d7443cd644895807d79",
+    "wa_0cc9d40f9961760062a09719"
+  ]
+}

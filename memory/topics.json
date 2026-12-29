@@ -1238,6 +1238,15 @@
       "at": "2026-12-28T21:36:38.544Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "guide-me-skill-manual-work",
+      "title": "Use GuideMe to keep 10-20% of code manual",
+      "kind": "evergreen",
+      "runId": "vid_0140",
+      "at": "2026-12-28T23:53:56.457Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

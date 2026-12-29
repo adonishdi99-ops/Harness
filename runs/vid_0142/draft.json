@@ -1,0 +1,94 @@
+{
+  "topic": "Test your Claude code review rules with eval-builder",
+  "keyword": "eval-builder",
+  "beats": [
+    {
+      "say": "You tweaked your review rules in REVIEW.md, but did they actually help? eval-builder is how you find out.",
+      "card": {
+        "kind": "hook",
+        "title": "Did eval-builder help?",
+        "kicker": "Test your review rules",
+        "show": {
+          "kind": "code",
+          "file": "REVIEW.md",
+          "lines": [
+            "# Code Review Rules",
+            "require descriptive names",
+            "check error handling"
+          ],
+          "highlight": 2
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "review",
+        "rules"
+      ]
+    },
+    {
+      "say": "It's new in Claude Code, beta on paid plans. It tests code-review on your past pull requests, so you can see if a REVIEW.md change helps.",
+      "card": {
+        "kind": "steps",
+        "title": "How eval-builder works",
+        "items": [
+          "Test code-review",
+          "Use past pull requests",
+          "See if rules help"
+        ]
+      },
+      "kobi": "think",
+      "keys": [
+        "paid",
+        "plans",
+        "past",
+        "pull"
+      ],
+      "chapter": "THE TEST",
+      "then": {
+        "chips": [
+          "beta on paid plans",
+          "past pull requests"
+        ]
+      }
+    },
+    {
+      "say": "So run it, point it at your old pull requests, and let it tell you whether the new rules catch what the old ones missed.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ claude",
+          "> /eval-builder"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "old",
+        "pull",
+        "requests",
+        "missed"
+      ],
+      "chapter": "THE FIX",
+      "then": {
+        "stamp": "CHECK YOUR RULES"
+      }
+    },
+    {
+      "say": "Try it on your own past pull requests, and tell me if eval-builder caught something your rules missed.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Does eval-builder catch your old bugs?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "eval-builder",
+        "caught"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "Test your Claude code review rules with eval-builder on past pull requests.\nSee if a REVIEW.md change actually helps your code-review.\nDoes eval-builder catch your old bugs? Tell me below.\n#claudecode #codereview #aiworkflow",
+    "instagram": "Test your Claude code review rules with eval-builder on past pull requests.\nSee if a REVIEW.md change actually helps your code-review.\nDoes eval-builder catch your old bugs? Tell me in the comments.\n#claudecode #codereview #aiworkflow",
+    "x": "Test your Claude code review rules with eval-builder on past pull requests.\nSee if a REVIEW.md change actually helps:\n#claudecode"
+  }
+}

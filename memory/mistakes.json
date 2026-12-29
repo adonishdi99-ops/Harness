@@ -8,37 +8,38 @@
     "last": "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
   },
   "E1": {
-    "count": 15,
-    "last": "E1: beats.2.then.chips.1: Too big: expected string to have <=18 characters",
+    "count": 17,
+    "last": "E1: beats.2.card.lines.1: Too big: expected string to have <=34 characters",
     "examples": [
+      "E1: beats.2.card.lines.1: Too big: expected string to have <=34 characters",
       "E1: beats.2.then.chips.1: Too big: expected string to have <=18 characters",
-      "E1: beats.2.card.rows: Too small: expected array to have >=2 items",
-      "E1: beats.7.card.text: Too big: expected string to have <=40 characters"
+      "E1: beats.2.card.rows: Too small: expected array to have >=2 items"
     ]
   },
   "E2": {
-    "count": 5,
-    "last": "E2: beat 3: key \"resume\" is not a word in its \"say\" line",
+    "count": 8,
+    "last": "E2: beat 4: key \"eval-builder\" is not a word in its \"say\" line",
     "examples": [
-      "E2: beat 3: key \"resume\" is not a word in its \"say\" line",
+      "E2: beat 4: key \"eval-builder\" is not a word in its \"say\" line",
       "E2: beat 1: no chapter on the hook (the tracker shows only dots there)",
       "E2: beat 1 must be a hook card (got chat)"
     ]
   },
   "E10": {
-    "count": 7,
-    "last": "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 66 spoken words (allowed 75–125)",
+    "count": 11,
+    "last": "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 54 spoken words (allowed 75–125)",
     "examples": [
-      "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 66 spoken words (allowed 75–125)",
+      "E10: this is the short video: 85–115 words (about 30–45 seconds): one idea, fewer beats, no recap beat; the script has 54 spoken words (allowed 75–125)",
       "E10: beat 1 says 30 words (max 28 per beat, or its card stays up over 14 s): split it into two beats with two different cards"
     ]
   },
   "E4": {
-    "count": 6,
-    "last": "E4: keyword \"GuideMe\" is not in beat 1 (say or title)",
+    "count": 11,
+    "last": "E4: keyword \"eval-builder\" is not in beat 1 (say or title)",
     "examples": [
-      "E4: keyword \"GuideMe\" is not in beat 1 (say or title)",
-      "E4: posts.tiktok: first line is missing the keyword \"GuideMe\""
+      "E4: keyword \"eval-builder\" is not in beat 1 (say or title)",
+      "E4: posts.x: first line is missing the keyword \"CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP\"",
+      "E4: posts.instagram: first line is missing the keyword \"CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP\""
     ]
   },
   "E3": {

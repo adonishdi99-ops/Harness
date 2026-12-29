@@ -1247,6 +1247,24 @@
       "at": "2026-12-28T23:53:56.457Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "claude-code-restore-config",
+      "title": "Fix damaged Claude config with one env var",
+      "kind": "evergreen",
+      "runId": "vid_0141",
+      "at": "2026-12-29T01:10:45.200Z",
+      "status": "failed",
+      "pillar": "ai-workflow"
+    },
+    {
+      "id": "claude-code-eval-builder",
+      "title": "Test your Claude code review rules",
+      "kind": "evergreen",
+      "runId": "vid_0142",
+      "at": "2026-12-29T01:10:45.200Z",
+      "status": "awaiting-review",
+      "pillar": "ai-workflow"
     }
   ]
 }

@@ -1,0 +1,528 @@
+{
+  "id": "vid_0144",
+  "briefId": "imozuru-research-skill",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-30T16:17:01.325Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "imozuru-research-skill",
+    "title": "Imozuru: Claude skill for deep research",
+    "kind": "evergreen",
+    "pillar": "skills-plugins",
+    "source": {
+      "url": "https://github.com/MaryCache/imozuru",
+      "title": "Imozuru: Claude skill for deep research",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/MaryCache/imozuru",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 36,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing det"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000)"
+    },
+    {
+      "provider": "groq",
+      "model": "-",
+      "status": "skipped: prompt ~11341 tokens, this free tier takes 6500"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` ser"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "status": "skipped: busy or rate-limited a moment ago"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` "
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa` ser"
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52789514271",
+  "length": "short",
+  "hook": {
+    "options": [
+      "You ask Claude to research a topic. It reads three summaries and calls it done.",
+      "You asked Claude to research. It summarized three links.",
+      "You get summaries. The details you need vanish.",
+      "Research isn't reading top results. It's chasing sources."
+    ],
+    "picked": 1,
+    "why": "It instantly shows the exact frustrating chat experience developers face when asking for deep research.",
+    "provider": "gemini"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "/imozuru 芋づる式に調べて: React状態管理",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/imozuru\")"
+      },
+      {
+        "cmd": "/plugin marketplace add MaryCache/imozuru",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"/plugin\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "imozuru makes Claude dig through citations until it finds every original source",
+        "verdict": "supported",
+        "why": "Source states: '原文が見つかるまで参考文献や被引用、著者をたどっていきます' (follows references, citations, authors until original sources found) and records 'origin' (一次出典) for each citation."
+      },
+      {
+        "claim": "Command '/imozuru 芋づる式に調べて: React状態管理' triggers 6 questions to pick venues, 2 agents to follow citations, and stops at original sources",
+        "verdict": "supported",
+        "why": "Source describes the 6 questions (R1-R6) for venue selection, '2本の検索役' (2 search agents) that follow citations, and stopping when original sources are found ('原文が見つかるまで'). Command format matches source example."
+      },
+      {
+        "claim": "You get a detailed report and a dashboard that shows every source traced back to its origin",
+        "verdict": "supported",
+        "why": "Source states: '詳細レポートと、すべての調査を1枚で見返せるダッシュボード' (detailed report and dashboard to review all research) and '抜き書きのページ（report.html）で、引用の下に「一次出典」として表示されます' (origin shown under citations in report.html)."
+      },
+      {
+        "claim": "Install in Claude Code with two commands: '/plugin marketplace add MaryCache/imozuru' and '/plugin install imozuru@imozuru'",
+        "verdict": "supported",
+        "why": "Source shows exactly these two commands under 'Claude Code のプラグイン' section."
+      },
+      {
+        "claim": "The plugin adds both imozuru and imogui",
+        "verdict": "supported",
+        "why": "Source states: 'プラグインを入れると、imozuruとimoguiの両方が入ります' (installing plugin adds both imozuru and imogui)."
+      },
+      {
+        "claim": "Same skills work in Codex CLI by copying folders to ~/.agents/skills/",
+        "verdict": "supported",
+        "why": "Source shows Codex CLI installation: copy 'skills/imozuru/' and 'skills/imogui/' to '~/.agents/skills/' or link them."
+      },
+      {
+        "claim": "Same skills work in Antigravity by placing skills where the agent reads them",
+        "verdict": "supported",
+        "why": "Source states: 'Antigravityなどのエージェント imozuruの SKILL.md は...各エージェントのサブエージェント起動ツールを使う手順を含みます. SKILL.md 形式のスキルを読むことができるエージェントでは、スキルを読み込む場所に、skills/imozuru/ と skills/imogui/ の両方を置きます'."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.86,
+    "scores": {
+      "hook": 5,
+      "clarity": 4,
+      "accuracy": 5,
+      "voice": 5,
+      "visuals": 5,
+      "cta": 5,
+      "save": 5
+    },
+    "issues": [
+      "imogui mentioned but not explained (companion skill for insights/knowledge maps)"
+    ],
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "worker": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "errors": [
+          "E1: beats.3.card.lines.0: Too big: expected string to have <=34 characters"
+        ]
+      },
+      {
+        "n": 2,
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "errors": []
+      }
+    ]
+  },
+  "look": "paper",
+  "voice": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "fallbackReason": "Gemini TTS failed: fetch failed",
+    "duration": 36.68,
+    "transcriptMatch": 0.954,
+    "transcript": "You ask Claude to research. It summarized three links. Imazuru changes that. It makes Claude dig through citations until it finds every original source. You get a detailed report and a dashboard that shows every source, traced back to its origin. Install it in Claude code with two commands. The plugin adds both Imazuru and Imogui. Same skills work in Codex CLI and Antigravity. Just copy the folder where your agent reads them. Next time you need real sources, not summaries, install Imazuru and let it dig."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0144/video.mp4",
+    "runs/vid_0144/preview.mp4",
+    "runs/vid_0144/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_c8adb59a035dc908894b9980",
+    "wa_ac4e16ebafb8f44d1ae9f682"
+  ]
+}

@@ -1274,6 +1274,15 @@
       "at": "2026-12-30T08:43:13.978Z",
       "status": "awaiting-review",
       "pillar": "free-tools"
+    },
+    {
+      "id": "imozuru-research-skill",
+      "title": "Imozuru: Claude skill for deep research",
+      "kind": "evergreen",
+      "runId": "vid_0144",
+      "at": "2026-12-30T16:17:01.325Z",
+      "status": "awaiting-review",
+      "pillar": "skills-plugins"
     }
   ]
 }

@@ -8,10 +8,10 @@
     "last": "json: Expected double-quoted property name in JSON at position 641 (line 1 column 642)"
   },
   "E1": {
-    "count": 17,
-    "last": "E1: beats.2.card.lines.1: Too big: expected string to have <=34 characters",
+    "count": 24,
+    "last": "E1: beats.3.card.lines.0: Too big: expected string to have <=34 characters",
     "examples": [
-      "E1: beats.2.card.lines.1: Too big: expected string to have <=34 characters",
+      "E1: beats.3.card.lines.0: Too big: expected string to have <=34 characters",
       "E1: beats.2.then.chips.1: Too big: expected string to have <=18 characters",
       "E1: beats.2.card.rows: Too small: expected array to have >=2 items"
     ]

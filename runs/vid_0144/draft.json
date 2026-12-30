@@ -1,0 +1,105 @@
+{
+  "topic": "imozuru: Claude skill for deep research",
+  "keyword": "imozuru",
+  "beats": [
+    {
+      "say": "You asked Claude to research. It summarized three links.",
+      "card": {
+        "kind": "hook",
+        "title": "imozuru finds real sources",
+        "kicker": "not summaries",
+        "show": {
+          "kind": "chat",
+          "app": "Claude",
+          "messages": [
+            {
+              "from": "you",
+              "text": "Research React state management deeply"
+            },
+            {
+              "from": "ai",
+              "text": "Here are three blog posts summarizing the options..."
+            }
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "You",
+        "asked",
+        "summarized",
+        "three"
+      ]
+    },
+    {
+      "say": "imozuru changes that. It makes Claude dig through citations until it finds every original source.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /imozuru 芋づる式に調べて: React状態管理",
+          "-> 6 questions pick venues",
+          "-> 2 agents follow citations",
+          "-> stops at original sources"
+        ]
+      },
+      "kobi": "auto",
+      "keys": []
+    },
+    {
+      "say": "You get a detailed report and a dashboard that shows every source, traced back to its origin.",
+      "card": {
+        "kind": "browser",
+        "url": "yoursite.com/report.html",
+        "title": "imozuru report",
+        "lines": [
+          "Detailed report with citations",
+          "Dashboard of all sources"
+        ]
+      },
+      "kobi": "auto",
+      "keys": []
+    },
+    {
+      "say": "Install it in Claude Code with two commands. The plugin adds both imozuru and imogui.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ /plugin marketplace add",
+          "  MaryCache/imozuru",
+          "/plugin install imozuru@imozuru"
+        ]
+      },
+      "kobi": "auto",
+      "keys": []
+    },
+    {
+      "say": "Same skills work in Codex CLI and Antigravity. Just copy the folder where your agent reads them.",
+      "card": {
+        "kind": "checklist",
+        "title": "Where imozuru runs",
+        "items": [
+          "Claude Code (plugin)",
+          "Codex CLI (~/.agents/skills/)",
+          "Antigravity (subagent)"
+        ]
+      },
+      "kobi": "auto",
+      "keys": []
+    },
+    {
+      "say": "Next time you need real sources, not summaries, install imozuru and let it dig.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "What topic would you dig into first?"
+      },
+      "kobi": "auto",
+      "keys": []
+    }
+  ],
+  "posts": {
+    "tiktok": "imozuru Claude skill finds original sources not summaries\nInstall it in Claude Code, Codex, or Antigravity and get a traced report every time.\nWhat topic would you dig into first?\n#claudecode #claudeai #imozuru #researchtools",
+    "instagram": "imozuru Claude skill finds original sources not summaries\nInstall it in Claude Code, Codex, or Antigravity and get a traced report every time.\nWhat topic would you dig into first?\n#claudecode #claudeai #imozuru #researchtools",
+    "x": "imozuru makes Claude dig until it finds every original source. Works in Claude Code, Codex, and Antigravity.\n#claudecode #imozuru"
+  }
+}

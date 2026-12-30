@@ -1,54 +1,5 @@
 [
   {
-    "at": "2026-12-05T23:39:43.534Z",
-    "run": "vid_0046",
-    "topic": "modern-web-guidance",
-    "by": "judge",
-    "why": [
-      "hook",
-      "voice",
-      "visuals",
-      "cta",
-      "save"
-    ],
-    "notes": [
-      "Hook misses the core angle: AI writes yesterday's code (old patterns, extra libs) — the unique problem this solves.",
-      "Voice reads like a press release: no relatable dev moment, no dry humor, corporate phrasing ('embed directly', 'critical areas', 'cross-browser compatibility across the whole project').",
-      "Four of six cards are static text/icon lists; only the terminal card shows real code. No progressive reveals (chips/stamps) synced to speech.",
-      "CTA is a generic 'send to a friend' — not a question devs want to answer from experience."
-    ]
-  },
-  {
-    "at": "2026-12-06T07:55:53.072Z",
-    "run": "vid_0047",
-    "topic": "modern-web-guidance",
-    "by": "fact-check",
-    "why": [
-      "unsupported",
-      "wrong"
-    ],
-    "notes": [
-      "not in the source: \"Your AI writes yesterday's web code because it learned from years of old tutorials and outdated libraries.\" (The sources state that AI models fall short in areas like accessibility and performance an…",
-      "not in the source: \"When you ask for a dialog or transition, the AI installs extra packages instead of using native browser features.\" (The sources say AI models tend to use JavaScript where HTML/CSS features could do t…",
-      "WRONG: \"Modern Web Guidance does not update legacy JS workarounds (card shows ok: false).\" (Source 1 says the modernization workflow analyzes existing code to find opportunities to safely upgrade, including \"outdated wo…"
-    ]
-  },
-  {
-    "at": "2026-12-06T17:16:04.661Z",
-    "run": "vid_0049",
-    "topic": "security-txt",
-    "by": "fact-check",
-    "why": [
-      "unsupported"
-    ],
-    "notes": [
-      "not in the source: \"Without a security.txt file, researchers might just post vulnerabilities online.\" (RFC 9116 abstract states vulnerabilities may be left unreported, but does not say they are posted publicly.)",
-      "not in the source: \"When researchers can't find your security contact, your vulnerability stays unreported or gets posted publicly.\" (RFC says vulnerabilities may be left unreported; it does not mention public posting.)",
-      "not in the source: \"The file should be placed in the .well-known folder.\" (The provided RFC excerpt does not specify the file location; Section 3 (not included) covers this.)",
-      "not in the source: \"The standard path for the file is .well-known/security.txt (badge 'standard path').\" (The provided RFC text does not define the file location; the badge implies a standard path not evidenced in the s…"
-    ]
-  },
-  {
     "at": "2026-12-06T17:43:06.951Z",
     "run": "vid_0050",
     "topic": "security-txt",
@@ -594,6 +545,46 @@
     "notes": [
       "not in the source: \"Command 'ba --session setup session.ping' returns 'session.ping ok'\" (Source 1 shows the command in setup instructions but does not show the output. Command Lab marks this command as 'not run', so th…",
       "not in the source: \"Command 'npx -y sculta-3d eval --out flange.glb' creates flange.glb\" (Source 2 shows the command with an additional '--render flange.png' flag. The output 'Created flange.glb' is not shown in sources…"
+    ]
+  },
+  {
+    "at": "2026-12-30T16:17:01.325Z",
+    "run": "vid_0144",
+    "topic": "imozuru-research-skill",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"/imozuru research topic is the command to start research\" (Source shows /imozuru takes a natural language request (e.g., '芋づる式に調べて: Reactの状態管理'), not a 'research topic' subcommand. Command lab shows this command…",
+      "WRONG: \"Install in Claude Code with: /plugin add MaryCache/imozuru then /plugin install imozuru@imozuru\" (Source shows first command is '/plugin marketplace add MaryCache/imozuru' (missing 'marketplace' in draft).)",
+      "WRONG: \"Command /imozuru research topic was tested in command lab\" (Command lab output shows 'not run: only git commands are run (this is \"/imozuru\")' - the command was not executed.)"
+    ]
+  },
+  {
+    "at": "2026-12-30T16:17:01.325Z",
+    "run": "vid_0144",
+    "topic": "imozuru-research-skill",
+    "by": "judge",
+    "why": [
+      "accuracy",
+      "cta"
+    ],
+    "notes": [
+      "Install command is wrong: source shows `/plugin marketplace add MaryCache/imozuru` but draft uses `/plugin add MaryCache/imozuru` (missing 'marketplace')",
+      "CTA is a generic 'save this' instead of a question devs would answer from experience (e.g., 'What topic would you dig into first?')"
+    ]
+  },
+  {
+    "at": "2026-12-30T16:17:01.325Z",
+    "run": "vid_0144",
+    "topic": "imozuru-research-skill",
+    "by": "fact-check",
+    "why": [
+      "wrong"
+    ],
+    "notes": [
+      "WRONG: \"Claude Code install commands are '/plugin marketplace add MaryCache/' and '/plugin install imozuru@imozuru'\" (README shows '/plugin marketplace add MaryCache/imozuru' (with 'imozuru' suffix), not '/plugin market…"
     ]
   }
 ]

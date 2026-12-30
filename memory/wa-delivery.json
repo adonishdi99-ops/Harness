@@ -190,5 +190,11 @@
     "code": 131047,
     "reason": "Re-engagement message · Message failed to send because more than 24 hours have passed since the customer last replied to this number.",
     "runId": "vid_0143"
+  },
+  {
+    "at": "2026-12-30T13:39:18.740Z",
+    "messageId": "wa_8504a9733924ba8051f0d69e",
+    "code": 131047,
+    "reason": "Re-engagement message · Message failed to send because more than 24 hours have passed since the customer last replied to this number."
   }
 ]

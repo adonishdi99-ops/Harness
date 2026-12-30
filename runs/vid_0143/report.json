@@ -1,0 +1,309 @@
+{
+  "id": "vid_0143",
+  "briefId": "blender-for-ai-agents",
+  "project": "kobi",
+  "pillar": "evergreen",
+  "createdAt": "2026-12-30T08:43:13.978Z",
+  "status": "awaiting-review",
+  "topic": {
+    "id": "blender-for-ai-agents",
+    "title": "Let your AI agent build 3D",
+    "kind": "evergreen",
+    "pillar": "free-tools",
+    "source": {
+      "url": "https://github.com/anomalyco/baku",
+      "title": "Let your AI agent build 3D",
+      "site": "github.com"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/anomalyco/baku",
+        "site": "github.com"
+      },
+      {
+        "url": "https://github.com/wrong-nebula/sculta",
+        "site": "github.com"
+      }
+    ]
+  },
+  "rewrites": 2,
+  "llmCalls": 16,
+  "llmLog": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "ok"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "answer cut off at max_tokens (4000), nothing written: it spent them all thinking"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "status": "answer cut off at max_tokens (1800)"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `… waited 21 s"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kv91dwjfe0ssecns2gq4ymwa`  Please try again in 1.815s"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "status": "ok"
+    }
+  ],
+  "actionsRunId": "52714005233",
+  "length": "long",
+  "hook": {
+    "options": [
+      "You want your AI agent to build 3D models, but opening Blender by hand breaks the whole workflow.",
+      "You asked your AI agent to build 3D models. Then you had to open Blender by hand to get them.",
+      "Manual Blender clicks break automated workflows for 3D models. You lose full automation every time your agent pauses.",
+      "AI agents do not need open Blender windows. You can generate 3D models without clicking UI buttons by hand."
+    ],
+    "picked": 0,
+    "why": "Opens with the exact pain point, shows a concrete chat where the AI admits it can’t click Blender, and sounds like a peer.",
+    "provider": "nvidia"
+  },
+  "lab": {
+    "steps": [
+      {
+        "cmd": "ba mcp --session film-shot",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"ba\")"
+      },
+      {
+        "cmd": "npx -y sculta-3d eval \\",
+        "ran": false,
+        "output": "not run: only git commands are run (this is \"npx\")"
+      }
+    ],
+    "after": {
+      "localHistoryHasEnv": true,
+      "remoteHistoryHasEnv": true,
+      "workingTreeHasEnv": true,
+      "status": "",
+      "trackedFiles": [
+        ".env",
+        ".gitignore",
+        "app.js"
+      ]
+    }
+  },
+  "factCheck": {
+    "status": "checked",
+    "pass": true,
+    "claims": [
+      {
+        "claim": "Baku runs real Blender in the background without a window",
+        "verdict": "supported",
+        "why": "Source 1 describes Baku as an 'Agent-first headless Blender' and mentions a 'headless Blender that stays warm'."
+      },
+      {
+        "claim": "Baku keeps an exact undo history",
+        "verdict": "supported",
+        "why": "Source 1 states agents get 'exact rollback' and mentions 'undo history' in the context of failed renders."
+      },
+      {
+        "claim": "To connect Baku, you paste its setup prompt straight into your AI assistant",
+        "verdict": "supported",
+        "why": "Source 1 includes a section 'Set up your agent' with the instruction 'Paste this to your agent' followed by the setup text."
+      },
+      {
+        "claim": "Baku connects over MCP",
+        "verdict": "supported",
+        "why": "Source 1 lists 'CLI + MCP' in the description and provides instructions to 'add the MCP server \"baku\"'."
+      },
+      {
+        "claim": "MCP is a standard plug that lets an AI assistant talk to external tools",
+        "verdict": "supported",
+        "why": "Both sources describe MCP as a way to connect agents to tools (Source 1: 'add the MCP server'; Source 2: 'Connect your AI agent... Add Sculta to any MCP client'). The definition aligns with the standard understanding of Model Context Protocol."
+      },
+      {
+        "claim": "Sculta is a tiny, independent modeling engine written in Rust",
+        "verdict": "supported",
+        "why": "Source 2 describes Sculta as a '1.2 MB pure-Rust 3D modeling engine' and an 'independent alternative to headless Blender'."
+      },
+      {
+        "claim": "Sculta runs without Blender or a GPU",
+        "verdict": "supported",
+        "why": "Source 2 explicitly states 'No Blender and no GPU needed'."
+      },
+      {
+        "claim": "Sculta is open source",
+        "verdict": "supported",
+        "why": "Source 2 lists the license as MIT, which is an open source license."
+      },
+      {
+        "claim": "You connect Sculta to your agent using its command line or its built-in MCP server",
+        "verdict": "supported",
+        "why": "Source 2 provides sections for 'Use the command line' and 'Connect your AI agent' via MCP configuration."
+      },
+      {
+        "claim": "Baku provides exact rollback",
+        "verdict": "supported",
+        "why": "Source 1 mentions 'exact rollback' in the README description."
+      },
+      {
+        "claim": "Sculta provides pure standalone builds",
+        "verdict": "supported",
+        "why": "Source 2 describes it as an 'independent alternative' that requires 'No Blender', implying standalone operation."
+      }
+    ],
+    "problems": [],
+    "hasSource": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b"
+  },
+  "judge": {
+    "status": "scored",
+    "pass": true,
+    "average": 4.43,
+    "scores": {
+      "hook": 5,
+      "clarity": 5,
+      "accuracy": 4,
+      "voice": 5,
+      "visuals": 4,
+      "cta": 4,
+      "save": 4
+    },
+    "issues": [
+      "Hook card shows a fabricated Blender error (\"Error: UI interaction required\") not found in sources; replace with a generic automation-blocked message or a demo card showing Blender UI.",
+      "MCP code card shows an incomplete Baku config (missing pool, cwd); use the source's recommended config for accuracy."
+    ],
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+  },
+  "worker": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "attempts": [
+      {
+        "n": 1,
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "errors": []
+      }
+    ]
+  },
+  "look": "charcoal",
+  "voice": {
+    "provider": "gemini",
+    "voice": "Mako",
+    "duration": 60.61,
+    "transcriptMatch": 0.978,
+    "transcript": "You want your AI agent to build 3D models, but opening Blender by hand breaks the whole automated workflow. Picasso solves this by running real Blender in the background, without a window. Your agent sends instructions, and Picasso keeps an exact undo history. Pick Picasso when you need full Blender rendering output. To connect it, you just paste its setup prompt straight into your AI assistant. Both tools connect over MCP. If you haven't used it before, MCP is basically a standard plug that lets an AI assistant talk to external tools. If you want to skip Blender entirely, Sculta is a tiny, independent modeling engine written in Rust that runs without Blender or a GPU. Pick Sculta when you need fast, lightweight models. You connect it to your agent using its command line or its built-in MCP server. Now your agent can generate clean assets directly, giving you exact rollback in Picasso or pure standalone builds in Sculta. Which of these two 3D tools would you connect to your AI agent first? Tell me in the comments below."
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "V3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "E6",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H1",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H2",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "H3",
+      "pass": true,
+      "details": []
+    },
+    {
+      "id": "R1",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "warnings": [],
+  "files": [
+    "runs/vid_0143/video.mp4",
+    "runs/vid_0143/preview.mp4",
+    "runs/vid_0143/thumb.jpg"
+  ],
+  "whatsapp": "sent (template harness_review_notice) · preview video sent",
+  "whatsappMessageIds": [
+    "wa_fdc58bdafdf1059930792f48",
+    "wa_493998eac5826bd92199c786"
+  ]
+}

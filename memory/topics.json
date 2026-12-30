@@ -1265,6 +1265,15 @@
       "at": "2026-12-29T01:10:45.200Z",
       "status": "awaiting-review",
       "pillar": "ai-workflow"
+    },
+    {
+      "id": "blender-for-ai-agents",
+      "title": "Let your AI agent build 3D",
+      "kind": "evergreen",
+      "runId": "vid_0143",
+      "at": "2026-12-30T08:43:13.978Z",
+      "status": "awaiting-review",
+      "pillar": "free-tools"
     }
   ]
 }

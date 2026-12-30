@@ -1,32 +1,5 @@
 [
   {
-    "at": "2026-12-05T01:29:15.111Z",
-    "run": "vid_0040",
-    "topic": "before-you-publish",
-    "by": "fact-check",
-    "why": [
-      "wrong"
-    ],
-    "notes": [
-      "WRONG: \"Sitemap tag: 'open source'\" (A sitemap is a standard file format (XML) defined by web standards, not a software product with a license. Labeling it 'open source' is technically incorrect and unsupported by the s…"
-    ]
-  },
-  {
-    "at": "2026-12-05T02:05:24.113Z",
-    "run": "vid_0041",
-    "topic": "before-you-publish",
-    "by": "fact-check",
-    "why": [
-      "unsupported"
-    ],
-    "notes": [
-      "not in the source: \"Without a favicon, your browser tab shows a generic file icon or host logo.\" (Sources discuss favicon in Google Search results, not browser tab behavior.)",
-      "not in the source: \"Leave out the title element or default to home, and your browser tab literally says Untitled.\" (Source 2 covers title links in search results, not browser tab text.)",
-      "not in the source: \"<title> element stops browser tab from saying Untitled.\" (Source 2 does not mention browser tab behavior.)",
-      "not in the source: \"A brand new site has few links, so search bots might miss half your pages.\" (Source 4 says bots may miss pages on new sites with few links, but does not quantify as \"half\".)"
-    ]
-  },
-  {
     "at": "2026-12-05T23:39:43.534Z",
     "run": "vid_0046",
     "topic": "modern-web-guidance",
@@ -593,6 +566,34 @@
       "Hook is vague and not attention‑grabbing; replace with a punchier line that promises the one‑key resume trick",
       "Explain briefly what the '/workflows' command/interface is so beginners know where to go",
       "Consider using a concept or flow card for the initial problem illustration instead of a terminal card showing generic output"
+    ]
+  },
+  {
+    "at": "2026-12-30T08:43:13.978Z",
+    "run": "vid_0143",
+    "topic": "blender-for-ai-agents",
+    "by": "judge",
+    "why": [
+      "hook",
+      "visuals"
+    ],
+    "notes": [
+      "Total spoken words ~137, below the 145-word minimum; expand beats or add a sentence.",
+      "Visuals lean on static concept cards (icon + label) for Baku, MCP, and Sculta; replace one or two with terminal/code cards showing the install command or MCP config snippet.",
+      "Hook chat message invents an AI reply (\"I cannot click Blender buttons for you\") — use a terminal card showing a real CLI error or a browser card of the Blender UI instead."
+    ]
+  },
+  {
+    "at": "2026-12-30T08:43:13.978Z",
+    "run": "vid_0143",
+    "topic": "blender-for-ai-agents",
+    "by": "fact-check",
+    "why": [
+      "unsupported"
+    ],
+    "notes": [
+      "not in the source: \"Command 'ba --session setup session.ping' returns 'session.ping ok'\" (Source 1 shows the command in setup instructions but does not show the output. Command Lab marks this command as 'not run', so th…",
+      "not in the source: \"Command 'npx -y sculta-3d eval --out flange.glb' creates flange.glb\" (Source 2 shows the command with an additional '--render flange.png' flag. The output 'Created flange.glb' is not shown in sources…"
     ]
   }
 ]

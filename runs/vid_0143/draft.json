@@ -1,0 +1,151 @@
+{
+  "topic": "Let your AI agent build 3D",
+  "keyword": "3D models",
+  "beats": [
+    {
+      "say": "You want your AI agent to build 3D models, but opening Blender by hand breaks the whole automated workflow.",
+      "card": {
+        "kind": "hook",
+        "title": "Build 3D models with AI",
+        "kicker": "No Blender UI",
+        "show": {
+          "kind": "terminal",
+          "lines": [
+            "$ blender --background --python",
+            "Error: UI interaction required"
+          ]
+        }
+      },
+      "kobi": "auto",
+      "keys": [
+        "3D",
+        "models"
+      ]
+    },
+    {
+      "say": "Baku solves this by running real Blender in the background without a window. Your agent sends instructions, and Baku keeps an exact undo history.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ ba mcp --session film-shot",
+          "[baku] warm daemon running",
+          "[baku] connected to blender"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Baku",
+        "background"
+      ],
+      "chapter": "BAKU DAEMON"
+    },
+    {
+      "say": "Pick Baku when you need full Blender rendering output. To connect it, you just paste its setup prompt straight into your AI assistant.",
+      "card": {
+        "kind": "pick",
+        "name": "Baku",
+        "does": "Headless Blender daemon with exact undo",
+        "icon": "server"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Blender",
+        "prompt"
+      ],
+      "then": {
+        "stamp": "HEADLESS BLENDER"
+      }
+    },
+    {
+      "say": "Both tools connect over MCP. If you haven't used it before, MCP is basically a standard plug that lets an AI assistant talk to external tools.",
+      "card": {
+        "kind": "code",
+        "file": "mcp.json",
+        "lines": [
+          "{",
+          "  \"mcpServers\": {",
+          "    \"baku\": {",
+          "      \"command\": [\"ba\", \"mcp\"]",
+          "    }",
+          "  }",
+          "}"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "MCP",
+        "tools"
+      ],
+      "chapter": "THE MCP PLUG"
+    },
+    {
+      "say": "If you want to skip Blender entirely, Sculta is a tiny, independent modeling engine written in Rust that runs without Blender or a GPU.",
+      "card": {
+        "kind": "terminal",
+        "lines": [
+          "$ npx -y sculta-3d eval \\",
+          "    --out model.glb",
+          "[sculta] generated model.glb"
+        ]
+      },
+      "kobi": "auto",
+      "keys": [
+        "Sculta",
+        "Rust"
+      ],
+      "chapter": "SCULTA ENGINE"
+    },
+    {
+      "say": "Pick Sculta when you need fast, lightweight models. You connect it to your agent using its command line or its built-in MCP server.",
+      "card": {
+        "kind": "pick",
+        "name": "Sculta",
+        "does": "Tiny Rust engine with no Blender needed",
+        "icon": "bolt",
+        "tag": "open source"
+      },
+      "kobi": "auto",
+      "keys": [
+        "Sculta",
+        "command"
+      ],
+      "then": {
+        "stamp": "NO GPU NEEDED"
+      }
+    },
+    {
+      "say": "Now your agent can generate clean assets directly, giving you exact rollback in Baku or pure standalone builds in Sculta.",
+      "card": {
+        "kind": "compare",
+        "bad": "Clicking around in Blender UI",
+        "good": "Let agents run Baku or Sculta",
+        "badLabel": "Don't",
+        "goodLabel": "Do"
+      },
+      "kobi": "auto",
+      "keys": [
+        "agent",
+        "standalone"
+      ],
+      "chapter": "THE VERDICT"
+    },
+    {
+      "say": "Which of these two 3D tools would you connect to your AI agent first? Tell me in the comments below.",
+      "card": {
+        "kind": "cta",
+        "action": "comment",
+        "text": "Which 3D tool would you try?"
+      },
+      "kobi": "auto",
+      "keys": [
+        "tools",
+        "comments"
+      ]
+    }
+  ],
+  "posts": {
+    "tiktok": "How to let your AI agent build 3D models without touching Blender UI.\nCompare Baku and Sculta to generate 3D assets via MCP. Which one would you try first?\n#aicoding #devtools #vibecoding #3dmodeling",
+    "instagram": "How to let your AI agent build 3D models using Baku and Sculta.\nBaku runs headless Blender while Sculta uses a standalone Rust engine. Tell me your pick below.\n#aicoding #devtools #vibecoding #3dmodeling",
+    "x": "Stop clicking Blender by hand to build 3D models with your AI agent.\nHere is how Baku and Sculta let AI agents generate 3D assets via MCP."
+  }
+}

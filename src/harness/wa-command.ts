@@ -20,6 +20,7 @@
  * Nothing here posts anywhere. "post" records his approval (pipeline.review), the same as the review workflow.
  */
 import { deliveryNote } from "./wa-delivery.ts";
+import { hasMedia, videoLink } from "./idle.ts";
 import { existsSync, readdirSync } from "node:fs";
 import { extractJson, LlmClient, type HarnessConfig, type ImageInput } from "./llm.ts";
 import { screenshotToIdea } from "./screenshot.ts";
@@ -207,7 +208,7 @@ export async function handleCommand(d: CommandDeps): Promise<CommandResult> {
   }
 
   if (intent.action === "help") return { reply: HELP, did: "help" };
-  if (intent.action === "status") return { reply: [statusText(runs), deliveryNote(store, now)].filter(Boolean).join("\n\n"), did: "status" };
+  if (intent.action === "status") return { reply: [statusText(runs, undefined, { repo: env.GITHUB_REPOSITORY, now }), deliveryNote(store, now)].filter(Boolean).join("\n\n"), did: "status" };
   if (intent.action === "queue") return { reply: queueText(store, runs), did: "queue" };
   if (["drop", "move-up", "move-down", "next", "undo"].includes(intent.action)) return queueEdit(store, runs, intent, now);
   if (intent.action === "lesson") return execute(store, intent, runs, dispatch, now);
@@ -340,10 +341,11 @@ function describe(i: Intent, runs: KobiReport[]): string {
   return `${what} ${i.runId}${title ? ` ("${title}")` : ""}${i.text ? `: "${i.text}"` : ""}`;
 }
 
-function statusText(runs: KobiReport[], only?: string): string {
-  const show = only ? runs.filter((r) => r.id === only) : runs.filter((r) => r.status === "awaiting-review");
-  if (!show.length) return only ? `I can't find ${only}.` : "Nothing is waiting for review.";
-  return (only ? "" : "Waiting for you:\n") + show.map((r) => `• ${r.id}: ${r.topic.title} (${r.status}${r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : ""})`).join("\n");
+function statusText(runs: KobiReport[], only?: string, links?: { repo?: string; now: Date }): string {
+  const all = only ? runs.filter((r) => r.id === only) : runs.filter((r) => r.status === "awaiting-review").reverse(); // newest first
+  if (!all.length) return only ? `I can't find ${only}.` : "Nothing is waiting for review.";
+  const show = all.slice(0, 10), link = (r: KobiReport) => (links && hasMedia(r, links.now) && videoLink(r.id, links.repo) ? `\n  ${videoLink(r.id, links.repo)}` : "");
+  return (only ? "" : `Waiting for you: ${all.length}. Reply e.g. "post ${all[0].id}".\n`) + show.map((r) => `• ${r.id}: ${r.topic.title} (${r.status}${r.judge?.status === "scored" ? `, judge ${r.judge.average}/5` : ""})${link(r)}`).join("\n") + (all.length > show.length ? `\n…and ${all.length - show.length} older.` : "");
 }
 
 /** The numbering of the last "queue" list (so "drop 3" means the 3 he saw), and the last drop (for "undo"). */

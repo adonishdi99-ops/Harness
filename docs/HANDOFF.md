@@ -19,6 +19,12 @@ plan). While our Buffer API quota is used up (until ~29 Dec) approved videos are
 connection "Buffer #2" from a Claude chat; vid_0087/0088 went that way (their post ids are in their reports). Zapier can't
 set Buffer's AI label, so those captions say "Voice and animation made with AI." and Adonis sets the label by hand.
 
+**31 Dec, nothing posted 27–30 Dec:** Adonis last messaged the bot on 24 Dec, so Meta refused every preview (131047) and
+"live/failed" text; template alerts went out but linked to a GitHub run page. Now (`src/harness/idle.ts`): review alerts link to
+the video file itself (kobi-media release: needs this repo to stay **public**), `status` lists the newest 10 waiting videos with
+links, "live/failed" news goes out as a template, and publish-status reminds him once a day when videos wait but nothing
+posted for 24 h. Nothing posts without his decision, as before.
+
 **26 Dec, learning memory:** Kobi's checks (E…) are now tallied one by one in `memory/mistakes.json` (they all sat in one
 "other" bucket: 757 mistakes, one example shown to the writer), and every judge/fact-check "no" goes to
 `memory/rejections.json` (last 40; filled once from the 32 rejected runs so far, where the judge's categories were guessed from

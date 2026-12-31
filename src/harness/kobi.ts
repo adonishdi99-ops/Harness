@@ -16,6 +16,7 @@ import { NUMBER_RE, normNumber, parseFacts, type CheckResult, type Facts } from 
 import { checkDraft, checkTiming, explainerScript, previewVoice, timeBeats, type ExplainerScene } from "./explainer.ts";
 import { AllProvidersFailedError, extractJson, fitBySource, LlmBudgetError, LlmClient, type ChatMessage, type HarnessConfig } from "./llm.ts";
 import { renderScene } from "./render.ts";
+import { videoLink } from "./idle.ts";
 import { Store } from "./store.ts";
 import { fetchSourceText, lengthOf, Topics, type Topic } from "./topics.ts";
 import { seriesMembers } from "./series.ts";
@@ -339,8 +340,8 @@ async function runVideo(c: Ctx, topic: Topic, o: {
   const { store, topics, cfg, env, now } = c;
   const runUrl = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "(local run)";
   const sent = { messageIds: [] as string[] };
-  const tell = async (what: string, details: string) =>
-    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, runUrl], c.fetchImpl ?? fetch, sent);
+  const tell = async (what: string, details: string, link = runUrl) =>
+    notify(cfg.whatsapp, { token: env.WHATSAPP_TOKEN, to: env.WHATSAPP_TO }, [what, details, link], c.fetchImpl ?? fetch, sent);
   /** The preview itself, so Adonis can watch in WhatsApp and reply to it. Best-effort, like every alert. */
   const sendPreview = async (caption: string): Promise<string> => {
     if (!cfg.whatsapp || !env.WHATSAPP_TOKEN || !env.WHATSAPP_TO) return "";
@@ -462,7 +463,7 @@ async function runVideo(c: Ctx, topic: Topic, o: {
       `voice ${reuse ? "reused (no Gemini)" : v.provider === "gemini" ? "Mako" : `${v.provider} fallback`} · ${v.duration.toFixed(0)} s`,
       topic.sources && topic.sources.length > 1 ? `sources: ${topic.sources.map((x) => x.url).join(" ")}` : topic.source ? `source: ${topic.source.url}` : "",
       `reply on WhatsApp with post, redo, kill or what to change (${id})`,
-    ].filter(Boolean).join(" · "));
+    ].filter(Boolean).join(" · "), videoLink(id, env.GITHUB_REPOSITORY) ?? runUrl); // the video itself: the preview below only arrives within 24 h of his last message
     report.whatsapp += await sendPreview(`${id}: ${topic.title}\n\nReply to this with "post", "redo: why", "kill: why", or just tell me what to change.`);
     report.whatsappMessageIds = sent.messageIds;
     save();

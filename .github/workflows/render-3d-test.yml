@@ -1,0 +1,36 @@
+# TEST: can GitHub's free machines render a Kobi 3D film? Each job draws a few shots, all at the same time.
+# Runs when a scene changes on the sample branch. Draws pictures only: posts nothing, uses no keys.
+name: render-3d-test
+on:
+  push:
+    branches: [sample/kobi-3d-test]
+    paths: ["samples/keyboard/scene/**", ".github/workflows/render-3d-test.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: render-3d-test
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shots: ["0,1", "2,3", "4,5", "6,7", "8,9", "10,11", "12,13", "14,15", "16", "17,18"]
+    defaults: { run: { working-directory: samples/keyboard/scene } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          nproc
+          npm install --no-audit --no-fund --silent
+          npx playwright install --with-deps --only-shell chromium > /dev/null
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Draw the shots
+        run: CHROME=$(node -e "console.log(require('playwright').chromium.executablePath())" --input-type=commonjs) node render.mjs shots ${{ matrix.shots }}
+      - id: n
+        run: echo "n=$(echo '${{ matrix.shots }}' | tr ',' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ steps.n.outputs.n }}", path: samples/keyboard/scene/parts/*.mp4, retention-days: 3 }

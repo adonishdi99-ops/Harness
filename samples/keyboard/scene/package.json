@@ -1,0 +1,1 @@
+{ "name": "kobi-3d-scene", "private": true, "type": "module", "dependencies": { "playwright": "1.66.1", "three": "0.188.0" } }

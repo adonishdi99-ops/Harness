@@ -107,12 +107,24 @@
       "id": "slopmonster-lint",
       "status": "proposed",
       "at": "2026-12-28T08:44:08.114Z"
+    },
+    {
+      "url": "https://github.com/meta/meta-wearables-webapp",
+      "id": "claude-code-meta-glasses",
+      "status": "proposed",
+      "at": "2026-12-31T15:16:52.317Z"
+    },
+    {
+      "url": "https://github.com/saadkamal/opensky",
+      "id": "opensky-ai-desktop-agent",
+      "status": "proposed",
+      "at": "2026-12-31T15:16:52.317Z"
     }
   ],
-  "lastScoutAt": "2026-12-28T08:44:08.114Z",
+  "lastScoutAt": "2026-12-31T15:16:52.317Z",
   "lastChangelogVersion": "2.1.358",
   "batch": {
-    "at": "2026-12-28T08:44:08.114Z",
+    "at": "2026-12-31T15:16:52.317Z",
     "ideas": [
       {
         "n": 1,
@@ -168,6 +180,28 @@
         "save": 4,
         "why": "Practical tool to fix the 'AI-sounding' text problem in shipped projects.",
         "url": "https://github.com/ItsssssJack/SlopMonster"
+      },
+      {
+        "n": 6,
+        "id": "claude-code-meta-glasses",
+        "title": "Build apps for Meta glasses with Claude Code",
+        "angle": "Meta released a toolkit with plugins for Claude Code, Cursor, and Codex to build web apps for Ray-Ban Display glasses. You install the plugin and use standard HTML/CSS/JS to create experiences for the glasses.",
+        "pillar": "skills-plugins",
+        "list": false,
+        "save": 4,
+        "why": "S12 shows high demand for this specific integration; gives a concrete new use case for Claude Code plugins.",
+        "url": "https://github.com/meta/meta-wearables-webapp"
+      },
+      {
+        "n": 7,
+        "id": "opensky-ai-desktop-agent",
+        "title": "Control your desktop with voice using Opensky",
+        "angle": "Opensky is a free, open-source AI desktop agent for macOS, Windows, and Linux. It lets you control your computer by voice or text, opening apps and clicking buttons, using ChatGPT, Gemini, or local Ollama models.",
+        "pillar": "free-tools",
+        "list": false,
+        "save": 4,
+        "why": "Direct open-source alternative to paid/limited tools; clear action (install and use voice control) for developers.",
+        "url": "https://github.com/saadkamal/opensky"
       }
     ]
   }

@@ -251,12 +251,18 @@ async function main(): Promise<number> {
     case "publish-status": {
       // every 6 h: what Buffer did with queued posts (live links, errors, metrics); deletes temporary videos when done
       const { refreshPublished } = await import("./publish.ts");
-      const { sendText } = await import("./whatsapp.ts");
+      const { notify } = await import("./whatsapp.ts");
+      const { idleAlert } = await import("./idle.ts");
+      const { listRuns } = await import("./wa-command.ts");
+      const { Store } = await import("./store.ts");
       const msgs = await refreshPublished({ root, env: process.env });
       const wa = (JSON.parse(readFileSync(join(root, "config/harness.json"), "utf8")) as { whatsapp?: import("./whatsapp.ts").WaConfig }).whatsapp;
       const token = process.env.WHATSAPP_TOKEN, to = process.env.WHATSAPP_TO;
       console.log(msgs.length ? msgs.join("\n") : "publish-status: nothing new");
-      if (msgs.length && wa && token && to) console.log("whatsapp:", await sendText(wa, { token, to }, msgs.join("\n")).then(() => "sent", (e: Error) => `failed: ${e.message.slice(0, 120)}`));
+      // templates, not plain text: "live"/"failed" news usually comes more than 24 h after his last message, when Meta drops plain text
+      if (msgs.length) console.log("whatsapp:", await notify(wa, { token, to }, [msgs[0], msgs.slice(1).join(" · ") || "Checked with Buffer just now", "https://publish.buffer.com"]));
+      const store = new Store(root), idle = idleAlert(store, listRuns(store), new Date(), process.env.GITHUB_REPOSITORY);
+      if (idle) console.log("idle reminder:", idle[0], "→", await notify(wa, { token, to }, idle));
       return 0;
     }
     case "publish-plan": {

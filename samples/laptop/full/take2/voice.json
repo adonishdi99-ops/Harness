@@ -1,0 +1,5436 @@
+{
+ "provider": "gemini",
+ "voice": "Mako",
+ "text": "If you put an old laptop under your bed and plug it into the internet, congratulations. You own a website. But then ten thousand people show up at once, and your bed starts smoking. So you buy more laptops. A lot more laptops. But now, your mom can't find your bed. And everyone still runs to the first laptop. So you hire a bouncer, who sends each person to a laptop that's free. That's a load balancer. But then Dave refreshes the page, lands on a different laptop, and it has no idea who Dave is. So all your laptops share one giant notebook. That's a database. Now you add movies. But a guy in Australia presses play, and his movie has to cross an entire ocean. So you hide a box of your best movies inside his internet company, right down the road. Netflix actually does this. But one night, the power goes out, and everything dies. So you put copies of your bedroom in three different cities. And to make sure that works, you get a monkey, who runs around unplugging your laptops. On purpose. Netflix actually did that too. They called it Chaos Monkey. Congratulations. You built Netflix. And your mom still can't find your bed.",
+ "duration": 68.98,
+ "words": [
+  {
+   "w": "If",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "w": "you",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "w": "put",
+   "start": 0.2,
+   "end": 0.42
+  },
+  {
+   "w": "an",
+   "start": 0.42,
+   "end": 0.52
+  },
+  {
+   "w": "old",
+   "start": 0.52,
+   "end": 0.78
+  },
+  {
+   "w": "laptop",
+   "start": 0.78,
+   "end": 1.16
+  },
+  {
+   "w": "under",
+   "start": 1.16,
+   "end": 1.52
+  },
+  {
+   "w": "your",
+   "start": 1.52,
+   "end": 1.66
+  },
+  {
+   "w": "bed",
+   "start": 1.66,
+   "end": 1.9
+  },
+  {
+   "w": "and",
+   "start": 1.9,
+   "end": 2.3
+  },
+  {
+   "w": "plug",
+   "start": 2.3,
+   "end": 2.5
+  },
+  {
+   "w": "it",
+   "start": 2.5,
+   "end": 2.64
+  },
+  {
+   "w": "into",
+   "start": 2.64,
+   "end": 2.78
+  },
+  {
+   "w": "the",
+   "start": 2.78,
+   "end": 2.92
+  },
+  {
+   "w": "internet,",
+   "start": 2.92,
+   "end": 3.46
+  },
+  {
+   "w": "congratulations.",
+   "start": 3.86,
+   "end": 4.18
+  },
+  {
+   "w": "You",
+   "start": 4.18,
+   "end": 5.14
+  },
+  {
+   "w": "own",
+   "start": 5.14,
+   "end": 5.3
+  },
+  {
+   "w": "a",
+   "start": 5.3,
+   "end": 5.42
+  },
+  {
+   "w": "website.",
+   "start": 5.42,
+   "end": 5.7
+  },
+  {
+   "w": "But",
+   "start": 6.52,
+   "end": 6.66
+  },
+  {
+   "w": "then",
+   "start": 6.66,
+   "end": 6.8
+  },
+  {
+   "w": "ten",
+   "start": 6.8,
+   "end": 7.108
+  },
+  {
+   "w": "thousand",
+   "start": 7.108,
+   "end": 7.8
+  },
+  {
+   "w": "people",
+   "start": 7.8,
+   "end": 8.16
+  },
+  {
+   "w": "show",
+   "start": 8.16,
+   "end": 8.42
+  },
+  {
+   "w": "up",
+   "start": 8.42,
+   "end": 8.56
+  },
+  {
+   "w": "at",
+   "start": 8.56,
+   "end": 8.7
+  },
+  {
+   "w": "once,",
+   "start": 8.7,
+   "end": 9.08
+  },
+  {
+   "w": "and",
+   "start": 9.08,
+   "end": 9.56
+  },
+  {
+   "w": "your",
+   "start": 9.56,
+   "end": 9.68
+  },
+  {
+   "w": "bed",
+   "start": 9.68,
+   "end": 9.98
+  },
+  {
+   "w": "starts",
+   "start": 9.98,
+   "end": 10.28
+  },
+  {
+   "w": "smoking.",
+   "start": 10.28,
+   "end": 10.6
+  },
+  {
+   "w": "So",
+   "start": 11.08,
+   "end": 11.34
+  },
+  {
+   "w": "you",
+   "start": 11.34,
+   "end": 11.78
+  },
+  {
+   "w": "buy",
+   "start": 11.78,
+   "end": 11.94
+  },
+  {
+   "w": "more",
+   "start": 11.94,
+   "end": 12.1
+  },
+  {
+   "w": "laptops.",
+   "start": 12.1,
+   "end": 12.46
+  },
+  {
+   "w": "A",
+   "start": 13.12,
+   "end": 13.3
+  },
+  {
+   "w": "lot",
+   "start": 13.3,
+   "end": 13.68
+  },
+  {
+   "w": "more",
+   "start": 13.68,
+   "end": 13.96
+  },
+  {
+   "w": "laptops.",
+   "start": 13.96,
+   "end": 14.28
+  },
+  {
+   "w": "But",
+   "start": 15.04,
+   "end": 15.18
+  },
+  {
+   "w": "now,",
+   "start": 15.18,
+   "end": 15.42
+  },
+  {
+   "w": "your",
+   "start": 15.42,
+   "end": 15.82
+  },
+  {
+   "w": "mom",
+   "start": 15.82,
+   "end": 16.14
+  },
+  {
+   "w": "can't",
+   "start": 16.14,
+   "end": 16.44
+  },
+  {
+   "w": "find",
+   "start": 16.44,
+   "end": 16.6
+  },
+  {
+   "w": "your",
+   "start": 16.6,
+   "end": 16.74
+  },
+  {
+   "w": "bed.",
+   "start": 16.74,
+   "end": 17.1
+  },
+  {
+   "w": "And",
+   "start": 17.1,
+   "end": 17.56
+  },
+  {
+   "w": "everyone",
+   "start": 17.56,
+   "end": 17.84
+  },
+  {
+   "w": "still",
+   "start": 17.84,
+   "end": 18.24
+  },
+  {
+   "w": "runs",
+   "start": 18.24,
+   "end": 18.58
+  },
+  {
+   "w": "to",
+   "start": 18.58,
+   "end": 18.78
+  },
+  {
+   "w": "the",
+   "start": 18.78,
+   "end": 18.9
+  },
+  {
+   "w": "first",
+   "start": 18.9,
+   "end": 19.2
+  },
+  {
+   "w": "laptop.",
+   "start": 19.2,
+   "end": 19.56
+  },
+  {
+   "w": "So",
+   "start": 20.22,
+   "end": 20.42
+  },
+  {
+   "w": "you",
+   "start": 20.42,
+   "end": 20.5
+  },
+  {
+   "w": "hire",
+   "start": 20.5,
+   "end": 20.68
+  },
+  {
+   "w": "a",
+   "start": 20.68,
+   "end": 20.84
+  },
+  {
+   "w": "bouncer,",
+   "start": 20.84,
+   "end": 21.02
+  },
+  {
+   "w": "who",
+   "start": 21.02,
+   "end": 21.52
+  },
+  {
+   "w": "sends",
+   "start": 21.52,
+   "end": 21.7
+  },
+  {
+   "w": "each",
+   "start": 21.7,
+   "end": 21.96
+  },
+  {
+   "w": "person",
+   "start": 21.96,
+   "end": 22.3
+  },
+  {
+   "w": "to",
+   "start": 22.3,
+   "end": 22.44
+  },
+  {
+   "w": "a",
+   "start": 22.44,
+   "end": 22.54
+  },
+  {
+   "w": "laptop",
+   "start": 22.54,
+   "end": 22.82
+  },
+  {
+   "w": "that's",
+   "start": 22.82,
+   "end": 23.24
+  },
+  {
+   "w": "free.",
+   "start": 23.24,
+   "end": 23.54
+  },
+  {
+   "w": "That's",
+   "start": 24.24,
+   "end": 24.6
+  },
+  {
+   "w": "a",
+   "start": 24.6,
+   "end": 24.76
+  },
+  {
+   "w": "load",
+   "start": 24.76,
+   "end": 24.96
+  },
+  {
+   "w": "balancer.",
+   "start": 24.96,
+   "end": 25.3
+  },
+  {
+   "w": "But",
+   "start": 25.96,
+   "end": 26.08
+  },
+  {
+   "w": "then",
+   "start": 26.08,
+   "end": 26.2
+  },
+  {
+   "w": "Dave",
+   "start": 26.2,
+   "end": 26.52
+  },
+  {
+   "w": "refreshes",
+   "start": 26.52,
+   "end": 27.06
+  },
+  {
+   "w": "the",
+   "start": 27.06,
+   "end": 27.16
+  },
+  {
+   "w": "page,",
+   "start": 27.16,
+   "end": 27.78
+  },
+  {
+   "w": "lands",
+   "start": 27.78,
+   "end": 28
+  },
+  {
+   "w": "on",
+   "start": 28,
+   "end": 28.16
+  },
+  {
+   "w": "a",
+   "start": 28.16,
+   "end": 28.28
+  },
+  {
+   "w": "different",
+   "start": 28.28,
+   "end": 28.54
+  },
+  {
+   "w": "laptop,",
+   "start": 28.54,
+   "end": 29.14
+  },
+  {
+   "w": "and",
+   "start": 28.98,
+   "end": 29.36
+  },
+  {
+   "w": "it",
+   "start": 29.36,
+   "end": 29.56
+  },
+  {
+   "w": "has",
+   "start": 29.56,
+   "end": 29.7
+  },
+  {
+   "w": "no",
+   "start": 29.7,
+   "end": 30.02
+  },
+  {
+   "w": "idea",
+   "start": 30.02,
+   "end": 30.32
+  },
+  {
+   "w": "who",
+   "start": 30.32,
+   "end": 30.54
+  },
+  {
+   "w": "Dave",
+   "start": 30.54,
+   "end": 30.76
+  },
+  {
+   "w": "is.",
+   "start": 30.76,
+   "end": 31.18
+  },
+  {
+   "w": "So",
+   "start": 31.18,
+   "end": 31.72
+  },
+  {
+   "w": "all",
+   "start": 31.72,
+   "end": 31.88
+  },
+  {
+   "w": "your",
+   "start": 31.88,
+   "end": 32
+  },
+  {
+   "w": "laptops",
+   "start": 32,
+   "end": 32.28
+  },
+  {
+   "w": "share",
+   "start": 32.28,
+   "end": 32.7
+  },
+  {
+   "w": "one",
+   "start": 32.7,
+   "end": 33.06
+  },
+  {
+   "w": "giant",
+   "start": 33.06,
+   "end": 33.56
+  },
+  {
+   "w": "notebook.",
+   "start": 33.56,
+   "end": 34.06
+  },
+  {
+   "w": "That's",
+   "start": 34.06,
+   "end": 34.98
+  },
+  {
+   "w": "a",
+   "start": 34.98,
+   "end": 35.1
+  },
+  {
+   "w": "database.",
+   "start": 35.1,
+   "end": 35.78
+  },
+  {
+   "w": "Now",
+   "start": 36.26,
+   "end": 36.46
+  },
+  {
+   "w": "you",
+   "start": 36.46,
+   "end": 36.6
+  },
+  {
+   "w": "add",
+   "start": 36.6,
+   "end": 36.8
+  },
+  {
+   "w": "movies.",
+   "start": 36.8,
+   "end": 37.18
+  },
+  {
+   "w": "But",
+   "start": 37.18,
+   "end": 37.92
+  },
+  {
+   "w": "a",
+   "start": 37.92,
+   "end": 38.02
+  },
+  {
+   "w": "guy",
+   "start": 38.02,
+   "end": 38.1
+  },
+  {
+   "w": "in",
+   "start": 38.1,
+   "end": 38.26
+  },
+  {
+   "w": "Australia",
+   "start": 38.26,
+   "end": 38.58
+  },
+  {
+   "w": "presses",
+   "start": 38.58,
+   "end": 39.06
+  },
+  {
+   "w": "play,",
+   "start": 39.06,
+   "end": 39.42
+  },
+  {
+   "w": "and",
+   "start": 39.42,
+   "end": 39.84
+  },
+  {
+   "w": "his",
+   "start": 39.84,
+   "end": 39.94
+  },
+  {
+   "w": "movie",
+   "start": 39.94,
+   "end": 40.16
+  },
+  {
+   "w": "has",
+   "start": 40.16,
+   "end": 40.36
+  },
+  {
+   "w": "to",
+   "start": 40.36,
+   "end": 40.48
+  },
+  {
+   "w": "cross",
+   "start": 40.48,
+   "end": 40.7
+  },
+  {
+   "w": "an",
+   "start": 40.7,
+   "end": 40.88
+  },
+  {
+   "w": "entire",
+   "start": 40.88,
+   "end": 41.24
+  },
+  {
+   "w": "ocean.",
+   "start": 41.24,
+   "end": 41.88
+  },
+  {
+   "w": "So",
+   "start": 42.42,
+   "end": 42.58
+  },
+  {
+   "w": "you",
+   "start": 42.58,
+   "end": 42.66
+  },
+  {
+   "w": "hide",
+   "start": 42.66,
+   "end": 42.88
+  },
+  {
+   "w": "a",
+   "start": 42.88,
+   "end": 43.02
+  },
+  {
+   "w": "box",
+   "start": 43.02,
+   "end": 43.22
+  },
+  {
+   "w": "of",
+   "start": 43.22,
+   "end": 43.4
+  },
+  {
+   "w": "your",
+   "start": 43.4,
+   "end": 43.5
+  },
+  {
+   "w": "best",
+   "start": 43.5,
+   "end": 43.82
+  },
+  {
+   "w": "movies",
+   "start": 43.82,
+   "end": 44.12
+  },
+  {
+   "w": "inside",
+   "start": 44.12,
+   "end": 44.64
+  },
+  {
+   "w": "his",
+   "start": 44.64,
+   "end": 44.92
+  },
+  {
+   "w": "internet",
+   "start": 44.92,
+   "end": 45.14
+  },
+  {
+   "w": "company,",
+   "start": 45.14,
+   "end": 45.66
+  },
+  {
+   "w": "right",
+   "start": 45.66,
+   "end": 45.98
+  },
+  {
+   "w": "down",
+   "start": 45.98,
+   "end": 46.12
+  },
+  {
+   "w": "the",
+   "start": 46.12,
+   "end": 46.26
+  },
+  {
+   "w": "road.",
+   "start": 46.26,
+   "end": 46.66
+  },
+  {
+   "w": "Netflix",
+   "start": 46.94,
+   "end": 47.22
+  },
+  {
+   "w": "actually",
+   "start": 47.22,
+   "end": 47.72
+  },
+  {
+   "w": "does",
+   "start": 47.72,
+   "end": 48.04
+  },
+  {
+   "w": "this.",
+   "start": 48.04,
+   "end": 48.36
+  },
+  {
+   "w": "But",
+   "start": 48.36,
+   "end": 49.06
+  },
+  {
+   "w": "one",
+   "start": 49.06,
+   "end": 49.24
+  },
+  {
+   "w": "night,",
+   "start": 49.24,
+   "end": 49.48
+  },
+  {
+   "w": "the",
+   "start": 49.48,
+   "end": 49.72
+  },
+  {
+   "w": "power",
+   "start": 49.72,
+   "end": 50.06
+  },
+  {
+   "w": "goes",
+   "start": 50.06,
+   "end": 50.34
+  },
+  {
+   "w": "out,",
+   "start": 50.34,
+   "end": 50.54
+  },
+  {
+   "w": "and",
+   "start": 50.54,
+   "end": 50.84
+  },
+  {
+   "w": "everything",
+   "start": 50.84,
+   "end": 51.1
+  },
+  {
+   "w": "dies.",
+   "start": 51.1,
+   "end": 51.58
+  },
+  {
+   "w": "So",
+   "start": 51.58,
+   "end": 52.28
+  },
+  {
+   "w": "you",
+   "start": 52.28,
+   "end": 52.38
+  },
+  {
+   "w": "put",
+   "start": 52.38,
+   "end": 52.54
+  },
+  {
+   "w": "copies",
+   "start": 52.24,
+   "end": 52.9
+  },
+  {
+   "w": "of",
+   "start": 52.9,
+   "end": 53.04
+  },
+  {
+   "w": "your",
+   "start": 53.04,
+   "end": 53.16
+  },
+  {
+   "w": "bedroom",
+   "start": 53.16,
+   "end": 53.42
+  },
+  {
+   "w": "in",
+   "start": 53.42,
+   "end": 53.74
+  },
+  {
+   "w": "three",
+   "start": 53.74,
+   "end": 54.02
+  },
+  {
+   "w": "different",
+   "start": 54.02,
+   "end": 54.38
+  },
+  {
+   "w": "cities.",
+   "start": 54.38,
+   "end": 54.94
+  },
+  {
+   "w": "And",
+   "start": 54.94,
+   "end": 55.5
+  },
+  {
+   "w": "to",
+   "start": 55.5,
+   "end": 55.54
+  },
+  {
+   "w": "make",
+   "start": 55.54,
+   "end": 55.66
+  },
+  {
+   "w": "sure",
+   "start": 55.66,
+   "end": 55.78
+  },
+  {
+   "w": "that",
+   "start": 55.78,
+   "end": 55.94
+  },
+  {
+   "w": "works,",
+   "start": 55.94,
+   "end": 56.48
+  },
+  {
+   "w": "you",
+   "start": 56.48,
+   "end": 56.68
+  },
+  {
+   "w": "get",
+   "start": 56.68,
+   "end": 56.78
+  },
+  {
+   "w": "a",
+   "start": 56.78,
+   "end": 56.88
+  },
+  {
+   "w": "monkey,",
+   "start": 56.88,
+   "end": 57.14
+  },
+  {
+   "w": "who",
+   "start": 57.14,
+   "end": 57.58
+  },
+  {
+   "w": "runs",
+   "start": 57.6,
+   "end": 57.76
+  },
+  {
+   "w": "around",
+   "start": 57.76,
+   "end": 58
+  },
+  {
+   "w": "unplugging",
+   "start": 58,
+   "end": 58.58
+  },
+  {
+   "w": "your",
+   "start": 58.58,
+   "end": 58.74
+  },
+  {
+   "w": "laptops.",
+   "start": 58.74,
+   "end": 59.1
+  },
+  {
+   "w": "On",
+   "start": 59.1,
+   "end": 59.88
+  },
+  {
+   "w": "purpose.",
+   "start": 59.88,
+   "end": 60.38
+  },
+  {
+   "w": "Netflix",
+   "start": 60.38,
+   "end": 61.04
+  },
+  {
+   "w": "actually",
+   "start": 61.04,
+   "end": 61.54
+  },
+  {
+   "w": "did",
+   "start": 61.54,
+   "end": 61.82
+  },
+  {
+   "w": "that",
+   "start": 61.82,
+   "end": 62.02
+  },
+  {
+   "w": "too.",
+   "start": 62.02,
+   "end": 62.48
+  },
+  {
+   "w": "They",
+   "start": 62.48,
+   "end": 62.64
+  },
+  {
+   "w": "called",
+   "start": 62.64,
+   "end": 62.8
+  },
+  {
+   "w": "it",
+   "start": 62.8,
+   "end": 62.94
+  },
+  {
+   "w": "Chaos",
+   "start": 62.48,
+   "end": 63.4
+  },
+  {
+   "w": "Monkey.",
+   "start": 63.4,
+   "end": 64.22
+  },
+  {
+   "w": "Congratulations.",
+   "start": 64.22,
+   "end": 64.9
+  },
+  {
+   "w": "You",
+   "start": 64.9,
+   "end": 65.72
+  },
+  {
+   "w": "built",
+   "start": 65.72,
+   "end": 65.9
+  },
+  {
+   "w": "Netflix.",
+   "start": 65.9,
+   "end": 66.2
+  },
+  {
+   "w": "And",
+   "start": 66.2,
+   "end": 67.28
+  },
+  {
+   "w": "your",
+   "start": 67.28,
+   "end": 67.66
+  },
+  {
+   "w": "mom",
+   "start": 67.66,
+   "end": 67.84
+  },
+  {
+   "w": "still",
+   "start": 67.84,
+   "end": 68.04
+  },
+  {
+   "w": "can't",
+   "start": 68.04,
+   "end": 68.32
+  },
+  {
+   "w": "find",
+   "start": 68.32,
+   "end": 68.5
+  },
+  {
+   "w": "your",
+   "start": 68.5,
+   "end": 68.64
+  },
+  {
+   "w": "bed.",
+   "start": 68.64,
+   "end": 69.22
+  }
+ ],
+ "transcript": "If you put an old laptop under your bed and plug it into the internet, congratulations, you own a website. But then 10,000 people show up at once, and your bed starts smoking. So you buy more laptops. A lot more laptops. But now your mom can't find your bed, and everyone still runs to the first laptop. So you hire a bouncer who sends each person to a laptop that's free. That's a load balancer. But then Dave refreshes the page, lands on a different laptop, and it has no idea who Dave is. So all your laptops share one giant notebook. That's a database. Now you add movies. But a guy in Australia presses play and his movie has to cross an entire ocean. So you hide a box of your best movies inside his internet company, right down the road. Netflix actually does this. But one night, the power goes out and everything dies. So you put copies of your bedroom in three different cities. And to make sure that works, you get a monkey who runs around unplugging your laptops on purpose. Netflix actually did that too. They called it Chaos Monkey. Congratulations, you built Netflix. And your mom still can't find your bed.",
+ "transcriptMatch": 0.99,
+ "mouthCues": [
+  {
+   "start": 0,
+   "end": 0.03,
+   "value": "X"
+  },
+  {
+   "start": 0.03,
+   "end": 0.1,
+   "value": "G"
+  },
+  {
+   "start": 0.1,
+   "end": 0.17,
+   "value": "F"
+  },
+  {
+   "start": 0.17,
+   "end": 0.25,
+   "value": "A"
+  },
+  {
+   "start": 0.25,
+   "end": 0.31,
+   "value": "F"
+  },
+  {
+   "start": 0.31,
+   "end": 0.37,
+   "value": "B"
+  },
+  {
+   "start": 0.37,
+   "end": 0.65,
+   "value": "C"
+  },
+  {
+   "start": 0.65,
+   "end": 0.72,
+   "value": "F"
+  },
+  {
+   "start": 0.72,
+   "end": 0.79,
+   "value": "B"
+  },
+  {
+   "start": 0.79,
+   "end": 0.93,
+   "value": "H"
+  },
+  {
+   "start": 0.93,
+   "end": 1,
+   "value": "C"
+  },
+  {
+   "start": 1,
+   "end": 1.08,
+   "value": "A"
+  },
+  {
+   "start": 1.08,
+   "end": 1.14,
+   "value": "B"
+  },
+  {
+   "start": 1.14,
+   "end": 1.22,
+   "value": "D"
+  },
+  {
+   "start": 1.22,
+   "end": 1.26,
+   "value": "C"
+  },
+  {
+   "start": 1.26,
+   "end": 1.39,
+   "value": "A"
+  },
+  {
+   "start": 1.39,
+   "end": 1.53,
+   "value": "B"
+  },
+  {
+   "start": 1.53,
+   "end": 1.6,
+   "value": "F"
+  },
+  {
+   "start": 1.6,
+   "end": 1.68,
+   "value": "A"
+  },
+  {
+   "start": 1.68,
+   "end": 1.87,
+   "value": "C"
+  },
+  {
+   "start": 1.87,
+   "end": 2.01,
+   "value": "B"
+  },
+  {
+   "start": 2.01,
+   "end": 2.17,
+   "value": "X"
+  },
+  {
+   "start": 2.17,
+   "end": 2.25,
+   "value": "B"
+  },
+  {
+   "start": 2.25,
+   "end": 2.33,
+   "value": "A"
+  },
+  {
+   "start": 2.33,
+   "end": 2.5,
+   "value": "H"
+  },
+  {
+   "start": 2.5,
+   "end": 2.71,
+   "value": "B"
+  },
+  {
+   "start": 2.71,
+   "end": 2.78,
+   "value": "F"
+  },
+  {
+   "start": 2.78,
+   "end": 2.99,
+   "value": "B"
+  },
+  {
+   "start": 2.99,
+   "end": 3.2,
+   "value": "C"
+  },
+  {
+   "start": 3.2,
+   "end": 3.27,
+   "value": "B"
+  },
+  {
+   "start": 3.27,
+   "end": 3.7,
+   "value": "X"
+  },
+  {
+   "start": 3.7,
+   "end": 4.02,
+   "value": "B"
+  },
+  {
+   "start": 4.02,
+   "end": 4.09,
+   "value": "C"
+  },
+  {
+   "start": 4.09,
+   "end": 4.16,
+   "value": "B"
+  },
+  {
+   "start": 4.16,
+   "end": 4.23,
+   "value": "C"
+  },
+  {
+   "start": 4.23,
+   "end": 4.3,
+   "value": "H"
+  },
+  {
+   "start": 4.3,
+   "end": 4.65,
+   "value": "B"
+  },
+  {
+   "start": 4.65,
+   "end": 5.05,
+   "value": "X"
+  },
+  {
+   "start": 5.05,
+   "end": 5.28,
+   "value": "F"
+  },
+  {
+   "start": 5.28,
+   "end": 5.42,
+   "value": "C"
+  },
+  {
+   "start": 5.42,
+   "end": 5.49,
+   "value": "F"
+  },
+  {
+   "start": 5.49,
+   "end": 5.59,
+   "value": "A"
+  },
+  {
+   "start": 5.59,
+   "end": 5.64,
+   "value": "B"
+  },
+  {
+   "start": 5.64,
+   "end": 5.69,
+   "value": "C"
+  },
+  {
+   "start": 5.69,
+   "end": 5.9,
+   "value": "B"
+  },
+  {
+   "start": 5.9,
+   "end": 6.45,
+   "value": "X"
+  },
+  {
+   "start": 6.45,
+   "end": 6.59,
+   "value": "A"
+  },
+  {
+   "start": 6.59,
+   "end": 6.72,
+   "value": "B"
+  },
+  {
+   "start": 6.72,
+   "end": 6.87,
+   "value": "C"
+  },
+  {
+   "start": 6.87,
+   "end": 7.09,
+   "value": "B"
+  },
+  {
+   "start": 7.09,
+   "end": 7.44,
+   "value": "C"
+  },
+  {
+   "start": 7.44,
+   "end": 7.5,
+   "value": "B"
+  },
+  {
+   "start": 7.5,
+   "end": 7.62,
+   "value": "C"
+  },
+  {
+   "start": 7.62,
+   "end": 7.69,
+   "value": "E"
+  },
+  {
+   "start": 7.69,
+   "end": 7.83,
+   "value": "B"
+  },
+  {
+   "start": 7.83,
+   "end": 7.91,
+   "value": "A"
+  },
+  {
+   "start": 7.91,
+   "end": 8.05,
+   "value": "B"
+  },
+  {
+   "start": 8.05,
+   "end": 8.14,
+   "value": "A"
+  },
+  {
+   "start": 8.14,
+   "end": 8.34,
+   "value": "B"
+  },
+  {
+   "start": 8.34,
+   "end": 8.41,
+   "value": "E"
+  },
+  {
+   "start": 8.41,
+   "end": 8.48,
+   "value": "F"
+  },
+  {
+   "start": 8.48,
+   "end": 8.56,
+   "value": "A"
+  },
+  {
+   "start": 8.56,
+   "end": 8.67,
+   "value": "B"
+  },
+  {
+   "start": 8.67,
+   "end": 8.81,
+   "value": "F"
+  },
+  {
+   "start": 8.81,
+   "end": 8.95,
+   "value": "C"
+  },
+  {
+   "start": 8.95,
+   "end": 9.49,
+   "value": "B"
+  },
+  {
+   "start": 9.49,
+   "end": 9.59,
+   "value": "F"
+  },
+  {
+   "start": 9.59,
+   "end": 9.67,
+   "value": "A"
+  },
+  {
+   "start": 9.67,
+   "end": 9.87,
+   "value": "C"
+  },
+  {
+   "start": 9.87,
+   "end": 10.08,
+   "value": "B"
+  },
+  {
+   "start": 10.08,
+   "end": 10.22,
+   "value": "D"
+  },
+  {
+   "start": 10.22,
+   "end": 10.36,
+   "value": "B"
+  },
+  {
+   "start": 10.36,
+   "end": 10.44,
+   "value": "A"
+  },
+  {
+   "start": 10.44,
+   "end": 10.51,
+   "value": "E"
+  },
+  {
+   "start": 10.51,
+   "end": 10.78,
+   "value": "B"
+  },
+  {
+   "start": 10.78,
+   "end": 11.14,
+   "value": "X"
+  },
+  {
+   "start": 11.14,
+   "end": 11.19,
+   "value": "B"
+  },
+  {
+   "start": 11.19,
+   "end": 11.31,
+   "value": "E"
+  },
+  {
+   "start": 11.31,
+   "end": 11.38,
+   "value": "F"
+  },
+  {
+   "start": 11.38,
+   "end": 11.67,
+   "value": "X"
+  },
+  {
+   "start": 11.67,
+   "end": 11.75,
+   "value": "B"
+  },
+  {
+   "start": 11.75,
+   "end": 11.82,
+   "value": "A"
+  },
+  {
+   "start": 11.82,
+   "end": 11.93,
+   "value": "C"
+  },
+  {
+   "start": 11.93,
+   "end": 12.01,
+   "value": "A"
+  },
+  {
+   "start": 12.01,
+   "end": 12.08,
+   "value": "E"
+  },
+  {
+   "start": 12.08,
+   "end": 12.14,
+   "value": "B"
+  },
+  {
+   "start": 12.14,
+   "end": 12.21,
+   "value": "H"
+  },
+  {
+   "start": 12.21,
+   "end": 12.29,
+   "value": "A"
+  },
+  {
+   "start": 12.29,
+   "end": 12.34,
+   "value": "B"
+  },
+  {
+   "start": 12.34,
+   "end": 12.45,
+   "value": "D"
+  },
+  {
+   "start": 12.45,
+   "end": 12.57,
+   "value": "A"
+  },
+  {
+   "start": 12.57,
+   "end": 12.68,
+   "value": "B"
+  },
+  {
+   "start": 12.68,
+   "end": 12.97,
+   "value": "X"
+  },
+  {
+   "start": 12.97,
+   "end": 13.11,
+   "value": "B"
+  },
+  {
+   "start": 13.11,
+   "end": 13.18,
+   "value": "E"
+  },
+  {
+   "start": 13.18,
+   "end": 13.53,
+   "value": "H"
+  },
+  {
+   "start": 13.53,
+   "end": 13.6,
+   "value": "D"
+  },
+  {
+   "start": 13.6,
+   "end": 13.81,
+   "value": "B"
+  },
+  {
+   "start": 13.81,
+   "end": 13.89,
+   "value": "A"
+  },
+  {
+   "start": 13.89,
+   "end": 13.94,
+   "value": "E"
+  },
+  {
+   "start": 13.94,
+   "end": 14.06,
+   "value": "B"
+  },
+  {
+   "start": 14.06,
+   "end": 14.13,
+   "value": "C"
+  },
+  {
+   "start": 14.13,
+   "end": 14.21,
+   "value": "A"
+  },
+  {
+   "start": 14.21,
+   "end": 14.28,
+   "value": "B"
+  },
+  {
+   "start": 14.28,
+   "end": 14.34,
+   "value": "D"
+  },
+  {
+   "start": 14.34,
+   "end": 14.5,
+   "value": "A"
+  },
+  {
+   "start": 14.5,
+   "end": 14.63,
+   "value": "B"
+  },
+  {
+   "start": 14.63,
+   "end": 14.84,
+   "value": "C"
+  },
+  {
+   "start": 14.84,
+   "end": 15.07,
+   "value": "A"
+  },
+  {
+   "start": 15.07,
+   "end": 15.13,
+   "value": "B"
+  },
+  {
+   "start": 15.13,
+   "end": 15.4,
+   "value": "C"
+  },
+  {
+   "start": 15.4,
+   "end": 15.47,
+   "value": "E"
+  },
+  {
+   "start": 15.47,
+   "end": 15.69,
+   "value": "C"
+  },
+  {
+   "start": 15.69,
+   "end": 15.82,
+   "value": "F"
+  },
+  {
+   "start": 15.82,
+   "end": 15.95,
+   "value": "A"
+  },
+  {
+   "start": 15.95,
+   "end": 16.05,
+   "value": "D"
+  },
+  {
+   "start": 16.05,
+   "end": 16.1,
+   "value": "C"
+  },
+  {
+   "start": 16.1,
+   "end": 16.18,
+   "value": "A"
+  },
+  {
+   "start": 16.18,
+   "end": 16.38,
+   "value": "C"
+  },
+  {
+   "start": 16.38,
+   "end": 16.45,
+   "value": "B"
+  },
+  {
+   "start": 16.45,
+   "end": 16.52,
+   "value": "G"
+  },
+  {
+   "start": 16.52,
+   "end": 16.59,
+   "value": "C"
+  },
+  {
+   "start": 16.59,
+   "end": 16.66,
+   "value": "F"
+  },
+  {
+   "start": 16.66,
+   "end": 16.74,
+   "value": "A"
+  },
+  {
+   "start": 16.74,
+   "end": 16.85,
+   "value": "C"
+  },
+  {
+   "start": 16.85,
+   "end": 17.06,
+   "value": "B"
+  },
+  {
+   "start": 17.06,
+   "end": 17.44,
+   "value": "X"
+  },
+  {
+   "start": 17.44,
+   "end": 17.71,
+   "value": "C"
+  },
+  {
+   "start": 17.71,
+   "end": 17.78,
+   "value": "B"
+  },
+  {
+   "start": 17.78,
+   "end": 17.85,
+   "value": "F"
+  },
+  {
+   "start": 17.85,
+   "end": 18.48,
+   "value": "B"
+  },
+  {
+   "start": 18.48,
+   "end": 18.55,
+   "value": "C"
+  },
+  {
+   "start": 18.55,
+   "end": 18.76,
+   "value": "F"
+  },
+  {
+   "start": 18.76,
+   "end": 18.83,
+   "value": "B"
+  },
+  {
+   "start": 18.83,
+   "end": 18.9,
+   "value": "C"
+  },
+  {
+   "start": 18.9,
+   "end": 19.04,
+   "value": "G"
+  },
+  {
+   "start": 19.04,
+   "end": 19.18,
+   "value": "E"
+  },
+  {
+   "start": 19.18,
+   "end": 19.25,
+   "value": "B"
+  },
+  {
+   "start": 19.25,
+   "end": 19.32,
+   "value": "H"
+  },
+  {
+   "start": 19.32,
+   "end": 19.39,
+   "value": "C"
+  },
+  {
+   "start": 19.39,
+   "end": 19.47,
+   "value": "A"
+  },
+  {
+   "start": 19.47,
+   "end": 19.54,
+   "value": "B"
+  },
+  {
+   "start": 19.54,
+   "end": 19.61,
+   "value": "D"
+  },
+  {
+   "start": 19.61,
+   "end": 19.87,
+   "value": "A"
+  },
+  {
+   "start": 19.87,
+   "end": 20,
+   "value": "B"
+  },
+  {
+   "start": 20,
+   "end": 20.3,
+   "value": "X"
+  },
+  {
+   "start": 20.3,
+   "end": 20.36,
+   "value": "B"
+  },
+  {
+   "start": 20.36,
+   "end": 20.42,
+   "value": "E"
+  },
+  {
+   "start": 20.42,
+   "end": 20.56,
+   "value": "F"
+  },
+  {
+   "start": 20.56,
+   "end": 20.63,
+   "value": "C"
+  },
+  {
+   "start": 20.63,
+   "end": 20.7,
+   "value": "B"
+  },
+  {
+   "start": 20.7,
+   "end": 20.78,
+   "value": "A"
+  },
+  {
+   "start": 20.78,
+   "end": 21,
+   "value": "C"
+  },
+  {
+   "start": 21,
+   "end": 21.07,
+   "value": "B"
+  },
+  {
+   "start": 21.07,
+   "end": 21.21,
+   "value": "E"
+  },
+  {
+   "start": 21.21,
+   "end": 21.35,
+   "value": "B"
+  },
+  {
+   "start": 21.35,
+   "end": 21.49,
+   "value": "F"
+  },
+  {
+   "start": 21.49,
+   "end": 21.56,
+   "value": "B"
+  },
+  {
+   "start": 21.56,
+   "end": 21.63,
+   "value": "C"
+  },
+  {
+   "start": 21.63,
+   "end": 21.91,
+   "value": "B"
+  },
+  {
+   "start": 21.91,
+   "end": 21.99,
+   "value": "A"
+  },
+  {
+   "start": 21.99,
+   "end": 22.17,
+   "value": "E"
+  },
+  {
+   "start": 22.17,
+   "end": 22.31,
+   "value": "B"
+  },
+  {
+   "start": 22.31,
+   "end": 22.45,
+   "value": "F"
+  },
+  {
+   "start": 22.45,
+   "end": 22.52,
+   "value": "C"
+  },
+  {
+   "start": 22.52,
+   "end": 22.59,
+   "value": "H"
+  },
+  {
+   "start": 22.59,
+   "end": 22.66,
+   "value": "C"
+  },
+  {
+   "start": 22.66,
+   "end": 22.74,
+   "value": "A"
+  },
+  {
+   "start": 22.74,
+   "end": 22.79,
+   "value": "B"
+  },
+  {
+   "start": 22.79,
+   "end": 22.9,
+   "value": "D"
+  },
+  {
+   "start": 22.9,
+   "end": 23.06,
+   "value": "A"
+  },
+  {
+   "start": 23.06,
+   "end": 23.27,
+   "value": "B"
+  },
+  {
+   "start": 23.27,
+   "end": 23.41,
+   "value": "G"
+  },
+  {
+   "start": 23.41,
+   "end": 23.69,
+   "value": "B"
+  },
+  {
+   "start": 23.69,
+   "end": 24.13,
+   "value": "X"
+  },
+  {
+   "start": 24.13,
+   "end": 24.27,
+   "value": "B"
+  },
+  {
+   "start": 24.27,
+   "end": 24.34,
+   "value": "C"
+  },
+  {
+   "start": 24.34,
+   "end": 24.62,
+   "value": "B"
+  },
+  {
+   "start": 24.62,
+   "end": 24.9,
+   "value": "E"
+  },
+  {
+   "start": 24.9,
+   "end": 24.98,
+   "value": "A"
+  },
+  {
+   "start": 24.98,
+   "end": 25.11,
+   "value": "C"
+  },
+  {
+   "start": 25.11,
+   "end": 25.18,
+   "value": "H"
+  },
+  {
+   "start": 25.18,
+   "end": 25.32,
+   "value": "B"
+  },
+  {
+   "start": 25.32,
+   "end": 25.46,
+   "value": "E"
+  },
+  {
+   "start": 25.46,
+   "end": 25.74,
+   "value": "B"
+  },
+  {
+   "start": 25.74,
+   "end": 26,
+   "value": "A"
+  },
+  {
+   "start": 26,
+   "end": 26.1,
+   "value": "B"
+  },
+  {
+   "start": 26.1,
+   "end": 26.45,
+   "value": "C"
+  },
+  {
+   "start": 26.45,
+   "end": 26.52,
+   "value": "B"
+  },
+  {
+   "start": 26.52,
+   "end": 26.59,
+   "value": "G"
+  },
+  {
+   "start": 26.59,
+   "end": 26.73,
+   "value": "B"
+  },
+  {
+   "start": 26.73,
+   "end": 26.8,
+   "value": "G"
+  },
+  {
+   "start": 26.8,
+   "end": 27.08,
+   "value": "B"
+  },
+  {
+   "start": 27.08,
+   "end": 27.16,
+   "value": "A"
+  },
+  {
+   "start": 27.16,
+   "end": 27.37,
+   "value": "C"
+  },
+  {
+   "start": 27.37,
+   "end": 27.79,
+   "value": "B"
+  },
+  {
+   "start": 27.79,
+   "end": 27.91,
+   "value": "H"
+  },
+  {
+   "start": 27.91,
+   "end": 27.98,
+   "value": "C"
+  },
+  {
+   "start": 27.98,
+   "end": 28.05,
+   "value": "B"
+  },
+  {
+   "start": 28.05,
+   "end": 28.12,
+   "value": "D"
+  },
+  {
+   "start": 28.12,
+   "end": 28.19,
+   "value": "C"
+  },
+  {
+   "start": 28.19,
+   "end": 28.47,
+   "value": "B"
+  },
+  {
+   "start": 28.47,
+   "end": 28.54,
+   "value": "G"
+  },
+  {
+   "start": 28.54,
+   "end": 28.61,
+   "value": "B"
+  },
+  {
+   "start": 28.61,
+   "end": 28.68,
+   "value": "H"
+  },
+  {
+   "start": 28.68,
+   "end": 28.75,
+   "value": "C"
+  },
+  {
+   "start": 28.75,
+   "end": 28.83,
+   "value": "A"
+  },
+  {
+   "start": 28.83,
+   "end": 28.88,
+   "value": "B"
+  },
+  {
+   "start": 28.88,
+   "end": 28.96,
+   "value": "D"
+  },
+  {
+   "start": 28.96,
+   "end": 29,
+   "value": "C"
+  },
+  {
+   "start": 29,
+   "end": 29.08,
+   "value": "A"
+  },
+  {
+   "start": 29.08,
+   "end": 29.32,
+   "value": "C"
+  },
+  {
+   "start": 29.32,
+   "end": 29.53,
+   "value": "B"
+  },
+  {
+   "start": 29.53,
+   "end": 29.67,
+   "value": "C"
+  },
+  {
+   "start": 29.67,
+   "end": 29.95,
+   "value": "B"
+  },
+  {
+   "start": 29.95,
+   "end": 30.02,
+   "value": "E"
+  },
+  {
+   "start": 30.02,
+   "end": 30.09,
+   "value": "F"
+  },
+  {
+   "start": 30.09,
+   "end": 30.16,
+   "value": "C"
+  },
+  {
+   "start": 30.16,
+   "end": 30.37,
+   "value": "B"
+  },
+  {
+   "start": 30.37,
+   "end": 30.44,
+   "value": "C"
+  },
+  {
+   "start": 30.44,
+   "end": 30.51,
+   "value": "F"
+  },
+  {
+   "start": 30.51,
+   "end": 30.58,
+   "value": "B"
+  },
+  {
+   "start": 30.58,
+   "end": 30.72,
+   "value": "C"
+  },
+  {
+   "start": 30.72,
+   "end": 30.79,
+   "value": "B"
+  },
+  {
+   "start": 30.79,
+   "end": 30.86,
+   "value": "G"
+  },
+  {
+   "start": 30.86,
+   "end": 31.28,
+   "value": "B"
+  },
+  {
+   "start": 31.28,
+   "end": 31.59,
+   "value": "X"
+  },
+  {
+   "start": 31.59,
+   "end": 31.69,
+   "value": "B"
+  },
+  {
+   "start": 31.69,
+   "end": 31.83,
+   "value": "E"
+  },
+  {
+   "start": 31.83,
+   "end": 31.97,
+   "value": "F"
+  },
+  {
+   "start": 31.97,
+   "end": 32.04,
+   "value": "B"
+  },
+  {
+   "start": 32.04,
+   "end": 32.11,
+   "value": "H"
+  },
+  {
+   "start": 32.11,
+   "end": 32.19,
+   "value": "A"
+  },
+  {
+   "start": 32.19,
+   "end": 32.24,
+   "value": "B"
+  },
+  {
+   "start": 32.24,
+   "end": 32.32,
+   "value": "D"
+  },
+  {
+   "start": 32.32,
+   "end": 32.36,
+   "value": "C"
+  },
+  {
+   "start": 32.36,
+   "end": 32.46,
+   "value": "A"
+  },
+  {
+   "start": 32.46,
+   "end": 32.72,
+   "value": "B"
+  },
+  {
+   "start": 32.72,
+   "end": 32.98,
+   "value": "F"
+  },
+  {
+   "start": 32.98,
+   "end": 33.03,
+   "value": "E"
+  },
+  {
+   "start": 33.03,
+   "end": 33.21,
+   "value": "C"
+  },
+  {
+   "start": 33.21,
+   "end": 33.42,
+   "value": "B"
+  },
+  {
+   "start": 33.42,
+   "end": 33.49,
+   "value": "C"
+  },
+  {
+   "start": 33.49,
+   "end": 33.56,
+   "value": "B"
+  },
+  {
+   "start": 33.56,
+   "end": 33.63,
+   "value": "C"
+  },
+  {
+   "start": 33.63,
+   "end": 33.7,
+   "value": "B"
+  },
+  {
+   "start": 33.7,
+   "end": 33.77,
+   "value": "C"
+  },
+  {
+   "start": 33.77,
+   "end": 33.84,
+   "value": "E"
+  },
+  {
+   "start": 33.84,
+   "end": 33.92,
+   "value": "A"
+  },
+  {
+   "start": 33.92,
+   "end": 34.13,
+   "value": "F"
+  },
+  {
+   "start": 34.13,
+   "end": 34.27,
+   "value": "B"
+  },
+  {
+   "start": 34.27,
+   "end": 34.67,
+   "value": "X"
+  },
+  {
+   "start": 34.67,
+   "end": 34.73,
+   "value": "B"
+  },
+  {
+   "start": 34.73,
+   "end": 34.78,
+   "value": "C"
+  },
+  {
+   "start": 34.78,
+   "end": 34.99,
+   "value": "B"
+  },
+  {
+   "start": 34.99,
+   "end": 35.06,
+   "value": "C"
+  },
+  {
+   "start": 35.06,
+   "end": 35.13,
+   "value": "B"
+  },
+  {
+   "start": 35.13,
+   "end": 35.2,
+   "value": "C"
+  },
+  {
+   "start": 35.2,
+   "end": 35.27,
+   "value": "B"
+  },
+  {
+   "start": 35.27,
+   "end": 35.35,
+   "value": "A"
+  },
+  {
+   "start": 35.35,
+   "end": 35.49,
+   "value": "C"
+  },
+  {
+   "start": 35.49,
+   "end": 35.63,
+   "value": "B"
+  },
+  {
+   "start": 35.63,
+   "end": 35.98,
+   "value": "C"
+  },
+  {
+   "start": 35.98,
+   "end": 36.29,
+   "value": "B"
+  },
+  {
+   "start": 36.29,
+   "end": 36.47,
+   "value": "C"
+  },
+  {
+   "start": 36.47,
+   "end": 36.54,
+   "value": "E"
+  },
+  {
+   "start": 36.54,
+   "end": 36.61,
+   "value": "F"
+  },
+  {
+   "start": 36.61,
+   "end": 36.68,
+   "value": "C"
+  },
+  {
+   "start": 36.68,
+   "end": 36.82,
+   "value": "B"
+  },
+  {
+   "start": 36.82,
+   "end": 36.9,
+   "value": "A"
+  },
+  {
+   "start": 36.9,
+   "end": 36.99,
+   "value": "F"
+  },
+  {
+   "start": 36.99,
+   "end": 37.06,
+   "value": "G"
+  },
+  {
+   "start": 37.06,
+   "end": 37.34,
+   "value": "B"
+  },
+  {
+   "start": 37.34,
+   "end": 37.81,
+   "value": "X"
+  },
+  {
+   "start": 37.81,
+   "end": 37.9,
+   "value": "B"
+  },
+  {
+   "start": 37.9,
+   "end": 38.11,
+   "value": "C"
+  },
+  {
+   "start": 38.11,
+   "end": 38.18,
+   "value": "B"
+  },
+  {
+   "start": 38.18,
+   "end": 38.25,
+   "value": "C"
+  },
+  {
+   "start": 38.25,
+   "end": 38.32,
+   "value": "E"
+  },
+  {
+   "start": 38.32,
+   "end": 38.53,
+   "value": "B"
+  },
+  {
+   "start": 38.53,
+   "end": 38.67,
+   "value": "H"
+  },
+  {
+   "start": 38.67,
+   "end": 38.74,
+   "value": "C"
+  },
+  {
+   "start": 38.74,
+   "end": 38.86,
+   "value": "A"
+  },
+  {
+   "start": 38.86,
+   "end": 38.91,
+   "value": "B"
+  },
+  {
+   "start": 38.91,
+   "end": 38.96,
+   "value": "C"
+  },
+  {
+   "start": 38.96,
+   "end": 39.03,
+   "value": "B"
+  },
+  {
+   "start": 39.03,
+   "end": 39.1,
+   "value": "C"
+  },
+  {
+   "start": 39.1,
+   "end": 39.23,
+   "value": "A"
+  },
+  {
+   "start": 39.23,
+   "end": 39.34,
+   "value": "H"
+  },
+  {
+   "start": 39.34,
+   "end": 39.55,
+   "value": "C"
+  },
+  {
+   "start": 39.55,
+   "end": 39.93,
+   "value": "B"
+  },
+  {
+   "start": 39.93,
+   "end": 40.01,
+   "value": "A"
+  },
+  {
+   "start": 40.01,
+   "end": 40.07,
+   "value": "F"
+  },
+  {
+   "start": 40.07,
+   "end": 40.12,
+   "value": "G"
+  },
+  {
+   "start": 40.12,
+   "end": 40.19,
+   "value": "B"
+  },
+  {
+   "start": 40.19,
+   "end": 40.33,
+   "value": "C"
+  },
+  {
+   "start": 40.33,
+   "end": 40.47,
+   "value": "F"
+  },
+  {
+   "start": 40.47,
+   "end": 40.75,
+   "value": "E"
+  },
+  {
+   "start": 40.75,
+   "end": 41.17,
+   "value": "B"
+  },
+  {
+   "start": 41.17,
+   "end": 41.24,
+   "value": "C"
+  },
+  {
+   "start": 41.24,
+   "end": 41.31,
+   "value": "B"
+  },
+  {
+   "start": 41.31,
+   "end": 41.66,
+   "value": "E"
+  },
+  {
+   "start": 41.66,
+   "end": 41.73,
+   "value": "F"
+  },
+  {
+   "start": 41.73,
+   "end": 41.8,
+   "value": "B"
+  },
+  {
+   "start": 41.8,
+   "end": 42.01,
+   "value": "C"
+  },
+  {
+   "start": 42.01,
+   "end": 42.57,
+   "value": "B"
+  },
+  {
+   "start": 42.57,
+   "end": 42.71,
+   "value": "F"
+  },
+  {
+   "start": 42.71,
+   "end": 42.92,
+   "value": "C"
+  },
+  {
+   "start": 42.92,
+   "end": 43,
+   "value": "A"
+  },
+  {
+   "start": 43,
+   "end": 43.14,
+   "value": "D"
+  },
+  {
+   "start": 43.14,
+   "end": 43.21,
+   "value": "C"
+  },
+  {
+   "start": 43.21,
+   "end": 43.35,
+   "value": "B"
+  },
+  {
+   "start": 43.35,
+   "end": 43.42,
+   "value": "F"
+  },
+  {
+   "start": 43.42,
+   "end": 43.5,
+   "value": "A"
+  },
+  {
+   "start": 43.5,
+   "end": 43.75,
+   "value": "C"
+  },
+  {
+   "start": 43.75,
+   "end": 43.82,
+   "value": "B"
+  },
+  {
+   "start": 43.82,
+   "end": 43.9,
+   "value": "A"
+  },
+  {
+   "start": 43.9,
+   "end": 43.99,
+   "value": "F"
+  },
+  {
+   "start": 43.99,
+   "end": 44.06,
+   "value": "G"
+  },
+  {
+   "start": 44.06,
+   "end": 44.66,
+   "value": "B"
+  },
+  {
+   "start": 44.66,
+   "end": 44.73,
+   "value": "C"
+  },
+  {
+   "start": 44.73,
+   "end": 45.01,
+   "value": "B"
+  },
+  {
+   "start": 45.01,
+   "end": 45.15,
+   "value": "C"
+  },
+  {
+   "start": 45.15,
+   "end": 45.22,
+   "value": "B"
+  },
+  {
+   "start": 45.22,
+   "end": 45.36,
+   "value": "C"
+  },
+  {
+   "start": 45.36,
+   "end": 45.44,
+   "value": "A"
+  },
+  {
+   "start": 45.44,
+   "end": 45.65,
+   "value": "B"
+  },
+  {
+   "start": 45.65,
+   "end": 45.86,
+   "value": "X"
+  },
+  {
+   "start": 45.86,
+   "end": 46,
+   "value": "B"
+  },
+  {
+   "start": 46,
+   "end": 46.14,
+   "value": "C"
+  },
+  {
+   "start": 46.14,
+   "end": 46.21,
+   "value": "B"
+  },
+  {
+   "start": 46.21,
+   "end": 46.42,
+   "value": "E"
+  },
+  {
+   "start": 46.42,
+   "end": 46.87,
+   "value": "B"
+  },
+  {
+   "start": 46.87,
+   "end": 47.01,
+   "value": "C"
+  },
+  {
+   "start": 47.01,
+   "end": 47.43,
+   "value": "B"
+  },
+  {
+   "start": 47.43,
+   "end": 47.57,
+   "value": "C"
+  },
+  {
+   "start": 47.57,
+   "end": 47.85,
+   "value": "B"
+  },
+  {
+   "start": 47.85,
+   "end": 48.06,
+   "value": "C"
+  },
+  {
+   "start": 48.06,
+   "end": 48.83,
+   "value": "B"
+  },
+  {
+   "start": 48.83,
+   "end": 48.96,
+   "value": "A"
+  },
+  {
+   "start": 48.96,
+   "end": 49.08,
+   "value": "B"
+  },
+  {
+   "start": 49.08,
+   "end": 49.15,
+   "value": "F"
+  },
+  {
+   "start": 49.15,
+   "end": 49.36,
+   "value": "C"
+  },
+  {
+   "start": 49.36,
+   "end": 49.66,
+   "value": "B"
+  },
+  {
+   "start": 49.66,
+   "end": 49.91,
+   "value": "A"
+  },
+  {
+   "start": 49.91,
+   "end": 50.03,
+   "value": "C"
+  },
+  {
+   "start": 50.03,
+   "end": 50.24,
+   "value": "E"
+  },
+  {
+   "start": 50.24,
+   "end": 50.31,
+   "value": "F"
+  },
+  {
+   "start": 50.31,
+   "end": 50.38,
+   "value": "B"
+  },
+  {
+   "start": 50.38,
+   "end": 50.45,
+   "value": "C"
+  },
+  {
+   "start": 50.45,
+   "end": 50.71,
+   "value": "B"
+  },
+  {
+   "start": 50.71,
+   "end": 50.95,
+   "value": "C"
+  },
+  {
+   "start": 50.95,
+   "end": 51.02,
+   "value": "G"
+  },
+  {
+   "start": 51.02,
+   "end": 51.23,
+   "value": "B"
+  },
+  {
+   "start": 51.23,
+   "end": 51.54,
+   "value": "D"
+  },
+  {
+   "start": 51.54,
+   "end": 51.62,
+   "value": "C"
+  },
+  {
+   "start": 51.62,
+   "end": 52,
+   "value": "B"
+  },
+  {
+   "start": 52,
+   "end": 52.26,
+   "value": "X"
+  },
+  {
+   "start": 52.26,
+   "end": 52.3,
+   "value": "B"
+  },
+  {
+   "start": 52.3,
+   "end": 52.38,
+   "value": "A"
+  },
+  {
+   "start": 52.38,
+   "end": 52.57,
+   "value": "F"
+  },
+  {
+   "start": 52.57,
+   "end": 52.67,
+   "value": "D"
+  },
+  {
+   "start": 52.67,
+   "end": 52.71,
+   "value": "C"
+  },
+  {
+   "start": 52.71,
+   "end": 52.79,
+   "value": "A"
+  },
+  {
+   "start": 52.79,
+   "end": 53.01,
+   "value": "B"
+  },
+  {
+   "start": 53.01,
+   "end": 53.08,
+   "value": "F"
+  },
+  {
+   "start": 53.08,
+   "end": 53.16,
+   "value": "A"
+  },
+  {
+   "start": 53.16,
+   "end": 53.23,
+   "value": "C"
+  },
+  {
+   "start": 53.23,
+   "end": 53.44,
+   "value": "F"
+  },
+  {
+   "start": 53.44,
+   "end": 53.52,
+   "value": "A"
+  },
+  {
+   "start": 53.52,
+   "end": 54.12,
+   "value": "B"
+  },
+  {
+   "start": 54.12,
+   "end": 54.26,
+   "value": "C"
+  },
+  {
+   "start": 54.26,
+   "end": 54.89,
+   "value": "B"
+  },
+  {
+   "start": 54.89,
+   "end": 55.35,
+   "value": "X"
+  },
+  {
+   "start": 55.35,
+   "end": 55.42,
+   "value": "C"
+  },
+  {
+   "start": 55.42,
+   "end": 55.48,
+   "value": "B"
+  },
+  {
+   "start": 55.48,
+   "end": 55.56,
+   "value": "A"
+  },
+  {
+   "start": 55.56,
+   "end": 55.6,
+   "value": "C"
+  },
+  {
+   "start": 55.6,
+   "end": 55.78,
+   "value": "F"
+  },
+  {
+   "start": 55.78,
+   "end": 55.99,
+   "value": "B"
+  },
+  {
+   "start": 55.99,
+   "end": 56.06,
+   "value": "F"
+  },
+  {
+   "start": 56.06,
+   "end": 56.13,
+   "value": "E"
+  },
+  {
+   "start": 56.13,
+   "end": 56.2,
+   "value": "C"
+  },
+  {
+   "start": 56.2,
+   "end": 56.34,
+   "value": "B"
+  },
+  {
+   "start": 56.34,
+   "end": 56.56,
+   "value": "X"
+  },
+  {
+   "start": 56.56,
+   "end": 56.83,
+   "value": "B"
+  },
+  {
+   "start": 56.83,
+   "end": 56.96,
+   "value": "A"
+  },
+  {
+   "start": 56.96,
+   "end": 57.03,
+   "value": "C"
+  },
+  {
+   "start": 57.03,
+   "end": 57.55,
+   "value": "B"
+  },
+  {
+   "start": 57.55,
+   "end": 57.73,
+   "value": "F"
+  },
+  {
+   "start": 57.73,
+   "end": 57.8,
+   "value": "B"
+  },
+  {
+   "start": 57.8,
+   "end": 57.94,
+   "value": "E"
+  },
+  {
+   "start": 57.94,
+   "end": 58.01,
+   "value": "C"
+  },
+  {
+   "start": 58.01,
+   "end": 58.22,
+   "value": "E"
+  },
+  {
+   "start": 58.22,
+   "end": 58.3,
+   "value": "A"
+  },
+  {
+   "start": 58.3,
+   "end": 58.4,
+   "value": "H"
+  },
+  {
+   "start": 58.4,
+   "end": 58.54,
+   "value": "B"
+  },
+  {
+   "start": 58.54,
+   "end": 58.68,
+   "value": "F"
+  },
+  {
+   "start": 58.68,
+   "end": 58.75,
+   "value": "B"
+  },
+  {
+   "start": 58.75,
+   "end": 58.82,
+   "value": "C"
+  },
+  {
+   "start": 58.82,
+   "end": 58.9,
+   "value": "A"
+  },
+  {
+   "start": 58.9,
+   "end": 58.95,
+   "value": "B"
+  },
+  {
+   "start": 58.95,
+   "end": 59.06,
+   "value": "D"
+  },
+  {
+   "start": 59.06,
+   "end": 59.18,
+   "value": "A"
+  },
+  {
+   "start": 59.18,
+   "end": 59.29,
+   "value": "B"
+  },
+  {
+   "start": 59.29,
+   "end": 59.7,
+   "value": "X"
+  },
+  {
+   "start": 59.7,
+   "end": 59.82,
+   "value": "E"
+  },
+  {
+   "start": 59.82,
+   "end": 59.89,
+   "value": "C"
+  },
+  {
+   "start": 59.89,
+   "end": 59.97,
+   "value": "A"
+  },
+  {
+   "start": 59.97,
+   "end": 60.21,
+   "value": "E"
+  },
+  {
+   "start": 60.21,
+   "end": 60.29,
+   "value": "A"
+  },
+  {
+   "start": 60.29,
+   "end": 60.44,
+   "value": "C"
+  },
+  {
+   "start": 60.44,
+   "end": 60.79,
+   "value": "B"
+  },
+  {
+   "start": 60.79,
+   "end": 60.86,
+   "value": "C"
+  },
+  {
+   "start": 60.86,
+   "end": 61.28,
+   "value": "B"
+  },
+  {
+   "start": 61.28,
+   "end": 61.42,
+   "value": "C"
+  },
+  {
+   "start": 61.42,
+   "end": 61.91,
+   "value": "B"
+  },
+  {
+   "start": 61.91,
+   "end": 61.98,
+   "value": "C"
+  },
+  {
+   "start": 61.98,
+   "end": 62.4,
+   "value": "F"
+  },
+  {
+   "start": 62.4,
+   "end": 62.53,
+   "value": "X"
+  },
+  {
+   "start": 62.53,
+   "end": 62.59,
+   "value": "B"
+  },
+  {
+   "start": 62.59,
+   "end": 62.79,
+   "value": "E"
+  },
+  {
+   "start": 62.79,
+   "end": 63,
+   "value": "B"
+  },
+  {
+   "start": 63,
+   "end": 63.21,
+   "value": "C"
+  },
+  {
+   "start": 63.21,
+   "end": 63.28,
+   "value": "B"
+  },
+  {
+   "start": 63.28,
+   "end": 63.42,
+   "value": "D"
+  },
+  {
+   "start": 63.42,
+   "end": 63.49,
+   "value": "B"
+  },
+  {
+   "start": 63.49,
+   "end": 63.57,
+   "value": "A"
+  },
+  {
+   "start": 63.57,
+   "end": 63.65,
+   "value": "C"
+  },
+  {
+   "start": 63.65,
+   "end": 63.93,
+   "value": "B"
+  },
+  {
+   "start": 63.93,
+   "end": 64.21,
+   "value": "C"
+  },
+  {
+   "start": 64.21,
+   "end": 64.44,
+   "value": "X"
+  },
+  {
+   "start": 64.44,
+   "end": 64.78,
+   "value": "B"
+  },
+  {
+   "start": 64.78,
+   "end": 64.92,
+   "value": "C"
+  },
+  {
+   "start": 64.92,
+   "end": 64.99,
+   "value": "H"
+  },
+  {
+   "start": 64.99,
+   "end": 65.67,
+   "value": "B"
+  },
+  {
+   "start": 65.67,
+   "end": 65.75,
+   "value": "A"
+  },
+  {
+   "start": 65.75,
+   "end": 65.88,
+   "value": "B"
+  },
+  {
+   "start": 65.88,
+   "end": 66.02,
+   "value": "C"
+  },
+  {
+   "start": 66.02,
+   "end": 66.09,
+   "value": "B"
+  },
+  {
+   "start": 66.09,
+   "end": 66.16,
+   "value": "G"
+  },
+  {
+   "start": 66.16,
+   "end": 66.44,
+   "value": "B"
+  },
+  {
+   "start": 66.44,
+   "end": 67.1,
+   "value": "X"
+  },
+  {
+   "start": 67.1,
+   "end": 67.27,
+   "value": "C"
+  },
+  {
+   "start": 67.27,
+   "end": 67.52,
+   "value": "B"
+  },
+  {
+   "start": 67.52,
+   "end": 67.71,
+   "value": "A"
+  },
+  {
+   "start": 67.71,
+   "end": 67.79,
+   "value": "D"
+  },
+  {
+   "start": 67.79,
+   "end": 67.87,
+   "value": "A"
+  },
+  {
+   "start": 67.87,
+   "end": 68.06,
+   "value": "B"
+  },
+  {
+   "start": 68.06,
+   "end": 68.27,
+   "value": "C"
+  },
+  {
+   "start": 68.27,
+   "end": 68.34,
+   "value": "B"
+  },
+  {
+   "start": 68.34,
+   "end": 68.41,
+   "value": "G"
+  },
+  {
+   "start": 68.41,
+   "end": 68.48,
+   "value": "C"
+  },
+  {
+   "start": 68.48,
+   "end": 68.55,
+   "value": "B"
+  },
+  {
+   "start": 68.55,
+   "end": 68.63,
+   "value": "A"
+  },
+  {
+   "start": 68.63,
+   "end": 68.76,
+   "value": "C"
+  },
+  {
+   "start": 68.76,
+   "end": 68.9,
+   "value": "B"
+  },
+  {
+   "start": 68.9,
+   "end": 68.98,
+   "value": "X"
+  }
+ ],
+ "env": [
+  0.443,
+  0.72,
+  0.14,
+  0.083,
+  0.595,
+  0.947,
+  1,
+  0.081,
+  0.017,
+  0.053,
+  0.696,
+  0.417,
+  0.504,
+  0.574,
+  0.573,
+  0.355,
+  0.029,
+  0.058,
+  0.445,
+  0.625,
+  0.45,
+  0.687,
+  0.783,
+  0.234,
+  0.301,
+  0.229,
+  0.281,
+  0.399,
+  0.542,
+  0.418,
+  0.424,
+  0.566,
+  0.288,
+  0.034,
+  0.072,
+  0.089,
+  0.562,
+  0.597,
+  0.669,
+  0.709,
+  0.052,
+  0.364,
+  0.734,
+  0.588,
+  0.823,
+  0.708,
+  0.508,
+  0.483,
+  0.512,
+  0.436,
+  0.278,
+  0.064,
+  0.082,
+  0.354,
+  0.337,
+  0.32,
+  0.371,
+  0.473,
+  0.196,
+  0.156,
+  0.028,
+  0.002,
+  0.001,
+  0.001,
+  0.005,
+  0.004,
+  0.002,
+  0.195,
+  0.326,
+  0.142,
+  0.004,
+  0.07,
+  0.055,
+  0.915,
+  0.936,
+  0.823,
+  0.444,
+  0.747,
+  0.767,
+  0.56,
+  0.729,
+  0.667,
+  0.816,
+  0.433,
+  0.266,
+  0.259,
+  0.32,
+  0.245,
+  0.288,
+  0.374,
+  0.544,
+  0.671,
+  0.532,
+  0.733,
+  0.985,
+  0.891,
+  0.695,
+  0.088,
+  0.019,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.009,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.006,
+  0.001,
+  0.008,
+  0.143,
+  0.487,
+  0.331,
+  0.09,
+  0.787,
+  0.688,
+  0.601,
+  0.352,
+  0.194,
+  0.347,
+  0.473,
+  0.507,
+  0.603,
+  0.815,
+  0.433,
+  0.279,
+  0.494,
+  0.7,
+  0.512,
+  0.408,
+  0.148,
+  0.105,
+  0.046,
+  0.019,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.148,
+  0.363,
+  0.709,
+  0.851,
+  1,
+  1,
+  1,
+  0.971,
+  0.768,
+  0.807,
+  0.496,
+  0.24,
+  0.731,
+  1,
+  1,
+  0.389,
+  0.21,
+  0.214,
+  0.434,
+  0.798,
+  0.342,
+  0.154,
+  0.06,
+  0.008,
+  0.06,
+  0.012,
+  0.005,
+  0.001,
+  0.001,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.003,
+  0.003,
+  0.001,
+  0.32,
+  0.484,
+  0.102,
+  0.647,
+  0.705,
+  0.44,
+  0.541,
+  0.403,
+  0.025,
+  0.002,
+  0.001,
+  0.107,
+  0.123,
+  0.035,
+  0.025,
+  0.024,
+  0.025,
+  0.435,
+  0.378,
+  0.343,
+  0.424,
+  0.499,
+  0.518,
+  0.307,
+  0.01,
+  0.003,
+  0.002,
+  0.028,
+  0.597,
+  0.677,
+  0.617,
+  0.642,
+  0.586,
+  0.872,
+  0.794,
+  0.307,
+  0.724,
+  0.882,
+  0.643,
+  0.43,
+  0.021,
+  0.079,
+  0.052,
+  0.547,
+  0.726,
+  0.588,
+  0.106,
+  0.094,
+  0.61,
+  0.652,
+  0.192,
+  0.221,
+  0.231,
+  0.514,
+  0.869,
+  0.71,
+  0.637,
+  0.661,
+  0.255,
+  0.01,
+  0.263,
+  0.113,
+  0.1,
+  0.176,
+  0.406,
+  0.609,
+  0.483,
+  0.402,
+  0.294,
+  0.139,
+  0.011,
+  0.142,
+  0.183,
+  0.158,
+  0.044,
+  0.007,
+  0.008,
+  0.011,
+  0.012,
+  0.012,
+  0.012,
+  0.01,
+  0.007,
+  0.01,
+  0.003,
+  0.002,
+  0.002,
+  0.285,
+  0.56,
+  0.311,
+  0.358,
+  0.696,
+  0.356,
+  0.202,
+  0.153,
+  0.052,
+  0.009,
+  0.008,
+  0.868,
+  0.906,
+  0.912,
+  0.831,
+  0.248,
+  0.143,
+  0.236,
+  0.214,
+  0.108,
+  0.47,
+  0.495,
+  0.233,
+  0.122,
+  0.015,
+  0.183,
+  0.195,
+  0.157,
+  0.391,
+  0.355,
+  0.342,
+  0.249,
+  0.078,
+  0.075,
+  0.16,
+  0.108,
+  0.064,
+  0.045,
+  0.005,
+  0.003,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.001,
+  0.001,
+  0.002,
+  0.046,
+  0.126,
+  0.185,
+  0.543,
+  0.415,
+  0.355,
+  0.496,
+  0.821,
+  0.503,
+  0.078,
+  0.002,
+  0.002,
+  0.001,
+  0.001,
+  0.007,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.082,
+  0.245,
+  0.286,
+  0.184,
+  0.709,
+  0.67,
+  0.633,
+  0.675,
+  0.91,
+  1,
+  1,
+  1,
+  0.862,
+  0.889,
+  0.953,
+  1,
+  0.844,
+  0.053,
+  0.152,
+  0.573,
+  0.93,
+  0.449,
+  0.225,
+  0.103,
+  0.037,
+  0.112,
+  0.152,
+  0.068,
+  0.026,
+  0.005,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.016,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.5,
+  0.937,
+  0.762,
+  0.646,
+  0.705,
+  0.62,
+  0.669,
+  0.764,
+  0.832,
+  0.882,
+  0.922,
+  0.765,
+  0.699,
+  0.655,
+  0.523,
+  0.418,
+  0.153,
+  0.022,
+  0.002,
+  0.004,
+  0.005,
+  0.214,
+  0.557,
+  0.565,
+  0.541,
+  0.558,
+  0.429,
+  0.483,
+  0.478,
+  0.352,
+  0.28,
+  0.214,
+  0.046,
+  0.08,
+  0.091,
+  0.373,
+  0.391,
+  0.271,
+  0.078,
+  0.082,
+  0.058,
+  0.192,
+  0.158,
+  0.017,
+  0.007,
+  0.012,
+  0.017,
+  0.023,
+  0.025,
+  0.023,
+  0.02,
+  0.017,
+  0.012,
+  0.009,
+  0.004,
+  0.006,
+  0.003,
+  0.002,
+  0.265,
+  0.427,
+  0.161,
+  0.377,
+  0.764,
+  0.709,
+  0.712,
+  0.763,
+  0.716,
+  0.795,
+  0.855,
+  0.949,
+  0.378,
+  0.023,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.007,
+  0.35,
+  0.622,
+  0.857,
+  0.51,
+  0.555,
+  0.595,
+  0.457,
+  0.598,
+  0.858,
+  0.893,
+  0.627,
+  0.676,
+  0.875,
+  0.605,
+  0.451,
+  0.279,
+  0.051,
+  0.133,
+  0.786,
+  0.475,
+  0.367,
+  0.236,
+  0.023,
+  0.36,
+  0.822,
+  0.439,
+  0.475,
+  0.506,
+  0.421,
+  1,
+  0.88,
+  0.205,
+  1,
+  1,
+  0.838,
+  0.884,
+  0.93,
+  0.29,
+  0.103,
+  0.052,
+  0.015,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.003,
+  0.396,
+  0.615,
+  0.432,
+  0.04,
+  0.118,
+  0.354,
+  0.401,
+  0.258,
+  0.753,
+  1,
+  1,
+  0.785,
+  0.686,
+  0.539,
+  0.537,
+  0.272,
+  0.342,
+  0.353,
+  0.314,
+  0.157,
+  0.003,
+  0.34,
+  0.997,
+  0.972,
+  0.834,
+  0.767,
+  0.765,
+  0.593,
+  0.816,
+  0.994,
+  0.816,
+  0.675,
+  0.633,
+  0.737,
+  0.613,
+  0.191,
+  0.155,
+  0.056,
+  0.486,
+  1,
+  0.47,
+  0.803,
+  0.258,
+  0.038,
+  0.038,
+  0.032,
+  0.029,
+  0.212,
+  1,
+  0.806,
+  0.727,
+  0.294,
+  0.161,
+  0.041,
+  0.096,
+  0.447,
+  0.388,
+  0.419,
+  0.317,
+  0.244,
+  0.039,
+  0.038,
+  0.122,
+  0.249,
+  0.361,
+  0.266,
+  0.103,
+  0.104,
+  0.041,
+  0.015,
+  0.002,
+  0.003,
+  0.004,
+  0.002,
+  0.003,
+  0.003,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.003,
+  0.072,
+  0.159,
+  0.58,
+  0.489,
+  0.393,
+  0.602,
+  0.561,
+  0.265,
+  0.61,
+  0.775,
+  0.602,
+  0.677,
+  0.878,
+  0.807,
+  0.19,
+  0.625,
+  0.909,
+  0.502,
+  0.548,
+  0.947,
+  0.603,
+  0.122,
+  0.368,
+  0.52,
+  0.266,
+  0.121,
+  0.021,
+  0.015,
+  0.002,
+  0.001,
+  0.002,
+  0.001,
+  0.003,
+  0.005,
+  0.027,
+  0.536,
+  0.339,
+  0.254,
+  0.766,
+  0.799,
+  0.72,
+  0.71,
+  0.169,
+  0.085,
+  0.003,
+  0.007,
+  0.276,
+  0.523,
+  0.394,
+  0.094,
+  0.26,
+  0.071,
+  0.002,
+  0.529,
+  1,
+  0.908,
+  0.552,
+  0.113,
+  0.153,
+  0.535,
+  0.611,
+  0.433,
+  0.154,
+  0.418,
+  0.805,
+  0.778,
+  0.559,
+  0.412,
+  0.569,
+  0.712,
+  0.569,
+  0.532,
+  0.566,
+  0.15,
+  0.053,
+  0.091,
+  0.574,
+  0.756,
+  0.617,
+  0.423,
+  0.025,
+  0.008,
+  0.002,
+  0.261,
+  0.648,
+  0.229,
+  0.012,
+  0.08,
+  0.082,
+  0.015,
+  0.019,
+  0.024,
+  0.018,
+  0.222,
+  0.31,
+  0.315,
+  0.219,
+  0.158,
+  0.066,
+  0.062,
+  0.022,
+  0.019,
+  0.004,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.045,
+  0.056,
+  0.019,
+  0.002,
+  0.343,
+  0.685,
+  0.717,
+  0.847,
+  0.793,
+  0.495,
+  0.024,
+  0.153,
+  0.316,
+  0.215,
+  0.254,
+  0.018,
+  0.503,
+  0.696,
+  0.419,
+  0.607,
+  1,
+  0.954,
+  0.894,
+  1,
+  0.441,
+  0.273,
+  0.417,
+  0.742,
+  0.519,
+  0.338,
+  0.259,
+  0.274,
+  0.19,
+  0.114,
+  0.129,
+  0.203,
+  0.296,
+  0.112,
+  0.041,
+  0.025,
+  0.004,
+  0.012,
+  0.012,
+  0.012,
+  0.013,
+  0.015,
+  0.014,
+  0.014,
+  0.012,
+  0.011,
+  0.009,
+  0.009,
+  0.006,
+  0.009,
+  0.024,
+  0.005,
+  0.316,
+  0.221,
+  0.095,
+  1,
+  0.73,
+  0.811,
+  0.676,
+  0.277,
+  0.118,
+  0.27,
+  1,
+  1,
+  1,
+  0.84,
+  1,
+  1,
+  0.848,
+  0.226,
+  0.306,
+  0.831,
+  0.762,
+  0.145,
+  0.092,
+  0.084,
+  1,
+  1,
+  0.657,
+  0.279,
+  0.21,
+  0.45,
+  0.248,
+  0.094,
+  0.175,
+  0.576,
+  0.049,
+  0.037,
+  0.394,
+  0.782,
+  1,
+  0.671,
+  0.834,
+  0.649,
+  0.435,
+  0.366,
+  0.338,
+  0.243,
+  0.275,
+  0.258,
+  0.021,
+  0.004,
+  0.003,
+  0.002,
+  0.002,
+  0.003,
+  0.082,
+  0.291,
+  0.462,
+  0.417,
+  0.477,
+  0.488,
+  0.383,
+  0.13,
+  0.675,
+  0.496,
+  0.303,
+  0.387,
+  0.283,
+  0.152,
+  0.044,
+  0.002,
+  0.003,
+  0.688,
+  1,
+  0.813,
+  0.029,
+  0.181,
+  1,
+  0.517,
+  0.162,
+  0.174,
+  0.245,
+  0.383,
+  0.321,
+  0.326,
+  0.255,
+  0.038,
+  0.002,
+  0.245,
+  0.566,
+  0.585,
+  0.695,
+  0.729,
+  0.437,
+  0.003,
+  0.092,
+  0.006,
+  0.002,
+  0.018,
+  0.36,
+  0.454,
+  0.462,
+  0.281,
+  0.095,
+  0.339,
+  0.684,
+  0.363,
+  0.069,
+  0.365,
+  0.625,
+  0.535,
+  0.28,
+  0.17,
+  0.196,
+  0.362,
+  0.41,
+  0.369,
+  0.438,
+  0.529,
+  0.619,
+  0.683,
+  0.957,
+  0.951,
+  1,
+  0.895,
+  0.647,
+  0.591,
+  0.201,
+  0.343,
+  0.5,
+  0.612,
+  0.587,
+  0.402,
+  0.204,
+  0.064,
+  0.441,
+  0.677,
+  0.416,
+  0.294,
+  0.081,
+  0.353,
+  0.594,
+  0.346,
+  0.326,
+  0.268,
+  0.084,
+  0.188,
+  0.299,
+  0.216,
+  0.193,
+  0.144,
+  0.099,
+  0.459,
+  0.266,
+  0.088,
+  0.006,
+  0.006,
+  0.004,
+  0.005,
+  0.006,
+  0.005,
+  0.004,
+  0.003,
+  0.002,
+  0.002,
+  0.002,
+  0.001,
+  0.001,
+  0.004,
+  0.034,
+  0.211,
+  0.601,
+  0.929,
+  0.517,
+  0.536,
+  0.676,
+  0.828,
+  1,
+  0.897,
+  0.582,
+  0.802,
+  0.694,
+  0.592,
+  0.735,
+  0.645,
+  0.477,
+  0.532,
+  0.122,
+  0.025,
+  0.125,
+  0.776,
+  0.794,
+  0.748,
+  0.281,
+  0.055,
+  0.201,
+  0.393,
+  0.377,
+  0.213,
+  0.146,
+  0.812,
+  0.902,
+  0.67,
+  0.776,
+  0.486,
+  0.169,
+  0.111,
+  0.133,
+  0.23,
+  0.638,
+  1,
+  0.81,
+  0.513,
+  0.42,
+  0.471,
+  0.476,
+  0.272,
+  0.161,
+  0.099,
+  0.061,
+  0.235,
+  0.287,
+  0.736,
+  0.659,
+  0.568,
+  0.585,
+  0.534,
+  0.523,
+  0.469,
+  0.099,
+  0.003,
+  0.185,
+  0.463,
+  0.423,
+  0.443,
+  0.501,
+  0.474,
+  0.25,
+  0.038,
+  0.003,
+  0.002,
+  0.241,
+  0.348,
+  0.26,
+  0.077,
+  0.004,
+  0.088,
+  0.031,
+  0.009,
+  0.01,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.002,
+  0.002,
+  0.002,
+  0.069,
+  0.649,
+  0.578,
+  0.55,
+  0.515,
+  0.023,
+  0.058,
+  0.115,
+  0.202,
+  0.173,
+  0.318,
+  0.531,
+  0.23,
+  0.127,
+  0.977,
+  0.602,
+  0.666,
+  0.352,
+  0.972,
+  0.395,
+  0.285,
+  0.44,
+  0.205,
+  0.154,
+  0.075,
+  0.224,
+  0.227,
+  0.045,
+  0.004,
+  0.012,
+  0.017,
+  0.019,
+  0.019,
+  0.019,
+  0.017,
+  0.015,
+  0.011,
+  0.008,
+  0.004,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.023,
+  0.336,
+  0.488,
+  0.548,
+  0.691,
+  0.872,
+  1,
+  1,
+  1,
+  1,
+  0.537,
+  0.578,
+  0.654,
+  0.758,
+  0.697,
+  0.265,
+  0.514,
+  0.566,
+  0.529,
+  0.84,
+  1,
+  1,
+  0.564,
+  0.111,
+  0.149,
+  0.182,
+  0.114,
+  0.081,
+  0.065,
+  0.247,
+  0.109,
+  0.013,
+  0.003,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.566,
+  0.824,
+  0.836,
+  0.47,
+  0.193,
+  0.314,
+  0.727,
+  0.487,
+  0.424,
+  0.415,
+  0.43,
+  0.382,
+  0.642,
+  0.645,
+  0.555,
+  0.226,
+  0.326,
+  0.286,
+  0.03,
+  0.227,
+  0.716,
+  0.819,
+  1,
+  0.888,
+  0.698,
+  0.457,
+  0.667,
+  0.799,
+  0.14,
+  0.004,
+  0.084,
+  0.381,
+  0.934,
+  0.481,
+  0.133,
+  0.122,
+  0.17,
+  0.185,
+  0.145,
+  0.021,
+  0.001,
+  0.044,
+  0.05,
+  0.559,
+  0.561,
+  0.784,
+  0.91,
+  0.636,
+  0.584,
+  0.586,
+  0.298,
+  0.022,
+  0.004,
+  0.018,
+  0.009,
+  0.002,
+  0.001,
+  0.006,
+  0.408,
+  0.485,
+  0.488,
+  0.323,
+  0.155,
+  0.194,
+  0.543,
+  0.673,
+  0.649,
+  0.393,
+  0.178,
+  0.425,
+  0.735,
+  0.282,
+  0.114,
+  0.296,
+  0.399,
+  0.219,
+  0.206,
+  0.089,
+  0.501,
+  0.099,
+  0.003,
+  0.088,
+  0.05,
+  0.519,
+  0.815,
+  0.676,
+  0.679,
+  0.19,
+  0.199,
+  0.496,
+  0.557,
+  0.562,
+  0.432,
+  0.472,
+  0.067,
+  0.003,
+  0.132,
+  0.038,
+  0.161,
+  0.118,
+  0.208,
+  0.463,
+  0.405,
+  0.532,
+  0.592,
+  0.63,
+  0.677,
+  0.528,
+  0.058,
+  0.005,
+  0.001,
+  0.001,
+  0.929,
+  1,
+  1,
+  1,
+  0.73,
+  0.212,
+  0.308,
+  0.288,
+  0.313,
+  0.304,
+  0.104,
+  0.064,
+  0.025,
+  0.008,
+  0.003,
+  0.01,
+  0.012,
+  0.014,
+  0.016,
+  0.016,
+  0.013,
+  0.011,
+  0.009,
+  0.009,
+  0.007,
+  0.004,
+  0.003,
+  0.029,
+  0.088,
+  0.341,
+  0.595,
+  0.719,
+  0.798,
+  0.267,
+  0.173,
+  0.171,
+  0.165,
+  0.652,
+  0.572,
+  0.707,
+  0.863,
+  0.982,
+  0.259,
+  0.127,
+  0.893,
+  1,
+  1,
+  1,
+  0.796,
+  0.052,
+  0.103,
+  0.155,
+  0.307,
+  0.155,
+  0.163,
+  0.212,
+  0.282,
+  0.24,
+  0.082,
+  0.069,
+  0.032,
+  0.004,
+  0.629,
+  0.622,
+  0.434,
+  0.311,
+  0.291,
+  0.023,
+  0.079,
+  0.73,
+  1,
+  0.637,
+  0.648,
+  0.321,
+  0.746,
+  0.99,
+  0.844,
+  0.484,
+  0.205,
+  0.074,
+  0.002,
+  0.001,
+  0.001,
+  0.156,
+  0.789,
+  0.95,
+  0.729,
+  0.791,
+  0.429,
+  0.418,
+  0.4,
+  0.666,
+  0.836,
+  0.757,
+  0.572,
+  0.601,
+  0.315,
+  0.812,
+  0.693,
+  0.208,
+  0.104,
+  0.092,
+  0.271,
+  0.631,
+  0.738,
+  0.738,
+  0.525,
+  0.464,
+  0.377,
+  0.259,
+  0.083,
+  0.025,
+  0.117,
+  0.188,
+  0.321,
+  0.276,
+  0.048,
+  0.208,
+  0.099,
+  0.131,
+  0.064,
+  0.023,
+  0.005,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.006,
+  0.354,
+  0.716,
+  0.533,
+  0.37,
+  0.02,
+  0.829,
+  0.94,
+  0.696,
+  0.495,
+  0.508,
+  0.54,
+  0.405,
+  0.628,
+  1,
+  1,
+  0.878,
+  0.872,
+  0.552,
+  0.247,
+  0.072,
+  0.034,
+  0.009,
+  0.007,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.005,
+  0.003,
+  0.024,
+  0.356,
+  0.781,
+  1,
+  0.533,
+  0.119,
+  0.025,
+  0.023,
+  0.339,
+  0.75,
+  0.526,
+  0.248,
+  0.027,
+  0.214,
+  0.115,
+  0.015,
+  0.002,
+  0.255,
+  0.341,
+  0.491,
+  0.476,
+  0.046,
+  0.1,
+  0.209,
+  0.504,
+  0.551,
+  0.694,
+  0.546,
+  0.497,
+  0.22,
+  0.646,
+  0.935,
+  0.801,
+  0.533,
+  0.341,
+  0.158,
+  0.199,
+  0.297,
+  0.187,
+  0.061,
+  0.076,
+  0.148,
+  0.047,
+  0.006,
+  0.009,
+  0.011,
+  0.012,
+  0.012,
+  0.013,
+  0.012,
+  0.012,
+  0.01,
+  0.01,
+  0.009,
+  0.007,
+  0.005,
+  0.003,
+  0.003,
+  0.003,
+  0.018,
+  0.008,
+  0.002,
+  0.348,
+  0.711,
+  0.315,
+  0.337,
+  0.797,
+  1,
+  0.946,
+  0.674,
+  0.676,
+  0.643,
+  0.798,
+  0.676,
+  0.697,
+  0.587,
+  0.097,
+  0.065,
+  0.005,
+  0.001,
+  0.001,
+  0.047,
+  0.253,
+  0.106,
+  0.006,
+  0.001,
+  0.045,
+  0.231,
+  0.114,
+  0.14,
+  0.238,
+  0.593,
+  0.622,
+  1,
+  0.905,
+  0.913,
+  0.833,
+  0.378,
+  0.327,
+  0.499,
+  0.442,
+  0.274,
+  0.204,
+  0.18,
+  0.244,
+  0.212,
+  0.138,
+  0.28,
+  0.12,
+  0.037,
+  0.048,
+  0.013,
+  0.002,
+  0.002,
+  0.002,
+  0.001,
+  0.308,
+  0.664,
+  0.386,
+  0.043,
+  0.082,
+  0.658,
+  0.238,
+  0.344,
+  1,
+  0.358,
+  0.756,
+  0.804,
+  1,
+  0.438,
+  0.134,
+  0.004,
+  0.077,
+  0.716,
+  0.815,
+  0.4,
+  0.579,
+  0.836,
+  0.591,
+  0.253,
+  0.14,
+  0.113,
+  0.14,
+  0.086,
+  0.263,
+  0.187,
+  0.022,
+  0.011,
+  0.007,
+  0.005,
+  0.004,
+  0.003,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.001,
+  0.016,
+  0.106,
+  0.349,
+  1,
+  1,
+  0.71,
+  0.052,
+  0.108,
+  0.702,
+  1,
+  0.167,
+  0.066,
+  0.046,
+  0.14,
+  0.36,
+  0.636,
+  0.465,
+  0.566,
+  0.066,
+  0.852,
+  1,
+  0.664,
+  0.76,
+  0.96,
+  0.347,
+  0.672,
+  0.552,
+  0.509,
+  0.369,
+  0.147,
+  0.486,
+  0.589,
+  0.577,
+  0.312,
+  0.266,
+  0.73,
+  0.964,
+  0.895,
+  0.905,
+  0.787,
+  0.142,
+  0.048,
+  0.235,
+  0.474,
+  0.478,
+  0.281,
+  0.046,
+  0.005,
+  0.004,
+  0.048,
+  0.283,
+  0.298,
+  0.362,
+  0.846,
+  0.963,
+  0.713,
+  0.556,
+  0.407,
+  0.256,
+  1,
+  0.89,
+  0.051,
+  0.057,
+  0.729,
+  0.761,
+  0.399,
+  0.129,
+  0.177,
+  0.254,
+  0.247,
+  0.197,
+  1,
+  0.837,
+  0.153,
+  0.245,
+  0.175,
+  0.094,
+  0.086,
+  0.149,
+  0.098,
+  0.01,
+  0.005,
+  0.005,
+  0.003,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.017,
+  0.024,
+  0.426,
+  0.581,
+  0.583,
+  0.502,
+  0.739,
+  0.688,
+  0.626,
+  0.187,
+  0.244,
+  0.38,
+  0.792,
+  1,
+  0.496,
+  0.607,
+  0.621,
+  0.378,
+  0.284,
+  0.211,
+  0.638,
+  1,
+  1,
+  1,
+  0.262,
+  0.058,
+  0.165,
+  0.225,
+  0.145,
+  0.065,
+  0.004,
+  0.002,
+  0.002,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.006,
+  0.452,
+  0.578,
+  0.393,
+  0.552,
+  1,
+  1,
+  1,
+  0.341,
+  0.485,
+  0.482,
+  0.649,
+  1,
+  0.966,
+  1,
+  1,
+  0.026,
+  0.066,
+  0.467,
+  0.179,
+  0.08,
+  0.029,
+  0.003,
+  0.003,
+  0.001,
+  0.001,
+  0.003,
+  0.013,
+  0.032,
+  0.481,
+  0.804,
+  0.442,
+  0.409,
+  1,
+  1,
+  0.875,
+  0.975,
+  0.48,
+  0.802,
+  0.727,
+  1,
+  0.921,
+  1,
+  1,
+  0.602,
+  0.218,
+  0.012,
+  0.046,
+  0.705,
+  0.82,
+  0.865,
+  0.719,
+  0.194,
+  0.072,
+  0.66,
+  1,
+  0.746,
+  0.464,
+  0.388,
+  0.503,
+  0.707,
+  0.833,
+  0.631,
+  0.649,
+  0.752,
+  0.554,
+  0.662,
+  0.533,
+  0.473,
+  0.587,
+  0.137,
+  0.03,
+  0.159,
+  0.526,
+  0.486,
+  0.299,
+  0.21,
+  0.047,
+  0.182,
+  0.249,
+  0.085,
+  0.014,
+  0.003,
+  0.002,
+  0.002,
+  0.001,
+  0.008,
+  0.007,
+  0.002,
+  0.001,
+  0.001,
+  0.002,
+  0.001,
+  0.002,
+  0.83,
+  1,
+  1,
+  1,
+  1,
+  0.677,
+  0.694,
+  0.396,
+  0.006,
+  0.108,
+  0.091,
+  0.065,
+  0.065,
+  0.054,
+  0.48,
+  1,
+  0.959,
+  0.383,
+  0.007,
+  0.569,
+  0.508,
+  0.238,
+  0.065,
+  0.183,
+  0.209,
+  0.146,
+  0.063,
+  0.008,
+  0.001,
+  0.001,
+  0.003,
+  0.001,
+  0.002,
+  0.069,
+  0.194,
+  0.401,
+  0.524,
+  0.184,
+  0.067,
+  0.029,
+  0.54,
+  1,
+  0.821,
+  0.526,
+  0.112,
+  0.212,
+  0.157,
+  0.038,
+  0.162,
+  0.584,
+  0.473,
+  0.502,
+  0.024,
+  0.427,
+  0.601,
+  1,
+  1,
+  1,
+  1,
+  1,
+  0.345,
+  0.483,
+  1,
+  0.916,
+  0.319,
+  0.348,
+  0.903,
+  0.824,
+  0.641,
+  0.89,
+  0.251,
+  0.009,
+  0.265,
+  0.799,
+  1,
+  0.659,
+  1,
+  0.784,
+  0.291,
+  0.143,
+  0.037,
+  0.005,
+  0.001,
+  0.001,
+  0.001,
+  0.011,
+  0.507,
+  0.722,
+  0.088,
+  0.096,
+  0.535,
+  1,
+  1,
+  0.736,
+  0.994,
+  1,
+  0.33,
+  0.005,
+  0.048,
+  0.003,
+  0.003,
+  0.053,
+  0.06,
+  0.052,
+  0.499,
+  0.898,
+  0.709,
+  0.888,
+  1,
+  1,
+  0.807,
+  0.683,
+  0.219,
+  0.229,
+  0.063,
+  0.658,
+  0.542,
+  0.512,
+  0.316,
+  0.201,
+  0.056,
+  0.06,
+  0.21,
+  0.129,
+  0.069,
+  0.013,
+  0.008,
+  0.019,
+  0.022,
+  0.025,
+  0.025,
+  0.021,
+  0.019,
+  0.015,
+  0.013,
+  0.01,
+  0.007,
+  0.004,
+  0.002,
+  0.001,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.032,
+  0.043,
+  0.517,
+  0.451,
+  0.211,
+  0.837,
+  1,
+  0.971,
+  0.488,
+  0.339,
+  1,
+  1,
+  1,
+  1,
+  0.981,
+  0.212,
+  0.247,
+  0.957,
+  0.681,
+  0.423,
+  0.141,
+  0.109,
+  0.034,
+  0.005,
+  0.006,
+  0.001,
+  0.001,
+  0.002,
+  0.001,
+  0.002,
+  0.001,
+  0.001,
+  0.159,
+  0.466,
+  0.723,
+  0.371,
+  0.179,
+  0.918,
+  1,
+  0.827,
+  0.13,
+  0.397,
+  0.774,
+  0.724,
+  0.331,
+  0.035,
+  0.075,
+  0.856,
+  1,
+  0.52,
+  0.105,
+  0.038,
+  0.244,
+  0.203,
+  0.104,
+  0.024,
+  0.002,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.001,
+  0.001,
+  0.008,
+  0.011,
+  0.822,
+  0.909,
+  0.885,
+  0.904,
+  0.808,
+  0.241,
+  0.07,
+  0.028,
+  0.001,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.26,
+  0.829,
+  0.803,
+  0.629,
+  0.966,
+  0.906,
+  0.943,
+  0.851,
+  0.885,
+  0.337,
+  0.395,
+  0.306,
+  0.003,
+  0.942,
+  1,
+  0.845,
+  0.338,
+  0.059,
+  0.509,
+  0.808,
+  0.516,
+  0.324,
+  0.054,
+  0.058,
+  0.465,
+  0.545,
+  0.399,
+  0.33,
+  0.194,
+  0.06,
+  0.266,
+  0.222,
+  0.088,
+  0.323,
+  0.264,
+  0.186,
+  0.119,
+  0.091,
+  0.055,
+  0.027,
+  0.006,
+  0.001,
+  0.001
+ ],
+ "checks": [
+  {
+   "id": "V1",
+   "pass": true,
+   "detail": "transcript matches 99% of script words (need 90%)"
+  },
+  {
+   "id": "V2",
+   "pass": true,
+   "detail": "audio 68.98s, 209 timed words"
+  },
+  {
+   "id": "V3",
+   "pass": true,
+   "detail": "no director's notes read out loud"
+  }
+ ]
+}

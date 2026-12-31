@@ -29,7 +29,7 @@ jobs:
           npx playwright install --with-deps --only-shell chromium > /dev/null
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Draw the shots
-        run: CHROME=$(node -e "console.log(require('playwright').chromium.executablePath())" --input-type=commonjs) node render.mjs shots ${{ matrix.shots }}
+        run: node render.mjs shots ${{ matrix.shots }}
       - id: n
         run: echo "n=$(echo '${{ matrix.shots }}' | tr ',' '-')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4

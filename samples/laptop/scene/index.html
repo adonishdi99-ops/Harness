@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Cap;src:url(cap.woff2);font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden}#w{position:relative;width:720px;height:1280px;overflow:hidden}
+#c{position:absolute;inset:0;width:720px;height:1280px}
+#cap{position:absolute;left:0;right:0;top:850px;text-align:center;font:800 66px/1.05 Cap,sans-serif;letter-spacing:-1.5px;color:#fff;-webkit-text-stroke:14px #141414;paint-order:stroke fill;transform-origin:50% 60%}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+</style><div id=w><canvas id=c width=720 height=1280></canvas><div id=cap></div><div id=fl></div></div>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module src=src/main.js></script>

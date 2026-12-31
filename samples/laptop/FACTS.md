@@ -1,0 +1,3 @@
+- Netflix gives free boxes (Open Connect Appliances) to internet providers, filled with titles ahead of time: openconnect.netflix.com/en/appliances, about.netflix.com (how Netflix works with ISPs)
+- Chaos Monkey randomly shuts down Netflix's own live servers on purpose; named after "a wild monkey with a weapon in your data center" that chews through cables: techblog.netflix.com/2011/07/netflix-simian-army.html
+- Load balancer / shared database / copies in several regions: standard web architecture

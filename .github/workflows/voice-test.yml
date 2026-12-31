@@ -62,7 +62,7 @@ jobs:
                 : "A young dev showing a friend something funny on his screen: lively, a bit cheeky, brisk pace, a smile in the voice, close to the mic. Natural and conversational, never an ad or a news-reader. Statements go down at the end; only real questions go up.";
               fs.writeFileSync("config/harness.json",JSON.stringify(c,null,2)+"\n")' "$n"
             npx tsx src/harness/cli.ts voice --text-file samples/laptop/script.txt --out runs/voice-test-$n || true
-            mkdir -p samples/laptop/take$n && cp runs/voice-test-$n/voice.* samples/laptop/take$n/ || true
+            mkdir -p samples/laptop/full/take$n && cp runs/voice-test-$n/voice.* samples/laptop/full/take$n/ || true
           done
           git checkout config/harness.json
       - name: Save the takes on this branch

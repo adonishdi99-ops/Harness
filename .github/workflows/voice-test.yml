@@ -47,7 +47,7 @@ jobs:
             curl -sSfL -o /tmp/rhubarb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
             unzip -q -o /tmp/rhubarb.zip -d /tmp/rb && cp -r /tmp/rb/Rhubarb-Lip-Sync-1.14.0-Linux/* .cache/rhubarb/
           fi
-      # SAMPLE BRANCH ONLY: two takes of samples/purple/script.txt, saved back to this branch
+      # SAMPLE BRANCH ONLY: two takes of samples/laptop/script.txt, saved back to this branch
       - name: Two takes (real Gemini + Groq calls)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -58,11 +58,11 @@ jobs:
             node -e '
               const fs=require("fs"),c=JSON.parse(fs.readFileSync("config/harness.json","utf8"));
               c.voice.direction=process.argv[1]==="1"
-                ? "Kobi is a young dev telling a friend about something ridiculous he just noticed. Dry, deadpan, amused, quick and conversational, never a news-reader or ad voice. Jokes are thrown away, not performed. Statements land flat or go down at the end; only real questions go up."
+                ? "Kobi is a young dev telling a friend a ridiculous story as if it were perfectly normal instructions. Deadpan, amused, brisk pace, conversational, never a news-reader or ad voice. Jokes are thrown away, not performed. Statements land flat or go down at the end; only real questions go up."
                 : "A young dev showing a friend something funny on his screen: lively, a bit cheeky, brisk pace, a smile in the voice, close to the mic. Natural and conversational, never an ad or a news-reader. Statements go down at the end; only real questions go up.";
               fs.writeFileSync("config/harness.json",JSON.stringify(c,null,2)+"\n")' "$n"
-            npx tsx src/harness/cli.ts voice --text-file samples/purple/script.txt --out runs/voice-test-$n || true
-            mkdir -p samples/purple/take$n && cp runs/voice-test-$n/voice.* samples/purple/take$n/ || true
+            npx tsx src/harness/cli.ts voice --text-file samples/laptop/script.txt --out runs/voice-test-$n || true
+            mkdir -p samples/laptop/take$n && cp runs/voice-test-$n/voice.* samples/laptop/take$n/ || true
           done
           git checkout config/harness.json
       - name: Save the takes on this branch
@@ -71,5 +71,5 @@ jobs:
           [ "$GITHUB_REF_NAME" != main ] || exit 0
           git config user.name "harness-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f samples/purple && git checkout -- . 
+          git add -f samples/laptop && git checkout -- . 
           git diff --cached --quiet || (git commit -qm "sample: voice takes [skip ci]" && git pull --rebase -q && git push -q)
